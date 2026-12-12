@@ -1,0 +1,54 @@
+id: bram
+naam: Bram Haverkamp
+kort: Oud-soldaat met een schild en een slechte naam. Staat vooraan en houdt vol.
+uiterlijk: Brede mens van in de veertig, grijze stoppels, een deuk in zijn schild in de vorm van een hoefijzer.
+speelstijl: Weinig knoppen, grote keuzes. Je staat vooraan, raakt vaak en houdt de rest overeind door in de weg te staan.
+intro:
+  - Jij bent Bram Haverkamp. Twaalf jaar droeg je de grijze mantel van de Grenswacht. Nu draag je hem niet meer.
+  - Iedereen in Kolvenmark kent je verhaal, of denkt dat te kennen. Bij de slag om Grauwbrug liep je weg. Zo zegt men het. Je hebt het nooit tegengesproken.
+  - De waarheid ligt anders. Jij droeg zes gewonden van de brug, één voor één, terwijl je kapitein Hendrik Roet met de paarden vertrok. Toen het stof ging liggen, vertelde Roet het verhaal. Niemand vroeg naar het jouwe.
+  - Vanavond is het Vuurnacht. Je bent hier voor het bier en om niet alleen te zijn. Meer verwacht je er niet van.
+band:
+  met: mus
+  tekst: Drie jaar geleden betrapte je Mus bij een inbraak in het tolhuis. Je liet haar lopen. Ze weet niet waarom. Jij wel. Ze deed je denken aan een van de jongens op de brug.
+geheim:
+  tekst: Hendrik Roet leeft. Je hoorde vanmiddag in de haven dat hij terug is in de stad, met geld van iemand anders op zak.
+  doel: Laat Roet hardop bekennen wat er bij Grauwbrug gebeurde, waar de anderen bij zijn.
+  beloning: Lukt het, dan krijg je Heldhaftige Herkansing terug en de titel "Brugdrager" in avond 2.
+kaarten:
+  - id: aanval_langzwaard
+    naam: Langzwaard
+    soort: actie
+    uitleg: Sla een vijand naast je. +5 om te raken, 1d8+3 schade. Raak je, dan heeft je doel nadeel op zijn volgende aanval (Ondermijnen).
+  - id: aanval_werpspeer
+    naam: Werpspeer
+    soort: actie
+    uitleg: Gooi een speer tot 9 meter ver. +5 om te raken, 1d6+3 schade.
+  - id: tweede_adem
+    naam: Tweede Adem
+    soort: bonus
+    uitleg: Haal diep adem en genees 1d10+3 leven. Twee keer tot je rust.
+  - id: golf_van_actie
+    naam: Golf van Actie
+    soort: eenmalig
+    uitleg: Nog een hele actie in deze beurt. Eén keer tot je rust. Bewaar hem voor het moment dat het telt.
+  - id: kampioen
+    naam: Kampioen
+    soort: reactie
+    uitleg: Je raakt kritiek op een 19 en een 20. Gaat vanzelf.
+  - id: schildmuur
+    naam: Dekken
+    soort: actie
+    uitleg: Je zet je schild neer. Aanvallen op jou hebben nadeel tot je volgende beurt. Vijanden naast je willen langs jou.
+  - id: heldhaftige_herkansing
+    naam: Heldhaftige Herkansing
+    soort: eenmalig
+    uitleg: Gooi een d20 opnieuw. Eén keer per avond. Mens zijn heeft voordelen.
+  - id: lopen
+    naam: Lopen
+    soort: beweging
+    uitleg: Tot 9 meter. Sleep op je telefoon, kijk naar de markering op tafel.
+citaten:
+  - "Achter mij blijven."
+  - "Ik ben niet weggelopen. Niet die dag."
+  - "Nog één. Altijd nog één."

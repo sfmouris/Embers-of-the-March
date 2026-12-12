@@ -1,0 +1,33 @@
+# Alleen als Ysolde helpt. Golven van Asgrauwen terwijl twee helden het ritueel doen.
+id: grot_ritueel
+kaart: sintelgrot
+doel: "Houd het ritueel 3 rondes vol. Ysolde houdt het hart stil."
+vijanden:
+  - monster: asflard
+    aantal: 4
+    waar: "Ronde 1: vier uit de wanden. Elke ronde daarna vier nieuwe."
+    gedrag: ["Loop naar het altaar."]
+  - monster: schaduw
+    aantal: 2
+    waar: "Ronde 2: twee uit het plafond."
+    gedrag: ["Val wie op het altaar staat aan."]
+terrein:
+  - { id: altaar, naam: Altaar, regel: "Gerda en Aelwen (of wie hen vervangt) geven elke beurt hun actie aan het ritueel.", vfx: vfx.terrein.altaar_gloed }
+  - { id: richels, naam: Richels, regel: "Val in de lava: vijanden weg, helden 4d6 vuur." }
+gebeurtenissen:
+  - wanneer: "ronde 2, start"
+    regels:
+      - { spreker: ysolde, tekst: "Grootmoeder? Grootmoeder, ik ben het!", toon: roep }
+    wat: "Een van de asflarden blijft staan en kijkt naar Ysolde. Hij doet niet mee in deze ronde."
+  - wanneer: "ronde 3, einde"
+    regels:
+      - { spreker: anselm, tekst: "Gerda. Dank je. Het is niet meer warm.", toon: fluister }
+      - { spreker: verteller, tekst: "Alle asflarden blijven staan. Ze kijken omhoog. En dan, één voor één, lossen ze op in licht.", vfx: vfx.groot.ritueel_klaar }
+    wat: "Gevecht voorbij."
+    gevolgen: [{ vlag: ritueel_voltooid }]
+blaf:
+  asflard: ["(een vrouw) Waar is mijn huis?", "(een soldaat) Houd de linie!", "(een kind) Mag ik nu slapen?"]
+winst: []
+verlies:
+  - vertel: [{ spreker: verteller, tekst: "Het ritueel breekt. Het hart klopt weer rood. Ysolde schreeuwt." }]
+  - gevolgen: [{ wis_vlag: ysolde_helpt }, { naar: eindstemming }]

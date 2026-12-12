@@ -1,0 +1,31 @@
+# Alleen zonder grotsleutel. Kort gevecht in een smalle gang.
+id: riool
+kaart: riool
+doel: "Versla de wachters van het Gilde."
+vijanden:
+  - monster: cultist
+    aantal: 3
+    naam: Kaarsdrager
+    waar: "Op de richel bij de groene kaars."
+    gedrag: ["Val aan in groepjes van twee.", "Gooi de groene kaars in het water als het slecht gaat (gebeurtenis)."]
+  - monster: tough
+    aantal: 1
+    naam: Rioolwacht
+    waar: "Bij het ijzeren luik aan het einde."
+    gedrag: ["Blijf bij het luik tot een held binnen 3 m is.", "Duw helden in het water."]
+terrein:
+  - { id: water, naam: Rioolwater, regel: "Moeilijk terrein. Wie erin ligt: nadeel op aanvallen tot het einde van de volgende beurt." }
+  - { id: richel, naam: Richel, regel: "Smal. Twee wezens naast elkaar, niet meer." }
+gebeurtenissen:
+  - wanneer: "de helft van de vijanden valt"
+    regels:
+      - { spreker: verteller, tekst: "Een kaarsdrager gooit de groene kaars in het water. Het water vat vlam. Natuurlijk vat het vlam.", vfx: vfx.terrein.olie_vlamt_op }
+    wat: "3 brandvakken op het water. 1d6 vuur voor wie erin staat."
+blaf:
+  cultist: ["Het vuur gaat naar huis!", "Jullie zijn te laat."]
+  tough: ["Hier kom je niet langs, kaaskop."]
+winst:
+  - vertel: [{ spreker: verteller, tekst: "Het luik gaat open met een zucht van warme lucht." }]
+verlies:
+  - vertel: [{ spreker: verteller, tekst: "Jullie spoelen een gang verder aan. Het luik staat open. De wachters zijn naar beneden gerend om Ysolde te waarschuwen." }]
+  - gevolgen: [{ tijd: 20 }, { leven: { wie: allen, hoeveel: "+1d8" } }, { vlag: ysolde_gewaarschuwd }]

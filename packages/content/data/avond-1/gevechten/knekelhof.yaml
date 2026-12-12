@@ -1,0 +1,47 @@
+id: knekelhof
+kaart: knekelhof
+doel: "Versla de ondoden."
+nevendoel: "Houd de kapel vrij. Zolang er geen ondode in de kapel staat, gloeit de vloer."
+vijanden:
+  - monster: skelet
+    aantal: 4
+    waar: "Uit vier open graven verspreid over het hof."
+    gedrag: ["Twee schieten met de boog van achter grafstenen.", "Twee lopen naar de dichtstbijzijnde held.", "Gaan nooit de kapel in tenzij er een held in staat."]
+  - monster: ghoul
+    aantal: 1
+    naam: Grafeter
+    waar: "Klimt in ronde 2 uit het graf van Anselm, achter de kapel."
+    gedrag: ["Val de held met het minste leven aan.", "Gebruikt Klauw tot iemand verlamd is, dan Beet op die held."]
+  - monster: schaduw
+    aantal: 1
+    waar: "Alleen als het later dan 03:00 is. Komt in ronde 3 uit de mist over de muur."
+    gedrag: ["Glijdt naar de held met het minste leven.", "Vermijdt Gerda als die een heilig symbool omhoog houdt (na Ondoden Verdrijven)."]
+terrein:
+  - { id: grafstenen, naam: Grafstenen, regel: "Halve dekking." }
+  - { id: kapel, naam: Gewijde kapel, regel: "Ondoden binnen de kapel hebben nadeel op aanvallen en reddingsworpen. Helden binnen krijgen 1 tijdelijk leven per ronde.", vfx: vfx.terrein.gewijde_vloer }
+  - { id: open_graf, naam: Open graven, regel: "Wie erin valt of erin geduwd wordt: 1d6 stomp, ligt, en kost 3 m om eruit te klimmen." }
+  - { id: mist, naam: Mist van de Asgrauwen, regel: "Kniehoog. Wie erin staat en geraakt wordt door necrotische schade, krijgt 1 extra schade." }
+gebeurtenissen:
+  - wanneer: "ronde 2, start"
+    regels:
+      - { spreker: verteller, tekst: "Achter de kapel scheurt de aarde open. Iets met lange armen en een open mond trekt zich omhoog.", vfx: vfx.vijand.graf_scheurt }
+    wat: "Grafeter verschijnt."
+  - wanneer: "ronde 3, start"
+    voorwaarde: { klok_na: "03:00" }
+    regels:
+      - { spreker: verteller, tekst: "Jullie zijn laat. De mist heeft iets meegebracht." }
+    wat: "Schaduw verschijnt op de muur."
+  - wanneer: "Gerda speelt Ondoden Verdrijven"
+    regels:
+      - { spreker: gerda, tekst: "Licht! Nu!", toon: roep, vfx: vfx.spreuk.ondoden_verdrijven }
+    wat: "Telefoon van Gerda: 'Je voelt het. Ze willen niet weg. Ze willen naar huis. Dat is iets anders.'"
+blaf:
+  skelet: ["(klepperend gerammel)", "(een roestig hoornsignaal, van heel ver weg)"]
+  ghoul: ["Warm... jullie zijn zo warm...", "Honger. Honger."]
+winst:
+  - vertel: [{ spreker: verteller, tekst: "De botten liggen weer stil. Wouter komt uit zijn schuurtje en begint te tellen." }]
+verlies:
+  - vertel:
+      - { spreker: verteller, tekst: "Jullie worden wakker in de kapel. Wouter heeft jullie naar binnen gesleept, één voor één. De ondoden staan buiten. Ze komen niet binnen." }
+      - { spreker: wouter, tekst: "Achttien, negentien. Het licht. Ze haten het licht. Wacht hier maar tot het rustiger wordt." }
+  - gevolgen: [{ tijd: 30 }, { leven: { wie: allen, hoeveel: "+1d8" } }]

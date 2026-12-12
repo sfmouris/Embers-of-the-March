@@ -1,0 +1,54 @@
+id: grot_voorhal
+kaart: sintelgrot
+doel: "Kom langs de wachters en de schaduwen naar de brug."
+vijanden:
+  - monster: schaduw
+    aantal: 2
+    waar: "In de schaduw van de pilaren bij de ingang."
+    gedrag: ["Glijd naar de held met de laagste Kracht.", "Verstop je achter een pilaar na een aanval."]
+  - monster: cultist
+    aantal: 2
+    naam: Kaarsdrager
+    waar: "Bij het begin van de glazen brug."
+    gedrag: ["Blijf bij de brug.", "Val de dichtstbijzijnde held aan."]
+  - monster: schaduw
+    aantal: 1
+    waar: "Alleen als het later dan 05:00 is (vlag grot_laat). Komt in ronde 2 uit de wand."
+    gedrag: ["Glijd naar de held met de laagste Kracht."]
+  - monster: cultist
+    aantal: 1
+    waar: "Alleen bij vlag ysolde_gewaarschuwd. Staat al klaar bij de brug."
+    gedrag: ["Val de dichtstbijzijnde held aan."]
+terrein:
+  - { id: richels, naam: Richels, regel: "Wie van een richel geduwd wordt, valt in de lava. Vijanden: weg. Helden: 4d6 vuur, en ze klimmen terug op het dichtstbijzijnde vak (kost hun hele beweging).", vfx: vfx.terrein.lava_spat }
+  - { id: pilaren, naam: Pilaren, regel: "Volledige dekking. Bram kan een gebarsten pilaar omduwen (Atletiek 14): lijn van 4,5 m, Behendigheid 13 of 3d6 stomp." }
+  - { id: brug, naam: Brug van zwart glas, regel: "Smal, één wezen breed. Wie erop geraakt wordt door een kritieke treffer, glijdt 1,5 m." }
+gebeurtenissen:
+  - wanneer: "ronde 2, start"
+    voorwaarde: { vlag: grot_laat }
+    regels:
+      - { spreker: verteller, tekst: "Uit de wand stapt nog een schaduw. De mist is jullie gevolgd." }
+    wat: "Extra schaduw verschijnt."
+  - wanneer: "start"
+    voorwaarde: { vlag: ysolde_gewaarschuwd }
+    regels:
+      - { spreker: verteller, tekst: "Ze wisten dat jullie kwamen. Bij de brug staat een extra wachter klaar." }
+    wat: "Extra kaarsdrager bij de brug."
+  - wanneer: "start"
+    voorwaarde: { vlag: roet_overgehaald }
+    regels:
+      - { spreker: roet, tekst: "Linkerflank, Haverkamp. Ik neem rechts." }
+    wat: "Roet vecht mee als bondgenoot, 3 rondes. Hij doet wat Bram op de telefoon kiest: aanvallen of een held dekken (aanvallen op die held nadeel)."
+  - wanneer: "ronde 3, einde"
+    voorwaarde: { vlag: roet_overgehaald }
+    regels:
+      - { spreker: roet, tekst: "Mijn knieën. Ik zei het toch. Ga. Ik houd de ingang." }
+    wat: "Roet stapt uit het gevecht en blijft bij de ingang."
+blaf:
+  cultist: ["Ze is bijna klaar!", "Laat haar met rust!"]
+  schaduw: ["(een zucht van heel ver weg)", "Koud... zo koud..."]
+winst:
+  - vertel: [{ spreker: verteller, tekst: "De brug van zwart glas ligt open. Aan de overkant wacht ze." }]
+verlies:
+  - vertel: [{ spreker: verteller, tekst: "Jullie worden wakker naast de brug. De schaduwen zijn weg. Ysolde heeft ze teruggeroepen. Ze wil jullie zien." }]
+  - gevolgen: [{ leven: { wie: allen, hoeveel: "+1d8" } }]

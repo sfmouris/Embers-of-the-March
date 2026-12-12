@@ -1,0 +1,156 @@
+# RUST. Kapel bij de Haard. Korte rust tegelijk op alle telefoons. Geheimen delen.
+id: kapel
+titel: De kapel bij de Haard
+akte: Rust
+kaart: stad
+minuten: 12
+aanvoerder: gerda
+sfeer: [vfx.sfeer.kaarslicht, vfx.sfeer.mist_muur]
+stappen:
+  - vertel:
+      - { spreker: verteller, tekst: "Naast de gedoofde Haard staat een kleine kapel. Gerda heeft de sleutel. Binnen is het koud en stil. Het ruikt naar was en oude rook." }
+      - { spreker: verteller, tekst: "Achter het altaar loopt een trap naar beneden. Naar de oude gangen onder de markt, en verder, naar de Sintelgrot." }
+      - { spreker: verteller, tekst: "Jullie hebben een half uur. Neem het. Wat beneden wacht, wacht wel even." }
+  - gevolgen: [{ tijd: 30 }, { rust: kort }]
+  - telefoon:
+      allen: "Korte rust. Iedereen tegelijk, op je eigen telefoon. Gooi je levensdobbelstenen om te genezen. Bram krijgt Tweede Adem en Golf van Actie terug. Aelwen krijgt mana terug met Arcaan Herstel."
+  - vertel:
+      - { spreker: verteller, tekst: "Het is het soort stilte waarin mensen dingen zeggen die ze anders nooit zouden zeggen." }
+  # Elke held krijgt tegelijk een eigen vraag. Wat ze kiezen, zien de anderen pas als ze het zeggen.
+  - als: { niet_vlag: mus_ontmaskerd }
+    dan:
+      - keuze:
+          id: kapel_mus
+          vraag: "Vertel je de anderen dat jij de sleutel hebt gemaakt?"
+          vorm: eigen
+          wie: mus
+          seconden: 60
+          opties:
+            - id: bekennen
+              tekst: Bekennen
+              uitleg: "Zeg het hardop, in je eigen woorden. De groep krijgt voordeel in de eerste ronde tegen Ysolde, want jij weet hoe haar mensen denken."
+              gevolgen: [{ vlag: mus_bekende }, { voordeel: { wie: allen, wanneer: "eerste ronde ysolde" } }]
+            - id: zwijgen
+              tekst: Zwijgen
+              uitleg: "Ysolde weet het wel. Zij kan het zeggen, op het slechtste moment."
+              gevolgen: [{ vlag: mus_zwijgt }]
+    anders:
+      - keuze:
+          id: kapel_mus_sorry
+          vraag: "Iedereen weet wat je deed. Zeg je er iets over?"
+          vorm: eigen
+          wie: mus
+          seconden: 60
+          opties:
+            - id: sorry
+              tekst: Sorry zeggen, en het menen
+              uitleg: "Hardop, in je eigen woorden. De groep krijgt voordeel in de eerste ronde tegen Ysolde."
+              gevolgen: [{ vlag: mus_bekende }, { voordeel: { wie: allen, wanneer: "eerste ronde ysolde" } }]
+            - id: schouders
+              tekst: Schouders ophalen
+              uitleg: "Het is gebeurd. Je had geen keus. Toch?"
+  - als: { niet_vlag: roet_bekende }
+    dan:
+      - keuze:
+          id: kapel_bram
+          vraag: "Vertel je wat er echt gebeurde op de brug van Grauwbrug?"
+          vorm: eigen
+          wie: bram
+          seconden: 60
+          opties:
+            - id: vertellen
+              tekst: Vertellen
+              uitleg: "Zeg het hardop. Het is niet je geheime doel, dat moest Roet zeggen. Maar het is wel de waarheid."
+              gevolgen: [{ vlag: bram_vertelde }]
+            - id: zwijgen
+              tekst: Zwijgen
+              uitleg: "Twaalf jaar ging het ook."
+  - als: { vlag: gerda_zwijgt_dagboek }
+    dan:
+      - keuze:
+          id: kapel_gerda
+          vraag: "Lees je het dagboek van Anselm nu wel voor?"
+          vorm: eigen
+          wie: gerda
+          seconden: 60
+          opties:
+            - id: voorlezen
+              tekst: Voorlezen
+              uitleg: "Lees de laatste bladzijde hardop. Zonder deze waarheid is het derde einde moeilijk te vinden."
+              gevolgen: [{ vlag: zielen_waarheid_bekend }, { vlag: gerda_deelde_dagboek }]
+            - id: zwijgen
+              tekst: Nog steeds niet
+  - als: { vlag: aelwen_splinter }
+    dan:
+      - telefoon:
+          aelwen: "De splinter onder je huid klopt. In de stilte van de kapel hoor je het koor weer. Eén stem valt op. Een oude man. Hij zegt een naam. 'Gerda.'"
+      - keuze:
+          id: kapel_aelwen
+          vraag: "Zeg je tegen Gerda wat je hoort?"
+          vorm: eigen
+          wie: aelwen
+          seconden: 60
+          opties:
+            - id: zeggen
+              tekst: Zeggen
+              uitleg: "Vertel het haar, hardop. Het ritueel in de grot wordt makkelijker als jullie elkaar vertrouwen."
+              gevolgen: [{ vlag: aelwen_gerda_band }]
+            - id: zwijgen
+              tekst: Zwijgen
+              uitleg: "Het is jouw splinter. Jouw stemmen."
+    anders:
+      - keuze:
+          id: kapel_aelwen_corvijn
+          vraag: "Vertel je dat je Corvijns aantekeningen wilde hebben voor jezelf?"
+          vorm: eigen
+          wie: aelwen
+          seconden: 60
+          opties:
+            - id: zeggen
+              tekst: Zeggen
+              uitleg: "Hardop. Het ritueel in de grot wordt makkelijker als jullie elkaar vertrouwen."
+              gevolgen: [{ vlag: aelwen_gerda_band }]
+            - id: zwijgen
+              tekst: Zwijgen
+  - wacht: 3
+  - vertel:
+      - { spreker: verteller, tekst: "De kaarsen in de kapel buigen allemaal tegelijk naar de trap. Iets beneden trekt aan het licht." }
+  - als: { vlag: grotsleutel }
+    dan:
+      - vertel:
+          - { spreker: verteller, tekst: "Onderaan de trap is een poort van zwart ijzer. De sleutel van Grete past. Hij draait zwaar, en dan open. Een warme wind waait jullie tegemoet." }
+      - gevolgen: [{ naar: grot_voorhal }]
+    anders:
+      - vertel:
+          - { spreker: verteller, tekst: "Onderaan de trap is een poort van zwart ijzer. Dicht. Zonder sleutel blijft er één weg over. Een rooster in de vloer, en daaronder het riool." }
+      - gevolgen: [{ tijd: 20 }, { naar: riool }]
+---
+# Alleen als de groep geen grotsleutel heeft. Extra gevecht, kost tijd.
+id: riool
+titel: Het riool
+akte: Akte 3
+kaart: riool
+minuten: 15
+aanvoerder: mus
+sfeer: [vfx.sfeer.druppels, vfx.sfeer.mist_laag]
+stappen:
+  - vertel:
+      - { spreker: verteller, tekst: "Het riool van Kolvenmark stinkt precies zo erg als jullie hoopten dat het niet zou stinken." }
+      - { spreker: verteller, tekst: "Verderop brandt een kaars op een richel. Groen. En achter de kaars staan vier mannen met sikkels." }
+  - telefoon:
+      mus: "Je kent dit riool. Je bent hier als kind vaker geweest dan je lief is. Links is een zijgang. Je kunt de anderen erdoor leiden en ze in de rug vallen."
+  - keuze:
+      id: riool_zijgang
+      vraag: "Mus kent een zijgang. Nemen jullie die?"
+      vorm: aanvoerder
+      seconden: 30
+      opties:
+        - id: zijgang
+          tekst: Door de zijgang
+          gevolgen: [{ voordeel: { wie: allen, wanneer: "eerste ronde riool" } }]
+        - id: recht
+          tekst: Recht op ze af
+  - gevecht: riool
+  - vertel:
+      - { spreker: verteller, tekst: "Achter de laatste cultist zit een ijzeren luik. Erachter: warme lucht, rood licht, en het geluid van iets wat ademt. De Sintelgrot." }
+  - gevolgen: [{ naar: grot_voorhal }]

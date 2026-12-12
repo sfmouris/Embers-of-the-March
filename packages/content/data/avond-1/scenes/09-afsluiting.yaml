@@ -1,0 +1,38 @@
+# Na elk einde. Geheime doelen onthullen, titels, en de haak voor avond 2.
+id: afsluiting
+titel: Zonsopgang
+akte: Slot
+kaart: stad
+minuten: 6
+aanvoerder: rouleer
+sfeer: [vfx.sfeer.zonsopgang]
+stappen:
+  - vertel:
+      - { spreker: verteller, tekst: "De zon komt op boven de Mark. Voor het eerst in lange tijd kijkt iemand in Kolvenmark ernaar zonder bang te zijn. Of juist wel. Dat hangt af van wat jullie deden." }
+  - telefoon:
+      allen: "Nu mag alles op tafel. Je geheime doel staat hieronder. Lees het hardop voor, en zeg of het lukte."
+  - als: { vlag: bram_doel_gehaald }
+    dan: [{ telefoon: { bram: "Geheim doel gehaald: Roet bekende, waar iedereen bij was. Titel voor avond 2: Brugdrager." } }]
+    anders: [{ telefoon: { bram: "Geheim doel niet gehaald: Roet heeft nooit bekend. Het verhaal van de brug is nog steeds het zijne. Avond 2 geeft misschien een nieuwe kans." } }]
+  - als: { vlag: mus_heeft_sleutel, niet_vlag: mus_ontmaskerd }
+    dan: [{ telefoon: { mus: "Geheim doel gehaald: je pakte de sleutel terug en niemand wist het. Tot nu. Vertel het ze maar. Of niet." } }]
+    anders:
+      - als: { vlag: mus_bekende }
+        dan: [{ telefoon: { mus: "Geheim doel anders gehaald: je vertelde het zelf. Dat telt. Titel voor avond 2: Eerlijke Dief." } }]
+        anders: [{ telefoon: { mus: "Geheim doel niet gehaald: ze weten het, en niet van jou. Je schuld staat nog open. Bij De Vos, en bij de groep." } }]
+  - als: { vlag: ritueel_voltooid }
+    dan:
+      - gevolgen: [{ vlag: gerda_doel_gehaald }]
+      - telefoon: { gerda: "Geheim doel gehaald: Anselm rust. Hij zegende je bij het weggaan. Avond 2: één extra mana van niveau 1." }
+    anders: [{ telefoon: { gerda: "Geheim doel niet gehaald: Anselm is nog in het vuur, of zonder afscheid verdwenen. Je weet nu wel wat het gefluister is." } }]
+  - als: { vlag: aelwen_splinter }
+    dan: [{ telefoon: { aelwen: "Geheim doel gehaald: je draagt de splinter van het oude hart. Avond 2: je vuurspreuken doen 1d6 extra. En het vuur kent je." } }]
+    anders: [{ telefoon: { aelwen: "Geheim doel niet gehaald: de splinter ligt nog in de toren. Of niet meer. Wie zou hem hebben gepakt?" } }]
+  - wacht: 20
+  - vertel:
+      - { spreker: verteller, tekst: "Ver buiten de stad, op de vlakte van de Mark, staat een ruiter op een heuvel. Ze kijkt naar Kolvenmark. Ze kijkt naar de rook, of naar het licht." }
+      - { spreker: verteller, tekst: "Dan draait ze haar paard en rijdt naar het oosten. Daar liggen nog meer steden met een vuur in hun hart." }
+      - { spreker: verteller, tekst: "Embers of the March. Wordt vervolgd." }
+  - vfx: vfx.groot.titelkaart
+  - telefoon:
+      allen: "Bedankt voor het spelen. Je held en je keuzes zijn bewaard voor avond 2. Regels: System Reference Document 5.2.1 van Wizards of the Coast, CC-BY-4.0."

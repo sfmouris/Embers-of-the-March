@@ -1,0 +1,19 @@
+id: lobby
+titel: Aan tafel
+akte: Start
+kaart: titel
+minuten: 4
+aanvoerder: rouleer
+sfeer: [vfx.sfeer.sintels_omhoog, vfx.sfeer.perkament_gloed]
+stappen:
+  - uitleg: u_scan
+  - uitleg: u_held
+  - uitleg: u_kleur
+  - uitleg: u_lees
+  - telefoon:
+      bram: "Jouw band met een ander: Drie jaar geleden betrapte je Mus bij een inbraak in het tolhuis. Je liet haar lopen. Ze weet niet waarom."
+      mus: "Jouw band met een ander: Vorige week zag je Aelwen 's nachts de Sterrentoren in sluipen, met een sleutel die niet van haar was."
+      gerda: "Jouw band met een ander: Na Grauwbrug verzorgde jij de gewonden die Bram binnenbracht. Jij gelooft zijn verhaal. Je bent de enige."
+      aelwen: "Jouw band met een ander: Je vindt Gerda's geloof kinderachtig. Maar voor wat jij wilt, heb je een priester nodig."
+  - wacht: 2
+  - gevolgen: [{ naar: proloog }]
