@@ -89,6 +89,17 @@ for (const s of content.scenes) {
   for (const c of s.vuur?.start ?? []) walk(c, 'vuur');
 }
 
+// Huisstijl (Scott): wat een personage zegt staat tussen aanhalingstekens.
+const checkSpraak = (t: unknown, waar: string) => {
+  if (!t || typeof t !== 'object') return;
+  if (Array.isArray(t)) return t.forEach((x, i) => checkSpraak(x, `${waar}[${i}]`));
+  const o = t as Record<string, unknown>;
+  if (typeof o.spreker === 'string' && typeof o.tekst === 'string' && !/^“[\s\S]*”$/.test(o.tekst)) {
+    errors.push(`${waar}: ${o.spreker} spreekt, zet de tekst tussen “ en ”.`);
+  }
+  for (const [k, v] of Object.entries(o)) checkSpraak(v, `${waar}.${k}`);
+};
+checkSpraak(content.scenes, 'scenes');
 // Huisstijl: geen em-dash in spelteksten.
 const allText = JSON.stringify(content);
 if (allText.includes('—')) errors.push('Er staat een em-dash (—) in de teksten. Gebruik een punt, komma of dubbele punt.');
