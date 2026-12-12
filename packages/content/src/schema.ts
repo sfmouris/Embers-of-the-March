@@ -152,7 +152,7 @@ export const Scene = z.object({
     start: z.array(Cel),
     /** Vakken die per vijandbeurt vlam vatten */
     perRonde: z.number().int().nonnegative(),
-    /** Bij zoveel brandende vakken is de taverne verloren */
+    /** Bij zoveel brandende vakken stopt het vuur met groeien; blussen kan nog (doel brand_geblust) */
     grens: z.number().int().positive(),
   }).optional(),
   gebeurtenissen: z.array(Gebeurtenis).default([]),

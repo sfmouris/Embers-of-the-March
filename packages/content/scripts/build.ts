@@ -12,6 +12,8 @@ import { Content, Held, Monster, Scene, Vaardigheid } from '../src/schema';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dataDir = join(root, 'data');
 const outFile = join(root, 'src/generated/content.json');
+/** Geheimen staan los: alleen de server leest ze, nooit de telefoonbundel. */
+const geheimFile = join(root, 'src/generated/geheimen.json');
 
 function yamlFiles(dir: string): string[] {
   if (!existsSync(dir)) return [];
@@ -97,16 +99,26 @@ if (errors.length) {
 }
 
 const parsed = Content.parse(content);
-const json = JSON.stringify(parsed, null, 1) + '\n';
+const geheimen: Record<string, { geheim: string; band: string }> = {};
+const publiek = {
+  ...parsed,
+  helden: parsed.helden.map(({ geheim, band, ...rest }) => {
+    geheimen[rest.id] = { geheim, band };
+    return rest;
+  }),
+};
+const json = JSON.stringify(publiek, null, 1) + '\n';
+const geheimJson = JSON.stringify(geheimen, null, 1) + '\n';
+const read = (f: string) => (existsSync(f) ? readFileSync(f, 'utf8') : '');
 if (process.argv.includes('--check')) {
-  const cur = existsSync(outFile) ? readFileSync(outFile, 'utf8') : '';
-  if (cur !== json) {
-    console.error('src/generated/content.json loopt achter op de YAML. Draai: pnpm content');
+  if (read(outFile) !== json || read(geheimFile) !== geheimJson) {
+    console.error('src/generated loopt achter op de YAML. Draai: pnpm content');
     process.exit(1);
   }
   console.log('Content klopt.');
 } else {
   mkdirSync(dirname(outFile), { recursive: true });
   writeFileSync(outFile, json);
+  writeFileSync(geheimFile, geheimJson);
   console.log(`Content gebouwd: ${parsed.helden.length} helden, ${parsed.monsters.length} monsters, ${parsed.vaardigheden.length} vaardigheden, ${parsed.scenes.length} scenes.`);
 }

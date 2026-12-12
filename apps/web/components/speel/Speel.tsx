@@ -133,7 +133,7 @@ export default function Speel({ code }: { code: string }) {
       {!me ? (
         <Kiezen state={state} onPick={async (h, name) => { if (await act({ t: 'join', heroId: h, name, token })) setHeroId(h); }} />
       ) : state.phase === 'lobby' ? (
-        <Wachten state={state} heroId={me.heroId} isHost={isHost} onStart={() => act({ t: 'start', token })} onLeave={async () => { if (await act({ t: 'leave', token })) setHeroId(null); }} corner={me.corner} />
+        <Wachten state={state} heroId={me.heroId} token={token} isHost={isHost} onStart={() => act({ t: 'start', token })} onLeave={async () => { if (await act({ t: 'leave', token })) setHeroId(null); }} corner={me.corner} />
       ) : (
         <Gevecht state={state} heroId={me.heroId} token={token} act={act} busyUntil={room.busyUntil} sendCursor={room.sendCursor} feed={feed} isHost={isHost} />
       )}
@@ -188,7 +188,7 @@ function Kiezen({ state, onPick }: { state: PublicState; onPick: (heroId: string
   );
 }
 
-function Wachten({ state, heroId, isHost, onStart, onLeave, corner }: { state: PublicState; heroId: string; isHost: boolean; onStart: () => void; onLeave: () => void; corner: string }) {
+function Wachten({ state, heroId, token, isHost, onStart, onLeave, corner }: { state: PublicState; heroId: string; token: string; isHost: boolean; onStart: () => void; onLeave: () => void; corner: string }) {
   const h = getHeld(heroId);
   return (
     <div className="wachten">
@@ -196,7 +196,7 @@ function Wachten({ state, heroId, isHost, onStart, onLeave, corner }: { state: P
       <h1>{h.naam}</h1>
       <p className="sub">{h.klasse}, {h.volk.toLowerCase()}</p>
       <p className="plek">Ga zitten op de hoek <b>{CORNER_NL[corner] ?? corner}</b>. Daar staat jouw heldenvak op de tafel.</p>
-      <Geheim heroId={heroId} />
+      <Geheim code={state.code} token={token} />
       <p className="spelers">Aan tafel: {state.players.map(p => `${p.name} (${getHeld(p.heroId).roepnaam})`).join(', ')}</p>
       {isHost ? (
         <button className="groot start" onClick={onStart}>Start het avontuur</button>
@@ -208,18 +208,25 @@ function Wachten({ state, heroId, isHost, onStart, onLeave, corner }: { state: P
   );
 }
 
-function Geheim({ heroId }: { heroId: string }) {
+function Geheim({ code, token }: { code: string; token: string }) {
   const [open, setOpen] = useState(false);
-  const h = getHeld(heroId);
+  const [g, setG] = useState<{ geheim: string; band: string } | null>(null);
+  useEffect(() => {
+    if (!open || g) return;
+    fetch(`/api/rooms/${code}/geheim`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token }) })
+      .then(r => (r.ok ? r.json() : null))
+      .then(setG)
+      .catch(() => {});
+  }, [open, g, code, token]);
   return (
     <div className={`geheim ${open ? 'open' : ''}`}>
       <button onClick={() => { setOpen(!open); vibrate(30); }}>{open ? 'Verberg je geheim' : 'Tik voor je geheim (alleen voor jou)'}</button>
-      {open && (
+      {open && (g ? (
         <>
-          <p><b>Geheim:</b> {h.geheim}</p>
-          <p><b>Band:</b> {h.band}</p>
+          <p><b>Geheim:</b> {g.geheim}</p>
+          <p><b>Band:</b> {g.band}</p>
         </>
-      )}
+      ) : <p>Even ophalen...</p>)}
     </div>
   );
 }
@@ -272,7 +279,7 @@ function Gevecht(props: {
       <div className="afloop-tel">
         <h1>{state.afloop.result === 'gewonnen' ? 'Overwinning!' : 'Verslagen'}</h1>
         {state.afloop.tekst.map((t, i) => <p key={i}>{t.spreker && <b>{t.spreker}: </b>}{t.tekst}</p>)}
-        <Geheim heroId={heroId} />
+        <Geheim code={state.code} token={token} />
         {props.isHost && (
           <div className="regie-knoppen">
             <button className="groot" onClick={() => act({ t: 'regie', token, actie: 'herstart' })}>Speel het gevecht opnieuw</button>
@@ -334,7 +341,7 @@ function Gevecht(props: {
         <div className="heldinfo">
           <p>{held.achtergrond}</p>
           <p><i>{held.speelstijl}</i></p>
-          <Geheim heroId={heroId} />
+          <Geheim code={state.code} token={token} />
           <h3>Doelen in deze scène</h3>
           <ul>{getScene(state.sceneId).doelen.map(d => <li key={d.id}>{d.tekst}</li>)}</ul>
         </div>

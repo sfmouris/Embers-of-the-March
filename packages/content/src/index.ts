@@ -4,9 +4,12 @@ import type { Content, Held, Monster, Scene, Vaardigheid } from './schema';
 export * from './schema';
 
 /** Alle content, gecontroleerd bij het bouwen (pnpm content). */
-export const content = data as unknown as Content;
+export const content = data as unknown as Omit<Content, 'helden'> & { helden: PubliekeHeld[] };
 
-export function getHeld(id: string): Held {
+/** Held zonder geheim en band: die haalt de server los op (@embers/content/geheim). */
+export type PubliekeHeld = Omit<Held, 'geheim' | 'band'>;
+
+export function getHeld(id: string): PubliekeHeld {
   const h = content.helden.find(x => x.id === id);
   if (!h) throw new Error(`Onbekende held ${id}`);
   return h;

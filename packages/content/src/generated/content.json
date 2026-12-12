@@ -36,9 +36,7 @@
    ],
    "rol": "Groepen raken, terrein beheersen",
    "speelstijl": "Sterk op afstand, kwetsbaar van dichtbij. Kies je plek goed.",
-   "achtergrond": "Elfse leerling van de overleden hofmagiër Corvijn. Corvijn stierf vorige maand bij een 'ongeluk' in zijn toren.",
-   "geheim": "Corvijn probeerde een nieuw Vuurhart te maken. Jij weet dat, en je wilt die kennis zelf. Doel: haal de splinter van het oude hart uit zijn toren.",
-   "band": "Je vindt Gerda's geloof dom, maar je hebt haar nodig voor de formule."
+   "achtergrond": "Elfse leerling van de overleden hofmagiër Corvijn. Corvijn stierf vorige maand bij een 'ongeluk' in zijn toren."
   },
   {
    "id": "bram",
@@ -73,9 +71,7 @@
    ],
    "rol": "Muur en voorhoede",
    "speelstijl": "Weinig knoppen, grote klappen.",
-   "achtergrond": "Oud-soldaat van de Grenswacht. Iedereen denkt dat hij vluchtte bij de slag om Grauwbrug.",
-   "geheim": "Je vluchtte niet. Je droeg gewonden weg nadat kapitein Hendrik Roet ze liet liggen en jou de schuld gaf. Doel: laat Roet bekennen waar de anderen bij zijn.",
-   "band": "Je arresteerde Mus ooit. Je liet haar lopen, en zij weet niet waarom."
+   "achtergrond": "Oud-soldaat van de Grenswacht. Iedereen denkt dat hij vluchtte bij de slag om Grauwbrug."
   },
   {
    "id": "gerda",
@@ -114,9 +110,7 @@
    ],
    "rol": "Genezen en steunen",
    "speelstijl": "Houd de levensbalken in de gaten. Jij houdt iedereen overeind.",
-   "achtergrond": "Dwergpriesteres van de Haard. Ze hoort al haar hele leven gefluister in het vuur en dacht dat het haar god was.",
-   "geheim": "Het gefluister in het vuur klinkt steeds meer als je oude leermeester, Vader Anselm. Hij is vorig jaar begraven. Doel: zoek uit waarom je hem hoort.",
-   "band": "Je verzorgde Bram na Grauwbrug en gelooft zijn verhaal."
+   "achtergrond": "Dwergpriesteres van de Haard. Ze hoort al haar hele leven gefluister in het vuur en dacht dat het haar god was."
   },
   {
    "id": "mus",
@@ -151,9 +145,7 @@
    ],
    "rol": "Hard op één doel, verkenner",
    "speelstijl": "Slim lopen loont. Sta naast een vijand die al bezig is met een vriend.",
-   "achtergrond": "Kleine dievegge uit de havenbuurt, snel met sloten en sneller met haar mond.",
-   "geheim": "Je hebt een schuld bij De Vos. Twee dagen geleden kopieerde je voor een onbekende klant een vreemde sleutel. Het was de sleutel van de Haard. Doel: vind de kopie terug voor de anderen weten wat je deed.",
-   "band": "Je zag Aelwen 's nachts de toren van haar meester in sluipen."
+   "achtergrond": "Kleine dievegge uit de havenbuurt, snel met sloten en sneller met haar mond."
   }
  ],
  "monsters": [
