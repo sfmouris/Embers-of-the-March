@@ -171,7 +171,16 @@ function Kiezen({ state, onPick }: { state: PublicState; onPick: (heroId: string
         const taken = state.players.find(p => p.heroId === h.id);
         return (
           <div key={h.id} className={`heldkaart ${taken ? 'bezet' : ''} ${open === h.id ? 'open' : ''}`} style={{ ['--kleur' as string]: h.kleur }}>
-            <button className="heldkaart-kop" onClick={() => setOpen(open === h.id ? null : h.id)} disabled={!!taken}>
+            <button
+              className="heldkaart-kop"
+              disabled={!!taken}
+              onClick={e => {
+                const kaart = e.currentTarget.parentElement;
+                setOpen(open === h.id ? null : h.id);
+                // De knop "Speel als" valt anders onder de rand van het scherm.
+                if (open !== h.id) setTimeout(() => kaart?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+              }}
+            >
               <span className="ring"><img src={`/tokens/${h.id}-groot.webp`} alt="" /></span>
               <span>
                 <b>{h.naam}</b>
@@ -308,12 +317,13 @@ function Gevecht(props: {
   const myTurnPossible = state.side === 'helden' && !me.down && !me.turn.done && (!state.activeHeroId || state.activeHeroId === heroId);
   const active = state.activeHeroId ? state.units.find(u => u.id === state.activeHeroId) : null;
   let status: string;
-  if (state.side === 'vijanden') status = 'De vijanden zijn aan zet. Kijk naar de tafel.';
+  if (waiting) status = 'Kijk naar de tafel.';
+  else if (state.side === 'vijanden') status = 'De vijanden zijn aan zet. Kijk naar de tafel.';
   else if (me.down) status = `${held.roepnaam} ligt neer. Gerda kan je genezen.`;
   else if (me.turn.done) status = 'Je beurt is klaar. Wacht op de anderen.';
   else if (active && active.id !== heroId) status = `${active.short} is aan zet. Daarna mag jij.`;
   else if (active?.id === heroId) status = 'Jouw beurt!';
-  else status = 'Jullie beurt. Tik een actie om te beginnen.';
+  else status = 'Jullie beurt: kies een actie.';
 
   const pct = Math.max(0, (100 * me.hp) / me.maxHp);
 
@@ -331,22 +341,26 @@ function Gevecht(props: {
       <header className="kop sierrand">
         <span className="ring"><img src={`/tokens/${heroId}-groot.webp`} alt="" /></span>
         <div className="kop-tekst">
-          <b>{held.naam}</b>
-          <div className="hp"><i style={{ width: `${pct}%` }} /><span>{me.hp}/{me.maxHp} leven</span></div>
-          <div className="kop-stats">
-            <span className="pantser" title="Pantser">{me.ac}</span>
-            {Object.entries(me.maxSlots).map(([lvl, max]) => (
-              <span key={lvl} className="slots">{Array.from({ length: max }, (_, i) => <i key={i} className={`orb l${lvl} ${i < (me.slots[lvl] ?? 0) ? '' : 'uit'}`} />)}</span>
-            ))}
+          <div className="kop-rij">
+            <b>{held.naam}</b>
+            <span className="pantser" title="Pantser" aria-label={`Pantser ${me.ac}`}>{me.ac}</span>
           </div>
+          <div className="hp"><i style={{ width: `${pct}%` }} /><span>{me.hp}/{me.maxHp} leven</span></div>
+          {Object.keys(me.maxSlots).length > 0 && (
+            <div className="kop-stats">
+              <small>Spreuken</small>
+              {Object.entries(me.maxSlots).map(([lvl, max]) => (
+                <span key={lvl} className="slots">{Array.from({ length: max }, (_, i) => <i key={i} className={`orb l${lvl} ${i < (me.slots[lvl] ?? 0) ? '' : 'uit'}`} />)}</span>
+              ))}
+            </div>
+          )}
         </div>
-        {props.isHost && <button className="regie-knop" onClick={() => setRegie(true)} aria-label="Regie">⚙</button>}
       </header>
 
-      <div className={`status ${myTurnPossible ? 'aan' : ''}`}>{status}</div>
+      <div className={`status ${myTurnPossible && !waiting ? 'aan' : ''}`}>{status}</div>
       {state.side === 'helden' && !me.down && !me.turn.done && (
         <div className="middelen">
-          <span className={me.turn.move > 0 ? '' : 'op'}>Beweging {fmtM(me.turn.move)}</span>
+          <span className={me.turn.move > 0 ? '' : 'op'}>Lopen {fmtM(me.turn.move)}</span>
           <span className={me.turn.action > 0 ? '' : 'op'}>Actie{me.turn.action > 1 ? ` x${me.turn.action}` : ''}</span>
           <span className={me.turn.bonus > 0 ? '' : 'op'}>Bonus</span>
         </div>
@@ -356,6 +370,7 @@ function Gevecht(props: {
         <button className={tab === 'acties' ? 'aan' : ''} onClick={() => setTab('acties')}>Acties</button>
         <button className={tab === 'verloop' ? 'aan' : ''} onClick={() => setTab('verloop')}>Verloop</button>
         <button className={tab === 'held' ? 'aan' : ''} onClick={() => setTab('held')}>Held</button>
+        {props.isHost && <button className="regie-knop" onClick={() => setRegie(true)} aria-label="Regie">⚙</button>}
       </nav>
 
       {tab === 'verloop' && (
@@ -372,7 +387,7 @@ function Gevecht(props: {
       )}
       {tab === 'acties' && (
         <div className="acties">
-          {waiting && <div className="kijk">Kijk naar de tafel...</div>}
+          {waiting && <div className="kijk">Even geduld...</div>}
           {!waiting && (
             <Acties
               gs={gs}
@@ -426,7 +441,18 @@ function RegieKnop({ label, onClick }: { label: string; onClick: () => void }) {
 
 const KOSTEN_NL = { actie: 'Actie', bonus: 'Bonusactie', gratis: 'Gratis' };
 
+/** Eigen icoon per vaardigheid waar dat kan, anders een icoon per soort. */
+const ICOON: Record<string, string> = {
+  handbijl: 'bijl',
+  korte_boog: 'boog',
+  strijdhamer: 'hamer',
+  blussen: 'emmer',
+  golf_van_actie: 'bliksem',
+  sprinten: 'beweeg',
+};
+
 function iconFor(v: Vaardigheid): string {
+  if (ICOON[v.id]) return ICOON[v.id];
   if (v.genezing) return 'drankje';
   if (v.plaats || v.redding || v.id === 'vuurschicht' || v.id === 'heilige_vlam') return 'spreuk';
   if (v.doel === 'zelf') return 'verdedig';
@@ -480,7 +506,7 @@ function Acties({ gs, me, mode, setMode, canAct, onCursor, send }: {
         onPlay={() => setMode({ m: 'lopen' })}
       />
       {vs.map(v => {
-        const block = !canAct ? 'Niet jouw beurt.' : abilityBlock(gs, me, v);
+        const block = !canAct ? 'Niet jouw beurt.' : abilityBlock(gs, me, v) ?? geenDoel(gs, me, v);
         const kosten = [KOSTEN_NL[v.kosten], v.plaats ? `plaats ${v.plaats}` : null, v.max ? `${v.max - (me.uses[v.id] ?? 0)}x over` : null, v.bereik > 1.5 ? fmtM(v.bereik) : null].filter(Boolean).join(' · ');
         return (
           <Kaart
@@ -499,6 +525,14 @@ function Acties({ gs, me, mode, setMode, canAct, onCursor, send }: {
       })}
     </div>
   );
+}
+
+/** Een aanval zonder vijand binnen bereik heeft geen zin: zeg dat al op de kaart. */
+function geenDoel(gs: GameState, me: Unit, v: Vaardigheid): string | null {
+  if (v.doel !== 'vijand') return null;
+  const t = terrainOf(gs.sceneId);
+  const ok = gs.units.some(u => u.side === 'vijand' && !u.dead && distM(me, u) <= v.bereik && hasSight(t, me, u));
+  return ok ? null : `Geen vijand binnen bereik (${fmtM(v.bereik)}). Loop eerst dichterbij.`;
 }
 
 function Kaart(p: { naam: string; icoon: string; kosten: string; kleur: string; block: string | null; open: boolean; uitleg: string; onOpen: () => void; onPlay: () => void }) {
@@ -602,7 +636,7 @@ function Lopen({ gs, me, onCursor, onBack, onGo }: { gs: GameState; me: Unit; on
       />
       <div className="modus-knoppen">
         <button onClick={onBack}>Terug</button>
-        <button className="ga" disabled={!ok} onClick={() => onGo(cell)}>{ok ? `Loop hierheen (${fmtM(cost ?? 0)})` : cell.x === me.x && cell.y === me.y ? 'Sleep om te lopen' : 'Daar kun je niet komen'}</button>
+        <button className="ga" disabled={!ok} onClick={() => onGo(cell)}>{ok ? `Loop hierheen (${fmtM(cost ?? 0)})` : cell.x === me.x && cell.y === me.y ? 'Sleep eerst' : 'Kan daar niet heen'}</button>
       </div>
     </div>
   );
@@ -628,6 +662,7 @@ function Doelen({ gs, me, v, onCursor, onBack, onPick }: { gs: GameState; me: Un
   return (
     <div className="modus">
       <p className="modus-titel">{v.naam}: kies een doel</p>
+      {!list.some(x => !x.why) && <p className="modus-leeg">Niemand binnen bereik ({fmtM(v.bereik)}). Loop eerst dichterbij.</p>}
       <div className="doelen">
         {list.map(({ u, d, why }) => (
           <button key={u.id} className={`doel ${sel === u.id ? 'gekozen' : ''}`} disabled={!!why} onClick={() => setSel(u.id)}>

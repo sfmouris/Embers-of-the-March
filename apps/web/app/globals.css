@@ -534,3 +534,93 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outl
 .beurt-splash { background: radial-gradient(circle, #5a2008f0, #1b0a04fa 70%); }
 .banner { isolation: isolate; }
 .banner::after { box-sizing: border-box; width: calc(var(--u) * 58); }
+
+/* ================================================================ keuring (UI-review, dec 2026)
+   Doel: actiekaarten sneller in beeld, niets dat afbreekt of over elkaar valt, beamer beter leesbaar. */
+
+/* -- telefoon: kop compacter, pantser naast de naam, vlam binnen de lijst */
+.kop { padding: 12px 14px; gap: 12px; }
+.kop img { width: 60px; height: 60px; }
+.kop .ring { margin: 4px 4px 8px; }
+.kop-tekst { gap: 2px; }
+.kop-rij { display: flex; align-items: center; gap: 8px; }
+.kop-rij b { flex: 1; font: 800 clamp(17px, 5vw, 21px)/1.1 var(--serif); color: var(--gold); text-shadow: 0 2px 4px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kop-rij .pantser { flex: none; display: inline-grid; place-items: center; width: 30px; height: 33px; background: linear-gradient(#f0dcae, #a8844a); color: #2a1a0e; font: 800 15px var(--serif); clip-path: polygon(50% 0, 100% 14%, 100% 58%, 50% 100%, 0 58%, 0 14%); filter: drop-shadow(0 2px 2px #000); }
+.kop .hp { margin: 0 -10px; }
+.kop-stats { gap: 6px; font-size: 13px; color: var(--mute); }
+.kop-stats small { font-weight: 700; }
+.gevecht.mijn-beurt .kop .ring::before { inset: -24%; }
+
+/* -- status: één regel, minder hoog */
+.status, .status.aan { padding: 11px 50px 13px; font-size: 16px; line-height: 1.2; }
+
+/* -- middelen: nooit afbreken */
+.middelen span { white-space: nowrap; padding: 7px 6px; font-size: 14.5px; }
+
+/* -- tabs met regieknop rechts */
+.tabs { align-items: flex-end; }
+.tabs button { min-height: 44px; }
+.tabs .regie-knop { flex: none; width: 44px; height: 44px; margin: 0 2px 4px 4px; padding: 0; transform: none; border-radius: 50%; font: 22px/1 var(--sans); align-self: center; }
+
+/* -- actiekaarten: lijst rustiger, kosten beter leesbaar */
+.hand { gap: 8px; }
+.kaart::before { border-width: 20px; border-image: url(/ui/kaart-frame.webp) 130 / 20px stretch; }
+.kaart-kop { padding: 10px 16px 10px 10px; min-height: 66px; }
+.kaart-kop img { width: 52px; height: 52px; }
+.kaart-kop b { font-size: 19px; }
+.kaart-kop small { font-size: 13px; color: #ecd6ae; letter-spacing: .03em; }
+.kaart.dicht { filter: saturate(.3) brightness(.7); }
+
+/* -- speelknop: zelfde rode plaat als de andere hoofdknoppen */
+.speel::before { border-image: url(/ui/knop-rood.webp) 0 190 fill / 0 36px stretch; filter: drop-shadow(0 4px 8px #000b); }
+.speel { min-height: 58px; }
+.speel::after { content: 'of veeg de kaart omhoog'; font-size: 12.5px; opacity: .85; margin-top: 2px; }
+
+/* -- doelen: uitgeschakeld blijft leesbaar, met uitleg als niemand in bereik is */
+.doel { min-height: 62px; }
+.doel:disabled { opacity: .62; filter: grayscale(.7); }
+.doel:disabled .afstand { color: #ffb08a; }
+.modus-leeg { margin: 0; padding: 10px 14px; border-radius: 10px; text-align: center; font-weight: 700; color: #ffd0c0; background: #3a0e08cc; box-shadow: inset 0 0 0 1px #ff8a7a66; }
+
+/* -- wachten: vlammenring past binnen het scherm */
+.wachten { padding-top: 62px; }
+.tel-toast { top: max(12px, env(safe-area-inset-top)); }
+
+/* -- kiezen: minder ruimte boven de lijst op kleine schermen */
+@media (max-height: 700px) {
+  .kiezen h1::before { width: 80px; height: 82px; }
+  .tel h1 { font-size: 28px; margin-bottom: 6px; }
+}
+
+/* -- beamer: heldenvak groter en leesbaarder, geen loze ruimte */
+.hv-inhoud { left: 7%; right: 6.5%; top: 7.5%; bottom: 8%; justify-content: flex-start; gap: calc(var(--u) * .45); font-size: calc(var(--u) * 1); }
+.hv-inhoud > .hv-rij:first-child { margin-left: 20%; min-height: calc(var(--u) * 2.9); }
+.hv-naam { font-size: calc(var(--u) * 1.35); }
+.hv-klein { font-size: calc(var(--u) * 1.05); color: #e6cfa8; }
+.hv-ac { width: calc(var(--u) * 2.4); height: calc(var(--u) * 2.6); font-size: calc(var(--u) * 1.2); flex: none; }
+.hv-hp { height: calc(var(--u) * 2.3); padding: calc(var(--u) * .55) calc(var(--u) * 1.2); }
+.hv-hp::before { inset: calc(var(--u) * .55) calc(var(--u) * 1.2); }
+.hv-hp::after { border-width: 0 calc(var(--u) * 1.3); border-image-width: 0 calc(var(--u) * 1.3); }
+.hv-hp span { font-size: calc(var(--u) * 1.15); }
+.hv-orbs .orb { width: calc(var(--u) * 1); height: calc(var(--u) * 1); }
+.hv-orbs { min-height: calc(var(--u) * 1.3); }
+.toestand { font-size: calc(var(--u) * 1); }
+.hv-worp { font-size: calc(var(--u) * 1); color: #e6cfa8; margin-top: auto; }
+
+/* -- beamer: verteller midden op de rol */
+.verteller { padding: calc(var(--u) * 3.5) calc(var(--u) * 6) calc(var(--u) * 2.7); text-align: center; }
+.verhaal-tekst { text-align: center; }
+
+/* -- gooien en lopen: knoppen eronder blijven in beeld, tekst niet over de steen of de cirkel */
+.gooivlak { height: 44dvh; min-height: 250px; gap: 22px; }
+.steen { width: 136px; height: 136px; }
+.touchpad { height: 40dvh; min-height: 210px; }
+.touchpad > span { position: absolute; left: 16px; right: 16px; bottom: 14px; font-size: 15px; }
+.hv-naam { font-size: calc(var(--u) * 1.2); }
+
+/* -- afloop: rol zo hoog als de tekst, niet over de hele kaart uitgerekt */
+.afloop { inset: auto 22%; top: 50%; translate: 0 -50%; max-height: 80%; padding: calc(var(--u) * 3.2) calc(var(--u) * 8) calc(var(--u) * 5); }
+.afloop { padding: calc(var(--u) * 6) calc(var(--u) * 8) calc(var(--u) * 7.5); }
+.kaart.dicht.open { filter: none; }
+.kaart.dicht.open .kaart-kop { opacity: .7; }
+.afloop-tel h1 { background: linear-gradient(180deg, #c2541f, #8a3214 60%, #5a1a08); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 1px 0 #fff8); }
