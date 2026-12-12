@@ -35,25 +35,55 @@ const CORNER_NL: Record<string, string> = {
   rechtsboven: 'rechtsboven: bovenkant van het beeld, rechts',
 };
 
-function useToken(code: string) {
-  const [token, setToken] = useState<string>('');
-  const [heroId, setHeroIdState] = useState<string | null>(null);
+type Mijn = { heroId: string; token: string };
+const nieuwToken = () => crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+/**
+ * Helden op deze telefoon. Normaal één, solo meerdere: elke held heeft een eigen token,
+ * dus de server ziet gewoon losse spelers.
+ */
+function useHelden(code: string) {
+  const k = `embers:${code}:helden`;
+  const [mijn, setMijn] = useState<Mijn[]>([]);
+  const [heroId, setHeroId] = useState<string | null>(null);
+  const [nextToken, setNextToken] = useState('');
   useEffect(() => {
-    const k = `embers:${code}:token`;
-    let t = localStorage.getItem(k);
-    if (!t) {
-      t = crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-      localStorage.setItem(k, t);
+    let lijst: Mijn[] = [];
+    try {
+      lijst = JSON.parse(localStorage.getItem(k) ?? '[]');
+    } catch {
+      lijst = [];
     }
-    setToken(t);
-    setHeroIdState(localStorage.getItem(`embers:${code}:held`));
-  }, [code]);
-  const setHeroId = (h: string | null) => {
-    if (h) localStorage.setItem(`embers:${code}:held`, h);
-    else localStorage.removeItem(`embers:${code}:held`);
-    setHeroIdState(h);
+    // Oude opslag (één held per telefoon)
+    const oudT = localStorage.getItem(`embers:${code}:token`), oudH = localStorage.getItem(`embers:${code}:held`);
+    if (!lijst.length && oudT && oudH) lijst = [{ heroId: oudH, token: oudT }];
+    setMijn(lijst);
+    setHeroId(lijst[0]?.heroId ?? null);
+    setNextToken(nieuwToken());
+  }, [code, k]);
+  const save = (l: Mijn[]) => {
+    localStorage.setItem(k, JSON.stringify(l));
+    setMijn(l);
   };
-  return { token, heroId, setHeroId };
+  const add = (h: string, token: string) => {
+    save([...mijn.filter(m => m.heroId !== h), { heroId: h, token }]);
+    setHeroId(h);
+    setNextToken(nieuwToken());
+  };
+  const remove = (h: string) => {
+    const l = mijn.filter(m => m.heroId !== h);
+    save(l);
+    setHeroId(l[0]?.heroId ?? null);
+  };
+  const keep = (ids: Set<string>) => {
+    const l = mijn.filter(m => ids.has(m.heroId));
+    if (l.length !== mijn.length) {
+      save(l);
+      if (!l.some(m => m.heroId === heroId)) setHeroId(l[0]?.heroId ?? null);
+    }
+  };
+  const token = mijn.find(m => m.heroId === heroId)?.token ?? nextToken;
+  return { mijn, heroId, setHeroId, token, nextToken, add, remove, keep };
 }
 
 const vibrate = (p: number | number[]) => {
@@ -65,19 +95,24 @@ const vibrate = (p: number | number[]) => {
 };
 
 export default function Speel({ code }: { code: string }) {
-  const { token, heroId, setHeroId } = useToken(code);
+  const helden = useHelden(code);
+  const { token, heroId, setHeroId, mijn } = helden;
+  const [erbij, setErbij] = useState(false);
   const [toast, setToast] = useState<{ id: number; text: string; bad?: boolean } | null>(null);
   const heroRef = useRef<string | null>(null);
   heroRef.current = heroId;
+  const mijnRef = useRef<string[]>([]);
+  mijnRef.current = mijn.map(m => m.heroId);
   const [feed, setFeed] = useState<string[]>([]);
 
   const onEvents = useCallback((events: GameEvent[], st: PublicState) => {
     const me = heroRef.current;
+    const meer = mijnRef.current;
     const lines: string[] = [];
     for (const e of events) {
       if (e.t === 'toast' && (!e.heroId || e.heroId === me)) setToast({ id: e.seq, text: e.tekst });
-      if (e.t === 'damage' && e.unitId === me) vibrate(220);
-      if (e.t === 'phase' && e.side === 'helden' && me) vibrate([90, 60, 90]);
+      if (e.t === 'damage' && e.unitId && meer.includes(e.unitId)) vibrate(220);
+      if (e.t === 'phase' && e.side === 'helden' && meer.length) vibrate([90, 60, 90]);
       if (e.t === 'roll' && (e.unitId === me || e.targetId === me)) {
         const u = st.units.find(x => x.id === e.unitId);
         const kept = e.dice.filter(d => !d.dropped).map(d => d.value).join('+');
@@ -94,16 +129,17 @@ export default function Speel({ code }: { code: string }) {
   const room = useRoom(code, { onEvents });
   const { state, send } = room;
 
-  // Opnieuw aanmelden na herladen (zelfde token, zelfde held)
-  const rejoined = useRef(false);
+  // Na herladen: vergeet helden die de tafel niet (meer) kent
   useEffect(() => {
-    if (!state || !token || !heroId || rejoined.current) return;
-    rejoined.current = true;
-    if (!state.players.some(p => p.heroId === heroId)) {
-      if (state.phase !== 'lobby') setHeroId(null);
-      else setHeroId(null);
-    }
-  }, [state, token, heroId, setHeroId]);
+    if (!state) return;
+    helden.keep(new Set(state.players.map(p => p.heroId)));
+  }, [state, helden]);
+
+  // Solo: spring naar de held die nu aan de beurt is
+  const actief = state?.activeHeroId;
+  useEffect(() => {
+    if (actief && mijn.some(m => m.heroId === actief)) setHeroId(actief);
+  }, [actief, mijn, setHeroId]);
 
   useEffect(() => {
     if (!toast) return;
@@ -124,18 +160,41 @@ export default function Speel({ code }: { code: string }) {
   if (!state || !token) return <div className="tel"><div className="tel-midden">Verbinden met tafel {code}...</div></div>;
 
   const me = heroId ? state.players.find(p => p.heroId === heroId) : undefined;
-  const isHost = !!me?.host;
+  const hostHeld = mijn.find(m => state.players.find(p => p.heroId === m.heroId)?.host);
+  const isHost = !!hostHeld;
+  const hostToken = hostHeld?.token ?? token;
+  const kies = async (h: string, name: string) => {
+    if (await act({ t: 'join', heroId: h, name, token: helden.nextToken })) {
+      helden.add(h, helden.nextToken);
+      setErbij(false);
+    }
+  };
 
   return (
     <div className="tel">
       {toast && <div key={toast.id} className={`tel-toast ${toast.bad ? 'slecht' : ''}`}>{toast.text}</div>}
       {!room.connected && <div className="tel-verbinding">Verbinding herstellen...</div>}
-      {!me ? (
-        <Kiezen state={state} onPick={async (h, name) => { if (await act({ t: 'join', heroId: h, name, token })) setHeroId(h); }} />
+      {mijn.length > 1 && me && (
+        <div className="solo-wissel">
+          {mijn.map(m => (
+            <button key={m.heroId} className={m.heroId === heroId ? 'actief' : ''} onClick={() => setHeroId(m.heroId)}>
+              <img src={`/tokens/${m.heroId}.webp`} alt="" />
+              {getHeld(m.heroId).roepnaam}
+            </button>
+          ))}
+        </div>
+      )}
+      {!me || erbij ? (
+        <Kiezen state={state} onPick={kies} terug={erbij ? () => setErbij(false) : undefined} />
       ) : state.phase === 'lobby' ? (
-        <Wachten state={state} heroId={me.heroId} token={token} isHost={isHost} onStart={() => act({ t: 'start', token })} onLeave={async () => { if (await act({ t: 'leave', token })) setHeroId(null); }} corner={me.corner} />
+        <Wachten
+          state={state} heroId={me.heroId} token={token} isHost={isHost} corner={me.corner}
+          onStart={() => act({ t: 'start', token: hostToken })}
+          onLeave={async () => { if (await act({ t: 'leave', token })) helden.remove(me.heroId); }}
+          onErbij={state.players.length < 4 ? () => setErbij(true) : undefined}
+        />
       ) : (
-        <Gevecht state={state} heroId={me.heroId} token={token} act={act} busyUntil={room.busyUntil} sendCursor={room.sendCursor} feed={feed} isHost={isHost} />
+        <Gevecht state={state} heroId={me.heroId} token={token} hostToken={hostToken} act={act} busyUntil={room.busyUntil} sendCursor={room.sendCursor} feed={feed} isHost={isHost} />
       )}
     </div>
   );
@@ -147,7 +206,7 @@ function outcomeNl(o: string) {
 
 // ------------------------------------------------------------------ held kiezen
 
-function Kiezen({ state, onPick }: { state: PublicState; onPick: (heroId: string, name: string) => void }) {
+function Kiezen({ state, onPick, terug }: { state: PublicState; onPick: (heroId: string, name: string) => void; terug?: () => void }) {
   const [name, setName] = useState('');
   const [open, setOpen] = useState<string | null>(null);
   useEffect(() => setName(localStorage.getItem('embers:naam') ?? ''), []);
@@ -156,7 +215,8 @@ function Kiezen({ state, onPick }: { state: PublicState; onPick: (heroId: string
   }
   return (
     <div className="kiezen">
-      <h1>Kies je held</h1>
+      <h1>{terug ? 'Kies nog een held' : 'Kies je held'}</h1>
+      {terug && <p className="sub">Solo of met minder spelers: deze telefoon speelt dan meerdere helden.</p>}
       <label className="naam">
         Jouw naam
         <input value={name} maxLength={20} onChange={e => { setName(e.target.value); localStorage.setItem('embers:naam', e.target.value); }} placeholder="Bijvoorbeeld Scott" />
@@ -188,7 +248,7 @@ function Kiezen({ state, onPick }: { state: PublicState; onPick: (heroId: string
   );
 }
 
-function Wachten({ state, heroId, token, isHost, onStart, onLeave, corner }: { state: PublicState; heroId: string; token: string; isHost: boolean; onStart: () => void; onLeave: () => void; corner: string }) {
+function Wachten({ state, heroId, token, isHost, onStart, onLeave, onErbij, corner }: { state: PublicState; heroId: string; token: string; isHost: boolean; onStart: () => void; onLeave: () => void; onErbij?: () => void; corner: string }) {
   const h = getHeld(heroId);
   return (
     <div className="wachten">
@@ -203,6 +263,7 @@ function Wachten({ state, heroId, token, isHost, onStart, onLeave, corner }: { s
       ) : (
         <p className="wacht-tekst">Wachten tot de gastheer start...</p>
       )}
+      {onErbij && <button className="keuze-knop" onClick={onErbij}>Nog een held spelen (solo)</button>}
       <button className="link" onClick={onLeave}>Andere held kiezen</button>
     </div>
   );
@@ -247,13 +308,14 @@ function Gevecht(props: {
   state: PublicState;
   heroId: string;
   token: string;
+  hostToken: string;
   act: (cmd: Parameters<ReturnType<typeof useRoom>['send']>[0]) => Promise<boolean>;
   busyUntil: number;
   sendCursor: ReturnType<typeof useRoom>['sendCursor'];
   feed: string[];
   isHost: boolean;
 }) {
-  const { state, heroId, token, act, sendCursor } = props;
+  const { state, heroId, token, hostToken, act, sendCursor } = props;
   const gs = state as GameState;
   const me = state.units.find(u => u.id === heroId);
   const [mode, setMode] = useState<Mode>({ m: 'hand' });
@@ -282,8 +344,8 @@ function Gevecht(props: {
         <Geheim code={state.code} token={token} />
         {props.isHost && (
           <div className="regie-knoppen">
-            <button className="groot" onClick={() => act({ t: 'regie', token, actie: 'herstart' })}>Speel het gevecht opnieuw</button>
-            <button onClick={() => act({ t: 'regie', token, actie: 'lobby' })}>Terug naar de lobby</button>
+            <button className="groot" onClick={() => act({ t: 'regie', token: hostToken, actie: 'herstart' })}>Speel het gevecht opnieuw</button>
+            <button onClick={() => act({ t: 'regie', token: hostToken, actie: 'lobby' })}>Terug naar de lobby</button>
           </div>
         )}
       </div>
@@ -378,11 +440,11 @@ function Gevecht(props: {
           <div className="regie-paneel" onClick={e => e.stopPropagation()}>
             <h2>Regieknop</h2>
             <p>Alleen jij ziet dit. Voor als er iets misgaat of de avond uitloopt.</p>
-            <RegieKnop label="Vijanden nu aan zet" onClick={() => act({ t: 'regie', token, actie: 'vijandbeurt' })} />
-            <RegieKnop label="Gevecht winnen (inkorten)" onClick={() => act({ t: 'regie', token, actie: 'winnen' })} />
-            <RegieKnop label="Gevecht opnieuw" onClick={() => act({ t: 'regie', token, actie: 'herstart' })} />
-            <RegieKnop label={state.settings.stem ? 'Vertellersstem uit' : 'Vertellersstem aan'} onClick={() => act({ t: 'regie', token, actie: 'stem' })} />
-            <RegieKnop label="Terug naar de lobby" onClick={() => act({ t: 'regie', token, actie: 'lobby' })} />
+            <RegieKnop label="Vijanden nu aan zet" onClick={() => act({ t: 'regie', token: hostToken, actie: 'vijandbeurt' })} />
+            <RegieKnop label="Gevecht winnen (inkorten)" onClick={() => act({ t: 'regie', token: hostToken, actie: 'winnen' })} />
+            <RegieKnop label="Gevecht opnieuw" onClick={() => act({ t: 'regie', token: hostToken, actie: 'herstart' })} />
+            <RegieKnop label={state.settings.stem ? 'Vertellersstem uit' : 'Vertellersstem aan'} onClick={() => act({ t: 'regie', token: hostToken, actie: 'stem' })} />
+            <RegieKnop label="Terug naar de lobby" onClick={() => act({ t: 'regie', token: hostToken, actie: 'lobby' })} />
             <button className="link" onClick={() => setRegie(false)}>Sluiten</button>
           </div>
         </div>
