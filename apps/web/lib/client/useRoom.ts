@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createClient, type RealtimeChannel } from '@supabase/supabase-js';
 import type { Command, GameEvent } from '@embers/engine';
 import type { CursorMsg, InfoMsg, PublicState, StateMsg } from '../shared/net';
+import { authHeader } from './auth';
 
 let infoPromise: Promise<InfoMsg> | null = null;
 export function getInfo(): Promise<InfoMsg> {
@@ -132,7 +133,7 @@ export function useRoom(
 
   const send = useCallback(async (cmd: Command) => {
     try {
-      const r = await fetch(`/api/rooms/${code}/command`, { method: 'POST', body: JSON.stringify(cmd), headers: { 'content-type': 'application/json' } });
+      const r = await fetch(`/api/rooms/${code}/command`, { method: 'POST', body: JSON.stringify(cmd), headers: { 'content-type': 'application/json', ...(await authHeader()) } });
       const j = await r.json();
       if (!r.ok) return { ok: false, error: j.error as string };
       accept(j as StateMsg);

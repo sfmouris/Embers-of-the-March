@@ -30,6 +30,7 @@ export async function GET(req: Request) {
     joinOrigin,
     supabaseUrl: env?.url,
     supabaseKey: env?.anon,
+    accounts: !!env,
     warning: process.env.VERCEL && !env ? 'Supabase is nog niet ingesteld. Op Vercel werkt het spel pas met Supabase.' : undefined,
   };
   return Response.json(info, { headers: { 'cache-control': 'no-store' } });

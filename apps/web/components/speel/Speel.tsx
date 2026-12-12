@@ -18,6 +18,8 @@ import {
   type Unit,
 } from '@embers/engine';
 import { useRoom } from '@/lib/client/useRoom';
+import { authHeader, useAccount } from '@/lib/client/auth';
+import { Inloggen, KiesNaam } from '@/components/account/Inloggen';
 import type { PublicState } from '@/lib/shared/net';
 
 type Mode =
@@ -82,8 +84,16 @@ function useHelden(code: string) {
       if (!l.some(m => m.heroId === heroId)) setHeroId(l[0]?.heroId ?? null);
     }
   };
+  /** Met accounts: helden van dit account op een ander toestel overnemen. */
+  const sync = (lijst: Mijn[]) => {
+    const nieuw = lijst.filter(l => !mijn.some(m => m.heroId === l.heroId));
+    if (nieuw.length) {
+      save([...mijn, ...nieuw]);
+      if (!heroId) setHeroId(nieuw[0].heroId);
+    }
+  };
   const token = mijn.find(m => m.heroId === heroId)?.token ?? nextToken;
-  return { mijn, heroId, setHeroId, token, nextToken, add, remove, keep };
+  return { mijn, heroId, setHeroId, token, nextToken, add, remove, keep, sync };
 }
 
 const vibrate = (p: number | number[]) => {
@@ -95,6 +105,14 @@ const vibrate = (p: number | number[]) => {
 };
 
 export default function Speel({ code }: { code: string }) {
+  const account = useAccount();
+  if (account.laden) return <div className="tel"><div className="tel-midden">Even laden...</div></div>;
+  if (account.aan && !account.session) return <div className="tel"><Inloggen /></div>;
+  if (account.aan && !account.naam) return <div className="tel"><KiesNaam /></div>;
+  return <SpeelTafel code={code} uid={account.session?.user.id} naam={account.naam} />;
+}
+
+function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: string }) {
   const helden = useHelden(code);
   const { token, heroId, setHeroId, mijn } = helden;
   const [erbij, setErbij] = useState(false);
@@ -129,11 +147,12 @@ export default function Speel({ code }: { code: string }) {
   const room = useRoom(code, { onEvents });
   const { state, send } = room;
 
-  // Na herladen: vergeet helden die de tafel niet (meer) kent
+  // Na herladen: vergeet helden die de tafel niet (meer) kent; met accounts neem je je eigen helden mee
   useEffect(() => {
     if (!state) return;
+    if (uid) helden.sync(state.players.filter(p => p.uid === uid).map(p => ({ heroId: p.heroId, token: `${uid}:${p.heroId}` })));
     helden.keep(new Set(state.players.map(p => p.heroId)));
-  }, [state, helden]);
+  }, [state, helden, uid]);
 
   // Solo: spring naar de held die nu aan de beurt is
   const actief = state?.activeHeroId;
@@ -164,8 +183,9 @@ export default function Speel({ code }: { code: string }) {
   const isHost = !!hostHeld;
   const hostToken = hostHeld?.token ?? token;
   const kies = async (h: string, name: string) => {
-    if (await act({ t: 'join', heroId: h, name, token: helden.nextToken })) {
-      helden.add(h, helden.nextToken);
+    const t = uid ? `${uid}:${h}` : helden.nextToken;
+    if (await act({ t: 'join', heroId: h, name: uid ? naam : name, token: t })) {
+      helden.add(h, t);
       setErbij(false);
     }
   };
@@ -185,7 +205,7 @@ export default function Speel({ code }: { code: string }) {
         </div>
       )}
       {!me || erbij ? (
-        <Kiezen state={state} onPick={kies} terug={erbij ? () => setErbij(false) : undefined} />
+        <Kiezen state={state} onPick={kies} terug={erbij ? () => setErbij(false) : undefined} naamVast={uid ? naam : undefined} />
       ) : state.phase === 'lobby' ? (
         <Wachten
           state={state} heroId={me.heroId} token={token} isHost={isHost} corner={me.corner}
@@ -206,7 +226,7 @@ function outcomeNl(o: string) {
 
 // ------------------------------------------------------------------ held kiezen
 
-function Kiezen({ state, onPick, terug }: { state: PublicState; onPick: (heroId: string, name: string) => void; terug?: () => void }) {
+function Kiezen({ state, onPick, terug, naamVast }: { state: PublicState; onPick: (heroId: string, name: string) => void; terug?: () => void; naamVast?: string }) {
   const [name, setName] = useState('');
   const [open, setOpen] = useState<string | null>(null);
   useEffect(() => setName(localStorage.getItem('embers:naam') ?? ''), []);
@@ -217,10 +237,12 @@ function Kiezen({ state, onPick, terug }: { state: PublicState; onPick: (heroId:
     <div className="kiezen">
       <h1>{terug ? 'Kies nog een held' : 'Kies je held'}</h1>
       {terug && <p className="sub">Solo of met minder spelers: deze telefoon speelt dan meerdere helden.</p>}
+      {naamVast ? <p className="sub">Je speelt als <b>{naamVast}</b>.</p> : (
       <label className="naam">
         Jouw naam
         <input value={name} maxLength={20} onChange={e => { setName(e.target.value); localStorage.setItem('embers:naam', e.target.value); }} placeholder="Bijvoorbeeld Scott" />
       </label>
+      )}
       {content.helden.map(h => {
         const taken = state.players.find(p => p.heroId === h.id);
         return (
@@ -274,7 +296,8 @@ function Geheim({ code, token }: { code: string; token: string }) {
   const [g, setG] = useState<{ geheim: string; band: string } | null>(null);
   useEffect(() => {
     if (!open || g) return;
-    fetch(`/api/rooms/${code}/geheim`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token }) })
+    authHeader()
+      .then(h => fetch(`/api/rooms/${code}/geheim`, { method: 'POST', headers: { 'content-type': 'application/json', ...h }, body: JSON.stringify({ token }) }))
       .then(r => (r.ok ? r.json() : null))
       .then(setG)
       .catch(() => {});

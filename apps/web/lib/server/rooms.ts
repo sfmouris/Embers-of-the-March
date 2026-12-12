@@ -6,11 +6,11 @@ import type { StateMsg } from '../shared/net';
 const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 export const normCode = (c: string) => c.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
 
-export async function createRoom(): Promise<string> {
+export async function createRoom(owner?: string): Promise<string> {
   const store = getStore();
   for (let i = 0; i < 20; i++) {
     const code = Array.from({ length: 4 }, () => LETTERS[Math.floor(Math.random() * LETTERS.length)]).join('');
-    const ok = await store.create(createGame(code, Math.floor(Math.random() * 2 ** 32)));
+    const ok = await store.create(createGame(code, Math.floor(Math.random() * 2 ** 32), undefined, owner));
     if (ok) return code;
   }
   throw new Error('Geen vrije tafelcode gevonden.');

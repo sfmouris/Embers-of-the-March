@@ -18,6 +18,15 @@ describe('lobby', () => {
     const s = lobby(['bram']);
     expect(() => applyCommand(s, { t: 'join', heroId: 'bram', name: '', token: 'x' })).toThrow(GameError);
   });
+  it('met accounts wordt de partyleider gastheer, ook als hij later instapt', () => {
+    let s = createGame('TEST', 42, 'taverne', 'leider');
+    s = run(s, { t: 'join', heroId: 'mus', name: '', token: 'ander:mus' });
+    s = run(s, { t: 'join', heroId: 'bram', name: '', token: 'leider:bram' });
+    s = run(s, { t: 'join', heroId: 'gerda', name: '', token: 'leider:gerda' });
+    expect(s.players.map(p => [p.heroId, p.host, p.uid])).toEqual([['mus', false, 'ander'], ['bram', true, 'leider'], ['gerda', true, 'leider']]);
+    expect(() => applyCommand(s, { t: 'start', token: 'ander:mus' })).toThrow('gastheer');
+    expect(applyCommand(s, { t: 'start', token: 'leider:gerda' }).state.phase).not.toBe('lobby');
+  });
   it('alleen de gastheer start', () => {
     const s = lobby(['bram', 'mus']);
     expect(() => applyCommand(s, { t: 'start', token: 'tok-mus' })).toThrow('gastheer');
