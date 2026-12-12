@@ -588,7 +588,7 @@ function Doelen({ gs, me, v, onCursor, onBack, onPick }: { gs: GameState; me: Un
       <div className="doelen">
         {list.map(({ u, d, why }) => (
           <button key={u.id} className={`doel ${sel === u.id ? 'gekozen' : ''}`} disabled={!!why} onClick={() => setSel(u.id)}>
-            <span><b>{u.short}{u.id === me.id ? ' (jij)' : ''}</b><small>{u.side === 'vijand' ? `pantser ${u.ac}` : `${u.hp}/${u.maxHp} leven`}</small></span>
+            <span><b>{u.short}{u.id === me.id ? ' (jij)' : ''}</b><small>{u.side === 'vijand' ? `${u.letter}${/(\d+)$/.exec(u.short)?.[1] ?? ''} op tafel · pantser ${u.ac}` : `${u.hp}/${u.maxHp} leven`}</small></span>
             <span className="afstand">{why ?? fmtM(d)}</span>
           </button>
         ))}

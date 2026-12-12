@@ -83,6 +83,16 @@ export class Token extends Container {
     }
     this.body.addChild(this.sprite);
     this.addChild(this.shadow, this.glow, this.ring, this.body, this.hpBar);
+    // Nummer bij vijanden, gelijk aan de lijst op de telefoon.
+    const nr = unit.side === 'vijand' ? /(\d+)$/.exec(unit.short)?.[1] : undefined;
+    if (nr) {
+      const badge = new Graphics().roundRect(r * 0.78 - 20, -r * 0.78 - 13, 40, 26, 13).fill({ color: 0x1b120b }).stroke({ width: 2.5, color: 0xffd27a });
+      const t = new Text({ text: `${unit.letter}${nr}`, style: { fontFamily: 'Alegreya Sans, system-ui', fontWeight: '800', fontSize: 18, fill: 0xffd27a } });
+      t.anchor.set(0.5);
+      t.x = r * 0.78;
+      t.y = -r * 0.78;
+      this.addChild(badge, t);
+    }
     this.facing = isHero ? 0 : Math.PI;
     this.body.rotation = this.facing;
     this.drawHp();

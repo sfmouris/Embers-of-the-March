@@ -214,12 +214,15 @@ function makeHero(id: string, c: [number, number]): Unit {
 
 export function makeMonster(monsterId: string, id: string, c: [number, number]): Unit {
   const m = getMonster(monsterId);
+  // Nummer uit het id (huurling_2 -> Huurling 2), zodat spelers vijanden uit elkaar houden.
+  const nr = /_(?:r\d+_)?(\d+)$/.exec(id)?.[1];
+  const short = nr ? `${m.naam} ${nr}` : m.naam;
   return {
     id,
     side: 'vijand',
     defId: monsterId,
-    name: m.naam,
-    short: m.naam,
+    name: short,
+    short,
     x: c[0],
     y: c[1],
     hp: m.leven,
