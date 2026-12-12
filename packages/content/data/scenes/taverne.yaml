@@ -1,0 +1,98 @@
+id: taverne
+naam: De Gebarsten Kroes
+kaart:
+  beeld: /kaarten/taverne.jpg
+  kolommen: 30
+  rijen: 17
+  # Eén teken per vak van 1,5 m. Zie de legenda hieronder.
+  terrein: |
+    ##############################
+    ##############################
+    #.p.....B###########B..SSSSSS#
+    #.......B..............SSSSSS#
+    #...TT..BBBBBBBBBBBBB..SSpSSS#
+    #...TT.................SSSSSS#
+    #.p....................SSSSSS#
+    #............HHHH............#
+    #...........HHHHHH..TT..TT...#
+    #...........HHHHHH..TT..TT...#
+    #####..#p...HHHHHH...........#
+    #vv....#....HHHHHH.........p.#
+    #vv....#..TT.HHHH..TT...TT...#
+    #......#..TT.......TT...TT...#
+    #vv.v..#.....................#
+    #vvvvv.#p........p...vvv....p#
+    ##############DD##############
+  legenda:
+    "#": { naam: muur, begaanbaar: false, zicht: true }
+    ".": { naam: vloer, begaanbaar: true, brandbaar: true }
+    "B": { naam: toog, begaanbaar: false, dekking: true }
+    "H": { naam: haard, begaanbaar: false, dekking: true }
+    "T": { naam: tafel, begaanbaar: false, dekking: true, brandbaar: true }
+    "v": { naam: vaten en kisten, begaanbaar: false, dekking: true, brandbaar: true }
+    "p": { naam: plant, begaanbaar: false, dekking: true }
+    "S": { naam: trap, begaanbaar: true, moeilijk: true }
+    "D": { naam: voordeur, begaanbaar: false }
+  lichten:
+    - { cel: [15, 9], straal: 7, kleur: "#ffb057", flakker: 0.22 }
+    - { cel: [12, 4], straal: 2.5, kleur: "#ffd27a" }
+    - { cel: [19, 4], straal: 2.5, kleur: "#ffd27a" }
+    - { cel: [4, 4], straal: 3, kleur: "#ffd27a" }
+    - { cel: [25, 9], straal: 3, kleur: "#ffd27a" }
+    - { cel: [10, 13], straal: 2.5, kleur: "#ffd27a" }
+    - { cel: [20, 13], straal: 2.5, kleur: "#ffd27a" }
+    - { cel: [25, 13], straal: 2.5, kleur: "#ffd27a" }
+    - { cel: [8, 1], straal: 3, kleur: "#ffe2a8", flakker: 0.08 }
+    - { cel: [21, 1], straal: 3, kleur: "#ffe2a8", flakker: 0.08 }
+intro:
+  - tekst: Vuurnacht in Kolvenmark. Op het marktplein is de Eeuwige Haard net gedoofd. Het Vuurhart is weg.
+  - tekst: In taverne De Gebarsten Kroes zoeken jullie De Vos, een heler die alles hoort wat er in de stad gestolen wordt.
+  - spreker: De Vos
+    tekst: Iemand met was onder de nagels gaf me gisteren een rare opdracht. Meer zeg ik niet. Niet hier.
+  - tekst: Aan de tafels staan zes handelaren tegelijk op. Messen. In de voorraadkamer valt een olielamp om en de vaten vatten vlam.
+  - tekst: Houd De Vos in leven en blus de brand, anders brandt De Gebarsten Kroes af.
+helden:
+  bram: [14, 14]
+  mus: [13, 14]
+  gerda: [15, 14]
+  aelwen: [16, 14]
+vijanden:
+  - { monster: huurling, cel: [6, 7], id: huurling_1 }
+  - { monster: huurling_devos, cel: [21, 6], id: huurling_2 }
+  - { monster: huurling, cel: [22, 11], id: huurling_3, vanafHelden: 2 }
+  - { monster: huurling_devos, cel: [9, 9], id: huurling_4, vanafHelden: 3 }
+  - { monster: kleerkast, cel: [19, 10], id: kleerkast_1 }
+  - { monster: kleerkast, cel: [10, 11], id: kleerkast_2, vanafHelden: 4 }
+npc:
+  - { id: devos, naam: De Vos, leven: 14, pantser: 11, cel: [14, 3], kleur: "#d1772e", letter: V }
+vuur:
+  start: [[4, 11], [4, 12]]
+  perRonde: 2
+  grens: 16
+gebeurtenissen:
+  - ronde: 3
+    tekst: { tekst: "De achterdeur zwaait open. Een knecht van het Kaarsengilde stapt binnen, met was tot aan zijn ellebogen." }
+    versterking:
+      - { monster: kaarsknecht, cel: [28, 13], id: kaarsknecht_1 }
+doelen:
+  - { id: versla, tekst: Versla de huurlingen }
+  - { id: devos, tekst: Houd De Vos in leven }
+  - { id: brand, tekst: Blus de brand in de voorraadkamer }
+afloop:
+  gewonnen:
+    - als: [devos_leeft, brand_geblust]
+      tekst:
+        - spreker: De Vos
+          tekst: Mijn leven en mijn kroeg. Daar sta ik bij jullie in het krijt. Goed dan. Was onder de nagels betekent het Kaarsengilde.
+        - spreker: De Vos
+          tekst: En de klant was niet zomaar een gildelid. Het was Ysolde Kaarsmaker zelf.
+    - als: [devos_leeft]
+      tekst:
+        - spreker: De Vos
+          tekst: Hoest. Was onder de nagels. Het Kaarsengilde. Meer weet ik niet, en nu wil ik hier weg voor het dak instort.
+    - als: []
+      tekst:
+        - tekst: De Vos zegt niets meer. In zijn vuist zit een klont kaarsvet met het zegel van het Kaarsengilde.
+  verloren:
+    - tekst: De rook wordt te dik en de helden gaan een voor een neer.
+    - tekst: De regieknop op de telefoon van de gastheer start het gevecht opnieuw.

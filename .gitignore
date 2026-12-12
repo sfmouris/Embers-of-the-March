@@ -1,0 +1,9 @@
+node_modules
+.next
+.turbo
+.env*.local
+.env
+*.log
+.vercel
+out
+coverage

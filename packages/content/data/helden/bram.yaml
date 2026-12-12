@@ -1,0 +1,18 @@
+id: bram
+naam: Bram Haverkamp
+roepnaam: Bram
+klasse: Vechter (Kampioen)
+volk: Mens
+leven: 28
+pantser: 19
+snelheid: 9
+kleur: "#c9792f"
+letter: B
+redding: { kra: 5, beh: 1, gez: 4, int: 0, wij: 1, cha: 0 }
+kritiekVanaf: 19
+vaardigheden: [langzwaard, handbijl, tweede_adem, golf_van_actie, sprinten, blussen]
+rol: Muur en voorhoede
+speelstijl: "Weinig knoppen, grote klappen."
+achtergrond: "Oud-soldaat van de Grenswacht. Iedereen denkt dat hij vluchtte bij de slag om Grauwbrug."
+geheim: "Je vluchtte niet. Je droeg gewonden weg nadat kapitein Hendrik Roet ze liet liggen en jou de schuld gaf. Doel: laat Roet bekennen waar de anderen bij zijn."
+band: "Je arresteerde Mus ooit. Je liet haar lopen, en zij weet niet waarom."

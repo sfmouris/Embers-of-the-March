@@ -1,0 +1,46 @@
+import { applyCommand, createGame, GameError, type Command } from '@embers/engine';
+import { getStore, toPublic } from './store';
+import type { StateMsg } from '../shared/net';
+
+// Geen I, O, 0 of 1: makkelijk over te typen.
+const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+export const normCode = (c: string) => c.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+
+export async function createRoom(): Promise<string> {
+  const store = getStore();
+  for (let i = 0; i < 20; i++) {
+    const code = Array.from({ length: 4 }, () => LETTERS[Math.floor(Math.random() * LETTERS.length)]).join('');
+    const ok = await store.create(createGame(code, Math.floor(Math.random() * 2 ** 32)));
+    if (ok) return code;
+  }
+  throw new Error('Geen vrije tafelcode gevonden.');
+}
+
+export async function getRoom(code: string): Promise<StateMsg | null> {
+  const s = await getStore().load(normCode(code));
+  if (!s) return null;
+  return { version: s.version, state: toPublic(s), events: [], busyMs: 0 };
+}
+
+export type CommandResult = { ok: true; msg: StateMsg } | { ok: false; error: string; status: number };
+
+/** Laadt, voert uit, slaat op met versiecontrole (opnieuw bij botsing) en zendt uit. */
+export async function runCommand(code: string, cmd: Command): Promise<CommandResult> {
+  const store = getStore();
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const s = await store.load(normCode(code));
+    if (!s) return { ok: false, error: 'Deze tafel bestaat niet (meer).', status: 404 };
+    let res;
+    try {
+      res = applyCommand(s, cmd);
+    } catch (e) {
+      if (e instanceof GameError) return { ok: false, error: e.message, status: 400 };
+      throw e;
+    }
+    if (!(await store.save(res.state, s.version))) continue;
+    const msg: StateMsg = { version: res.state.version, state: toPublic(res.state), events: res.events, busyMs: res.busyMs };
+    await store.publish(s.code, msg);
+    return { ok: true, msg };
+  }
+  return { ok: false, error: 'Het is even druk. Probeer het nog eens.', status: 409 };
+}

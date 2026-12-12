@@ -1,0 +1,58 @@
+- id: strijdhamer
+  naam: Strijdhamer
+  uitleg: Sla een vijand naast je. +4 om te raken, 1d8+2 slagschade.
+  kosten: actie
+  doel: vijand
+  bereik: 1.5
+  aanval: { bonus: 4 }
+  schade: { dobbel: 1d8+2, type: slag }
+  vfx: hamer
+  icoon: "🔨"
+- id: heilige_vlam
+  naam: Heilige Vlam
+  uitleg: Een zuil van licht tot 18 m. Het doel moet een behendigheidsworp (13) halen, anders 1d8 stralingsschade.
+  kosten: actie
+  doel: vijand
+  bereik: 18
+  redding: { stat: beh, dc: 13, half: false }
+  schade: { dobbel: 1d8, type: straling }
+  vfx: heilige_vlam
+  kleur: "#c9a227"
+  icoon: "🕯️"
+- id: leidende_schicht
+  naam: Leidende Schicht
+  uitleg: Een lichtflits tot 36 m. +5 om te raken, 4d6 stralingsschade. De volgende aanval op dit doel krijgt voordeel. Kost een spreukplaats.
+  kosten: actie
+  doel: vijand
+  bereik: 36
+  plaats: 1
+  aanval: { bonus: 5 }
+  schade: { dobbel: 4d6, type: straling }
+  markeer: true
+  vfx: leidende_schicht
+  kleur: "#c9a227"
+  icoon: "✨"
+- id: helend_woord
+  naam: Helend Woord
+  uitleg: Genees een held tot 18 m met 2d4+6, als bonusactie. Ook een held die neer ligt staat weer op. Kost een spreukplaats.
+  kosten: bonus
+  doel: bondgenoot
+  bereik: 18
+  plaats: 1
+  genezing: 2d4+6
+  vfx: helend_woord
+  kleur: "#4f8a3a"
+  icoon: "💛"
+- id: zegen
+  naam: Zegen
+  uitleg: Drie helden tot 9 m tellen bij elke aanval 1d4 op, de rest van het gevecht. Kost een spreukplaats.
+  kosten: actie
+  doel: bondgenoot
+  bereik: 9
+  plaats: 1
+  doelen: 3
+  toestand: { naam: gezegend }
+  vfx: zegen
+  gooien: false
+  kleur: "#c9a227"
+  icoon: "🙏"
