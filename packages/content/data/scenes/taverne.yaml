@@ -48,7 +48,7 @@ intro:
   - tekst: Vuurnacht in Kolvenmark. Op het marktplein is de Eeuwige Haard net gedoofd. Het Vuurhart is weg.
   - tekst: In taverne De Gebarsten Kroes zoeken jullie De Vos, een heler die alles hoort wat er in de stad gestolen wordt.
   - spreker: De Vos
-    tekst: Iemand met was onder de nagels gaf me gisteren een rare opdracht. Meer zeg ik niet. Niet hier.
+    tekst: "“Iemand met was onder de nagels gaf me gisteren een rare opdracht. Meer zeg ik niet. Niet hier.”"
   - tekst: Aan de tafels staan zes handelaren tegelijk op. Messen. In de voorraadkamer valt een olielamp om en de vaten vatten vlam.
   - tekst: Houd De Vos in leven en blus de brand, anders brandt De Gebarsten Kroes af.
 helden:
@@ -83,13 +83,13 @@ afloop:
     - als: [devos_leeft, brand_geblust]
       tekst:
         - spreker: De Vos
-          tekst: Mijn leven en mijn kroeg. Daar sta ik bij jullie in het krijt. Goed dan. Was onder de nagels betekent het Kaarsengilde.
+          tekst: "“Mijn leven en mijn kroeg. Daar sta ik bij jullie in het krijt. Goed dan. Was onder de nagels betekent het Kaarsengilde.”"
         - spreker: De Vos
-          tekst: En de klant was niet zomaar een gildelid. Het was Ysolde Kaarsmaker zelf.
+          tekst: "“En de klant was niet zomaar een gildelid. Het was Ysolde Kaarsmaker zelf.”"
     - als: [devos_leeft]
       tekst:
         - spreker: De Vos
-          tekst: Hoest. Was onder de nagels. Het Kaarsengilde. Meer weet ik niet, en nu wil ik hier weg voor het dak instort.
+          tekst: "“Was onder de nagels. Het Kaarsengilde. Meer weet ik niet, en nu wil ik hier weg voor het dak instort.”"
     - als: []
       tekst:
         - tekst: De Vos zegt niets meer. In zijn vuist zit een klont kaarsvet met het zegel van het Kaarsengilde.

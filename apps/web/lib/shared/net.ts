@@ -26,6 +26,8 @@ export interface InfoMsg {
   joinOrigin: string;
   supabaseUrl?: string;
   supabaseKey?: string;
+  /** Inloggen verplicht (Supabase ingesteld) */
+  accounts: boolean;
   warning?: string;
 }
 

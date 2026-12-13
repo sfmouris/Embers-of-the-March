@@ -49,6 +49,8 @@ export interface Player {
   heroId: string;
   name: string;
   host: boolean;
+  /** Account-id van de speler (alleen met accounts). Token is dan "<uid>:<heroId>". */
+  uid?: string;
   corner: Corner;
 }
 
@@ -104,6 +106,8 @@ export interface GameState {
   phase: Phase;
   sceneId: string;
   players: Player[];
+  /** Account-id van de partyleider die het spel aanmaakte (alleen met accounts) */
+  owner?: string;
   round: number;
   side: 'helden' | 'vijanden';
   activeHeroId: string | null;

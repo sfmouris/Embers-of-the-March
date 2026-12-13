@@ -55,10 +55,11 @@ export function emit(ctx: Ctx, e: GameEventBody) {
   ctx.out.push(e);
 }
 
-export function createGame(code: string, seed: number, sceneId = 'taverne'): GameState {
+export function createGame(code: string, seed: number, sceneId = 'taverne', owner?: string): GameState {
   getScene(sceneId);
   return {
     code,
+    ...(owner ? { owner } : {}),
     version: 0,
     rng: seed >>> 0,
     phase: 'lobby',
@@ -139,12 +140,16 @@ function handle(ctx: Ctx, cmd: Command) {
       getHeld(cmd.heroId);
       if (s.players.some(p => p.heroId === cmd.heroId)) throw new GameError('Die held is al gekozen.');
       s.secret.tokens[cmd.token] = cmd.heroId;
+      const uid = cmd.token.includes(':') ? cmd.token.split(':')[0] : undefined;
       s.players.push({
         heroId: cmd.heroId,
         name: cmd.name.trim().slice(0, 20) || getHeld(cmd.heroId).roepnaam,
-        host: s.players.length === 0,
+        // Met accounts is de partyleider de gastheer, anders wie het eerst instapt.
+        host: s.players.length === 0 || (!!s.owner && uid === s.owner),
+        ...(uid ? { uid } : {}),
         corner: HERO_CORNERS[cmd.heroId] ?? 'linksonder',
       });
+      if (s.owner && uid === s.owner) for (const p of s.players) p.host = p.uid === s.owner;
       emit(ctx, { t: 'toast', tekst: `${getHeld(cmd.heroId).roepnaam} schuift aan.` });
       return;
     }
