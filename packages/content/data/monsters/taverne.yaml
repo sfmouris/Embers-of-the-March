@@ -1,0 +1,49 @@
+# Vijanden uit de SRD 5.2.1 (CC-BY-4.0). Namen en kleine aanpassingen zijn van ons.
+- id: huurling
+  naam: Huurling
+  srd: Bandit
+  leven: 11
+  pantser: 12
+  snelheid: 9
+  redding: { kra: 0, beh: 1, gez: 1, int: 0, wij: 0, cha: 0 }
+  aanvallen:
+    - { naam: Kromzwaard, bonus: 3, schade: 1d6+1, type: snij, vfx: slag }
+    - { naam: Kruisboog, bonus: 3, schade: 1d8+1, type: steek, bereik: 24, vfx: pijl }
+  gedrag: zwakste
+  letter: H
+- id: huurling_devos
+  naam: Huurling
+  srd: Bandit
+  leven: 11
+  pantser: 12
+  snelheid: 9
+  redding: { kra: 0, beh: 1, gez: 1, int: 0, wij: 0, cha: 0 }
+  aanvallen:
+    - { naam: Kromzwaard, bonus: 3, schade: 1d6+1, type: snij, vfx: slag }
+  gedrag: devos
+  letter: H
+- id: kleerkast
+  naam: Kleerkast
+  srd: Tough
+  leven: 32
+  pantser: 12
+  snelheid: 9
+  redding: { kra: 2, beh: 1, gez: 2, int: 0, wij: 0, cha: 0 }
+  aanvallen:
+    - { naam: Knots, bonus: 4, schade: 1d6+2, type: slag, vfx: slag }
+  meervoudig: 2
+  gedrag: dichtstbij
+  kleur: "#6e1f1a"
+  letter: K
+- id: kaarsknecht
+  naam: Kaarsknecht
+  srd: Cultist
+  leven: 9
+  pantser: 12
+  snelheid: 9
+  redding: { kra: 0, beh: 1, gez: 0, int: 0, wij: 1, cha: 0 }
+  aanvallen:
+    - { naam: Offersikkel, bonus: 3, schade: 1d4+2, type: snij, vfx: slag }
+  gedrag: devos
+  kleur: "#a86f1f"
+  letter: W

@@ -1,0 +1,137 @@
+import type { DieResult } from '@embers/rules-5e';
+
+export interface Cell { x: number; y: number }
+export type Side = 'held' | 'vijand' | 'npc';
+/** Hoek van de tafel waar een speler zit. Boven = gedraaid naar de overkant. */
+export type Corner = 'linksonder' | 'rechtsonder' | 'linksboven' | 'rechtsboven';
+
+export interface TurnState {
+  /** Resterende beweging in meters */
+  move: number;
+  action: number;
+  bonus: number;
+  done: boolean;
+  /** Sluipaanval al gebruikt deze beurt */
+  sneak: boolean;
+}
+
+export interface Unit {
+  id: string;
+  side: Side;
+  defId: string;
+  name: string;
+  short: string;
+  x: number;
+  y: number;
+  hp: number;
+  maxHp: number;
+  ac: number;
+  speed: number;
+  color: string;
+  letter: string;
+  /** Held op 0: ligt neer en kan opgeholpen worden */
+  down: boolean;
+  /** Vijand of npc op 0 */
+  dead: boolean;
+  /** Toestand -> resterende rondes (0 = rest van het gevecht) */
+  conditions: Record<string, number>;
+  /** Volgende aanval op deze eenheid krijgt voordeel */
+  marked: boolean;
+  slots: Record<string, number>;
+  maxSlots: Record<string, number>;
+  /** Gebruikt per gevecht, per vaardigheid */
+  uses: Record<string, number>;
+  turn: TurnState;
+  lastRoll?: { label: string; natural: number; total: number; outcome?: string };
+}
+
+export interface Player {
+  heroId: string;
+  name: string;
+  host: boolean;
+  /** Account-id van de speler (alleen met accounts). Token is dan "<uid>:<heroId>". */
+  uid?: string;
+  corner: Corner;
+}
+
+export interface Throw {
+  /** Richting van de veeg op het scherm van de speler, genormaliseerd */
+  dx: number;
+  dy: number;
+  /** 0..1 */
+  power: number;
+}
+
+export type RollKind = 'aanval' | 'redding' | 'schade' | 'genezing';
+
+export type GameEventBody =
+  | { t: 'narrate'; spreker?: string; tekst: string }
+  | { t: 'phase'; side: 'helden' | 'vijanden'; round: number }
+  | { t: 'turn'; unitId: string }
+  | { t: 'move'; unitId: string; path: Cell[]; teleport?: boolean }
+  | {
+      t: 'roll';
+      unitId: string;
+      kind: RollKind;
+      label: string;
+      dice: DieResult[];
+      bonus: number;
+      total: number;
+      vs?: number;
+      outcome?: string;
+      throw?: Throw;
+      targetId?: string;
+    }
+  | { t: 'vfx'; name: string; unitId?: string; from?: Cell; to?: Cell; targetIds?: string[]; area?: Cell[]; hit?: boolean; crit?: boolean }
+  | { t: 'damage'; unitId: string; amount: number; type: string; hp: number; crit?: boolean }
+  | { t: 'heal'; unitId: string; amount: number; hp: number }
+  | { t: 'down'; unitId: string }
+  | { t: 'death'; unitId: string }
+  | { t: 'revive'; unitId: string }
+  | { t: 'fire'; add: Cell[]; remove: Cell[] }
+  | { t: 'spawn'; unitId: string }
+  | { t: 'condition'; unitIds: string[]; naam: string }
+  | { t: 'end'; result: 'gewonnen' | 'verloren' }
+  | { t: 'toast'; tekst: string; heroId?: string };
+
+export type GameEvent = GameEventBody & { seq: number };
+
+export type Phase = 'lobby' | 'gevecht' | 'afloop';
+
+export interface GameState {
+  code: string;
+  version: number;
+  /** Stand van de dobbelsteen-generator */
+  rng: number;
+  phase: Phase;
+  sceneId: string;
+  players: Player[];
+  /** Account-id van de partyleider die het spel aanmaakte (alleen met accounts) */
+  owner?: string;
+  round: number;
+  side: 'helden' | 'vijanden';
+  activeHeroId: string | null;
+  units: Unit[];
+  /** Brandende vakken als "x,y" */
+  fire: string[];
+  flags: Record<string, boolean>;
+  events: GameEvent[];
+  seq: number;
+  afloop?: { result: 'gewonnen' | 'verloren'; tekst: { spreker?: string; tekst: string }[] };
+  settings: { stem: boolean };
+  /** Hoe lang de beamer nog bezig is met de laatste reeks (ms), gezet door de server */
+  busyMs: number;
+  /** Geheimen die nooit naar een scherm gaan */
+  secret: { tokens: Record<string, string> };
+}
+
+export type Command =
+  | { t: 'join'; heroId: string; name: string; token: string }
+  | { t: 'leave'; token: string }
+  | { t: 'start'; token: string }
+  | { t: 'move'; token: string; to: Cell }
+  | { t: 'ability'; token: string; abilityId: string; targetId?: string; point?: Cell; throw?: Throw }
+  | { t: 'endTurn'; token: string }
+  | { t: 'regie'; token: string; actie: 'herstart' | 'winnen' | 'stem' | 'lobby' | 'vijandbeurt' };
+
+export class GameError extends Error {}

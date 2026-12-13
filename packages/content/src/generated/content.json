@@ -1,0 +1,1055 @@
+{
+ "helden": [
+  {
+   "id": "aelwen",
+   "naam": "Aelwen Doornvel",
+   "roepnaam": "Aelwen",
+   "klasse": "Tovenaar (Opwekker)",
+   "volk": "Elf",
+   "niveau": 3,
+   "leven": 17,
+   "pantser": 12,
+   "snelheid": 9,
+   "kleur": "#4f8fd6",
+   "letter": "A",
+   "redding": {
+    "kra": -1,
+    "beh": 2,
+    "gez": 2,
+    "int": 5,
+    "wij": 3,
+    "cha": 0
+   },
+   "spreukplaatsen": {
+    "1": 4,
+    "2": 2
+   },
+   "kritiekVanaf": 20,
+   "geluk": false,
+   "vaardigheden": [
+    "vuurschicht",
+    "brandende_handen",
+    "verbrijzelen",
+    "mistige_stap",
+    "sprinten",
+    "blussen"
+   ],
+   "rol": "Groepen raken, terrein beheersen",
+   "speelstijl": "Sterk op afstand, kwetsbaar van dichtbij. Kies je plek goed.",
+   "achtergrond": "Elfse leerling van de overleden hofmagiër Corvijn. Corvijn stierf vorige maand bij een 'ongeluk' in zijn toren."
+  },
+  {
+   "id": "bram",
+   "naam": "Bram Haverkamp",
+   "roepnaam": "Bram",
+   "klasse": "Vechter (Kampioen)",
+   "volk": "Mens",
+   "niveau": 3,
+   "leven": 28,
+   "pantser": 19,
+   "snelheid": 9,
+   "kleur": "#c9792f",
+   "letter": "B",
+   "redding": {
+    "kra": 5,
+    "beh": 1,
+    "gez": 4,
+    "int": 0,
+    "wij": 1,
+    "cha": 0
+   },
+   "spreukplaatsen": {},
+   "kritiekVanaf": 19,
+   "geluk": false,
+   "vaardigheden": [
+    "langzwaard",
+    "handbijl",
+    "tweede_adem",
+    "golf_van_actie",
+    "sprinten",
+    "blussen"
+   ],
+   "rol": "Muur en voorhoede",
+   "speelstijl": "Weinig knoppen, grote klappen.",
+   "achtergrond": "Oud-soldaat van de Grenswacht. Iedereen denkt dat hij vluchtte bij de slag om Grauwbrug."
+  },
+  {
+   "id": "gerda",
+   "naam": "Gerda Aambeeld",
+   "roepnaam": "Gerda",
+   "klasse": "Geestelijke (Leven)",
+   "volk": "Dwerg",
+   "niveau": 3,
+   "leven": 27,
+   "pantser": 18,
+   "snelheid": 9,
+   "kleur": "#d9c25a",
+   "letter": "G",
+   "redding": {
+    "kra": 2,
+    "beh": 0,
+    "gez": 2,
+    "int": 0,
+    "wij": 5,
+    "cha": 2
+   },
+   "spreukplaatsen": {
+    "1": 4,
+    "2": 2
+   },
+   "kritiekVanaf": 20,
+   "geluk": false,
+   "vaardigheden": [
+    "strijdhamer",
+    "heilige_vlam",
+    "leidende_schicht",
+    "helend_woord",
+    "zegen",
+    "sprinten",
+    "blussen"
+   ],
+   "rol": "Genezen en steunen",
+   "speelstijl": "Houd de levensbalken in de gaten. Jij houdt iedereen overeind.",
+   "achtergrond": "Dwergpriesteres van de Haard. Ze hoort al haar hele leven gefluister in het vuur en dacht dat het haar god was."
+  },
+  {
+   "id": "mus",
+   "naam": "Mus Kortstraat",
+   "roepnaam": "Mus",
+   "klasse": "Schurk (Dief)",
+   "volk": "Halfling",
+   "niveau": 3,
+   "leven": 21,
+   "pantser": 15,
+   "snelheid": 9,
+   "kleur": "#5d9a4a",
+   "letter": "M",
+   "redding": {
+    "kra": -1,
+    "beh": 5,
+    "gez": 1,
+    "int": 2,
+    "wij": 1,
+    "cha": 1
+   },
+   "spreukplaatsen": {},
+   "kritiekVanaf": 20,
+   "sluipaanval": "2d6",
+   "geluk": true,
+   "vaardigheden": [
+    "kortzwaard",
+    "korte_boog",
+    "listige_actie",
+    "sprinten",
+    "blussen"
+   ],
+   "rol": "Hard op één doel, verkenner",
+   "speelstijl": "Slim lopen loont. Sta naast een vijand die al bezig is met een vriend.",
+   "achtergrond": "Kleine dievegge uit de havenbuurt, snel met sloten en sneller met haar mond."
+  }
+ ],
+ "monsters": [
+  {
+   "id": "huurling",
+   "naam": "Huurling",
+   "srd": "Bandit",
+   "leven": 11,
+   "pantser": 12,
+   "snelheid": 9,
+   "redding": {
+    "kra": 0,
+    "beh": 1,
+    "gez": 1,
+    "int": 0,
+    "wij": 0,
+    "cha": 0
+   },
+   "aanvallen": [
+    {
+     "naam": "Kromzwaard",
+     "bonus": 3,
+     "schade": "1d6+1",
+     "type": "snij",
+     "bereik": 1.5,
+     "vfx": "slag"
+    },
+    {
+     "naam": "Kruisboog",
+     "bonus": 3,
+     "schade": "1d8+1",
+     "type": "steek",
+     "bereik": 24,
+     "vfx": "pijl"
+    }
+   ],
+   "meervoudig": 1,
+   "gedrag": "zwakste",
+   "kleur": "#8a2a22",
+   "letter": "H"
+  },
+  {
+   "id": "huurling_devos",
+   "naam": "Huurling",
+   "srd": "Bandit",
+   "leven": 11,
+   "pantser": 12,
+   "snelheid": 9,
+   "redding": {
+    "kra": 0,
+    "beh": 1,
+    "gez": 1,
+    "int": 0,
+    "wij": 0,
+    "cha": 0
+   },
+   "aanvallen": [
+    {
+     "naam": "Kromzwaard",
+     "bonus": 3,
+     "schade": "1d6+1",
+     "type": "snij",
+     "bereik": 1.5,
+     "vfx": "slag"
+    }
+   ],
+   "meervoudig": 1,
+   "gedrag": "devos",
+   "kleur": "#8a2a22",
+   "letter": "H"
+  },
+  {
+   "id": "kleerkast",
+   "naam": "Kleerkast",
+   "srd": "Tough",
+   "leven": 32,
+   "pantser": 12,
+   "snelheid": 9,
+   "redding": {
+    "kra": 2,
+    "beh": 1,
+    "gez": 2,
+    "int": 0,
+    "wij": 0,
+    "cha": 0
+   },
+   "aanvallen": [
+    {
+     "naam": "Knots",
+     "bonus": 4,
+     "schade": "1d6+2",
+     "type": "slag",
+     "bereik": 1.5,
+     "vfx": "slag"
+    }
+   ],
+   "meervoudig": 2,
+   "gedrag": "dichtstbij",
+   "kleur": "#6e1f1a",
+   "letter": "K"
+  },
+  {
+   "id": "kaarsknecht",
+   "naam": "Kaarsknecht",
+   "srd": "Cultist",
+   "leven": 9,
+   "pantser": 12,
+   "snelheid": 9,
+   "redding": {
+    "kra": 0,
+    "beh": 1,
+    "gez": 0,
+    "int": 0,
+    "wij": 1,
+    "cha": 0
+   },
+   "aanvallen": [
+    {
+     "naam": "Offersikkel",
+     "bonus": 3,
+     "schade": "1d4+2",
+     "type": "snij",
+     "bereik": 1.5,
+     "vfx": "slag"
+    }
+   ],
+   "meervoudig": 1,
+   "gedrag": "devos",
+   "kleur": "#a86f1f",
+   "letter": "W"
+  }
+ ],
+ "vaardigheden": [
+  {
+   "id": "vuurschicht",
+   "naam": "Vuurschicht",
+   "uitleg": "Werp een vlam tot 36 m. +5 om te raken, 1d10 vuurschade. Mis je, dan doet hij toch de helft.",
+   "kosten": "actie",
+   "doel": "vijand",
+   "bereik": 36,
+   "aanval": {
+    "bonus": 5,
+    "stralen": 1
+   },
+   "schade": {
+    "dobbel": "1d10",
+    "type": "vuur"
+   },
+   "halfBijMis": true,
+   "doelen": 1,
+   "extraActie": false,
+   "markeer": false,
+   "vfx": "vuurschicht",
+   "gooien": true,
+   "kleur": "#c2541f",
+   "icoon": "🔥"
+  },
+  {
+   "id": "brandende_handen",
+   "naam": "Brandende Handen",
+   "uitleg": "Een waaier van vuur van 4,5 m. Wie erin staat, maakt een behendigheidsworp (13). Mislukt 3d6 vuur, gelukt de helft. Pas op voor vrienden. Kost een spreukplaats.",
+   "kosten": "actie",
+   "doel": "gebied",
+   "bereik": 4.5,
+   "plaats": 1,
+   "vorm": {
+    "type": "kegel",
+    "lengte": 4.5
+   },
+   "redding": {
+    "stat": "beh",
+    "dc": 13,
+    "half": true
+   },
+   "schade": {
+    "dobbel": "3d6",
+    "type": "vuur"
+   },
+   "halfBijMis": false,
+   "doelen": 1,
+   "extraActie": false,
+   "markeer": false,
+   "vfx": "brandende_handen",
+   "gooien": true,
+   "kleur": "#c2541f",
+   "icoon": "🖐️"
+  },
+  {
+   "id": "verbrijzelen",
+   "naam": "Verbrijzelen",
+   "uitleg": "Een knal van 3 m rond een plek tot 18 m ver. Gezondheidsworp (13). Mislukt 3d8 donderschade, gelukt de helft. Kost een plaats van niveau 2.",
+   "kosten": "actie",
+   "doel": "gebied",
+   "bereik": 18,
+   "plaats": 2,
+   "vorm": {
+    "type": "bol",
+    "straal": 3
+   },
+   "redding": {
+    "stat": "gez",
+    "dc": 13,
+    "half": true
+   },
+   "schade": {
+    "dobbel": "3d8",
+    "type": "donder"
+   },
+   "halfBijMis": false,
+   "doelen": 1,
+   "extraActie": false,
+   "markeer": false,
+   "vfx": "verbrijzelen",
+   "gooien": true,
+   "kleur": "#6a4fb0",
+   "icoon": "💥"
+  },
+  {
+   "id": "mistige_stap",
+   "naam": "Mistige Stap",
+   "uitleg": "Verdwijn in zilveren mist en verschijn tot 9 m verder, als bonusactie. Kost een plaats van niveau 2.",
+   "kosten": "bonus",
+   "doel": "plek",
+   "bereik": 9,
+   "plaats": 2,
+   "halfBijMis": false,
+   "doelen": 1,
+   "extraActie": false,
+   "markeer": false,
+   "vfx": "mistige_stap",
+   "gooien": false,
+   "kleur": "#6a7fa0",
+   "icoon": "🌫️"
+  },
+  {
+   "id": "blussen",
+   "naam": "Blussen",
+   "uitleg": "Gooi een emmer water op het vuur naast je. Dooft dat vak en de vakken eromheen.",
+   "kosten": "actie",
+   "doel": "vuur",
+   "bereik": 1.5,
+   "halfBijMis": false,
+   "doelen": 1,
+   "extraActie": false,
+   "markeer": false,
+   "blus": 1,
+   "vfx": "water",
+   "gooien": false,
+   "kleur": "#2f6f9a",
+   "icoon": "💧"
+  },
+  {
+   "id": "sprinten",
+   "naam": "Sprinten",
+   "uitleg": "Je gebruikt je actie om nog eens 9 m te lopen.",
+   "kosten": "actie",
+   "doel": "zelf",
+   "bereik": 0,
+   "halfBijMis": false,
+   "doelen": 1,
+   "extraBeweging": 9,
+   "extraActie": false,
+   "markeer": false,
+   "vfx": "sprint",
+   "gooien": false,
+   "kleur": "#3f6a3a",
+   "icoon": "🏃"
+  },
+  {
+   "id": "langzwaard",
+   "naam": "Langzwaard",
+   "uitleg": "Hak op een vijand naast je. +5 om te raken, 1d8+3 snijschade. Kritiek vanaf 19.",
+   "kosten": "actie",
+   "doel": "vijand",
+   "bereik": 1.5,
+   "aanval": {
+    "bonus": 5,
+    "stralen": 1
+   },
+   "schade": {
+    "dobbel": "1d8+3",
+    "type": "snij"
+   },
+   "halfBijMis": false,
+   "doelen": 1,
+   "extraActie": false,
+   "markeer": false,
+   "vfx": "zwaard",
+   "gooien": true,
+   "kleur": "#a2402c",
+   "icoon": "🗡️"
+  },
+  {
+   "id": "handbijl",
+   "naam": "Handbijl werpen",
+   "uitleg": "Gooi een bijl tot 6 m ver. +5 om te raken, 1d6+3 snijschade.",
+   "kosten": "actie",
+   "doel": "vijand",
+   "bereik": 6,
+   "aanval": {
+    "bonus": 5,
+    "stralen": 1
+   },
+   "schade": {
+    "dobbel": "1d6+3",
+    "type": "snij"
+   },
+   "halfBijMis": false,
+   "doelen": 1,
+   "extraActie": false,
+   "markeer": false,
+   "vfx": "bijl",
+   "gooien": true,
+   "kleur": "#a2402c",
+   "icoon": "🪓"
+  },
+  {
+   "id": "tweede_adem",
+   "naam": "Tweede Adem",
+   "uitleg": "Haal diep adem en genees 1d10+3. Twee keer per gevecht, als bonusactie.",
+   "kosten": "bonus",
+   "doel": "zelf",
+   "bereik": 0,
+   "max": 2,
+   "halfBijMis": false,
+   "genezing": "1d10+3",
+   "doelen": 1,
+   "extraActie": false,
+   "markeer": false,
+   "vfx": "tweede_adem",
+   "gooien": true,
+   "kleur": "#4f8a3a",
+   "icoon": "💚"
+  },
+  {
+   "id": "golf_van_actie",
+   "naam": "Golf van Actie",
+   "uitleg": "Eén keer per gevecht krijg je er meteen een extra actie bij.",
+   "kosten": "gratis",
+   "doel": "zelf",
+   "bereik": 0,
+   "max": 1,
+   "halfBijMis": false,
+   "doelen": 1,
+   "extraActie": true,
+   "markeer": false,
+   "vfx": "golf",
+   "gooien": false,
+   "kleur": "#b8862a",
+   "icoon": "⚡"
+  },
+  {
+   "id": "strijdhamer",
+   "naam": "Strijdhamer",
+   "uitleg": "Sla een vijand naast je. +4 om te raken, 1d8+2 slagschade.",
+   "kosten": "actie",
+   "doel": "vijand",
+   "bereik": 1.5,
+   "aanval": {
+    "bonus": 4,
+    "stralen": 1
+   },
+   "schade": {
+    "dobbel": "1d8+2",
+    "type": "slag"
+   },
+   "halfBijMis": false,
+   "doelen": 1,
+   "extraActie": false,
+   "markeer": false,
+   "vfx": "hamer",
+   "gooien": true,
+   "kleur": "#a2402c",
+   "icoon": "🔨"
+  },
+  {
+   "id": "heilige_vlam",
+   "naam": "Heilige Vlam",
+   "uitleg": "Een zuil van licht tot 18 m. Het doel moet een behendigheidsworp (13) halen, anders 1d8 stralingsschade.",
+   "kosten": "actie",
+   "doel": "vijand",
+   "bereik": 18,
+   "redding": {
+    "stat": "beh",
+    "dc": 13,
+    "half": false
+   },
+   "schade": {
+    "dobbel": "1d8",
+    "type": "straling"
+   },
+   "halfBijMis": false,
+   "doelen": 1,
+   "extraActie": false,
+   "markeer": false,
+   "vfx": "heilige_vlam",
+   "gooien": true,
+   "kleur": "#c9a227",
+   "icoon": "🕯️"
+  },
+  {
+   "id": "leidende_schicht",
+   "naam": "Leidende Schicht",
+   "uitleg": "Een lichtflits tot 36 m. +5 om te raken, 4d6 stralingsschade. De volgende aanval op dit doel krijgt voordeel. Kost een spreukplaats.",
+   "kosten": "actie",
+   "doel": "vijand",
+   "bereik": 36,
+   "plaats": 1,
+   "aanval": {
+    "bonus": 5,
+    "stralen": 1
+   },
+   "schade": {
+    "dobbel": "4d6",
+    "type": "straling"
+   },
+   "halfBijMis": false,
+   "doelen": 1,
+   "extraActie": false,
+   "markeer": true,
+   "vfx": "leidende_schicht",
+   "gooien": true,
+   "kleur": "#c9a227",
+   "icoon": "✨"
+  },
+  {
+   "id": "helend_woord",
+   "naam": "Helend Woord",
+   "uitleg": "Genees een held tot 18 m met 2d4+6, als bonusactie. Ook een held die neer ligt staat weer op. Kost een spreukplaats.",
+   "kosten": "bonus",
+   "doel": "bondgenoot",
+   "bereik": 18,
+   "plaats": 1,
+   "halfBijMis": false,
+   "genezing": "2d4+6",
+   "doelen": 1,
+   "extraActie": false,
+   "markeer": false,
+   "vfx": "helend_woord",
+   "gooien": true,
+   "kleur": "#4f8a3a",
+   "icoon": "💛"
+  },
+  {
+   "id": "zegen",
+   "naam": "Zegen",
+   "uitleg": "Drie helden tot 9 m tellen bij elke aanval 1d4 op, de rest van het gevecht. Kost een spreukplaats.",
+   "kosten": "actie",
+   "doel": "bondgenoot",
+   "bereik": 9,
+   "plaats": 1,
+   "halfBijMis": false,
+   "doelen": 3,
+   "toestand": {
+    "naam": "gezegend"
+   },
+   "extraActie": false,
+   "markeer": false,
+   "vfx": "zegen",
+   "gooien": false,
+   "kleur": "#c9a227",
+   "icoon": "🙏"
+  },
+  {
+   "id": "kortzwaard",
+   "naam": "Kortzwaard",
+   "uitleg": "Steek een vijand naast je. +5 om te raken, 1d6+3. Sluipaanval geeft 2d6 extra als een bondgenoot naast het doel staat.",
+   "kosten": "actie",
+   "doel": "vijand",
+   "bereik": 1.5,
+   "aanval": {
+    "bonus": 5,
+    "stralen": 1
+   },
+   "schade": {
+    "dobbel": "1d6+3",
+    "type": "steek"
+   },
+   "halfBijMis": false,
+   "doelen": 1,
+   "extraActie": false,
+   "markeer": false,
+   "vfx": "dolk",
+   "gooien": true,
+   "kleur": "#a2402c",
+   "icoon": "🗡️"
+  },
+  {
+   "id": "korte_boog",
+   "naam": "Korte boog",
+   "uitleg": "Schiet tot 24 m ver. +5 om te raken, 1d6+3. Sluipaanval telt ook hier.",
+   "kosten": "actie",
+   "doel": "vijand",
+   "bereik": 24,
+   "aanval": {
+    "bonus": 5,
+    "stralen": 1
+   },
+   "schade": {
+    "dobbel": "1d6+3",
+    "type": "steek"
+   },
+   "halfBijMis": false,
+   "doelen": 1,
+   "extraActie": false,
+   "markeer": false,
+   "vfx": "pijl",
+   "gooien": true,
+   "kleur": "#a2402c",
+   "icoon": "🏹"
+  },
+  {
+   "id": "listige_actie",
+   "naam": "Listige Actie",
+   "uitleg": "Als bonusactie schiet je weg. Je krijgt 9 m extra beweging.",
+   "kosten": "bonus",
+   "doel": "zelf",
+   "bereik": 0,
+   "halfBijMis": false,
+   "doelen": 1,
+   "extraBeweging": 9,
+   "extraActie": false,
+   "markeer": false,
+   "vfx": "schaduwstap",
+   "gooien": false,
+   "kleur": "#3a3a5a",
+   "icoon": "💨"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "taverne",
+   "naam": "De Gebarsten Kroes",
+   "kaart": {
+    "beeld": "/kaarten/taverne.jpg",
+    "kolommen": 30,
+    "rijen": 17,
+    "terrein": "##############################\n##############################\n#.p.....B###########B..SSSSSS#\n#.......B..............SSSSSS#\n#...TT..BBBBBBBBBBBBB..SSpSSS#\n#...TT.................SSSSSS#\n#.p....................SSSSSS#\n#............HHHH............#\n#...........HHHHHH..TT..TT...#\n#...........HHHHHH..TT..TT...#\n#####..#p...HHHHHH...........#\n#vv....#....HHHHHH.........p.#\n#vv....#..TT.HHHH..TT...TT...#\n#......#..TT.......TT...TT...#\n#vv.v..#.....................#\n#vvvvv.#p........p...vvv....p#\n##############DD##############\n",
+    "legenda": {
+     "#": {
+      "naam": "muur",
+      "begaanbaar": false,
+      "zicht": true,
+      "dekking": false,
+      "moeilijk": false,
+      "brandbaar": false
+     },
+     ".": {
+      "naam": "vloer",
+      "begaanbaar": true,
+      "zicht": false,
+      "dekking": false,
+      "moeilijk": false,
+      "brandbaar": true
+     },
+     "B": {
+      "naam": "toog",
+      "begaanbaar": false,
+      "zicht": false,
+      "dekking": true,
+      "moeilijk": false,
+      "brandbaar": false
+     },
+     "H": {
+      "naam": "haard",
+      "begaanbaar": false,
+      "zicht": false,
+      "dekking": true,
+      "moeilijk": false,
+      "brandbaar": false
+     },
+     "T": {
+      "naam": "tafel",
+      "begaanbaar": false,
+      "zicht": false,
+      "dekking": true,
+      "moeilijk": false,
+      "brandbaar": true
+     },
+     "v": {
+      "naam": "vaten en kisten",
+      "begaanbaar": false,
+      "zicht": false,
+      "dekking": true,
+      "moeilijk": false,
+      "brandbaar": true
+     },
+     "p": {
+      "naam": "plant",
+      "begaanbaar": false,
+      "zicht": false,
+      "dekking": true,
+      "moeilijk": false,
+      "brandbaar": false
+     },
+     "S": {
+      "naam": "trap",
+      "begaanbaar": true,
+      "zicht": false,
+      "dekking": false,
+      "moeilijk": true,
+      "brandbaar": false
+     },
+     "D": {
+      "naam": "voordeur",
+      "begaanbaar": false,
+      "zicht": false,
+      "dekking": false,
+      "moeilijk": false,
+      "brandbaar": false
+     }
+    },
+    "lichten": [
+     {
+      "cel": [
+       15,
+       9
+      ],
+      "straal": 7,
+      "kleur": "#ffb057",
+      "flakker": 0.22
+     },
+     {
+      "cel": [
+       12,
+       4
+      ],
+      "straal": 2.5,
+      "kleur": "#ffd27a",
+      "flakker": 0.15
+     },
+     {
+      "cel": [
+       19,
+       4
+      ],
+      "straal": 2.5,
+      "kleur": "#ffd27a",
+      "flakker": 0.15
+     },
+     {
+      "cel": [
+       4,
+       4
+      ],
+      "straal": 3,
+      "kleur": "#ffd27a",
+      "flakker": 0.15
+     },
+     {
+      "cel": [
+       25,
+       9
+      ],
+      "straal": 3,
+      "kleur": "#ffd27a",
+      "flakker": 0.15
+     },
+     {
+      "cel": [
+       10,
+       13
+      ],
+      "straal": 2.5,
+      "kleur": "#ffd27a",
+      "flakker": 0.15
+     },
+     {
+      "cel": [
+       20,
+       13
+      ],
+      "straal": 2.5,
+      "kleur": "#ffd27a",
+      "flakker": 0.15
+     },
+     {
+      "cel": [
+       25,
+       13
+      ],
+      "straal": 2.5,
+      "kleur": "#ffd27a",
+      "flakker": 0.15
+     },
+     {
+      "cel": [
+       8,
+       1
+      ],
+      "straal": 3,
+      "kleur": "#ffe2a8",
+      "flakker": 0.08
+     },
+     {
+      "cel": [
+       21,
+       1
+      ],
+      "straal": 3,
+      "kleur": "#ffe2a8",
+      "flakker": 0.08
+     }
+    ]
+   },
+   "intro": [
+    {
+     "tekst": "Vuurnacht in Kolvenmark. Op het marktplein is de Eeuwige Haard net gedoofd. Het Vuurhart is weg."
+    },
+    {
+     "tekst": "In taverne De Gebarsten Kroes zoeken jullie De Vos, een heler die alles hoort wat er in de stad gestolen wordt."
+    },
+    {
+     "spreker": "De Vos",
+     "tekst": "“Iemand met was onder de nagels gaf me gisteren een rare opdracht. Meer zeg ik niet. Niet hier.”"
+    },
+    {
+     "tekst": "Aan de tafels staan zes handelaren tegelijk op. Messen. In de voorraadkamer valt een olielamp om en de vaten vatten vlam."
+    },
+    {
+     "tekst": "Houd De Vos in leven en blus de brand, anders brandt De Gebarsten Kroes af."
+    }
+   ],
+   "helden": {
+    "bram": [
+     14,
+     14
+    ],
+    "mus": [
+     13,
+     14
+    ],
+    "gerda": [
+     15,
+     14
+    ],
+    "aelwen": [
+     16,
+     14
+    ]
+   },
+   "vijanden": [
+    {
+     "monster": "huurling",
+     "cel": [
+      6,
+      7
+     ],
+     "id": "huurling_1",
+     "vanafHelden": 1
+    },
+    {
+     "monster": "huurling_devos",
+     "cel": [
+      21,
+      6
+     ],
+     "id": "huurling_2",
+     "vanafHelden": 1
+    },
+    {
+     "monster": "huurling",
+     "cel": [
+      22,
+      11
+     ],
+     "id": "huurling_3",
+     "vanafHelden": 2
+    },
+    {
+     "monster": "huurling_devos",
+     "cel": [
+      9,
+      9
+     ],
+     "id": "huurling_4",
+     "vanafHelden": 3
+    },
+    {
+     "monster": "kleerkast",
+     "cel": [
+      19,
+      10
+     ],
+     "id": "kleerkast_1",
+     "vanafHelden": 1
+    },
+    {
+     "monster": "kleerkast",
+     "cel": [
+      10,
+      11
+     ],
+     "id": "kleerkast_2",
+     "vanafHelden": 4
+    }
+   ],
+   "npc": [
+    {
+     "id": "devos",
+     "naam": "De Vos",
+     "leven": 14,
+     "pantser": 11,
+     "cel": [
+      14,
+      3
+     ],
+     "kleur": "#d1772e",
+     "letter": "V"
+    }
+   ],
+   "vuur": {
+    "start": [
+     [
+      4,
+      11
+     ],
+     [
+      4,
+      12
+     ]
+    ],
+    "perRonde": 2,
+    "grens": 16
+   },
+   "gebeurtenissen": [
+    {
+     "ronde": 3,
+     "tekst": {
+      "tekst": "De achterdeur zwaait open. Een knecht van het Kaarsengilde stapt binnen, met was tot aan zijn ellebogen."
+     },
+     "versterking": [
+      {
+       "monster": "kaarsknecht",
+       "cel": [
+        28,
+        13
+       ],
+       "id": "kaarsknecht_1"
+      }
+     ]
+    }
+   ],
+   "doelen": [
+    {
+     "id": "versla",
+     "tekst": "Versla de huurlingen"
+    },
+    {
+     "id": "devos",
+     "tekst": "Houd De Vos in leven"
+    },
+    {
+     "id": "brand",
+     "tekst": "Blus de brand in de voorraadkamer"
+    }
+   ],
+   "afloop": {
+    "gewonnen": [
+     {
+      "als": [
+       "devos_leeft",
+       "brand_geblust"
+      ],
+      "tekst": [
+       {
+        "spreker": "De Vos",
+        "tekst": "“Mijn leven en mijn kroeg. Daar sta ik bij jullie in het krijt. Goed dan. Was onder de nagels betekent het Kaarsengilde.”"
+       },
+       {
+        "spreker": "De Vos",
+        "tekst": "“En de klant was niet zomaar een gildelid. Het was Ysolde Kaarsmaker zelf.”"
+       }
+      ]
+     },
+     {
+      "als": [
+       "devos_leeft"
+      ],
+      "tekst": [
+       {
+        "spreker": "De Vos",
+        "tekst": "“Was onder de nagels. Het Kaarsengilde. Meer weet ik niet, en nu wil ik hier weg voor het dak instort.”"
+       }
+      ]
+     },
+     {
+      "als": [],
+      "tekst": [
+       {
+        "tekst": "De Vos zegt niets meer. In zijn vuist zit een klont kaarsvet met het zegel van het Kaarsengilde."
+       }
+      ]
+     }
+    ],
+    "verloren": [
+     {
+      "tekst": "De rook wordt te dik en de helden gaan een voor een neer."
+     },
+     {
+      "tekst": "De regieknop op de telefoon van de gastheer start het gevecht opnieuw."
+     }
+    ]
+   }
+  }
+ ]
+}

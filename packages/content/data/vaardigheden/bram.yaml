@@ -1,0 +1,43 @@
+- id: langzwaard
+  naam: Langzwaard
+  uitleg: Hak op een vijand naast je. +5 om te raken, 1d8+3 snijschade. Kritiek vanaf 19.
+  kosten: actie
+  doel: vijand
+  bereik: 1.5
+  aanval: { bonus: 5 }
+  schade: { dobbel: 1d8+3, type: snij }
+  vfx: zwaard
+  icoon: "🗡️"
+- id: handbijl
+  naam: Handbijl werpen
+  uitleg: Gooi een bijl tot 6 m ver. +5 om te raken, 1d6+3 snijschade.
+  kosten: actie
+  doel: vijand
+  bereik: 6
+  aanval: { bonus: 5 }
+  schade: { dobbel: 1d6+3, type: snij }
+  vfx: bijl
+  icoon: "🪓"
+- id: tweede_adem
+  naam: Tweede Adem
+  uitleg: Haal diep adem en genees 1d10+3. Twee keer per gevecht, als bonusactie.
+  kosten: bonus
+  doel: zelf
+  bereik: 0
+  max: 2
+  genezing: 1d10+3
+  vfx: tweede_adem
+  kleur: "#4f8a3a"
+  icoon: "💚"
+- id: golf_van_actie
+  naam: Golf van Actie
+  uitleg: Eén keer per gevecht krijg je er meteen een extra actie bij.
+  kosten: gratis
+  doel: zelf
+  bereik: 0
+  max: 1
+  extraActie: true
+  vfx: golf
+  gooien: false
+  kleur: "#b8862a"
+  icoon: "⚡"

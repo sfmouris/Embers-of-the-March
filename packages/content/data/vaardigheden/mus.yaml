@@ -1,0 +1,31 @@
+- id: kortzwaard
+  naam: Kortzwaard
+  uitleg: Steek een vijand naast je. +5 om te raken, 1d6+3. Sluipaanval geeft 2d6 extra als een bondgenoot naast het doel staat.
+  kosten: actie
+  doel: vijand
+  bereik: 1.5
+  aanval: { bonus: 5 }
+  schade: { dobbel: 1d6+3, type: steek }
+  vfx: dolk
+  icoon: "🗡️"
+- id: korte_boog
+  naam: Korte boog
+  uitleg: Schiet tot 24 m ver. +5 om te raken, 1d6+3. Sluipaanval telt ook hier.
+  kosten: actie
+  doel: vijand
+  bereik: 24
+  aanval: { bonus: 5 }
+  schade: { dobbel: 1d6+3, type: steek }
+  vfx: pijl
+  icoon: "🏹"
+- id: listige_actie
+  naam: Listige Actie
+  uitleg: Als bonusactie schiet je weg. Je krijgt 9 m extra beweging.
+  kosten: bonus
+  doel: zelf
+  bereik: 0
+  extraBeweging: 9
+  vfx: schaduwstap
+  gooien: false
+  kleur: "#3a3a5a"
+  icoon: "💨"

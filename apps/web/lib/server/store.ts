@@ -1,0 +1,35 @@
+import { publicState, type GameState } from '@embers/engine';
+import { MAX_PUBLIC_EVENTS, type CursorMsg, type PublicState, type StateMsg } from '../shared/net';
+import { memoryStore } from './memoryStore';
+import { supabaseStore } from './supabaseStore';
+
+export interface RoomStore {
+  mode: 'lokaal' | 'supabase';
+  load(code: string): Promise<GameState | null>;
+  create(state: GameState): Promise<boolean>;
+  /** Slaat op als de versie in de database nog `expected` is. */
+  save(state: GameState, expected: number): Promise<boolean>;
+  publish(code: string, msg: StateMsg): Promise<void>;
+  publishCursor(code: string, msg: CursorMsg): Promise<void>;
+}
+
+export function supabaseEnv() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  const service = process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.SUPABASE_SECRET_KEY;
+  return url && anon && service ? { url, anon, service } : null;
+}
+
+let store: RoomStore | null = null;
+export function getStore(): RoomStore {
+  if (!store) {
+    const env = supabaseEnv();
+    store = env ? supabaseStore(env) : memoryStore();
+  }
+  return store;
+}
+
+export function toPublic(state: GameState): PublicState {
+  const p = publicState(state);
+  return { ...p, events: p.events.slice(-MAX_PUBLIC_EVENTS) };
+}
