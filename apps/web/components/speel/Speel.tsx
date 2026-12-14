@@ -442,7 +442,7 @@ function Gevecht(props: {
     if (!kanNu) setMode(m => (m.m === 'hand' || m.m === 'info' ? m : { m: 'hand' }));
   }, [kanNu]);
   useEffect(() => {
-    if (mode.m !== 'lopen' && mode.m !== 'mik' && mode.m !== 'doel') sendCursor({ heroId, mode: 'none', x: 0, y: 0 });
+    if (mode.m !== 'lopen' && mode.m !== 'mik' && mode.m !== 'doel' && mode.m !== 'blus') sendCursor({ heroId, mode: 'none', x: 0, y: 0 });
   }, [mode, heroId, sendCursor]);
 
   if (!me) return <div className="tel-midden">Je held doet niet mee in deze scène.</div>;
