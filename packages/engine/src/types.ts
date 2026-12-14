@@ -118,12 +118,16 @@ export interface GameState {
   events: GameEvent[];
   seq: number;
   afloop?: { result: 'gewonnen' | 'verloren'; tekst: { spreker?: string; tekst: string }[] };
-  settings: { stem: boolean };
+  /** scherm: 'tafel' = beamer plat boven tafel (spelers rondom), 'tv' = scherm rechtop voor de bank. Ontbreekt in oude standen = 'tafel'. */
+  settings: { stem: boolean; scherm?: Scherm };
   /** Hoe lang de beamer nog bezig is met de laatste reeks (ms), gezet door de server */
   busyMs: number;
   /** Geheimen die nooit naar een scherm gaan */
-  secret: { tokens: Record<string, string> };
+  /** koppel: geheime id van het grote scherm dat op deze tafel wacht (zie /scherm) */
+  secret: { tokens: Record<string, string>; koppel?: string };
 }
+
+export type Scherm = 'tafel' | 'tv';
 
 export type Command =
   | { t: 'join'; heroId: string; name: string; token: string }
@@ -132,6 +136,6 @@ export type Command =
   | { t: 'move'; token: string; to: Cell }
   | { t: 'ability'; token: string; abilityId: string; targetId?: string; point?: Cell; throw?: Throw }
   | { t: 'endTurn'; token: string }
-  | { t: 'regie'; token: string; actie: 'herstart' | 'winnen' | 'stem' | 'lobby' | 'vijandbeurt' };
+  | { t: 'regie'; token: string; actie: 'herstart' | 'winnen' | 'stem' | 'scherm' | 'lobby' | 'vijandbeurt' };
 
 export class GameError extends Error {}

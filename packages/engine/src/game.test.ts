@@ -37,6 +37,23 @@ describe('lobby', () => {
   });
 });
 
+describe('scherm', () => {
+  it('standaard beamer op tafel, tv kan bij het maken', () => {
+    expect(createGame('TEST', 1).settings.scherm).toBe('tafel');
+    expect(createGame('TEST', 1, 'taverne', undefined, 'tv').settings.scherm).toBe('tv');
+  });
+  it('alleen de gastheer wisselt tussen tafel en tv, ook in het gevecht', () => {
+    let s = lobby(['bram', 'mus']);
+    expect(() => applyCommand(s, { t: 'regie', token: 'tok-mus', actie: 'scherm' })).toThrow('gastheer');
+    s = run(s, { t: 'regie', token: 'tok-bram', actie: 'scherm' });
+    expect(s.settings.scherm).toBe('tv');
+    s = run(s, { t: 'start', token: 'tok-bram' });
+    expect(s.settings.scherm).toBe('tv');
+    s = run(s, { t: 'regie', token: 'tok-bram', actie: 'scherm' });
+    expect(s.settings.scherm).toBe('tafel');
+  });
+});
+
 describe('gevecht', () => {
   it('start met helden, vijanden, De Vos en vuur', () => {
     const s = run(lobby(), { t: 'start', token: 'tok-bram' });

@@ -16,6 +16,23 @@ export default function Home() {
     if (c) setCode(c.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4));
   }, []);
   const [beta, setBeta] = useState('');
+  // Groot scherm: beamer plat boven tafel, of een tv waar je voor zit. Onthouden per apparaat.
+  const [scherm, setScherm] = useState<'tafel' | 'tv'>('tafel');
+  useEffect(() => {
+    try {
+      if (localStorage.getItem('embers:scherm') === 'tv') setScherm('tv');
+    } catch {
+      /* geen opslag */
+    }
+  }, []);
+  const kiesScherm = (s: 'tafel' | 'tv') => {
+    setScherm(s);
+    try {
+      localStorage.setItem('embers:scherm', s);
+    } catch {
+      /* bewaren mag mislukken */
+    }
+  };
   useEffect(() => {
     try {
       setBeta(localStorage.getItem('embers:beta') ?? '');
@@ -34,7 +51,7 @@ export default function Home() {
           /* bewaren mag mislukken */
         }
       }
-      const r = await fetch('/api/rooms', { method: 'POST', headers: { ...(await authHeader()), ...(account.beta ? { 'x-beta-code': beta } : {}) } });
+      const r = await fetch(`/api/rooms${scherm === 'tv' ? '?scherm=tv' : ''}`, { method: 'POST', headers: { ...(await authHeader()), ...(account.beta ? { 'x-beta-code': beta } : {}) } });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error);
       router.push(`/tafel/${j.code}`);
@@ -73,11 +90,17 @@ export default function Home() {
           ) : (
             <>
               <h2>Een tafel maken</h2>
-              <p>Voor de laptop bij de beamer.</p>
+              <p>{scherm === 'tv' ? 'Voor de laptop die je op de tv zet.' : 'Voor de laptop bij de beamer.'}</p>
+              <div className="scherm-keuze" role="radiogroup" aria-label="Groot scherm">
+                <span>Waar speel je op?</span>
+                <button type="button" role="radio" aria-checked={scherm === 'tafel'} className={`keuze-knop ${scherm === 'tafel' ? 'gekozen' : ''}`} onClick={() => kiesScherm('tafel')}>Beamer</button>
+                <button type="button" role="radio" aria-checked={scherm === 'tv'} className={`keuze-knop ${scherm === 'tv' ? 'gekozen' : ''}`} onClick={() => kiesScherm('tv')}>Tv</button>
+              </div>
               {account.beta && (
                 <input className="home-beta" value={beta} onChange={e => setBeta(e.target.value)} placeholder="Toegangscode" aria-label="Toegangscode" autoCapitalize="characters" autoComplete="off" />
               )}
               <button className="groot" onClick={nieuw} disabled={busy || (account.beta && !beta.trim())}>Nieuwe tafel</button>
+              <p className="home-klein">Liever alles vanaf je telefoon? Open op de tv of beamer <a href="/scherm"><b>{account.info ? account.info.joinOrigin.replace(/^https?:\/\//, '') : ''}/scherm</b></a> en scan de QR-code.</p>
               {account.session && <p className="home-klein">Ingelogd als {account.naam || account.session.user.email}. <button className="link" onClick={account.uitloggen}>Uitloggen</button></p>}
             </>
           )}

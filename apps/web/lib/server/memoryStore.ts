@@ -46,5 +46,9 @@ export function memoryStore(): RoomStore {
     async publishCursor(code, msg) {
       m.bus.emit(`cursor:${code}`, msg);
     },
+    async findByKoppel(koppel) {
+      for (const s of m.rooms.values()) if (s.secret.koppel === koppel) return s.code;
+      return null;
+    },
   };
 }
