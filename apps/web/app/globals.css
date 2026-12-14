@@ -674,3 +674,10 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outl
 .tel .inloggen { background: linear-gradient(#f3e4c4, #e2cc9c); color: var(--inkt); border-radius: 10px; margin: 10vh 16px; }
 .tel .inloggen .stap-titel { color: #8a3214; text-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .home-vonken { display: none; } }
+
+/* Logo (versie 1, dec 2026) in plaats van embleem + titeltekst */
+.home h1.home-logo { margin: 0 auto; line-height: 0; text-shadow: none; }
+.home-logo img { width: min(560px, 86vw); height: auto; filter: drop-shadow(0 0 30px #ff7a2a55) drop-shadow(0 10px 16px #000c); }
+.lobby h1.met-logo { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: inherit; filter: none; line-height: 0; }
+.lobby h1.met-logo::before { display: none; }
+.lobby-logo { width: calc(var(--u) * 22); height: auto; filter: drop-shadow(0 0 calc(var(--u) * 2) #ff7a2a88) drop-shadow(0 calc(var(--u) * .4) calc(var(--u) * .6) #000c); }
