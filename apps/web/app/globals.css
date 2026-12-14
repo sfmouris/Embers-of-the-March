@@ -681,3 +681,5 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outl
 .lobby h1.met-logo { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: inherit; filter: none; line-height: 0; }
 .lobby h1.met-logo::before { display: none; }
 .lobby-logo { width: calc(var(--u) * 22); height: auto; filter: drop-shadow(0 0 calc(var(--u) * 2) #ff7a2a88) drop-shadow(0 calc(var(--u) * .4) calc(var(--u) * .6) #000c); }
+.home .home-beta { width: 100%; max-width: 280px; font: 700 20px var(--serif); letter-spacing: .08em; text-align: center; color: #2a1a0e; background: #fffaf0; border: 2px solid #b88a4a; border-radius: 10px; padding: 10px; }
+.home .home-beta::placeholder { color: #b8a080; letter-spacing: normal; }

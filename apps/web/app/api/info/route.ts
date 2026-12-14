@@ -1,5 +1,6 @@
 import { networkInterfaces } from 'node:os';
 import { getStore, supabaseEnv } from '@/lib/server/store';
+import { accountsAan, betaCode } from '@/lib/server/auth';
 import type { InfoMsg } from '@/lib/shared/net';
 
 export const dynamic = 'force-dynamic';
@@ -30,7 +31,8 @@ export async function GET(req: Request) {
     joinOrigin,
     supabaseUrl: env?.url,
     supabaseKey: env?.anon,
-    accounts: !!env,
+    accounts: accountsAan(),
+    beta: !!betaCode(),
     warning: process.env.VERCEL && !env ? 'Supabase is nog niet ingesteld. Op Vercel werkt het spel pas met Supabase.' : undefined,
   };
   return Response.json(info, { headers: { 'cache-control': 'no-store' } });

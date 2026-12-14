@@ -6,8 +6,26 @@ export interface Speler {
   naam: string;
 }
 
-/** Accounts staan aan zodra Supabase is ingesteld. Lokaal (zonder Supabase) speelt iedereen zonder account. */
-export const accountsAan = () => !!supabaseEnv();
+/**
+ * Gesloten beta: met BETA_CODE gezet kan alleen wie die code kent een tafel maken,
+ * en doen spelers mee zonder account. Dan staan de mail-accounts uit.
+ */
+export const betaCode = () => process.env.BETA_CODE?.trim() || null;
+
+/** Accounts staan aan zodra Supabase is ingesteld en er geen betacode is. Lokaal speelt iedereen zonder account. */
+export const accountsAan = () => !!supabaseEnv() && !betaCode();
+
+/** Klopt de betacode in het verzoek? Hoofdletters en spaties maken niet uit. */
+export function betaCodeKlopt(req: Request): boolean {
+  const echt = betaCode();
+  if (!echt) return true;
+  const norm = (x: string) => x.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const a = norm(req.headers.get('x-beta-code') ?? ''), b = norm(echt);
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
 
 /** Leest de ingelogde speler uit de Authorization-header. Null als er niemand is ingelogd. */
 export async function spelerUit(req: Request): Promise<Speler | null> {

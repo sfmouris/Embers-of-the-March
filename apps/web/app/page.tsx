@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { authHeader, useAccount } from '@/lib/client/auth';
 import { Inloggen, KiesNaam } from '@/components/account/Inloggen';
@@ -10,11 +10,14 @@ export default function Home() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const account = useAccount();
+  const [beta, setBeta] = useState('');
+  useEffect(() => setBeta(localStorage.getItem('embers:beta') ?? ''), []);
   const nieuw = async () => {
     setBusy(true);
     setErr('');
     try {
-      const r = await fetch('/api/rooms', { method: 'POST', headers: await authHeader() });
+      if (account.beta) localStorage.setItem('embers:beta', beta);
+      const r = await fetch('/api/rooms', { method: 'POST', headers: { ...(await authHeader()), ...(account.beta ? { 'x-beta-code': beta } : {}) } });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error);
       router.push(`/tafel/${j.code}`);
@@ -45,7 +48,10 @@ export default function Home() {
             <>
               <h2>Een tafel maken</h2>
               <p>Open dit op de laptop aan de beamer.</p>
-              <button className="groot" onClick={nieuw} disabled={busy}>Nieuwe tafel op deze beamer</button>
+              {account.beta && (
+                <input className="home-beta" value={beta} onChange={e => setBeta(e.target.value)} placeholder="Toegangscode" aria-label="Toegangscode" autoCapitalize="characters" autoComplete="off" />
+              )}
+              <button className="groot" onClick={nieuw} disabled={busy || (account.beta && !beta.trim())}>Nieuwe tafel op deze beamer</button>
               {account.session && <p className="home-klein">Ingelogd als {account.naam || account.session.user.email}. <button className="link" onClick={account.uitloggen}>Uitloggen</button></p>}
             </>
           )}
