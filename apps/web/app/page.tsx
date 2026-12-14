@@ -32,8 +32,7 @@ export default function Home() {
     <main className="home">
       <div className="home-achter" aria-hidden />
       <div className="home-vonken" aria-hidden>{vonken.map((v, i) => <span key={i} style={v} />)}</div>
-      <img className="home-embleem" src="/ui/embleem.webp" alt="" />
-      <h1>Embers of the March</h1>
+      <h1 className="home-logo"><img src="/ui/logo.webp" alt="Embers of the March" /></h1>
       <p className="home-titel">De Nacht van de Doofpot</p>
       <p className="home-sub">Een avond vol avontuur. De beamer is de tafel, je telefoon is je held.</p>
       <div className="home-blokken">
