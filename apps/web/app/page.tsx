@@ -100,6 +100,7 @@ export default function Home() {
                 <input className="home-beta" value={beta} onChange={e => setBeta(e.target.value)} placeholder="Toegangscode" aria-label="Toegangscode" autoCapitalize="characters" autoComplete="off" />
               )}
               <button className="groot" onClick={nieuw} disabled={busy || (account.beta && !beta.trim())}>Nieuwe tafel</button>
+              <p className="home-klein">Liever alles vanaf je telefoon? Open op de tv of beamer <a href="/scherm"><b>{account.info ? account.info.joinOrigin.replace(/^https?:\/\//, '') : ''}/scherm</b></a> en scan de QR-code.</p>
               {account.session && <p className="home-klein">Ingelogd als {account.naam || account.session.user.email}. <button className="link" onClick={account.uitloggen}>Uitloggen</button></p>}
             </>
           )}

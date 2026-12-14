@@ -4,13 +4,18 @@ import type { StateMsg } from '../shared/net';
 
 // Geen I, O, 0 of 1: makkelijk over te typen.
 const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+/** Koppel-id van een groot scherm: 16 tekens a-z0-9, anders null. */
+export const normKoppel = (k: string | null | undefined) => (k && /^[a-z0-9]{16}$/.test(k) ? k : null);
 export const normCode = (c: string) => c.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
 
-export async function createRoom(owner?: string, scherm: Scherm = 'tafel'): Promise<string> {
+/** Nieuwe tafel. `koppel` = id van een groot scherm dat op /scherm wacht; dat springt dan naar deze tafel. */
+export async function createRoom(owner?: string, scherm: Scherm = 'tafel', koppel?: string): Promise<string> {
   const store = getStore();
   for (let i = 0; i < 20; i++) {
     const code = Array.from({ length: 4 }, () => LETTERS[Math.floor(Math.random() * LETTERS.length)]).join('');
-    const ok = await store.create(createGame(code, Math.floor(Math.random() * 2 ** 32), undefined, owner, scherm));
+    const game = createGame(code, Math.floor(Math.random() * 2 ** 32), undefined, owner, scherm);
+    if (koppel) game.secret.koppel = koppel;
+    const ok = await store.create(game);
     if (ok) return code;
   }
   throw new Error('Geen vrije tafelcode gevonden.');

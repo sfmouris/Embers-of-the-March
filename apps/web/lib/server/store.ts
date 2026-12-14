@@ -11,6 +11,8 @@ export interface RoomStore {
   save(state: GameState, expected: number): Promise<boolean>;
   publish(code: string, msg: StateMsg): Promise<void>;
   publishCursor(code: string, msg: CursorMsg): Promise<void>;
+  /** Tafelcode die bij een wachtend groot scherm hoort, of null. */
+  findByKoppel(koppel: string): Promise<string | null>;
 }
 
 export function supabaseEnv() {

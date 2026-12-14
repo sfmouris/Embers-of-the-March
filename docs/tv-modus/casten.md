@@ -1,7 +1,8 @@
 # Spelen op de tv
 
-1. Open de startpagina op de laptop, kies **Tv** bij "Waar speel je op?" en tik **Nieuwe tafel**.
-   (Vergeten? De gastheer kan het later op de telefoon omzetten: in de lobby of via het tandwiel.)
+1. Open op het grote scherm (laptop die je cast of aansluit) **/scherm**. Daar staat alleen een QR-code.
+   De gastheer scant die en doet de rest op de telefoon: beamer of tv kiezen, scherm klaarzetten, tafel maken (toegangscode), held kiezen.
+   Het grote scherm springt vanzelf naar de tafel. Omzetten tussen beamer en tv kan later nog, in de lobby of via het tandwiel.
 2. Zet het tafelscherm op de tv. Drie manieren, van betrouwbaar naar handig:
    - **HDMI-kabel** van laptop naar tv. Geen vertraging, geluid gaat mee. Druk op F voor volledig scherm.
    - **Casten vanuit Chrome** naar een Chromecast of Google TV: menu ⋮ > Casten > kies de tv > Bronnen > Tabblad casten.

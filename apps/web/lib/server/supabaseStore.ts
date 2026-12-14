@@ -37,5 +37,16 @@ export function supabaseStore(env: { url: string; service: string }): RoomStore 
     async publishCursor(code, msg) {
       await db.channel(`room:${code}`).httpSend('cursor', msg);
     },
+    async findByKoppel(koppel) {
+      const { data, error } = await db
+        .from('rooms')
+        .select('code')
+        .eq('state->secret->>koppel', koppel)
+        .gt('created_at', new Date(Date.now() - 6 * 3600_000).toISOString())
+        .order('created_at', { ascending: false })
+        .limit(1);
+      if (error) throw new Error(`Supabase: ${error.message}`);
+      return data?.[0]?.code ?? null;
+    },
   };
 }

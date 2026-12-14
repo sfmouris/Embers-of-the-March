@@ -123,7 +123,8 @@ export interface GameState {
   /** Hoe lang de beamer nog bezig is met de laatste reeks (ms), gezet door de server */
   busyMs: number;
   /** Geheimen die nooit naar een scherm gaan */
-  secret: { tokens: Record<string, string> };
+  /** koppel: geheime id van het grote scherm dat op deze tafel wacht (zie /scherm) */
+  secret: { tokens: Record<string, string>; koppel?: string };
 }
 
 export type Scherm = 'tafel' | 'tv';

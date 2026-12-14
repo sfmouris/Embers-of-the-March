@@ -1,4 +1,4 @@
-import { createRoom } from '@/lib/server/rooms';
+import { createRoom, normKoppel } from '@/lib/server/rooms';
 import { accountsAan, betaCodeKlopt, NIET_INGELOGD, spelerUit } from '@/lib/server/auth';
 
 export const dynamic = 'force-dynamic';
@@ -13,7 +13,10 @@ export async function POST(req: Request) {
     owner = speler.id;
   }
   // Weergave: beamer op tafel (standaard) of tv. Komt mee als ?scherm=tv.
-  const scherm = new URL(req.url).searchParams.get('scherm') === 'tv' ? 'tv' : 'tafel';
-  const code = await createRoom(owner, scherm);
+  const q = new URL(req.url).searchParams;
+  const scherm = q.get('scherm') === 'tv' ? 'tv' : 'tafel';
+  // Gemaakt vanaf de telefoon voor een wachtend groot scherm (/scherm).
+  const koppel = normKoppel(q.get('koppel'));
+  const code = await createRoom(owner, scherm, koppel ?? undefined);
   return Response.json({ code });
 }
