@@ -28,6 +28,8 @@ export interface InfoMsg {
   supabaseKey?: string;
   /** Inloggen verplicht (Supabase ingesteld) */
   accounts: boolean;
+  /** Gesloten beta: tafel maken vraagt een toegangscode */
+  beta: boolean;
   warning?: string;
 }
 
