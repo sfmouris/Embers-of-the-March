@@ -12,6 +12,7 @@ import {
   type GameEvent,
   type GameState,
   type Unit,
+  doelenVoor,
 } from '@embers/engine';
 import type { CursorMsg, PublicState } from '@/lib/shared/net';
 import { Particles } from './particles';
@@ -85,9 +86,12 @@ export class Token extends Container {
     this.addChild(this.shadow, this.glow, this.ring, this.body, this.hpBar);
     // Nummer bij vijanden, gelijk aan de lijst op de telefoon.
     const nr = unit.side === 'vijand' ? /(\d+)$/.exec(unit.short)?.[1] : undefined;
-    if (nr) {
-      const badge = new Graphics().roundRect(r * 0.78 - 20, -r * 0.78 - 13, 40, 26, 13).fill({ color: 0x1b120b }).stroke({ width: 2.5, color: 0xffd27a });
-      const t = new Text({ text: `${unit.letter}${nr}`, style: { fontFamily: 'Alegreya Sans, system-ui', fontWeight: '800', fontSize: 18, fill: 0xffd27a } });
+    // De Vos krijgt een duidelijk V-teken: niet raken met vuur!
+    const vos = unit.id === 'devos';
+    if (nr || vos) {
+      const bw = vos ? 34 : 40;
+      const badge = new Graphics().roundRect(r * 0.78 - bw / 2, -r * 0.78 - 13, bw, 26, 13).fill({ color: vos ? 0xf3e4c4 : 0x1b120b }).stroke({ width: 2.5, color: vos ? 0x8a3214 : 0xffd27a });
+      const t = new Text({ text: vos ? 'V' : `${unit.letter}${nr}`, style: { fontFamily: 'Alegreya Sans, system-ui', fontWeight: '800', fontSize: vos ? 20 : 18, fill: vos ? 0x8a3214 : 0xffd27a } });
       t.anchor.set(0.5);
       t.x = r * 0.78;
       t.y = -r * 0.78;
@@ -116,7 +120,7 @@ export class Token extends Container {
     this.body.rotation += d * Math.min(1, dt * 0.012);
     const breathe = this.unit.down ? 0 : Math.sin(t * 0.0022 + this.bob) * 0.018;
     this.body.scale.set(1 + breathe);
-    this.glow.alpha = this.active ? 0.55 + Math.sin(t * 0.006) * 0.35 : Math.max(0, this.glow.alpha - dt * 0.004);
+    this.glow.alpha = this.active ? 0.95 : Math.max(0, this.glow.alpha - dt * 0.004);
     if (this.shake > 0) {
       this.shake = Math.max(0, this.shake - dt);
       const k = this.shake / 400;
@@ -150,6 +154,8 @@ export class Stage {
   world = new Container();
   mapLayer = new Container();
   markLayer = new Container();
+  /** Omlijning van brandende vakken, zodat je ze los ziet van het haardvuur */
+  private fireMarks = new Graphics();
   tokenLayer = new Container();
   fxLayer = new Container();
   lightLayer = new Container();
@@ -223,14 +229,21 @@ export class Stage {
       this.sceneLights.push({ sprite: s, base, flicker: l.flakker, phase: Math.random() * 100 });
     }
 
+    this.markLayer.addChild(this.fireMarks);
     this.world.addChild(this.mapLayer, this.reachG, this.markLayer, this.parts.normal, this.tokenLayer, this.fxLayer, this.parts.add, this.lightSprite, this.topParts.add, this.topLayer, this.cursorG, this.diceLayer, this.textLayer);
     this.app.stage.addChild(this.world);
     this.layout();
     this.app.renderer.on('resize', () => this.layout());
+    // De stroken verschijnen pas na de lobby: dan krimpt het vlak zonder dat het venster verandert.
+    this.ro = new ResizeObserver(() => this.app.resize());
+    this.ro.observe(el);
     this.app.ticker.add(t => this.tick(t.deltaMS));
   }
 
+  private ro: ResizeObserver | null = null;
+
   destroy() {
+    this.ro?.disconnect();
     this.destroyed = true;
     try {
       this.app.destroy(true, { children: true });
@@ -381,7 +394,18 @@ export class Stage {
     s.scale.set((this.cw * 3.2) / 2 / 256);
     this.lightLayer.addChild(s);
     this.fireLights.set(k, s);
+    this.drawFireMarks();
     this.parts.emit({ x: p.x, y: p.y, n: 14, tex: this.tex.flame, colors: [0xffd27a, 0xff8a2a, 0xff5020], speed: [1, 3], dir: -Math.PI / 2, spread: 1.4, life: [300, 700], size: [24, 44], grow: 0.4, gravity: -0.03 });
+  }
+
+  private drawFireMarks() {
+    const g = this.fireMarks;
+    g.clear();
+    for (const f of this.fire.values()) {
+      const x = f.c.x * this.cw, y = f.c.y * this.ch;
+      g.rect(x + 3, y + 3, this.cw - 6, this.ch - 6).stroke({ width: 4, color: 0x1b0d05, alpha: 0.8 });
+      g.rect(x + 3, y + 3, this.cw - 6, this.ch - 6).stroke({ width: 2.5, color: 0xffb040, alpha: 0.95 });
+    }
   }
 
   removeFire(c: Cell) {
@@ -389,6 +413,7 @@ export class Stage {
     this.fire.delete(k);
     this.fireLights.get(k)?.removeFromParent();
     this.fireLights.delete(k);
+    this.drawFireMarks();
     const p = this.cellPx(c);
     this.parts.emit({ x: p.x, y: p.y, n: 10, tex: this.tex.smoke, colors: [0xdde4ea, 0xbfc8d0], speed: [0.4, 1.4], dir: -Math.PI / 2, spread: 1.2, life: [900, 1700], size: [40, 70], grow: 2, alpha: 0.6, blend: 'normal' });
   }
@@ -848,9 +873,21 @@ export class Stage {
         g.circle(q.x, q.y, this.cw * 0.55).stroke({ width: 4, color: 0xffd27a, alpha: 0.9 });
       }
     }
-    if (v) {
-      const r = (v.bereik / 1.5) * this.cw;
-      if (v.bereik > 1.5) g.circle(from.x, from.y, r + this.cw / 2).stroke({ width: 3, color: col, alpha: 0.45 });
+    if (v && v.bereik > 1.5) {
+      // Afstand telt zoals de regels: een schuin vak is ook 1,5 m. Het bereik is dus een vierkant.
+      const n = Math.round(v.bereik / 1.5);
+      const c = this.cellPx(u);
+      g.rect(c.x - (n + 0.5) * this.cw, c.y - (n + 0.5) * this.ch, (2 * n + 1) * this.cw, (2 * n + 1) * this.ch).stroke({ width: 7, color: 0x1b0d05, alpha: 0.5 }).stroke({ width: 4, color: col, alpha: 0.9 });
+    }
+    if (v && (v.doel === 'vijand' || (v.doel === 'bondgenoot' && v.doelen === 1))) {
+      // Elk geldig doel krijgt een ring; het gekozen doel een dubbele.
+      for (const d of doelenVoor(st, u, v)) {
+        if (d.reden) continue;
+        const q = this.cellPx(d.unit);
+        const gekozen = d.unit.x === to.x && d.unit.y === to.y;
+        g.circle(q.x, q.y, this.cw * 0.56).stroke({ width: 4, color: gekozen ? 0xffffff : col, alpha: gekozen ? 1 : 0.75 });
+        if (gekozen) g.circle(q.x, q.y, this.cw * 0.7).stroke({ width: 5, color: 0x1b0d05 }).circle(q.x, q.y, this.cw * 0.76).stroke({ width: 4, color: 0xffd27a });
+      }
     }
     g.moveTo(from.x, from.y).lineTo(p.x, p.y).stroke({ width: 4, color: col, alpha: 0.8 });
     const rr = this.cw * 0.6 + Math.sin(this.time * 0.008) * 4;

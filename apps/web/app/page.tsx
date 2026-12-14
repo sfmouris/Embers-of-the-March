@@ -10,6 +10,11 @@ export default function Home() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const account = useAccount();
+  // Terug van een verkeerde code: vorige invoer staat er weer.
+  useEffect(() => {
+    const c = new URLSearchParams(location.search).get('code');
+    if (c) setCode(c.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4));
+  }, []);
   const [beta, setBeta] = useState('');
   useEffect(() => {
     try {
@@ -51,7 +56,16 @@ export default function Home() {
       <p className="home-titel">De Nacht van de Doofpot</p>
       <p className="home-sub">Een avond vol avontuur. De beamer is de tafel, je telefoon is je held.</p>
       <div className="home-blokken">
-        <section className="home-blok">
+        <section className="home-blok home-mee">
+          <h2>Meedoen</h2>
+          <form className="home-code" onSubmit={e => { e.preventDefault(); if (code.length === 4) router.push(`/speel/${code.toUpperCase()}`); }}>
+            <label htmlFor="tafelcode">Tafelcode</label>
+            <input id="tafelcode" value={code} onChange={e => setCode(e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4))} autoCapitalize="characters" autoComplete="off" inputMode="text" aria-describedby="tafelcode-uitleg" />
+            <button className="keuze-knop" disabled={code.length !== 4}>Meedoen</button>
+          </form>
+          <p id="tafelcode-uitleg">Vier letters, staan op de tafel. Of scan de QR-code.</p>
+        </section>
+        <section className="home-blok home-maak">
           {account.aan && !account.session ? (
             <Inloggen titel="Een tafel maken" />
           ) : account.aan && !account.naam ? (
@@ -59,22 +73,14 @@ export default function Home() {
           ) : (
             <>
               <h2>Een tafel maken</h2>
-              <p>Open dit op de laptop aan de beamer.</p>
+              <p>Voor de laptop bij de beamer.</p>
               {account.beta && (
                 <input className="home-beta" value={beta} onChange={e => setBeta(e.target.value)} placeholder="Toegangscode" aria-label="Toegangscode" autoCapitalize="characters" autoComplete="off" />
               )}
-              <button className="groot" onClick={nieuw} disabled={busy || (account.beta && !beta.trim())}>Nieuwe tafel op deze beamer</button>
+              <button className="groot" onClick={nieuw} disabled={busy || (account.beta && !beta.trim())}>Nieuwe tafel</button>
               {account.session && <p className="home-klein">Ingelogd als {account.naam || account.session.user.email}. <button className="link" onClick={account.uitloggen}>Uitloggen</button></p>}
             </>
           )}
-        </section>
-        <section className="home-blok">
-          <h2>Meedoen</h2>
-          <p>Scan de QR-code op de tafel, of typ de code.</p>
-          <form className="home-code" onSubmit={e => { e.preventDefault(); if (code.length === 4) router.push(`/speel/${code.toUpperCase()}`); }}>
-            <input value={code} onChange={e => setCode(e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4))} placeholder="CODE" aria-label="Tafelcode" autoCapitalize="characters" />
-            <button className="keuze-knop" disabled={code.length !== 4}>Meedoen</button>
-          </form>
         </section>
       </div>
       {err && <p className="fout">{err}</p>}
