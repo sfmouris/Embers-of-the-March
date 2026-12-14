@@ -234,6 +234,7 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
         <Wachten
           state={state} heroId={me.heroId} token={token} isHost={isHost} corner={me.corner}
           onStart={() => act({ t: 'start', token: hostToken })}
+          onScherm={() => act({ t: 'regie', token: hostToken, actie: 'scherm' })}
           onLeave={async () => { if (await act({ t: 'leave', token })) helden.remove(me.heroId); }}
           onErbij={state.players.length < 4 ? () => setErbij(true) : undefined}
         />
@@ -303,11 +304,12 @@ function Kiezen({ state, onPick, terug, naamVast }: { state: PublicState; onPick
   );
 }
 
-function Wachten({ state, heroId, token, isHost, onStart, onLeave, onErbij, corner }: { state: PublicState; heroId: string; token: string; isHost: boolean; onStart: () => void; onLeave: () => void; onErbij?: () => void; corner: string }) {
+function Wachten({ state, heroId, token, isHost, onStart, onScherm, onLeave, onErbij, corner }: { state: PublicState; heroId: string; token: string; isHost: boolean; onStart: () => void; onScherm: () => void; onLeave: () => void; onErbij?: () => void; corner: string }) {
   const h = getHeld(heroId);
+  const tv = state.settings.scherm === 'tv';
   return (
     <div className="wachten">
-      <TafelPlan state={state} heroId={heroId} />
+      {!tv && <TafelPlan state={state} heroId={heroId} />}
       <div className="wachten-held">
         <span className="ring"><img className="wachten-portret" src={`/tokens/${h.id}-groot.webp`} alt="" /></span>
         <div>
@@ -315,16 +317,32 @@ function Wachten({ state, heroId, token, isHost, onStart, onLeave, onErbij, corn
           <p className="sub">{h.klasse}, {h.rol.toLowerCase()}</p>
         </div>
       </div>
-      <p className="plek">Ga zitten op de hoek <b>{CORNER_NL[corner] ?? corner}</b>. Daar staat jouw naam op de tafel.</p>
+      {tv
+        ? <p className="plek">Ga lekker zitten en kijk naar de tv. Daar staat jouw held onderin.</p>
+        : <p className="plek">Ga zitten op de hoek <b>{CORNER_NL[corner] ?? corner}</b>. Daar staat jouw naam op de tafel.</p>}
       <Geheim key={heroId} code={state.code} token={token} />
       <p className="spelers">Aan tafel: {state.players.map(p => `${p.name} (${getHeld(p.heroId).roepnaam})`).join(', ')}</p>
       {isHost ? (
-        <button className="groot start" onClick={onStart}>Start het avontuur</button>
+        <>
+          <SchermKeuze tv={tv} onScherm={onScherm} />
+          <button className="groot start" onClick={onStart}>Start het avontuur</button>
+        </>
       ) : (
         <p className="wacht-tekst">Wachten tot de gastheer start...</p>
       )}
       {onErbij && <button className="keuze-knop" onClick={onErbij}>Nog een held spelen (solo)</button>}
       <button className="link" onClick={onLeave}>Andere held kiezen</button>
+    </div>
+  );
+}
+
+/** Gastheer kiest waar het grote scherm staat: beamer plat boven tafel, of een tv rechtop. */
+function SchermKeuze({ tv, onScherm }: { tv: boolean; onScherm: () => void }) {
+  return (
+    <div className="scherm-keuze" role="radiogroup" aria-label="Groot scherm">
+      <span>Groot scherm</span>
+      <button role="radio" aria-checked={!tv} className={`keuze-knop ${!tv ? 'gekozen' : ''}`} onClick={() => tv && onScherm()}>Beamer</button>
+      <button role="radio" aria-checked={tv} className={`keuze-knop ${tv ? 'gekozen' : ''}`} onClick={() => !tv && onScherm()}>Tv</button>
     </div>
   );
 }
@@ -590,8 +608,9 @@ function Gevecht(props: {
           <RegieKnop label="Terug naar de lobby" onClick={() => act({ t: 'regie', token: hostToken, actie: 'lobby' })} />
           <label className="stem-schakel">
             <input type="checkbox" checked={state.settings.stem} onChange={() => act({ t: 'regie', token: hostToken, actie: 'stem' })} />
-            Vertellersstem op de beamer
+            Vertellersstem op het grote scherm
           </label>
+          <SchermKeuze tv={state.settings.scherm === 'tv'} onScherm={() => act({ t: 'regie', token: hostToken, actie: 'scherm' })} />
         </Regie>
       )}
     </div>

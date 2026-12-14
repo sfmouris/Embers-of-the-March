@@ -789,3 +789,19 @@ a.keuze-knop { justify-content: center; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   .strook-held.schade, .strook-held.genezing { animation: none; }
 }
+
+/* -- schermkeuze: beamer op tafel of tv (telefoon en startpagina) */
+.scherm-keuze { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
+.scherm-keuze > span { grid-column: 1 / -1; font: 800 14px var(--sans); color: var(--mute); text-align: center; }
+.scherm-keuze .keuze-knop { justify-content: center; text-align: center; padding-left: 22px; padding-right: 22px; font-size: 16px; }
+.home .scherm-keuze > span { color: #5a3a22; }
+.home .scherm-keuze .keuze-knop { padding: 10px 22px; min-height: 54px; }
+.home .scherm-keuze .keuze-knop:not(.gekozen)::before { border-image: url(/ui/knop-hout.webp) 0 150 fill / 0 36px stretch; }
+.home .scherm-keuze .keuze-knop:not(.gekozen) { color: var(--ink); }
+.home .scherm-keuze .keuze-knop.gekozen { color: #fff8e8; }
+
+/* -- tv: alles rechtop, gelezen vanaf de bank */
+.tafel.tv .stoel.linksboven, .tafel.tv .stoel.rechtsboven { transform: none; }
+.tafel.tv .strook.boven { transform: none; box-shadow: inset 0 calc(var(--u) * -.12) 0 #c8944a88; }
+.tafel.tv .strook.onder { justify-content: center; }
+.tafel.tv .strook.onder .strook-held { flex: 0 1 calc(var(--u) * 24); min-width: 0; }

@@ -165,10 +165,12 @@ export default function Tafel({ code }: { code: string }) {
   const foesLeft = state.units.filter(u => u.side === 'vijand' && !u.dead).length;
   const joinUrl = info ? `${info.joinOrigin}/speel/${code}` : '';
   const actief = state.activeHeroId ? heroes.find(u => u.id === state.activeHeroId) : null;
+  // Tv: alles rechtop voor mensen op de bank. Tafel: beamer van boven, spelers rondom.
+  const tv = state.settings.scherm === 'tv';
   const beurtTekst = state.phase !== 'gevecht' ? '' : state.side === 'vijanden' ? 'Vijanden aan zet' : actief ? `${actief.short} aan zet` : 'Helden: wie begint?';
 
   return (
-    <div className={`tafel ${state.phase !== 'lobby' ? 'met-stroken' : ''}`}>
+    <div className={`tafel ${tv ? 'tv' : 'beamer'} ${state.phase !== 'lobby' ? 'met-stroken' : ''}`}>
       <div ref={hostRef} className="tafel-canvas" />
       {!stageReady && <div className="tafel-laden">De taverne wordt opgebouwd...</div>}
 
@@ -182,7 +184,7 @@ export default function Tafel({ code }: { code: string }) {
             <p className="lobby-code">Tafelcode <b>{code}</b></p>
             <p className="lobby-hint">
               {state.players.length === 0
-                ? 'Kies je held op je telefoon. Ga zitten op de hoek van je held.'
+                ? tv ? 'Kies je held op je telefoon.' : 'Kies je held op je telefoon. Ga zitten op de hoek van je held.'
                 : `${state.players.length} van 4 helden gekozen. ${state.players.find(p => p.host)?.name ?? 'De gastheer'} start op de telefoon.`}
             </p>
             {info?.warning && <p className="lobby-waarschuwing">{info.warning}</p>}
@@ -206,31 +208,45 @@ export default function Tafel({ code }: { code: string }) {
 
       {state.phase !== 'lobby' && (
         <>
-          {(['boven', 'onder'] as const).map(kant => {
-            // Boven zit je aan de overkant: de strook staat 180° gedraaid, dus rechts komt eerst.
-            const hoeken: Corner[] = kant === 'boven' ? ['rechtsboven', 'linksboven'] : ['linksonder', 'rechtsonder'];
+          {(() => {
             const vak = (c: Corner) => {
               const u = heroes.find(h => (state.players.find(p => p.heroId === h.id)?.corner ?? HERO_CORNERS[h.id]) === c);
               return u ? (
                 <HeldenVak key={c} unit={u} hp={hpOverride[u.id] ?? u.hp} active={state.activeHeroId === u.id} flash={flashes[u.id]} side={state.side} />
               ) : <div key={c} className="strook-held leeg" />;
             };
-            return (
-              <div key={kant} className={`strook ${kant}`}>
-                {vak(hoeken[0])}
-                <div className="strook-midden">
-                  <span className="strook-ronde">{state.phase === 'gevecht' && state.round > 0 ? `Ronde ${state.round}` : scene.naam}</span>
-                  <span className="strook-beurt">{beurtTekst}</span>
-                  <span className="strook-doelen">
-                    <span className={foesLeft === 0 ? 'klaar' : ''}>{foesLeft ? `${foesLeft} vijanden` : 'Vijanden verslagen'}</span>
-                    <span className={state.flags.devos_leeft ? '' : 'mislukt'}>{state.flags.devos_leeft ? 'Vos leeft' : 'Vos gevallen'}</span>
-                    <span className={state.flags.brand_geblust ? 'klaar' : 'vuur'}>{state.flags.brand_geblust ? 'Brand geblust' : `${state.fire.length} vakken vuur`}</span>
-                  </span>
-                </div>
-                {vak(hoeken[1])}
+            const midden = (
+              <div className="strook-midden">
+                <span className="strook-ronde">{state.phase === 'gevecht' && state.round > 0 ? `Ronde ${state.round}` : scene.naam}</span>
+                <span className="strook-beurt">{beurtTekst}</span>
+                <span className="strook-doelen">
+                  <span className={foesLeft === 0 ? 'klaar' : ''}>{foesLeft ? `${foesLeft} vijanden` : 'Vijanden verslagen'}</span>
+                  <span className={state.flags.devos_leeft ? '' : 'mislukt'}>{state.flags.devos_leeft ? 'Vos leeft' : 'Vos gevallen'}</span>
+                  <span className={state.flags.brand_geblust ? 'klaar' : 'vuur'}>{state.flags.brand_geblust ? 'Brand geblust' : `${state.fire.length} vakken vuur`}</span>
+                </span>
               </div>
             );
-          })}
+            if (tv) {
+              // Tv: bovenaan de stand, onderaan alle vier de helden naast elkaar, alles rechtop.
+              return (
+                <>
+                  <div className="strook boven">{midden}</div>
+                  <div className="strook onder">{CORNERS.filter(c => heroes.some(h => (state.players.find(p => p.heroId === h.id)?.corner ?? HERO_CORNERS[h.id]) === c)).map(vak)}</div>
+                </>
+              );
+            }
+            return (['boven', 'onder'] as const).map(kant => {
+              // Boven zit je aan de overkant: de strook staat 180° gedraaid, dus rechts komt eerst.
+              const hoeken: Corner[] = kant === 'boven' ? ['rechtsboven', 'linksboven'] : ['linksonder', 'rechtsonder'];
+              return (
+                <div key={kant} className={`strook ${kant}`}>
+                  {vak(hoeken[0])}
+                  {midden}
+                  {vak(hoeken[1])}
+                </div>
+              );
+            });
+          })()}
         </>
       )}
 

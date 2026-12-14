@@ -12,6 +12,8 @@ export async function POST(req: Request) {
     if (!speler) return NIET_INGELOGD();
     owner = speler.id;
   }
-  const code = await createRoom(owner);
+  // Weergave: beamer op tafel (standaard) of tv. Komt mee als ?scherm=tv.
+  const scherm = new URL(req.url).searchParams.get('scherm') === 'tv' ? 'tv' : 'tafel';
+  const code = await createRoom(owner, scherm);
   return Response.json({ code });
 }

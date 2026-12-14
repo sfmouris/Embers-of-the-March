@@ -50,6 +50,14 @@ export const CORNER_PT: Record<Corner, { x: number; y: number; flip: boolean }> 
   rechtsboven: { x: 1850, y: 30, flip: true },
 };
 
+/** Tv: iedereen zit voor het scherm, dus elke worp komt van onderen, onder het eigen heldenvak. */
+export const TV_PT: Record<Corner, { x: number; y: number; flip: boolean }> = {
+  linksboven: { x: W * 0.125, y: H - 30, flip: false },
+  rechtsboven: { x: W * 0.375, y: H - 30, flip: false },
+  linksonder: { x: W * 0.625, y: H - 30, flip: false },
+  rechtsonder: { x: W * 0.875, y: H - 30, flip: false },
+};
+
 export class Token extends Container {
   unit: Unit;
   readonly body = new Container();
@@ -655,7 +663,7 @@ export class Stage {
     const u = this.unitById(e.unitId);
     const player = this.state?.players.find(p => p.heroId === e.unitId);
     const isHeroThrow = !!player && u?.side === 'held';
-    const corner = player ? CORNER_PT[player.corner] : null;
+    const corner = player ? (this.state?.settings.scherm === 'tv' ? TV_PT : CORNER_PT)[player.corner] : null;
     const tk = this.tokens.get(e.unitId);
     const from = isHeroThrow && corner ? { x: corner.x, y: corner.y } : tk ? { x: tk.x, y: tk.y } : { x: W / 2, y: H / 2 };
     const color = u ? hex(u.color) : 0xe8dcc0;

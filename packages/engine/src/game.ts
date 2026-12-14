@@ -33,6 +33,7 @@ import {
   type GameState,
   type Throw,
   type Unit,
+  type Scherm,
 } from './types';
 
 export const HERO_CORNERS: Record<string, Corner> = {
@@ -55,7 +56,7 @@ export function emit(ctx: Ctx, e: GameEventBody) {
   ctx.out.push(e);
 }
 
-export function createGame(code: string, seed: number, sceneId = 'taverne', owner?: string): GameState {
+export function createGame(code: string, seed: number, sceneId = 'taverne', owner?: string, scherm: Scherm = 'tafel'): GameState {
   getScene(sceneId);
   return {
     code,
@@ -73,7 +74,7 @@ export function createGame(code: string, seed: number, sceneId = 'taverne', owne
     flags: {},
     events: [],
     seq: 0,
-    settings: { stem: true },
+    settings: { stem: true, scherm },
     busyMs: 0,
     secret: { tokens: {} },
   };
@@ -325,8 +326,13 @@ function freeCellNear(s: GameState, c: Cell): Cell | null {
   return null;
 }
 
-function regie(ctx: Ctx, actie: 'herstart' | 'winnen' | 'stem' | 'lobby' | 'vijandbeurt') {
+function regie(ctx: Ctx, actie: 'herstart' | 'winnen' | 'stem' | 'scherm' | 'lobby' | 'vijandbeurt') {
   const { s } = ctx;
+  if (actie === 'scherm') {
+    s.settings.scherm = s.settings.scherm === 'tv' ? 'tafel' : 'tv';
+    emit(ctx, { t: 'toast', tekst: s.settings.scherm === 'tv' ? 'Groot scherm: tv.' : 'Groot scherm: beamer.' });
+    return;
+  }
   if (actie === 'stem') {
     s.settings.stem = !s.settings.stem;
     emit(ctx, { t: 'toast', tekst: s.settings.stem ? 'Vertellersstem aan.' : 'Vertellersstem uit.' });

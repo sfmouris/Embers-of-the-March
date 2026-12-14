@@ -1,4 +1,4 @@
-import { applyCommand, createGame, GameError, type Command } from '@embers/engine';
+import { applyCommand, createGame, GameError, type Command, type Scherm } from '@embers/engine';
 import { getStore, toPublic } from './store';
 import type { StateMsg } from '../shared/net';
 
@@ -6,11 +6,11 @@ import type { StateMsg } from '../shared/net';
 const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 export const normCode = (c: string) => c.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
 
-export async function createRoom(owner?: string): Promise<string> {
+export async function createRoom(owner?: string, scherm: Scherm = 'tafel'): Promise<string> {
   const store = getStore();
   for (let i = 0; i < 20; i++) {
     const code = Array.from({ length: 4 }, () => LETTERS[Math.floor(Math.random() * LETTERS.length)]).join('');
-    const ok = await store.create(createGame(code, Math.floor(Math.random() * 2 ** 32), undefined, owner));
+    const ok = await store.create(createGame(code, Math.floor(Math.random() * 2 ** 32), undefined, owner, scherm));
     if (ok) return code;
   }
   throw new Error('Geen vrije tafelcode gevonden.');
