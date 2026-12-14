@@ -30,6 +30,8 @@ export async function authHeader(): Promise<Record<string, string>> {
 }
 
 export interface Account {
+  /** Gesloten beta: tafel maken vraagt een toegangscode */
+  beta: boolean;
   /** Nog aan het laden */
   laden: boolean;
   /** Accounts staan aan op deze server */
@@ -40,14 +42,14 @@ export interface Account {
 }
 
 export function useAccount(): Account & { uitloggen: () => Promise<void> } {
-  const [st, setSt] = useState<Account>({ laden: true, aan: false, session: null, naam: '', info: null });
+  const [st, setSt] = useState<Account>({ laden: true, beta: false, aan: false, session: null, naam: '', info: null });
   useEffect(() => {
     let off = () => {};
     (async () => {
       const info = await getInfo();
       const sb = await authClient();
-      if (!sb) return setSt({ laden: false, aan: false, session: null, naam: '', info });
-      const set = (s: Session | null) => setSt({ laden: false, aan: true, session: s, naam: (s?.user.user_metadata?.naam as string) ?? '', info });
+      if (!sb) return setSt({ laden: false, beta: info.beta, aan: false, session: null, naam: '', info });
+      const set = (s: Session | null) => setSt({ laden: false, beta: info.beta, aan: true, session: s, naam: (s?.user.user_metadata?.naam as string) ?? '', info });
       const { data } = await sb.auth.getSession();
       set(data.session);
       const sub = sb.auth.onAuthStateChange((_e, s) => set(s));

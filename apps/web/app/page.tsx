@@ -15,11 +15,26 @@ export default function Home() {
     const c = new URLSearchParams(location.search).get('code');
     if (c) setCode(c.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4));
   }, []);
+  const [beta, setBeta] = useState('');
+  useEffect(() => {
+    try {
+      setBeta(localStorage.getItem('embers:beta') ?? '');
+    } catch {
+      /* geen opslag */
+    }
+  }, []);
   const nieuw = async () => {
     setBusy(true);
     setErr('');
     try {
-      const r = await fetch('/api/rooms', { method: 'POST', headers: await authHeader() });
+      if (account.beta) {
+        try {
+          localStorage.setItem('embers:beta', beta);
+        } catch {
+          /* bewaren mag mislukken */
+        }
+      }
+      const r = await fetch('/api/rooms', { method: 'POST', headers: { ...(await authHeader()), ...(account.beta ? { 'x-beta-code': beta } : {}) } });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error);
       router.push(`/tafel/${j.code}`);
@@ -59,7 +74,10 @@ export default function Home() {
             <>
               <h2>Een tafel maken</h2>
               <p>Voor de laptop bij de beamer.</p>
-              <button className="groot" onClick={nieuw} disabled={busy}>Nieuwe tafel</button>
+              {account.beta && (
+                <input className="home-beta" value={beta} onChange={e => setBeta(e.target.value)} placeholder="Toegangscode" aria-label="Toegangscode" autoCapitalize="characters" autoComplete="off" />
+              )}
+              <button className="groot" onClick={nieuw} disabled={busy || (account.beta && !beta.trim())}>Nieuwe tafel</button>
               {account.session && <p className="home-klein">Ingelogd als {account.naam || account.session.user.email}. <button className="link" onClick={account.uitloggen}>Uitloggen</button></p>}
             </>
           )}
