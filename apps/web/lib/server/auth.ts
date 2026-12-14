@@ -21,7 +21,7 @@ export function betaCodeKlopt(req: Request): boolean {
   if (!echt) return true;
   const norm = (x: string) => x.toUpperCase().replace(/[^A-Z0-9]/g, '');
   const a = norm(req.headers.get('x-beta-code') ?? ''), b = norm(echt);
-  if (a.length !== b.length) return false;
+  if (!b || a.length !== b.length) return false;
   let diff = 0;
   for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return diff === 0;

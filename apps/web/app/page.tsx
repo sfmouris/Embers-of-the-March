@@ -11,12 +11,24 @@ export default function Home() {
   const [err, setErr] = useState('');
   const account = useAccount();
   const [beta, setBeta] = useState('');
-  useEffect(() => setBeta(localStorage.getItem('embers:beta') ?? ''), []);
+  useEffect(() => {
+    try {
+      setBeta(localStorage.getItem('embers:beta') ?? '');
+    } catch {
+      /* geen opslag */
+    }
+  }, []);
   const nieuw = async () => {
     setBusy(true);
     setErr('');
     try {
-      if (account.beta) localStorage.setItem('embers:beta', beta);
+      if (account.beta) {
+        try {
+          localStorage.setItem('embers:beta', beta);
+        } catch {
+          /* bewaren mag mislukken */
+        }
+      }
       const r = await fetch('/api/rooms', { method: 'POST', headers: { ...(await authHeader()), ...(account.beta ? { 'x-beta-code': beta } : {}) } });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error);
