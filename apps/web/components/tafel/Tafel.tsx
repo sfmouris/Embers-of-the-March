@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import QRCode from 'qrcode';
 import { content, getHeld, getScene } from '@embers/content';
-import { eventMs, type Corner, type GameEvent, type Unit } from '@embers/engine';
+import { eventMs, HERO_CORNERS, type Corner, type GameEvent, type Unit } from '@embers/engine';
 import { useRoom } from '@/lib/client/useRoom';
 import type { CursorMsg, PublicState } from '@/lib/shared/net';
 import type { Stage } from './pixi/stage';
@@ -80,7 +80,7 @@ export default function Tafel({ code }: { code: string }) {
   useEffect(() => {
     if (!info) return;
     const url = `${info.joinOrigin}/speel/${code}`;
-    QRCode.toDataURL(url, { margin: 1, width: 520, color: { dark: '#1b120b', light: '#f6e8d2' } }).then(setQr);
+    QRCode.toDataURL(url, { margin: 4, width: 520, color: { dark: '#1b120b', light: '#f6e8d2' } }).then(setQr);
   }, [info, code]);
 
   const speak = useCallback((text: string, spreker?: string) => {
@@ -164,9 +164,11 @@ export default function Tafel({ code }: { code: string }) {
   const heroes = state.units.filter(u => u.side === 'held');
   const foesLeft = state.units.filter(u => u.side === 'vijand' && !u.dead).length;
   const joinUrl = info ? `${info.joinOrigin}/speel/${code}` : '';
+  const actief = state.activeHeroId ? heroes.find(u => u.id === state.activeHeroId) : null;
+  const beurtTekst = state.phase !== 'gevecht' ? '' : state.side === 'vijanden' ? 'Vijanden aan zet' : actief ? `${actief.short} aan zet` : 'Helden: wie begint?';
 
   return (
-    <div className="tafel">
+    <div className={`tafel ${state.phase !== 'lobby' ? 'met-stroken' : ''}`}>
       <div ref={hostRef} className="tafel-canvas" />
       {!stageReady && <div className="tafel-laden">De taverne wordt opgebouwd...</div>}
 
@@ -181,12 +183,12 @@ export default function Tafel({ code }: { code: string }) {
             <p className="lobby-hint">
               {state.players.length === 0
                 ? 'Kies je held op je telefoon. Ga zitten op de hoek van je held.'
-                : `${state.players.find(p => p.host)?.name ?? 'De gastheer'} start het avontuur op de telefoon.`}
+                : `${state.players.length} van 4 helden gekozen. ${state.players.find(p => p.host)?.name ?? 'De gastheer'} start op de telefoon.`}
             </p>
             {info?.warning && <p className="lobby-waarschuwing">{info.warning}</p>}
           </div>
           {CORNERS.map(c => {
-            const held = content.helden.find(h => (HERO_CORNER as Record<string, Corner>)[h.id] === c)!;
+            const held = content.helden.find(h => HERO_CORNERS[h.id] === c)!;
             const p = state.players.find(x => x.heroId === held.id);
             return (
               <div key={c} className={`stoel ${c} ${p ? 'bezet' : ''}`}>
@@ -204,26 +206,31 @@ export default function Tafel({ code }: { code: string }) {
 
       {state.phase !== 'lobby' && (
         <>
-          <div className="tafel-top">
-            <span className="scene-naam">{scene.naam}</span>
-            {state.phase === 'gevecht' && <span>Ronde {state.round}</span>}
-            <span className={`doel ${foesLeft === 0 ? 'klaar' : ''}`}>{foesLeft ? `Nog ${foesLeft} vijanden` : 'Vijanden verslagen'}</span>
-            <span className={`doel ${state.flags.devos_leeft ? '' : 'mislukt'}`}>{state.flags.devos_leeft ? 'De Vos leeft' : 'De Vos is gevallen'}</span>
-            <span className={`doel ${state.flags.brand_geblust ? 'klaar' : ''}`}>{state.flags.brand_geblust ? 'Brand geblust' : `Brand: ${state.fire.length} vakken`}</span>
-          </div>
-          {heroes.map(u => (
-            <HeldenVak
-              key={u.id}
-              unit={u}
-              corner={state.players.find(p => p.heroId === u.id)?.corner ?? 'linksonder'}
-              player={state.players.find(p => p.heroId === u.id)?.name}
-              hp={hpOverride[u.id] ?? u.hp}
-              active={state.activeHeroId === u.id}
-              flash={flashes[u.id]}
-              lastRoll={lastRolls[u.id]}
-              side={state.side}
-            />
-          ))}
+          {(['boven', 'onder'] as const).map(kant => {
+            // Boven zit je aan de overkant: de strook staat 180° gedraaid, dus rechts komt eerst.
+            const hoeken: Corner[] = kant === 'boven' ? ['rechtsboven', 'linksboven'] : ['linksonder', 'rechtsonder'];
+            const vak = (c: Corner) => {
+              const u = heroes.find(h => (state.players.find(p => p.heroId === h.id)?.corner ?? HERO_CORNERS[h.id]) === c);
+              return u ? (
+                <HeldenVak key={c} unit={u} hp={hpOverride[u.id] ?? u.hp} active={state.activeHeroId === u.id} flash={flashes[u.id]} side={state.side} />
+              ) : <div key={c} className="strook-held leeg" />;
+            };
+            return (
+              <div key={kant} className={`strook ${kant}`}>
+                {vak(hoeken[0])}
+                <div className="strook-midden">
+                  <span className="strook-ronde">{state.phase === 'gevecht' && state.round > 0 ? `Ronde ${state.round}` : scene.naam}</span>
+                  <span className="strook-beurt">{beurtTekst}</span>
+                  <span className="strook-doelen">
+                    <span className={foesLeft === 0 ? 'klaar' : ''}>{foesLeft ? `${foesLeft} vijanden` : 'Vijanden verslagen'}</span>
+                    <span className={state.flags.devos_leeft ? '' : 'mislukt'}>{state.flags.devos_leeft ? 'Vos leeft' : 'Vos gevallen'}</span>
+                    <span className={state.flags.brand_geblust ? 'klaar' : 'vuur'}>{state.flags.brand_geblust ? 'Brand geblust' : `${state.fire.length} vakken vuur`}</span>
+                  </span>
+                </div>
+                {vak(hoeken[1])}
+              </div>
+            );
+          })}
         </>
       )}
 
@@ -259,41 +266,22 @@ export default function Tafel({ code }: { code: string }) {
   );
 }
 
-const HERO_CORNER = { bram: 'linksonder', mus: 'rechtsonder', gerda: 'linksboven', aelwen: 'rechtsboven' };
-
-function HeldenVak(props: { unit: Unit; corner: Corner; player?: string; hp: number; active: boolean; flash?: string; lastRoll?: string; side: string }) {
-  const { unit: u, corner, hp } = props;
+/** Heldenzone in de strook: portret, roepnaam, leven en één status. De rest staat op de telefoon. */
+function HeldenVak(props: { unit: Unit; hp: number; active: boolean; flash?: string; side: string }) {
+  const { unit: u, hp } = props;
   const h = getHeld(u.id);
   const pct = Math.max(0, Math.min(100, (100 * hp) / u.maxHp));
-  const orbs: { kind: string; on: boolean; title: string }[] = [];
-  for (const [lvl, max] of Object.entries(u.maxSlots)) {
-    for (let i = 0; i < max; i++) orbs.push({ kind: `l${lvl}`, on: i < (u.slots[lvl] ?? 0), title: `Spreukplaats niveau ${lvl}` });
-  }
-  for (const vid of h.vaardigheden) {
-    const v = content.vaardigheden.find(x => x.id === vid);
-    if (!v?.max) continue;
-    for (let i = 0; i < v.max; i++) orbs.push({ kind: 'kracht', on: i < v.max - (u.uses[vid] ?? 0), title: v.naam });
-  }
   const done = props.side === 'helden' && u.turn.done && !u.down;
+  const status = u.down ? 'Neer' : props.active ? 'Aan zet' : done ? 'Klaar' : '';
   return (
-    <div className={`heldenvak ${corner} ${props.active ? 'actief' : ''} ${props.flash ?? ''} ${u.down ? 'neer' : ''} ${done ? 'klaar' : ''}`}>
-      <img className="hv-portret" src={`/tokens/${u.id}-groot.webp`} alt="" />
-      <div className="hv-inhoud">
-        <div className="hv-rij">
-          <b className="hv-naam">{h.naam}</b>
-          <span className="hv-ac" title="Pantser">{u.ac}</span>
+    <div className={`strook-held ${props.active ? 'actief' : ''} ${props.flash ?? ''} ${u.down ? 'neer' : ''} ${done ? 'klaar' : ''}`} style={{ ['--kleur' as string]: u.color }}>
+      <img className="sh-portret" src={`/tokens/${u.id}-groot.webp`} alt="" />
+      <div className="sh-inhoud">
+        <div className="sh-rij">
+          <b className="sh-naam">{h.roepnaam}</b>
+          {status && <span className={`sh-status ${u.down ? 'neer' : props.active ? 'aan' : ''}`}>{status}</span>}
         </div>
-        <div className="hv-rij hv-klein">
-          <span>{props.player ?? h.klasse}</span>
-          <span>{u.speed} m</span>
-        </div>
-        <div className="hv-hp"><i style={{ width: `${pct}%` }} /><span>{hp}/{u.maxHp}</span></div>
-        <div className="hv-orbs">
-          {orbs.map((o, i) => <span key={i} className={`orb ${o.kind} ${o.on ? '' : 'uit'}`} title={o.title} />)}
-          {u.conditions.gezegend !== undefined && <span className="toestand">Gezegend</span>}
-          {u.down && <span className="toestand neer">Neer</span>}
-        </div>
-        <div className="hv-worp">{props.active ? 'Aan zet' : done ? 'Klaar deze ronde' : props.lastRoll ? `Laatste worp ${props.lastRoll}` : ' '}</div>
+        <div className="sh-hp"><i style={{ width: `${pct}%` }} /><span>{hp}/{u.maxHp}</span></div>
       </div>
     </div>
   );

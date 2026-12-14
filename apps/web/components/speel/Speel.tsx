@@ -1,13 +1,18 @@
 'use client';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { content, getHeld, getScene, getVaardigheid, type Vaardigheid } from '@embers/content';
 import {
   abilityBlock,
   areaFor,
   distM,
+  doelenVoor,
+  HERO_CORNERS,
   fmtM,
   hasSight,
+  idx,
+  inBounds,
   key,
+  pathTo,
   reachable,
   terrainOf,
   unkey,
@@ -27,7 +32,8 @@ type Mode =
   | { m: 'info'; v: Vaardigheid | 'lopen' }
   | { m: 'lopen' }
   | { m: 'doel'; v: Vaardigheid; targetId?: string }
-  | { m: 'mik'; v: Vaardigheid }
+  | { m: 'mik'; v: Vaardigheid; point?: Cell }
+  | { m: 'blus'; v: Vaardigheid; point?: Cell }
   | { m: 'gooi'; v: Vaardigheid; targetId?: string; point?: Cell };
 
 const CORNER_NL: Record<string, string> = {
@@ -181,7 +187,19 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
     return r.ok;
   }, [send]);
 
-  if (room.error && !state) return <div className="tel"><div className="tel-midden">{room.error}</div></div>;
+  if (room.error && !state) {
+    const weg = /bestaat niet/.test(room.error);
+    return (
+      <div className="tel">
+        <div className="tel-midden tel-fout">
+          <h2>{weg ? 'Tafel niet gevonden' : 'Geen verbinding'}</h2>
+          <p>{weg ? `Er is geen tafel met code ${code}. Controleer de vier letters.` : 'De tafel is even niet te bereiken.'}</p>
+          <a className="keuze-knop" href={`/?code=${encodeURIComponent(code)}`}>Code wijzigen</a>
+          {!weg && <button className="link" onClick={() => location.reload()}>Opnieuw verbinden</button>}
+        </div>
+      </div>
+    );
+  }
   if (!state || !token) return <div className="tel"><div className="tel-midden">Verbinden met tafel {code}...</div></div>;
 
   const me = heroId ? state.players.find(p => p.heroId === heroId) : undefined;
@@ -289,11 +307,16 @@ function Wachten({ state, heroId, token, isHost, onStart, onLeave, onErbij, corn
   const h = getHeld(heroId);
   return (
     <div className="wachten">
-      <span className="ring"><img className="wachten-portret" src={`/tokens/${h.id}-groot.webp`} alt="" /></span>
-      <h1>{h.naam}</h1>
-      <p className="sub">{h.klasse}, {h.volk.toLowerCase()}</p>
-      <p className="plek">Ga zitten op de hoek <b>{CORNER_NL[corner] ?? corner}</b>. Daar staat jouw heldenvak op de tafel.</p>
-      <Geheim code={state.code} token={token} />
+      <TafelPlan state={state} heroId={heroId} />
+      <div className="wachten-held">
+        <span className="ring"><img className="wachten-portret" src={`/tokens/${h.id}-groot.webp`} alt="" /></span>
+        <div>
+          <h1>{h.roepnaam}</h1>
+          <p className="sub">{h.klasse}, {h.rol.toLowerCase()}</p>
+        </div>
+      </div>
+      <p className="plek">Ga zitten op de hoek <b>{CORNER_NL[corner] ?? corner}</b>. Daar staat jouw naam op de tafel.</p>
+      <Geheim key={heroId} code={state.code} token={token} />
       <p className="spelers">Aan tafel: {state.players.map(p => `${p.name} (${getHeld(p.heroId).roepnaam})`).join(', ')}</p>
       {isHost ? (
         <button className="groot start" onClick={onStart}>Start het avontuur</button>
@@ -306,25 +329,58 @@ function Wachten({ state, heroId, token, isHost, onStart, onLeave, onErbij, corn
   );
 }
 
+/** Klein tafelplan: vier stoelen, de jouwe gemarkeerd. Bezette stoel uit de spelers, vrije uit de engine. */
+function TafelPlan({ state, heroId }: { state: PublicState; heroId: string }) {
+  const hoeken = ['linksboven', 'rechtsboven', 'linksonder', 'rechtsonder'];
+  return (
+    <div className="tafelplan" role="img" aria-label={`Tafelplan. ${state.players.length} van 4 helden gekozen.`}>
+      <span className="tafelplan-blad">beamer</span>
+      {hoeken.map(c => {
+        const p = state.players.find(x => x.corner === c);
+        const hid = p?.heroId ?? Object.entries(HERO_CORNERS).find(([, h]) => h === c)?.[0] ?? '';
+        const held = hid ? getHeld(hid) : null;
+        return (
+          <span key={c} className={`tafelplan-stoel ${c} ${hid === heroId ? 'jij' : ''} ${p ? 'bezet' : ''}`}>
+            {held?.roepnaam}{hid === heroId ? ' (jij)' : p ? '' : ' · vrij'}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
 function Geheim({ code, token }: { code: string; token: string }) {
+  // Het geheim hoort bij tafel én held. Wisselt de held (solo), dan geeft de ouder een nieuwe key
+  // en begint dit onderdeel dicht en leeg. Een laat antwoord voor een andere held telt niet.
   const [open, setOpen] = useState(false);
-  const [g, setG] = useState<{ geheim: string; band: string } | null>(null);
+  const [g, setG] = useState<{ voor: string; geheim: string; band: string } | null>(null);
+  const [fout, setFout] = useState(false);
+  const [poging, setPoging] = useState(0);
+  const voor = `${code}:${token}`;
   useEffect(() => {
-    if (!open || g) return;
+    if (!open || (g && g.voor === voor)) return;
+    let geldig = true;
+    setFout(false);
     authHeader()
       .then(h => fetch(`/api/rooms/${code}/geheim`, { method: 'POST', headers: { 'content-type': 'application/json', ...h }, body: JSON.stringify({ token }) }))
-      .then(r => (r.ok ? r.json() : null))
-      .then(setG)
-      .catch(() => {});
-  }, [open, g, code, token]);
+      .then(r => (r.ok ? r.json() : Promise.reject()))
+      .then(j => geldig && setG({ voor, geheim: j.geheim, band: j.band }))
+      .catch(() => geldig && setFout(true));
+    return () => {
+      geldig = false;
+    };
+  }, [open, g, code, token, voor, poging]);
+  const zichtbaar = g && g.voor === voor ? g : null;
   return (
     <div className={`geheim ${open ? 'open' : ''}`}>
-      <button onClick={() => { setOpen(!open); vibrate(30); }}>{open ? 'Verberg je geheim' : 'Tik voor je geheim (alleen voor jou)'}</button>
-      {open && (g ? (
+      <button aria-expanded={open} onClick={() => { setOpen(!open); vibrate(30); }}>{open ? 'Verberg je geheim' : 'Tik voor je geheim (alleen voor jou)'}</button>
+      {open && (zichtbaar ? (
         <>
-          <p><b>Geheim:</b> {g.geheim}</p>
-          <p><b>Band:</b> {g.band}</p>
+          <p><b>Geheim:</b> {zichtbaar.geheim}</p>
+          <p><b>Band:</b> {zichtbaar.band}</p>
         </>
+      ) : fout ? (
+        <p>Ophalen mislukt. <button className="link" onClick={() => setPoging(p => p + 1)}>Opnieuw proberen</button></p>
       ) : <p>Even ophalen...</p>)}
     </div>
   );
@@ -360,22 +416,31 @@ function Gevecht(props: {
   const [tab, setTab] = useState<'acties' | 'verloop' | 'held'>('acties');
   const [regie, setRegie] = useState(false);
   const [splash, setSplash] = useState(0);
-  const meU = state.units.find(u => u.id === heroId);
-  const kanNu = state.phase === 'gevecht' && state.side === 'helden' && !!meU && !meU.down && !meU.turn.done && (!state.activeHeroId || state.activeHeroId === heroId);
+  const [eindVraag, setEindVraag] = useState(false);
+  const [bezig, setBezig] = useState(false);
+  const busy = props.busyUntil > performance.now();
+  const now = useNow(busy);
+  const waiting = props.busyUntil > now;
+  const beurt = beurtStatus(state, heroId, waiting);
+  const kanNu = beurt.kan;
+
+  // "Jouw beurt" pas als de tafel klaar is met animeren, niet tijdens de intro.
   useEffect(() => {
     if (!kanNu) return;
     setSplash(Date.now());
     const t = setTimeout(() => setSplash(0), 1900);
     return () => clearTimeout(t);
   }, [kanNu]);
-  const busy = props.busyUntil > performance.now();
-  const now = useNow(busy);
-  const waiting = props.busyUntil > now;
 
-  // Terug naar de hand bij een nieuwe ronde of als het spel verandert.
+  // Beurt kwijt (andere held, nieuwe ronde, herstart): open keuzes sluiten, niets ouds meer versturen.
+  const sleutel = `${heroId}:${state.round}:${state.side}:${state.phase}:${state.activeHeroId ?? ''}`;
   useEffect(() => {
-    if (state.side !== 'helden' || state.phase !== 'gevecht') setMode({ m: 'hand' });
-  }, [state.side, state.phase]);
+    setMode(m => (m.m === 'hand' || m.m === 'info' ? m : { m: 'hand' }));
+    setEindVraag(false);
+  }, [sleutel]);
+  useEffect(() => {
+    if (!kanNu) setMode(m => (m.m === 'hand' || m.m === 'info' ? m : { m: 'hand' }));
+  }, [kanNu]);
   useEffect(() => {
     if (mode.m !== 'lopen' && mode.m !== 'mik' && mode.m !== 'doel') sendCursor({ heroId, mode: 'none', x: 0, y: 0 });
   }, [mode, heroId, sendCursor]);
@@ -388,29 +453,35 @@ function Gevecht(props: {
       <div className="afloop-tel">
         <h1>{state.afloop.result === 'gewonnen' ? 'Overwinning!' : 'Verslagen'}</h1>
         {state.afloop.tekst.map((t, i) => <p key={i}>{t.spreker && <b>{t.spreker}: </b>}{t.tekst}</p>)}
-        <Geheim code={state.code} token={token} />
+        <Geheim key={heroId} code={state.code} token={token} />
         {props.isHost && (
           <div className="regie-knoppen">
-            <button className="groot" onClick={() => act({ t: 'regie', token: hostToken, actie: 'herstart' })}>Speel het gevecht opnieuw</button>
-            <button onClick={() => act({ t: 'regie', token: hostToken, actie: 'lobby' })}>Terug naar de lobby</button>
+            <RegieKnop label="Speel het gevecht opnieuw" onClick={() => act({ t: 'regie', token: hostToken, actie: 'herstart' })} />
+            <RegieKnop label="Terug naar de lobby" onClick={() => act({ t: 'regie', token: hostToken, actie: 'lobby' })} />
           </div>
         )}
       </div>
     );
   }
 
-  const myTurnPossible = state.side === 'helden' && !me.down && !me.turn.done && (!state.activeHeroId || state.activeHeroId === heroId);
-  const active = state.activeHeroId ? state.units.find(u => u.id === state.activeHeroId) : null;
-  let status: string;
-  if (waiting) status = 'Kijk naar de tafel.';
-  else if (state.side === 'vijanden') status = 'De vijanden zijn aan zet. Kijk naar de tafel.';
-  else if (me.down) status = `${held.roepnaam} ligt neer. Gerda kan je genezen.`;
-  else if (me.turn.done) status = 'Je beurt is klaar. Wacht op de anderen.';
-  else if (active && active.id !== heroId) status = `${active.short} is aan zet. Daarna mag jij.`;
-  else if (active?.id === heroId) status = 'Jouw beurt!';
-  else status = 'Jullie beurt: kies een actie.';
-
+  const myTurnPossible = kanNu;
   const pct = Math.max(0, (100 * me.hp) / me.maxHp);
+  /** Eén opdracht tegelijk: een tweede tik doet niets tot de eerste terug is. */
+  const verstuur = async (cmd: Parameters<typeof act>[0]) => {
+    if (bezig) return false;
+    setBezig(true);
+    try {
+      return await act(cmd);
+    } finally {
+      setBezig(false);
+    }
+  };
+  const actieOver = me.turn.action > 0;
+  const eindig = () => {
+    if (actieOver && !eindVraag) return setEindVraag(true);
+    setEindVraag(false);
+    void verstuur({ t: 'endTurn', token });
+  };
 
   return (
     <div className={`gevecht ${myTurnPossible ? 'mijn-beurt' : ''}`} style={{ ['--kleur' as string]: me.color }}>
@@ -423,94 +494,150 @@ function Gevecht(props: {
           </div>
         </div>
       )}
-      <header className="kop sierrand">
-        <span className="ring"><img src={`/tokens/${heroId}-groot.webp`} alt="" /></span>
-        <div className="kop-tekst">
-          <div className="kop-rij">
-            <b>{held.naam}</b>
-            <span className="pantser" title="Pantser" aria-label={`Pantser ${me.ac}`}>{me.ac}</span>
+      <header className="kop2">
+        <span className="kop2-portret"><img src={`/tokens/${heroId}-groot.webp`} alt="" /></span>
+        <div className="kop2-tekst">
+          <div className="kop2-rij">
+            <b>{held.roepnaam}</b>
+            <span className="kop2-pantser" aria-label={`Pantser ${me.ac}`}>Pantser {me.ac}</span>
+            {Object.entries(me.maxSlots).map(([lvl, max]) => (
+              <span key={lvl} className="slots" aria-label={`Spreukplaatsen niveau ${lvl}: ${me.slots[lvl] ?? 0} van ${max}`}>{Array.from({ length: max }, (_, i) => <i key={i} className={`orb l${lvl} ${i < (me.slots[lvl] ?? 0) ? '' : 'uit'}`} />)}</span>
+            ))}
           </div>
-          <div className="hp"><i style={{ width: `${pct}%` }} /><span>{me.hp}/{me.maxHp} leven</span></div>
-          {Object.keys(me.maxSlots).length > 0 && (
-            <div className="kop-stats">
-              <small>Spreuken</small>
-              {Object.entries(me.maxSlots).map(([lvl, max]) => (
-                <span key={lvl} className="slots">{Array.from({ length: max }, (_, i) => <i key={i} className={`orb l${lvl} ${i < (me.slots[lvl] ?? 0) ? '' : 'uit'}`} />)}</span>
-              ))}
-            </div>
-          )}
+          <div className="kop2-hp" role="meter" aria-valuemin={0} aria-valuemax={me.maxHp} aria-valuenow={me.hp} aria-label="Leven"><i style={{ width: `${pct}%` }} /><span>{me.hp}/{me.maxHp} leven</span></div>
         </div>
+        {props.isHost && <button className="regie-knop" onClick={() => setRegie(true)} aria-label="Regie" aria-haspopup="dialog">⚙</button>}
       </header>
 
-      <div className={`status ${myTurnPossible && !waiting ? 'aan' : ''}`}>{status}</div>
-      {state.side === 'helden' && !me.down && !me.turn.done && (
-        <div className="middelen">
-          <span className={me.turn.move > 0 ? '' : 'op'}>Lopen {fmtM(me.turn.move)}</span>
-          <span className={me.turn.action > 0 ? '' : 'op'}>Actie{me.turn.action > 1 ? ` x${me.turn.action}` : ''}</span>
-          <span className={me.turn.bonus > 0 ? '' : 'op'}>Bonus</span>
-        </div>
-      )}
+      <div className={`status2 ${beurt.kan ? 'aan' : ''}`} role="status" aria-live="polite">
+        <span>{beurt.tekst}</span>
+        {beurt.kan && (
+          <span className="middelen2">
+            <span className={me.turn.move > 0 ? '' : 'op'}>Lopen {fmtM(me.turn.move)}</span>
+            <span className={me.turn.action > 0 ? '' : 'op'}>Actie {me.turn.action}</span>
+            <span className={me.turn.bonus > 0 ? '' : 'op'}>Bonus {me.turn.bonus}</span>
+          </span>
+        )}
+      </div>
 
-      <nav className="tabs">
-        <button className={tab === 'acties' ? 'aan' : ''} onClick={() => setTab('acties')}>Acties</button>
-        <button className={tab === 'verloop' ? 'aan' : ''} onClick={() => setTab('verloop')}>Verloop</button>
-        <button className={tab === 'held' ? 'aan' : ''} onClick={() => setTab('held')}>Held</button>
-        {props.isHost && <button className="regie-knop" onClick={() => setRegie(true)} aria-label="Regie">⚙</button>}
+      <nav className="tabs" role="tablist">
+        <button role="tab" aria-selected={tab === 'acties'} className={tab === 'acties' ? 'aan' : ''} onClick={() => setTab('acties')}>Acties</button>
+        <button role="tab" aria-selected={tab === 'verloop'} className={tab === 'verloop' ? 'aan' : ''} onClick={() => setTab('verloop')}>Verloop</button>
+        <button role="tab" aria-selected={tab === 'held'} className={tab === 'held' ? 'aan' : ''} onClick={() => setTab('held')}>Held</button>
       </nav>
 
-      {tab === 'verloop' && (
-        <ol className="verloop">{props.feed.length ? props.feed.map((l, i) => <li key={i}>{l}</li>) : <li>Nog niets gebeurd.</li>}</ol>
-      )}
-      {tab === 'held' && (
-        <div className="heldinfo">
-          <p>{held.achtergrond}</p>
-          <p><i>{held.speelstijl}</i></p>
-          <Geheim code={state.code} token={token} />
-          <h3>Doelen in deze scène</h3>
-          <ul>{getScene(state.sceneId).doelen.map(d => <li key={d.id}>{d.tekst}</li>)}</ul>
-        </div>
-      )}
-      {tab === 'acties' && (
-        <div className="acties">
-          {waiting && <div className="kijk">Even geduld...</div>}
-          {!waiting && (
-            <Acties
-              gs={gs}
-              me={me}
-              mode={mode}
-              setMode={setMode}
-              canAct={myTurnPossible}
-              onCursor={(m, x, y, abilityId) => sendCursor({ heroId, mode: m, x, y, abilityId })}
-              send={async (cmd) => {
-                const ok = await act({ ...cmd, token } as Parameters<typeof act>[0]);
-                if (ok) setMode({ m: 'hand' });
-                return ok;
-              }}
-            />
+      <div className="midden">
+        {tab === 'verloop' && (
+          <ol className="verloop">{props.feed.length ? props.feed.map((l, i) => <li key={i}>{l}</li>) : <li>Nog niets gebeurd.</li>}</ol>
+        )}
+        {tab === 'held' && (
+          <div className="heldinfo">
+            <p><b>{held.naam}</b>, {held.klasse.toLowerCase()}. Pantser {me.ac}, snelheid {me.speed} m.</p>
+            <p>{held.achtergrond}</p>
+            <p><i>{held.speelstijl}</i></p>
+            <Geheim key={heroId} code={state.code} token={token} />
+            <h3>Doelen in deze scène</h3>
+            <ul>{getScene(state.sceneId).doelen.map(d => <li key={d.id}>{d.tekst}</li>)}</ul>
+          </div>
+        )}
+        {tab === 'acties' && (
+          <div className="acties">
+            {waiting && <div className="kijk">Kijk naar de tafel</div>}
+            {!waiting && (
+              <Acties
+                gs={gs}
+                me={me}
+                mode={mode}
+                setMode={setMode}
+                canAct={myTurnPossible}
+                block={beurt.kan ? null : beurt.kort}
+                flip={/boven/.test(state.players.find(p => p.heroId === heroId)?.corner ?? '')}
+                onCursor={(m, x, y, abilityId) => sendCursor({ heroId, mode: m, x, y, abilityId })}
+                send={async (cmd) => {
+                  const ok = await verstuur({ ...cmd, token } as Parameters<typeof act>[0]);
+                  if (ok) setMode({ m: 'hand' });
+                  return ok;
+                }}
+              />
+            )}
+          </div>
+        )}
+      </div>
+
+      {myTurnPossible && !waiting && (mode.m === 'hand' || mode.m === 'info') && tab === 'acties' && (
+        <div className="onder">
+          {eindVraag ? (
+            <div className="eind-vraag" role="alertdialog" aria-label="Beurt eindigen?">
+              <p>Je hebt nog een actie over.</p>
+              <div className="modus-knoppen">
+                <button onClick={() => setEindVraag(false)} autoFocus>Verder spelen</button>
+                <button onClick={eindig} disabled={bezig}>Toch eindigen</button>
+              </div>
+            </div>
+          ) : (
+            <button className="einde2" onClick={eindig} disabled={bezig}>
+              <img src="/ui/lakzegel.webp" alt="" /> Einde beurt
+            </button>
           )}
         </div>
-      )}
-
-      {myTurnPossible && !waiting && mode.m === 'hand' && tab === 'acties' && (
-        <button className="einde" onClick={() => act({ t: 'endTurn', token })}>
-          <img src="/ui/icoon-eindig-beurt.webp" alt="" /> Einde beurt
-        </button>
       )}
 
       {regie && (
-        <div className="regie" onClick={() => setRegie(false)}>
-          <div className="regie-paneel" onClick={e => e.stopPropagation()}>
-            <h2>Regieknop</h2>
-            <p>Alleen jij ziet dit. Voor als er iets misgaat of de avond uitloopt.</p>
-            <RegieKnop label="Vijanden nu aan zet" onClick={() => act({ t: 'regie', token: hostToken, actie: 'vijandbeurt' })} />
-            <RegieKnop label="Gevecht winnen (inkorten)" onClick={() => act({ t: 'regie', token: hostToken, actie: 'winnen' })} />
-            <RegieKnop label="Gevecht opnieuw" onClick={() => act({ t: 'regie', token: hostToken, actie: 'herstart' })} />
-            <RegieKnop label={state.settings.stem ? 'Vertellersstem uit' : 'Vertellersstem aan'} onClick={() => act({ t: 'regie', token: hostToken, actie: 'stem' })} />
-            <RegieKnop label="Terug naar de lobby" onClick={() => act({ t: 'regie', token: hostToken, actie: 'lobby' })} />
-            <button className="link" onClick={() => setRegie(false)}>Sluiten</button>
-          </div>
-        </div>
+        <Regie onClose={() => setRegie(false)}>
+          <RegieKnop label="Vijanden nu aan zet" onClick={() => act({ t: 'regie', token: hostToken, actie: 'vijandbeurt' })} />
+          <RegieKnop label="Gevecht winnen (inkorten)" onClick={() => act({ t: 'regie', token: hostToken, actie: 'winnen' })} />
+          <RegieKnop label="Gevecht opnieuw" onClick={() => act({ t: 'regie', token: hostToken, actie: 'herstart' })} />
+          <RegieKnop label="Terug naar de lobby" onClick={() => act({ t: 'regie', token: hostToken, actie: 'lobby' })} />
+          <label className="stem-schakel">
+            <input type="checkbox" checked={state.settings.stem} onChange={() => act({ t: 'regie', token: hostToken, actie: 'stem' })} />
+            Vertellersstem op de beamer
+          </label>
+        </Regie>
       )}
+    </div>
+  );
+}
+
+/**
+ * De beurt in één controle. Tonen en verzenden gebruiken allebei deze uitkomst.
+ * `kort` is de reden op een actierij als je nu niets kunt doen.
+ */
+function beurtStatus(state: PublicState, heroId: string, wachten: boolean): { kan: boolean; tekst: string; kort: string } {
+  const me = state.units.find(u => u.id === heroId);
+  const actief = state.activeHeroId ? state.units.find(u => u.id === state.activeHeroId) : null;
+  if (!me || state.phase !== 'gevecht') return { kan: false, tekst: 'Kijk naar de tafel.', kort: 'Even wachten' };
+  if (wachten) return { kan: false, tekst: 'Kijk naar de tafel.', kort: 'Even wachten' };
+  if (state.side === 'vijanden') return { kan: false, tekst: 'De vijanden zijn aan zet.', kort: 'Vijanden aan zet' };
+  if (me.down) return { kan: false, tekst: 'Je ligt neer.', kort: 'Je ligt neer' };
+  if (me.turn.done) return { kan: false, tekst: 'Klaar voor deze ronde.', kort: 'Klaar deze ronde' };
+  if (actief && actief.id !== heroId) return { kan: false, tekst: `${actief.short} is aan zet.`, kort: `${actief.short} is aan zet` };
+  if (actief?.id === heroId) return { kan: true, tekst: 'Jij bent aan zet.', kort: '' };
+  return { kan: true, tekst: 'Wie begint? Kies een actie.', kort: '' };
+}
+
+/** Regiepaneel als echt dialoogvenster: focus erin, Escape sluit, focus terug naar de knop. */
+function Regie({ onClose, children }: { onClose: () => void; children: ReactNode }) {
+  const paneel = useRef<HTMLDivElement>(null);
+  const sluit = useRef(onClose);
+  sluit.current = onClose;
+  useEffect(() => {
+    const vorige = document.activeElement as HTMLElement | null;
+    paneel.current?.querySelector<HTMLElement>('button')?.focus();
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && sluit.current();
+    window.addEventListener('keydown', k);
+    return () => {
+      window.removeEventListener('keydown', k);
+      vorige?.focus?.();
+    };
+  }, []);
+  return (
+    <div className="regie" onClick={onClose}>
+      <div ref={paneel} className="regie-paneel" role="dialog" aria-modal="true" aria-labelledby="regie-titel" onClick={e => e.stopPropagation()}>
+        <h2 id="regie-titel">Regieknop</h2>
+        <p>Alleen jij ziet dit. Voor als er iets misgaat of de avond uitloopt. Elke knop vraagt eerst of je het zeker weet.</p>
+        {children}
+        <button className="link" onClick={onClose}>Sluiten</button>
+      </div>
     </div>
   );
 }
@@ -547,51 +674,73 @@ function iconFor(v: Vaardigheid): string {
 
 type Send = (cmd: { t: 'move'; to: Cell } | { t: 'ability'; abilityId: string; targetId?: string; point?: Cell; throw?: Throw }) => Promise<boolean>;
 
-function Acties({ gs, me, mode, setMode, canAct, onCursor, send }: {
+function Acties({ gs, me, mode, setMode, canAct, block: beurtBlock, flip, onCursor, send }: {
   gs: GameState;
   me: Unit;
   mode: Mode;
   setMode: (m: Mode) => void;
   canAct: boolean;
+  /** Korte reden waarom je nu niets kunt (beurt van een ander, neer, klaar) */
+  block: string | null;
+  /** Bovenste stoelen zitten aan de overkant: vegen en pijlen draaien mee */
+  flip: boolean;
   onCursor: (m: 'move' | 'aim' | 'none', x: number, y: number, abilityId?: string) => void;
   send: Send;
 }) {
   const held = getHeld(me.id);
   const vs = held.vaardigheden.map(getVaardigheid);
+  const hand = () => setMode({ m: 'hand' });
 
-  if (mode.m === 'lopen') return <Lopen gs={gs} me={me} onCursor={onCursor} onBack={() => setMode({ m: 'hand' })} onGo={to => send({ t: 'move', to })} />;
-  if (mode.m === 'doel') return <Doelen gs={gs} me={me} v={mode.v} onCursor={onCursor} onBack={() => setMode({ m: 'hand' })} onPick={targetId => (mode.v.gooien ? setMode({ m: 'gooi', v: mode.v, targetId }) : send({ t: 'ability', abilityId: mode.v.id, targetId }))} />;
-  if (mode.m === 'mik') return <Mikken gs={gs} me={me} v={mode.v} onCursor={onCursor} onBack={() => setMode({ m: 'hand' })} onPick={point => (mode.v.gooien ? setMode({ m: 'gooi', v: mode.v, point }) : send({ t: 'ability', abilityId: mode.v.id, point }))} />;
-  if (mode.m === 'gooi') return <Gooien v={mode.v} color={me.color} onBack={() => setMode({ m: 'hand' })} onThrow={thr => send({ t: 'ability', abilityId: mode.v.id, targetId: mode.targetId, point: mode.point, throw: thr })} />;
+  if (mode.m === 'lopen') return <Lopen gs={gs} me={me} flip={flip} onCursor={onCursor} onBack={hand} onGo={to => send({ t: 'move', to })} />;
+  if (mode.m === 'doel') {
+    const v = mode.v;
+    return <Doelen gs={gs} me={me} v={v} start={mode.targetId} onCursor={onCursor} onBack={hand} onPick={targetId => (v.gooien ? setMode({ m: 'gooi', v, targetId }) : send({ t: 'ability', abilityId: v.id, targetId }))} />;
+  }
+  if (mode.m === 'mik') {
+    const v = mode.v;
+    return <Mikken gs={gs} me={me} v={v} flip={flip} startPunt={mode.point} onCursor={onCursor} onBack={hand} onPick={point => (v.gooien ? setMode({ m: 'gooi', v, point }) : send({ t: 'ability', abilityId: v.id, point }))} />;
+  }
+  if (mode.m === 'blus') {
+    const v = mode.v;
+    return <Blussen gs={gs} me={me} v={v} start={mode.point} onCursor={onCursor} onBack={hand} onPick={point => send({ t: 'ability', abilityId: v.id, point })} />;
+  }
+  if (mode.m === 'gooi') {
+    const { v, targetId, point } = mode;
+    const doel = targetId ? gs.units.find(u => u.id === targetId) : undefined;
+    // Terug gaat één stap terug, met de keuze van daarnet nog geselecteerd.
+    const terug = () => (targetId ? setMode({ m: 'doel', v, targetId }) : point ? setMode({ m: 'mik', v, point }) : hand());
+    return <Gooien v={v} color={me.color} doel={doel ? `${tafelLetter(doel)} · ${doel.short}` : undefined} onBack={terug} onThrow={thr => send({ t: 'ability', abilityId: v.id, targetId, point, throw: thr })} />;
+  }
 
   const play = (v: Vaardigheid) => {
     if (v.doel === 'vijand' || (v.doel === 'bondgenoot' && v.doelen === 1)) setMode({ m: 'doel', v });
     else if (v.doel === 'gebied' || v.doel === 'plek') setMode({ m: 'mik', v });
     else if (v.doel === 'vuur') {
       const near = gs.fire.map(unkey).filter(c => distM(me, c) <= v.bereik);
-      if (near.length) void send({ t: 'ability', abilityId: v.id, point: near[0] });
+      if (near.length > 1) setMode({ m: 'blus', v });
+      else if (near.length) void send({ t: 'ability', abilityId: v.id, point: near[0] });
     } else if (v.gooien) setMode({ m: 'gooi', v });
     else void send({ t: 'ability', abilityId: v.id });
   };
 
   const info = mode.m === 'info' ? mode.v : null;
-  const moveBlock = !canAct ? 'Niet jouw beurt.' : me.turn.move <= 0 ? 'Je beweging is op.' : null;
+  const moveBlock = beurtBlock ?? (!canAct ? 'Niet jouw beurt' : me.turn.move <= 0 ? 'Je beweging is op' : null);
 
   return (
-    <div className="hand">
+    <div className="hand2">
       <Kaart
         naam="Lopen"
         icoon="beweeg"
-        kosten={`${fmtM(me.turn.move)} over`}
-        kleur="#3f6a3a"
+        kosten={`Nog ${fmtM(me.turn.move)}`}
+        knop="Kies plek"
         block={moveBlock}
         open={info === 'lopen'}
-        uitleg="Sleep met je vinger over het vlak. Op tafel loopt een markering mee vanaf je held. Groen kan, rood kan niet."
+        uitleg="Sleep met je vinger over het vlak, of gebruik de pijlen. Op tafel loopt een markering mee vanaf je held. Groen kan, rood kan niet."
         onOpen={() => setMode(info === 'lopen' ? { m: 'hand' } : { m: 'info', v: 'lopen' })}
         onPlay={() => setMode({ m: 'lopen' })}
       />
       {vs.map(v => {
-        const block = !canAct ? 'Niet jouw beurt.' : abilityBlock(gs, me, v) ?? geenDoel(gs, me, v);
+        const block = beurtBlock ?? (!canAct ? 'Niet jouw beurt' : abilityBlock(gs, me, v) ?? geenDoel(gs, me, v));
         const kosten = [KOSTEN_NL[v.kosten], v.plaats ? `plaats ${v.plaats}` : null, v.max ? `${v.max - (me.uses[v.id] ?? 0)}x over` : null, v.bereik > 1.5 ? fmtM(v.bereik) : null].filter(Boolean).join(' · ');
         return (
           <Kaart
@@ -599,7 +748,7 @@ function Acties({ gs, me, mode, setMode, canAct, onCursor, send }: {
             naam={v.naam}
             icoon={iconFor(v)}
             kosten={kosten}
-            kleur={v.kleur}
+            knop={knopVoor(v)}
             block={block}
             open={info !== null && info !== 'lopen' && info.id === v.id}
             uitleg={v.uitleg}
@@ -612,106 +761,131 @@ function Acties({ gs, me, mode, setMode, canAct, onCursor, send }: {
   );
 }
 
+/** De knop onder de uitleg zegt wat er daarna gebeurt. */
+function knopVoor(v: Vaardigheid): string {
+  if (v.doel === 'vijand' || (v.doel === 'bondgenoot' && v.doelen === 1)) return 'Kies doel';
+  if (v.doel === 'gebied' || v.doel === 'plek') return 'Kies plek';
+  if (v.doel === 'vuur') return 'Kies vuur';
+  return v.naam;
+}
+
+/** Letter en nummer zoals op de beamer, bijvoorbeeld K2. */
+function tafelLetter(u: Unit): string {
+  return u.side === 'vijand' ? `${u.letter}${/(\d+)$/.exec(u.short)?.[1] ?? ''}` : u.short;
+}
+
 /** Een aanval zonder vijand binnen bereik heeft geen zin: zeg dat al op de kaart. */
 function geenDoel(gs: GameState, me: Unit, v: Vaardigheid): string | null {
   if (v.doel !== 'vijand') return null;
-  const t = terrainOf(gs.sceneId);
-  const ok = gs.units.some(u => u.side === 'vijand' && !u.dead && distM(me, u) <= v.bereik && hasSight(t, me, u));
-  return ok ? null : `Geen vijand binnen bereik (${fmtM(v.bereik)}). Loop eerst dichterbij.`;
+  return doelenVoor(gs, me, v).some(d => !d.reden) ? null : `Geen vijand binnen ${fmtM(v.bereik)}`;
 }
 
-function Kaart(p: { naam: string; icoon: string; kosten: string; kleur: string; block: string | null; open: boolean; uitleg: string; onOpen: () => void; onPlay: () => void }) {
-  const start = useRef<{ y: number; t: number } | null>(null);
-  const [veeg, setVeeg] = useState<number | null>(null);
+function Kaart(p: { naam: string; icoon: string; kosten: string; knop: string; block: string | null; open: boolean; uitleg: string; onOpen: () => void; onPlay: () => void }) {
   return (
-    <div
-      className={`kaart ${p.block ? 'dicht' : ''} ${p.open ? 'open' : ''} ${veeg !== null && veeg < -8 && !p.block ? 'veeg' : veeg !== null ? 'vast' : ''}`}
-      style={{ ['--kaartkleur' as string]: p.kleur, ['--veeg' as string]: Math.max(-90, veeg ?? 0) }}
-      onPointerDown={e => {
-        start.current = { y: e.clientY, t: performance.now() };
-        setVeeg(0);
-      }}
-      onPointerMove={e => start.current && setVeeg(Math.min(0, e.clientY - start.current.y))}
-      onPointerCancel={() => {
-        start.current = null;
-        setVeeg(null);
-      }}
-      onPointerLeave={() => !start.current && setVeeg(null)}
-      onPointerUp={e => {
-        const s = start.current;
-        start.current = null;
-        setVeeg(null);
-        // Omhoog vegen speelt de kaart meteen.
-        if (s && s.y - e.clientY > 50 && !p.block) {
-          vibrate(25);
-          p.onPlay();
-        }
-      }}
-    >
-      <span className="kaart-glans" aria-hidden />
-      <button className="kaart-kop" onClick={p.onOpen}>
+    <div className={`rij ${p.block ? 'dicht' : ''} ${p.open ? 'open' : ''}`}>
+      <button className="rij-kop" aria-expanded={p.open} onClick={p.onOpen}>
         <img src={`/ui/icoon-${p.icoon}.webp`} alt="" />
         <span>
           <b>{p.naam}</b>
-          <small>{p.kosten}</small>
+          <small>{p.block ? p.block : p.kosten}</small>
         </span>
+        <span className="rij-pijl" aria-hidden>{p.open ? '−' : '+'}</span>
       </button>
       {p.open && (
-        <div className="kaart-meer">
+        <div className="rij-meer">
           <p>{p.uitleg}</p>
-          {p.block ? <p className="reden">{p.block}</p> : <button className="speel" onClick={() => { vibrate(25); p.onPlay(); }}>Speel {p.naam}</button>}
+          {p.block ? <p className="reden">{p.block}{p.block.endsWith('.') ? '' : '.'}</p> : <button className="speel" onClick={() => { vibrate(25); p.onPlay(); }}>{p.knop}</button>}
         </div>
       )}
     </div>
   );
 }
 
-/** Touchpad: slepen verplaatst een markering op de beamer. */
-function Touchpad({ start, onMove, hint, bounds }: { start: Cell; onMove: (c: { x: number; y: number }) => void; hint: string; bounds: { cols: number; rows: number } }) {
+/**
+ * Touchpad: slepen verplaatst een markering op de beamer. Pijlen en pijltjestoetsen doen
+ * hetzelfde per vak. Aan de bovenkant van de tafel zit je andersom, dus draaien de assen om.
+ */
+function Touchpad({ start, onMove, hint, bounds, flip }: { start: Cell; onMove: (c: { x: number; y: number }) => void; hint: string; bounds: { cols: number; rows: number }; flip: boolean }) {
   const cur = useRef({ x: start.x, y: start.y });
   const last = useRef<{ x: number; y: number } | null>(null);
+  const zet = (nx: number, ny: number) => {
+    const before = `${Math.round(cur.current.x)},${Math.round(cur.current.y)}`;
+    cur.current = { x: Math.max(0, Math.min(bounds.cols - 1, nx)), y: Math.max(0, Math.min(bounds.rows - 1, ny)) };
+    if (`${Math.round(cur.current.x)},${Math.round(cur.current.y)}` !== before) vibrate(6);
+    onMove(cur.current);
+  };
+  const r = flip ? -1 : 1;
+  const stap = (dx: number, dy: number) => zet(Math.round(cur.current.x) + dx * r, Math.round(cur.current.y) + dy * r);
   useEffect(() => {
     cur.current = { x: start.x, y: start.y };
     onMove(cur.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [start.x, start.y]);
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => {
+      const d = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] } as Record<string, number[]>)[e.key];
+      if (!d) return;
+      e.preventDefault();
+      stap(d[0], d[1]);
+    };
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  });
   return (
-    <div
-      className="touchpad"
-      onPointerDown={e => {
-        (e.target as HTMLElement).setPointerCapture(e.pointerId);
-        last.current = { x: e.clientX, y: e.clientY };
-      }}
-      onPointerMove={e => {
-        if (!last.current) return;
-        const k = 1 / 26; // vakken per pixel
-        const nx = Math.max(0, Math.min(bounds.cols - 1, cur.current.x + (e.clientX - last.current.x) * k));
-        const ny = Math.max(0, Math.min(bounds.rows - 1, cur.current.y + (e.clientY - last.current.y) * k));
-        last.current = { x: e.clientX, y: e.clientY };
-        const before = `${Math.round(cur.current.x)},${Math.round(cur.current.y)}`;
-        cur.current = { x: nx, y: ny };
-        if (`${Math.round(nx)},${Math.round(ny)}` !== before) vibrate(6);
-        onMove(cur.current);
-      }}
-      onPointerUp={() => (last.current = null)}
-      onPointerCancel={() => (last.current = null)}
-    >
-      <span>{hint}</span>
+    <div className="touch-blok">
+      <div
+        className="touchpad"
+        onPointerDown={e => {
+          (e.target as HTMLElement).setPointerCapture(e.pointerId);
+          last.current = { x: e.clientX, y: e.clientY };
+        }}
+        onPointerMove={e => {
+          if (!last.current) return;
+          const k = (1 / 26) * r; // vakken per pixel
+          const dx = (e.clientX - last.current.x) * k;
+          const dy = (e.clientY - last.current.y) * k;
+          last.current = { x: e.clientX, y: e.clientY };
+          zet(cur.current.x + dx, cur.current.y + dy);
+        }}
+        onPointerUp={() => (last.current = null)}
+        onPointerCancel={() => (last.current = null)}
+      >
+        <span>{hint}</span>
+      </div>
+      <div className="pijlen" aria-label="Eén vak verschuiven">
+        <button onClick={() => stap(-1, 0)} aria-label="Naar links">←</button>
+        <button onClick={() => stap(0, -1)} aria-label="Naar voren">↑</button>
+        <button onClick={() => stap(0, 1)} aria-label="Naar achteren">↓</button>
+        <button onClick={() => stap(1, 0)} aria-label="Naar rechts">→</button>
+      </div>
     </div>
   );
 }
 
-function Lopen({ gs, me, onCursor, onBack, onGo }: { gs: GameState; me: Unit; onCursor: (m: 'move', x: number, y: number) => void; onBack: () => void; onGo: (c: Cell) => Promise<boolean> }) {
+/** Waarom een vak niet kan, in gewone woorden. */
+function vakReden(gs: GameState, me: Unit, c: Cell): string {
+  const t = terrainOf(gs.sceneId);
+  if (!inBounds(t, c)) return 'buiten de kaart';
+  if (!t.walk[idx(t, c)]) return 'daar kun je niet staan';
+  if (gs.fire.includes(key(c))) return 'daar brandt het';
+  if (gs.units.some(u => !u.dead && u.id !== me.id && u.x === c.x && u.y === c.y)) return 'daar staat iemand';
+  return 'te ver';
+}
+
+function Lopen({ gs, me, flip, onCursor, onBack, onGo }: { gs: GameState; me: Unit; flip: boolean; onCursor: (m: 'move', x: number, y: number) => void; onBack: () => void; onGo: (c: Cell) => Promise<boolean> }) {
   const reach = useMemo(() => reachable(gs, me, me.turn.move), [gs, me]);
   const t = terrainOf(gs.sceneId);
   const [cell, setCell] = useState<Cell>({ x: me.x, y: me.y });
-  const ok = reach.has(key(cell)) && !(cell.x === me.x && cell.y === me.y);
-  const cost = reach.get(key(cell))?.cost;
+  const thuis = cell.x === me.x && cell.y === me.y;
+  const ok = reach.has(key(cell)) && !thuis;
+  const cost = ok ? pathTo(gs, me, me.turn.move, cell)?.cost ?? reach.get(key(cell))?.cost ?? 0 : 0;
   return (
     <div className="modus">
+      <p className="modus-titel">Lopen: nog {fmtM(me.turn.move)}</p>
       <Touchpad
         start={{ x: me.x, y: me.y }}
         bounds={{ cols: t.cols, rows: t.rows }}
+        flip={flip}
         hint="Sleep hier met je vinger. Kijk op tafel waar je uitkomt."
         onMove={c => {
           const r = { x: Math.round(c.x), y: Math.round(c.y) };
@@ -719,56 +893,75 @@ function Lopen({ gs, me, onCursor, onBack, onGo }: { gs: GameState; me: Unit; on
           onCursor('move', c.x, c.y);
         }}
       />
+      <p className="modus-uitleg" aria-live="polite">{thuis ? 'Sleep of gebruik de pijlen.' : ok ? `Loop ${fmtM(cost)} · daarna nog ${fmtM(me.turn.move - cost)}` : `Kan niet: ${vakReden(gs, me, cell)}.`}</p>
       <div className="modus-knoppen">
         <button onClick={onBack}>Terug</button>
-        <button className="ga" disabled={!ok} onClick={() => onGo(cell)}>{ok ? `Loop hierheen (${fmtM(cost ?? 0)})` : cell.x === me.x && cell.y === me.y ? 'Sleep eerst' : 'Kan daar niet heen'}</button>
+        <button className="ga" disabled={!ok} onClick={() => onGo(cell)}>{ok ? 'Loop hierheen' : thuis ? 'Kies een plek' : 'Kan niet'}</button>
       </div>
     </div>
   );
 }
 
-function Doelen({ gs, me, v, onCursor, onBack, onPick }: { gs: GameState; me: Unit; v: Vaardigheid; onCursor: (m: 'aim', x: number, y: number, abilityId?: string) => void; onBack: () => void; onPick: (id: string) => void }) {
-  const t = terrainOf(gs.sceneId);
-  const list = gs.units
-    .filter(u => !u.dead && (v.doel === 'vijand' ? u.side === 'vijand' : u.side === 'held'))
-    .map(u => {
-      const d = distM(me, u);
-      const sight = u.id === me.id || hasSight(t, me, u);
-      const why = d > v.bereik ? `te ver (${fmtM(d)})` : !sight ? 'niet te zien' : v.genezing && u.hp >= u.maxHp ? 'helemaal fit' : null;
-      return { u, d, why };
-    })
-    .sort((a, b) => Number(!!a.why) - Number(!!b.why) || a.d - b.d);
-  const [sel, setSel] = useState<string | null>(list.find(x => !x.why)?.u.id ?? null);
+const REDEN_NL: Record<string, string> = { 'Te ver': 'Te ver', 'Geen zicht': 'Geen zicht', 'Al fit': 'Al fit', 'Al verslagen': 'Verslagen' };
+
+function Doelen({ gs, me, v, start, onCursor, onBack, onPick }: { gs: GameState; me: Unit; v: Vaardigheid; start?: string; onCursor: (m: 'aim', x: number, y: number, abilityId?: string) => void; onBack: () => void; onPick: (id: string) => void }) {
+  const list = doelenVoor(gs, me, v);
+  const geldig = list.filter(x => !x.reden);
+  const [sel, setSel] = useState<string | null>(start && geldig.some(x => x.unit.id === start) ? start : geldig[0]?.unit.id ?? null);
   useEffect(() => {
     const u = gs.units.find(x => x.id === sel);
     if (u) onCursor('aim', u.x, u.y, v.id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sel]);
+  const gekozen = list.find(x => x.unit.id === sel);
+  let leeg = '';
+  if (!geldig.length) {
+    if (v.genezing && list.every(x => x.reden === 'Al fit' || x.reden === 'Te ver') && list.some(x => x.reden === 'Al fit') && !list.some(x => x.reden === 'Te ver' && x.unit.hp < x.unit.maxHp)) leeg = 'Iedereen is fit.';
+    else leeg = `Niemand binnen ${fmtM(v.bereik)}. Loop eerst dichterbij.`;
+  }
   return (
     <div className="modus">
       <p className="modus-titel">{v.naam}: kies een doel</p>
-      {!list.some(x => !x.why) && <p className="modus-leeg">Niemand binnen bereik ({fmtM(v.bereik)}). Loop eerst dichterbij.</p>}
-      <div className="doelen">
-        {list.map(({ u, d, why }) => (
-          <button key={u.id} className={`doel ${sel === u.id ? 'gekozen' : ''}`} disabled={!!why} onClick={() => setSel(u.id)}>
+      {leeg && <p className="modus-leeg">{leeg}</p>}
+      <div className="doelen2" role="listbox" aria-label="Doelen">
+        {list.map(({ unit: u, afstand, reden, pantser, dekking }) => (
+          <button key={u.id} role="option" aria-selected={sel === u.id} className={`doel2 ${sel === u.id ? 'gekozen' : ''}`} disabled={!!reden} onClick={() => setSel(u.id)}>
             <img className="doel-beeld" src={portret(u)} alt="" />
-            <span className="doel-naam"><b>{u.short}{u.id === me.id ? ' (jij)' : ''}</b><small>{u.side === 'vijand' ? `${u.letter}${/(\d+)$/.exec(u.short)?.[1] ?? ''} op tafel · pantser ${u.ac}` : `${u.hp}/${u.maxHp} leven`}</small></span>
-            <span className="afstand">{why ?? fmtM(d)}</span>
+            <span className="doel-naam">
+              <b>{u.side === 'vijand' ? `${tafelLetter(u)} · ${u.short}` : `${u.short}${u.id === me.id ? ' (jij)' : ''}`} · {fmtM(afstand)}</b>
+              <small>
+                {reden ? REDEN_NL[reden] ?? reden : v.aanval ? (dekking ? `Pantser ${pantser} + ${dekking} dekking = ${pantser + dekking}` : `Pantser ${pantser}`) : u.side === 'held' ? `${u.hp}/${u.maxHp} leven${u.down ? ' · neer' : ''}` : `Pantser ${pantser}`}
+              </small>
+            </span>
           </button>
         ))}
       </div>
       <div className="modus-knoppen">
         <button onClick={onBack}>Terug</button>
-        <button className="ga" disabled={!sel} onClick={() => sel && onPick(sel)}>{v.gooien ? 'Kies en gooi' : 'Doen'}</button>
+        <button className="ga" disabled={!gekozen || !!gekozen.reden} onClick={() => sel && onPick(sel)}>{v.gooien ? 'Kies en gooi' : 'Doen'}</button>
       </div>
     </div>
   );
 }
 
-function Mikken({ gs, me, v, onCursor, onBack, onPick }: { gs: GameState; me: Unit; v: Vaardigheid; onCursor: (m: 'aim', x: number, y: number, abilityId?: string) => void; onBack: () => void; onPick: (c: Cell) => void }) {
+/** Waarom een plek voor Mistige Stap niet kan. */
+function plekReden(gs: GameState, me: Unit, v: Vaardigheid, c: Cell): string | null {
   const t = terrainOf(gs.sceneId);
-  // Begin bij de dichtstbijzijnde vijand (gebied) of bij jezelf (plek).
+  if (c.x === me.x && c.y === me.y) return 'Daar sta je al';
+  if (!inBounds(t, c)) return 'Buiten de kaart';
+  if (distM(me, c) > v.bereik) return 'Te ver';
+  if (!t.walk[idx(t, c)]) return 'Daar kun je niet staan';
+  if (gs.fire.includes(key(c))) return 'Daar brandt het';
+  if (gs.units.some(u => !u.dead && u.x === c.x && u.y === c.y)) return 'Daar staat iemand';
+  if (!hasSight(t, me, c)) return 'Geen zicht';
+  return null;
+}
+
+function Mikken({ gs, me, v, flip, startPunt, onCursor, onBack, onPick }: { gs: GameState; me: Unit; v: Vaardigheid; flip: boolean; startPunt?: Cell; onCursor: (m: 'aim', x: number, y: number, abilityId?: string) => void; onBack: () => void; onPick: (c: Cell) => void }) {
+  const t = terrainOf(gs.sceneId);
+  // Begin bij de vorige keuze, de dichtstbijzijnde vijand (gebied) of bij jezelf (plek).
   const start = useMemo(() => {
+    if (startPunt) return startPunt;
     if (v.doel === 'gebied') {
       const f = gs.units.filter(u => u.side === 'vijand' && !u.dead).sort((a, b) => distM(me, a) - distM(me, b))[0];
       if (f && distM(me, f) <= v.bereik) return { x: f.x, y: f.y };
@@ -777,40 +970,88 @@ function Mikken({ gs, me, v, onCursor, onBack, onPick }: { gs: GameState; me: Un
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const [cell, setCell] = useState<Cell>(start);
-  const inRange = distM(me, cell) <= v.bereik && !(cell.x === me.x && cell.y === me.y);
-  const hits = v.vorm && inRange ? areaFor(gs, me, cell, v.vorm).filter(c => gs.units.some(u => !u.dead && u.id !== me.id && u.x === c.x && u.y === c.y)).length : 0;
-  const friends = v.vorm && inRange ? gs.units.filter(u => u.side === 'held' && u.id !== me.id && areaFor(gs, me, cell, v.vorm!).some(c => c.x === u.x && c.y === u.y)).length : 0;
-  let label = inRange ? (v.doel === 'plek' ? 'Hierheen' : `Hier (${hits} geraakt)`) : 'Buiten bereik';
-  if (friends) label += `, pas op: ${friends} vriend${friends > 1 ? 'en' : ''}`;
+  let reden: string | null;
+  let tekst: string;
+  if (v.doel === 'plek') {
+    reden = plekReden(gs, me, v, cell);
+    tekst = reden ? `Kan niet: ${reden.toLowerCase()}.` : `Hierheen · ${fmtM(distM(me, cell))}`;
+  } else {
+    reden = cell.x === me.x && cell.y === me.y ? 'Mik weg van jezelf' : distM(me, cell) > v.bereik ? 'Te ver' : v.vorm?.type === 'bol' && !hasSight(t, me, cell) ? 'Geen zicht' : null;
+    // Zelfde telling als de server: levende figuren behalve jijzelf en neergehaalde helden.
+    const area = v.vorm && !reden ? new Set(areaFor(gs, me, cell, v.vorm).map(key)) : new Set<string>();
+    const in_ = gs.units.filter(u => !u.dead && !u.down && u.id !== me.id && area.has(key(u)));
+    const vijanden = in_.filter(u => u.side === 'vijand').length;
+    const vrienden = in_.filter(u => u.side === 'held').map(u => u.short);
+    const vos = in_.some(u => u.id === 'devos');
+    const delen = [`${vijanden} ${vijanden === 1 ? 'vijand' : 'vijanden'} in het gebied`];
+    if (vrienden.length) delen.push(`ook ${vrienden.join(' en ')}`);
+    tekst = reden ? `Kan niet: ${reden.toLowerCase()}.` : delen.join(' · ') + (vos ? '. Let op: De Vos staat erin.' : '');
+  }
   return (
     <div className="modus">
       <p className="modus-titel">{v.naam}: mik op de tafel</p>
-      <Touchpad start={start} bounds={{ cols: t.cols, rows: t.rows }} hint="Sleep om te mikken. De vorm staat op tafel." onMove={c => { setCell({ x: Math.round(c.x), y: Math.round(c.y) }); onCursor('aim', c.x, c.y, v.id); }} />
+      <Touchpad start={start} flip={flip} bounds={{ cols: t.cols, rows: t.rows }} hint="Sleep om te mikken. De vorm staat op tafel." onMove={c => { setCell({ x: Math.round(c.x), y: Math.round(c.y) }); onCursor('aim', c.x, c.y, v.id); }} />
+      <p className={`modus-uitleg ${reden ? 'fout' : ''}`} aria-live="polite">{tekst}</p>
       <div className="modus-knoppen">
         <button onClick={onBack}>Terug</button>
-        <button className="ga" disabled={!inRange} onClick={() => onPick(cell)}>{label}</button>
+        <button className="ga" disabled={!!reden} onClick={() => onPick(cell)}>{v.doel === 'plek' ? 'Hierheen' : 'Hier'}</button>
+      </div>
+    </div>
+  );
+}
+
+/** Blussen: bij meer brandende vakken kies je zelf welk vuur. */
+function Blussen({ gs, me, v, start, onCursor, onBack, onPick }: { gs: GameState; me: Unit; v: Vaardigheid; start?: Cell; onCursor: (m: 'aim', x: number, y: number, abilityId?: string) => void; onBack: () => void; onPick: (c: Cell) => Promise<boolean> }) {
+  const vuren = gs.fire.map(unkey).filter(c => distM(me, c) <= v.bereik);
+  const [sel, setSel] = useState<Cell | null>(start ?? vuren[0] ?? null);
+  useEffect(() => {
+    if (sel) onCursor('aim', sel.x, sel.y, v.id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sel?.x, sel?.y]);
+  const r = v.blus ?? 0;
+  const dooft = (c: Cell) => gs.fire.map(unkey).filter(f => Math.max(Math.abs(f.x - c.x), Math.abs(f.y - c.y)) <= r).length;
+  return (
+    <div className="modus">
+      <p className="modus-titel">{v.naam}: welk vuur?</p>
+      <div className="doelen2" role="listbox" aria-label="Brandende vakken">
+        {vuren.map(c => (
+          <button key={key(c)} role="option" aria-selected={sel ? key(sel) === key(c) : false} className={`doel2 ${sel && key(sel) === key(c) ? 'gekozen' : ''}`} onClick={() => setSel(c)}>
+            <img className="doel-beeld" src="/ui/icoon-emmer.webp" alt="" />
+            <span className="doel-naam"><b>Vuur op {c.x + 1},{c.y + 1} · {fmtM(distM(me, c))}</b><small>Dooft {dooft(c)} {dooft(c) === 1 ? 'vak' : 'vakken'}</small></span>
+          </button>
+        ))}
+      </div>
+      <div className="modus-knoppen">
+        <button onClick={onBack}>Terug</button>
+        <button className="ga" disabled={!sel} onClick={() => sel && onPick(sel)}>Blussen</button>
       </div>
     </div>
   );
 }
 
 /** De worp: veeg de steen omhoog, de tafel op. */
-function Gooien({ v, color, onBack, onThrow }: { v: Vaardigheid; color: string; onBack: () => void; onThrow: (t: Throw) => Promise<boolean> }) {
+function Gooien({ v, color, doel, onBack, onThrow }: { v: Vaardigheid; color: string; doel?: string; onBack: () => void; onThrow: (t: Throw) => Promise<boolean> }) {
   const [drag, setDrag] = useState({ x: 0, y: 0 });
   const [gone, setGone] = useState(false);
   const [hint, setHint] = useState('Veeg de steen omhoog, de tafel op');
   const s = useRef<{ x: number; y: number; t: number } | null>(null);
   const die = v.aanval ? 20 : v.schade ? Number(v.schade.dobbel.match(/d(\d+)/)?.[1] ?? 20) : v.genezing ? Number(v.genezing.match(/d(\d+)/)?.[1] ?? 8) : 20;
+  const terugzetten = () => {
+    s.current = null;
+    setDrag({ x: 0, y: 0 });
+  };
   return (
     <div className="modus gooi">
-      <p className="modus-titel">{v.naam}: gooi de d{die}</p>
+      <p className="modus-titel">{v.naam}{doel ? ` op ${doel}` : ''}: gooi de d{die}</p>
       <div
         className="gooivlak"
         onPointerDown={e => {
+          if (gone) return;
           (e.target as HTMLElement).setPointerCapture(e.pointerId);
           s.current = { x: e.clientX, y: e.clientY, t: performance.now() };
         }}
         onPointerMove={e => s.current && setDrag({ x: e.clientX - s.current.x, y: Math.min(40, e.clientY - s.current.y) })}
+        onPointerCancel={terugzetten}
         onPointerUp={async e => {
           const st = s.current;
           s.current = null;
@@ -838,7 +1079,7 @@ function Gooien({ v, color, onBack, onThrow }: { v: Vaardigheid; color: string; 
           <img src="/ui/d20.webp" alt="" draggable={false} />
           <b>d{die}</b>
         </div>
-        <span className="gooi-hint">{gone ? 'Kijk naar de tafel!' : hint}</span>
+        <span className="gooi-hint" aria-live="polite">{gone ? 'Kijk naar de tafel!' : hint}</span>
       </div>
       {!gone && <div className="modus-knoppen"><button onClick={onBack}>Terug</button></div>}
     </div>
