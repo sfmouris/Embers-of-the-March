@@ -2559,7 +2559,7 @@
      "H": {
       "naam": "gedoofde Hearth",
       "begaanbaar": false,
-      "zicht": true,
+      "zicht": false,
       "dekking": true,
       "moeilijk": false,
       "brandbaar": false,

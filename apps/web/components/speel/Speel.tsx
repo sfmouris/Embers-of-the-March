@@ -406,7 +406,7 @@ function Wachten({ state, heroId, token, isHost, onStart, onScherm, onLeave, onE
         ? <p className="plek">Ga lekker zitten en kijk naar de tv. Daar staat jouw held onderin.</p>
         : <p className="plek">Ga zitten op de hoek <b>{CORNER_NL[corner] ?? corner}</b>. Daar staat jouw naam op de tafel.</p>}
       <Geheim key={heroId} code={state.code} token={token} />
-      <p className="spelers">Aan tafel: {state.players.map(p => `${p.name} (${getHeld(p.heroId).roepnaam})`).join(', ')}</p>
+      <p className="spelers">Aan tafel: {state.players.map(p => { const r = getHeld(p.heroId).roepnaam; return !p.name || p.name === r ? r : `${p.name} (${r})`; }).join(', ')}</p>
       {isHost ? (
         <button className="groot start" onClick={onStart}>Start het avontuur</button>
       ) : (
@@ -570,7 +570,7 @@ function Gevecht(props: {
           <Werp titel={`Initiative: gooi de d20 (${bonusTekst(initBonusVan(heroId))})`} die={20} color={me.color} onThrow={thr => act({ t: 'initiatief', token, throw: thr })} />
         ) : (
           <div className="init-wacht">
-            <h2>{gegooid ? `Initiative ${state.init![heroId]}` : 'Kijk naar de tafel'}</h2>
+            <h2>{gegooid ? `Initiative ${state.init![heroId]}` : 'Kijk naar het grote scherm'}</h2>
             <p>{nog.length ? `Wacht op ${nog.map(u => u.short).join(', ')}.` : 'De volgorde komt op het grote scherm.'}</p>
           </div>
         )}
@@ -660,7 +660,7 @@ function Gevecht(props: {
         )}
         {tab === 'acties' && (
           <div className="acties">
-            {waiting && <div className="kijk">Kijk naar de tafel</div>}
+            {waiting && <div className="kijk">Kijk naar het grote scherm</div>}
             {!waiting && (
               <Acties
                 gs={gs}
@@ -735,8 +735,8 @@ function Gevecht(props: {
 function beurtStatus(state: PublicState, heroId: string, wachten: boolean): { kan: boolean; tekst: string; kort: string } {
   const me = state.units.find(u => u.id === heroId);
   const nu = state.activeId ? state.units.find(u => u.id === state.activeId) : null;
-  if (!me || state.phase !== 'gevecht') return { kan: false, tekst: 'Kijk naar de tafel.', kort: 'Even wachten' };
-  if (wachten) return { kan: false, tekst: 'Kijk naar de tafel.', kort: 'Even wachten' };
+  if (!me || state.phase !== 'gevecht') return { kan: false, tekst: 'Kijk naar het grote scherm.', kort: 'Even wachten' };
+  if (wachten) return { kan: false, tekst: 'Kijk naar het grote scherm.', kort: 'Even wachten' };
   if (me.down) return { kan: false, tekst: 'Je bent Unconscious.', kort: 'Unconscious' };
   if (state.activeHeroId === heroId) return { kan: true, tekst: 'Jij bent aan zet.', kort: '' };
   const wie = nu ? `${nu.short} is aan zet` : 'Even wachten';
@@ -951,7 +951,11 @@ function tafelLetter(u: Unit): string {
 /** Een aanval zonder vijand binnen bereik heeft geen zin: zeg dat al op de kaart. */
 function geenDoel(gs: GameState, me: Unit, v: Vaardigheid): string | null {
   if (v.doel !== 'vijand') return null;
-  return doelenVoor(gs, me, v).some(d => !d.reden) ? null : `Geen vijand binnen ${fmtM(v.bereik)}`;
+  const doelen = doelenVoor(gs, me, v);
+  if (doelen.some(d => !d.reden)) return null;
+  // Wel binnen bereik maar iets staat ertussen: zeg dat, anders lijkt het een rekenfout.
+  if (doelen.some(d => d.reden === 'Geen zicht')) return 'Geen vijand in zicht. Loop eromheen';
+  return `Geen vijand binnen ${fmtM(v.bereik)}`;
 }
 
 function Kaart(p: { naam: string; icoon: string; tint?: string; badge?: string; kosten: string; knop: string; block: string | null; open: boolean; uitleg: string; onOpen: () => void; onPlay: () => void }) {
@@ -1105,7 +1109,8 @@ function MiniKaart({ gs, me, reach, cell, pad, flip, onPick }: {
   const vakken = [...reach.keys()].map(unkey);
   const levend = gs.units.filter(u => !u.dead);
   return (
-    <div className={`minikaart ${flip ? 'om' : ''}`} style={{ aspectRatio: `${bw} / ${bh}` }}>
+    // Nooit hoger dan ongeveer de helft van het scherm: anders vallen vakken achter de knoppen onderaan.
+    <div className={`minikaart ${flip ? 'om' : ''}`} style={{ aspectRatio: `${bw} / ${bh}`, width: `min(100%, calc(48svh * ${(bw / bh).toFixed(3)}))`, marginInline: 'auto' }}>
       <div className="mk-binnen">
       <img src={scene.kaart.beeld} alt="" draggable={false} style={{ width: `${(t.cols / bw) * 100}%`, height: `${(t.rows / bh) * 100}%`, left: `${(-x0 / bw) * 100}%`, top: `${(-y0 / bh) * 100}%` }} />
       <svg ref={svg} viewBox={`${x0} ${y0} ${bw} ${bh}`} onPointerDown={tik} role="img" aria-label="Kies waar je heen loopt">
@@ -1214,7 +1219,7 @@ function Mikken({ gs, me, v, flip, startPunt, onCursor, onBack, onPick }: { gs: 
   }
   return (
     <div className="modus">
-      <p className="modus-titel">{v.naam}: mik op de tafel</p>
+      <p className="modus-titel">{v.naam}: mik op het grote scherm</p>
       <Touchpad start={start} flip={flip} bounds={{ cols: t.cols, rows: t.rows }} hint="Sleep om te mikken. De vorm staat op tafel." onMove={c => { setCell({ x: Math.round(c.x), y: Math.round(c.y) }); onCursor('aim', c.x, c.y, v.id); }} />
       <p className={`modus-uitleg ${reden ? 'fout' : ''}`} aria-live="polite">{tekst}</p>
       <div className="modus-knoppen">
@@ -1309,7 +1314,7 @@ function Werp({ titel, die, color, onBack, onThrow }: { titel: string; die: numb
           <img src="/ui/d20.webp" alt="" draggable={false} />
           <b>d{die}</b>
         </div>
-        <span className="gooi-hint" aria-live="polite">{gone ? 'Kijk naar de tafel!' : hint}</span>
+        <span className="gooi-hint" aria-live="polite">{gone ? 'Kijk naar het grote scherm!' : hint}</span>
       </div>
       {!gone && onBack && <div className="modus-knoppen"><button onClick={onBack}>Terug</button></div>}
     </div>
