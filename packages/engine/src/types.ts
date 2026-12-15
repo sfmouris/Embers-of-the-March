@@ -74,7 +74,10 @@ export interface Throw {
 
 export type RollKind = 'aanval' | 'redding' | 'schade' | 'genezing' | 'initiatief';
 
-export type GameEventBody =
+/** Vijandbeurt: snel = de beamer speelt het sneller af (zie timing.ts). */
+export type GameEventBody = GameEventKern & { snel?: boolean };
+
+export type GameEventKern =
   /** wie = id van held of personage (voor portret en stemgeluid); nieuw = eerste keer in beeld */
   | { t: 'narrate'; spreker?: string; wie?: string; nieuw?: { rol: string }; tekst: string }
   | { t: 'phase'; side: 'helden' | 'vijanden'; round: number }

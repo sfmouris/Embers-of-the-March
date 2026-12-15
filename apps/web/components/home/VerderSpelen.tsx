@@ -97,7 +97,7 @@ export function VerderSpelen({ koppel, scherm, beta, betaNodig }: { koppel?: str
               </span>
               <span className="verder-tekst">
                 <b>{waar(a)}</b>
-                <small>{a.helden.map(h => `${h.name} (${getHeld(h.heroId).roepnaam})`).join(', ') || 'Nog geen helden'}</small>
+                <small>{a.helden.map(h => { const r = getHeld(h.heroId).roepnaam; return !h.name || h.name === r ? r : `${h.name} (${r})`; }).join(', ') || 'Nog geen helden'}</small>
                 <small>{datum(a.op)}{bezig === a.code ? ' · openen...' : ''}</small>
               </span>
             </button>

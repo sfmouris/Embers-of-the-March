@@ -823,6 +823,9 @@ export class Stage {
     txt.y = flip ? cy - off : cy + off;
     if (txt.y > H - 60) txt.y = cy - off;
     if (txt.y < 60) txt.y = cy + off;
+    // Nooit buiten beeld: een steen aan de rand duwt de uitslag naar binnen.
+    const halfW = txt.width / 2 + 16;
+    txt.x = Math.max(halfW, Math.min(W - halfW, txt.x));
     txt.rotation = flip ? Math.PI : 0;
     this.textLayer.addChild(txt);
     const hold = Math.max(400, ms - (performance.now() - t0) - 300);

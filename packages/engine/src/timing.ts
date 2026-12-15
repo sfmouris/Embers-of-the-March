@@ -27,7 +27,15 @@ export const VFX_MS: Record<string, number> = {
   mistige_stap: 900,
 };
 
+/** Vijandbeurten: deze soorten gaan sneller, de rest (vallen, sterven, tekst) houdt zijn tijd. */
+const SNEL: Partial<Record<GameEventBody['t'], number>> = { turn: 0.4, move: 0.6, roll: 0.55, vfx: 0.7, damage: 0.7, condition: 0.6 };
+
 export function eventMs(e: GameEventBody): number {
+  const f = e.snel ? SNEL[e.t] ?? 1 : 1;
+  return Math.round(basisMs(e) * f);
+}
+
+function basisMs(e: GameEventBody): number {
   switch (e.t) {
     case 'narrate':
       // Alleen het uittypen: daarna wacht de tekst op "Verder" van de gastheer.
