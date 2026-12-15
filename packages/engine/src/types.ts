@@ -126,8 +126,14 @@ export interface GameState {
   busyMs: number;
   /** Geheimen die nooit naar een scherm gaan */
   /** koppel: geheime id van het grote scherm dat op deze tafel wacht (zie /scherm) */
-  /** gastheer: sleutel waarmee de maker (of wie hervat) gastheer wordt */
-  secret: { tokens: Record<string, string>; koppel?: string; gastheer?: string };
+  secret: {
+    tokens: Record<string, string>;
+    koppel?: string;
+    /** Sleutel van wie de tafel maakte zonder account. Wie hem meestuurt bij 'join' wordt gastheer. */
+    gastheer?: string;
+    /** Tokens van helden die met de gastheersleutel instapten. */
+    gastheerTokens?: string[];
+  };
   /** Ooit opgeslagen met "Sla op en stop": staat in de lijst "Verder spelen". */
   bewaard?: boolean;
   /** Opgeslagen en gestopt: niemand speelt tot iemand hervat. */

@@ -164,8 +164,12 @@ function handle(ctx: Ctx, cmd: Command) {
         if (uid) vrij.uid = uid;
         else delete vrij.uid;
         const sleutel = !!cmd.gastheer && cmd.gastheer === s.secret.gastheer;
-        if (sleutel) for (const p of s.players) p.host = false;
-        vrij.host = sleutel || !s.players.some(p => p.host && !p.vrij);
+        if (sleutel) {
+          // Zelfde regel als bij een nieuwe tafel: alle helden van de gastheertelefoon zijn gastheer.
+          s.secret.gastheerTokens = [...(s.secret.gastheerTokens ?? []), cmd.token];
+          const vanGastheer = new Set(s.secret.gastheerTokens.map(t => s.secret.tokens[t]).filter(Boolean));
+          for (const p of s.players) p.host = vanGastheer.has(p.heroId);
+        } else vrij.host = !s.players.some(p => p.host && !p.vrij);
         emit(ctx, { t: 'toast', tekst: `${getHeld(cmd.heroId).roepnaam} is terug aan tafel.` });
         return;
       }
@@ -185,12 +189,19 @@ function handle(ctx: Ctx, cmd: Command) {
         heroId: cmd.heroId,
         name: cmd.name.trim().slice(0, 20) || getHeld(cmd.heroId).roepnaam,
         // Met accounts is de partyleider de gastheer, anders wie het eerst instapt.
-        host: s.players.length === 0 || (!!s.owner && uid === s.owner) || (!!cmd.gastheer && cmd.gastheer === s.secret.gastheer),
+        host: s.players.length === 0 || (!!s.owner && uid === s.owner),
         ...(uid ? { uid } : {}),
         corner: HERO_CORNERS[cmd.heroId] ?? 'linksonder',
       });
       if (s.owner && uid === s.owner) for (const p of s.players) p.host = p.uid === s.owner;
-      else if (cmd.gastheer && cmd.gastheer === s.secret.gastheer) for (const p of s.players) p.host = p.heroId === cmd.heroId;
+      // Zonder accounts: de telefoon die de tafel maakte stuurt de gastheersleutel mee. Die wordt gastheer,
+      // ook als een ander al eerder instapte. Meerdere helden op die telefoon (solo) blijven allemaal gastheer.
+      if (!s.owner && s.secret.gastheer && cmd.gastheer === s.secret.gastheer) {
+        const vanGastheer = new Set(Object.entries(s.secret.tokens).filter(([t]) => s.secret.gastheerTokens?.includes(t)).map(([, h]) => h));
+        vanGastheer.add(cmd.heroId);
+        for (const p of s.players) p.host = vanGastheer.has(p.heroId);
+        s.secret.gastheerTokens = [...(s.secret.gastheerTokens ?? []), cmd.token];
+      }
       emit(ctx, { t: 'toast', tekst: `${getHeld(cmd.heroId).roepnaam} schuift aan.` });
       return;
     }
