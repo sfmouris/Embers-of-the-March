@@ -1190,3 +1190,9 @@ img.tint-wit { filter: saturate(.2) brightness(1.4) drop-shadow(0 2px 3px #000c)
 
 /* Tv-test: Verder-balk dekt de tekst eronder helemaal af */
 .verder-balk { background: linear-gradient(#1b0d05, #0f0603); }
+
+/* Tv-test: lange beurtvolgorde (veel vijanden) mag niet over het doelvak rechtsboven lopen */
+.volgorde.veel { gap: calc(var(--u) * .35); }
+.volgorde.veel img, .volgorde.veel .vg-letter { width: calc(var(--u) * 2.4); height: calc(var(--u) * 2.4); }
+.volgorde.veel li.nu img, .volgorde.veel li.nu .vg-letter { width: calc(var(--u) * 3.6); height: calc(var(--u) * 3.6); }
+.volgorde.veel li em { font-size: calc(var(--u) * .7); line-height: calc(var(--u) * 1.2); min-width: calc(var(--u) * 1.2); }

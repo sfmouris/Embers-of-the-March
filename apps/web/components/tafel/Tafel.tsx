@@ -420,7 +420,7 @@ function Volgorde({ state }: { state: PublicState }) {
   // Draai de lijst zodat wie aan zet is vooraan staat.
   const rij = [...order.slice(i), ...order.slice(0, i)];
   return (
-    <ol className="volgorde" aria-label="Beurtvolgorde">
+    <ol className={`volgorde ${rij.length > 7 ? 'veel' : ''}`} aria-label="Beurtvolgorde">
       {rij.map((u, n) => {
         const portret = u.side === 'held' ? `/tokens/${u.id}-groot.webp` : portretVoor(u.defId);
         const geweest = n > 0 && n >= order.length - i;
