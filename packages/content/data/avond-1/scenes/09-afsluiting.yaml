@@ -12,8 +12,8 @@ stappen:
   - telefoon:
       allen: "Nu mag alles op tafel. Je geheime doel staat hieronder. Lees het hardop voor, en zeg of het lukte."
   - als: { vlag: bram_doel_gehaald }
-    dan: [{ telefoon: { bram: "Geheim doel gehaald: Roet bekende, waar iedereen bij was. Titel voor avond 2: Brugdrager." } }]
-    anders: [{ telefoon: { bram: "Geheim doel niet gehaald: Roet heeft nooit bekend. Het verhaal van de brug is nog steeds het zijne. Avond 2 geeft misschien een nieuwe kans." } }]
+    dan: [{ telefoon: { bram: "Geheim doel gehaald: Soot bekende, waar iedereen bij was. Titel voor avond 2: Brugdrager." } }]
+    anders: [{ telefoon: { bram: "Geheim doel niet gehaald: Soot heeft nooit bekend. Het verhaal van de brug is nog steeds het zijne. Avond 2 geeft misschien een nieuwe kans." } }]
   - als: { vlag: mus_heeft_sleutel, niet_vlag: mus_ontmaskerd }
     dan: [{ telefoon: { mus: "Geheim doel gehaald: je pakte de sleutel terug en niemand wist het. Tot nu. Vertel het ze maar. Of niet." } }]
     anders:

@@ -36,8 +36,8 @@ knopen:
       - { spreker: vos, tekst: "“Die vrouw was Ysolde Chandler. Meesteres van het Chandlers' Guild. En haar soldaat was die oude kapitein die bij de smeden zit.”" }
     gevolgen: [{ vlag: weet_kaarsengilde }, { vlag: sleutel_bij_roet }]
     telefoon:
-      mus: "Hij heeft het over jou. “Iemand die sloten doet.” Hij kijkt je niet aan. Nog niet. De sleutel is bij Roet, in de Smidswijk. Als je hem daar terugpakt, weet niemand het ooit."
-      bram: "Een oude kapitein bij de smeden. Dat is Roet. Hij werkt voor haar."
+      mus: "Hij heeft het over jou. “Iemand die sloten doet.” Hij kijkt je niet aan. Nog niet. De sleutel is bij Soot, in de Smidswijk. Als je hem daar terugpakt, weet niemand het ooit."
+      bram: "Een oude kapitein bij de smeden. Dat is Soot. Hij werkt voor haar."
     antwoorden:
       - { tekst: "“Wie heeft de sleutel gemaakt?”", naar: wie_sleutel }
       - { tekst: "“Waarom wil Ysolde het Fireheart?”", naar: waarom }
@@ -77,7 +77,7 @@ knopen:
       - { spreker: vos, tekst: "“En dat de Hearth 'niet op hout brandt'. Wat dat ook betekent. Alles brandt op hout.”" }
     telefoon:
       gerda: "Niet op hout. Het gefluister. De namen. Je wilt er niet aan denken waar het vuur dan wel op brandt."
-      aelwen: "Corvijn zei ooit hetzelfde. “Een vuur dat tweehonderd jaar brandt, brandt niet op hout. Het brandt op iets wat niet opraakt.”"
+      aelwen: "Corvin zei ooit hetzelfde. “Een vuur dat tweehonderd jaar brandt, brandt niet op hout. Het brandt op iets wat niet opraakt.”"
     gevolgen: [{ vlag: hint_zielen }]
     antwoorden:
       - { tekst: "“Waar is het hart nu?”", naar: waar }

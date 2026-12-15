@@ -1,11 +1,11 @@
 id: smidswijk
 kaart: smidswijk
-doel: "Versla Roet en de bezielde harnassen."
-nevendoel: "Laat Roet leven. Op 26 leven geeft hij zich over."
+doel: "Versla Soot en de bezielde harnassen."
+nevendoel: "Laat Soot leven. Op 26 leven geeft hij zich over."
 vijanden:
   - monster: roet
     aantal: 1
-    naam: Hendrik Roet
+    naam: Henrik Soot
     waar: "Bij de smeltput, midden in de hal."
     gedrag: ["Val Bram aan als die binnen 9 m is. Anders de held met het meeste leven.", "Op 26 leven of minder: geef op (zie gebeurtenissen)."]
   - monster: bezield_harnas
@@ -27,11 +27,11 @@ gebeurtenissen:
   - wanneer: "ronde 2, start"
     regels:
       - { spreker: roet, tekst: "“Weet je nog, Haverford? Linkerflank. Altijd de linkerflank.”" }
-    wat: "Roet probeert Bram te omsingelen. Telefoon van Bram: 'Hij doet het oude manoeuvre. Je weet wat er komt. Je hebt voordeel op je volgende aanval op Roet.'"
-  - wanneer: "Roet op 26 leven of minder"
+    wat: "Soot probeert Bram te omsingelen. Telefoon van Bram: 'Hij doet het oude manoeuvre. Je weet wat er komt. Je hebt voordeel op je volgende aanval op Soot.'"
+  - wanneer: "Soot op 26 leven of minder"
     regels:
       - { spreker: roet, tekst: "“Genoeg. Genoeg! Ik ben te oud om te sterven voor een kaarsenmaakster.”", vfx: vfx.vijand.zwaard_neerleggen }
-    wat: "Roet legt zijn zwaard neer en stapt uit het gevecht. De harnassen vechten door."
+    wat: "Soot legt zijn zwaard neer en stapt uit het gevecht. De harnassen vechten door."
     gevolgen: [{ vlag: roet_gaf_op }]
   - wanneer: "harnas valt"
     regels:

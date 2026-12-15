@@ -12,9 +12,9 @@ stappen:
       - { spreker: verteller, tekst: "Overal staan graven open. Geen schop te zien. De aarde is van binnenuit opzij geduwd." }
       - { spreker: verteller, tekst: "Midden op het hof staat een kleine kapel. Het enige gebouw waar de mist niet in komt." }
   - telefoon:
-      gerda: "Rechts achter de kapel ligt het graf van Vader Anselm. Je weet de weg blind. Je hebt hier elke week bloemen gebracht."
-      bram: "Bij de muur staat een rij grijze stenen. Grenswacht. Een van de namen ken je. Jorrit Klaver. Jij droeg hem van de brug. Hij stierf een jaar later aan koorts."
-      aelwen: "In de kapel brandt licht. Geen kaars. Gewijde grond geeft zelf licht als er ondoden in de buurt zijn. Corvijn schreef daar een verhandeling over."
+      gerda: "Rechts achter de kapel ligt het graf van Father Anselm. Je weet de weg blind. Je hebt hier elke week bloemen gebracht."
+      bram: "Bij de muur staat een rij grijze stenen. Border Watch. Een van de namen ken je. Jorrit Klaver. Jij droeg hem van de brug. Hij stierf een jaar later aan koorts."
+      aelwen: "In de kapel brandt licht. Geen kaars. Gewijde grond geeft zelf licht als er ondoden in de buurt zijn. Corvin schreef daar een verhandeling over."
       mus: "Bij de poort ligt een gildekaars, half opgebrand. Groen. Iemand van het Chandlers' Guild was hier, en niet lang geleden."
   - vertel:
       - { spreker: verteller, tekst: "Uit een schuurtje bij de poort klinkt geschuifel. Een oude man met een lantaarn en een schop kijkt om het hoekje. Hij telt hardop." }
@@ -37,7 +37,7 @@ stappen:
       - vertel:
           - { spreker: verteller, tekst: "Het laatste skelet zakt in elkaar. De mist trekt zich een paar meter terug, alsof hij nadenkt." }
   - vertel:
-      - { spreker: verteller, tekst: "Achter de kapel ligt het graf van Vader Anselm. De steen is opzij geschoven. Het graf is leeg. Geen kist, geen lijk. Alleen een dun laagje grijze as." }
+      - { spreker: verteller, tekst: "Achter de kapel ligt het graf van Father Anselm. De steen is opzij geschoven. Het graf is leeg. Geen kist, geen lijk. Alleen een dun laagje grijze as." }
   - telefoon:
       gerda: "Leeg. Je knielt neer. Je raakt de as aan. Ze is warm. Als iets wat net uit een vuur komt."
   - vertel:
@@ -95,7 +95,7 @@ stappen:
   - als: { vlag: bezocht_sterrentoren }
     dan:
       - telefoon:
-          aelwen: "In het dagboek, als Gerda het opent, zie je een tekening die je kent. Corvijns handschrift in de kantlijn. Ze werkten samen. De formule en het Zegel horen bij elkaar."
+          aelwen: "In het dagboek, als Gerda het opent, zie je een tekening die je kent. Corvins handschrift in de kantlijn. Ze werkten samen. De formule en het Zegel horen bij elkaar."
   - vertel:
       - { spreker: wouter, tekst: "“Zeventien, achttien, negentien. Jullie zijn er nog. Goed. Goed. Ga maar. Ik zet de stenen terug. Iemand moet het doen.”" }
   - gevolgen: [{ naar: stad }]

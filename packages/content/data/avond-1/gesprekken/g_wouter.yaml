@@ -22,7 +22,7 @@ knopen:
       - { tekst: "“Blijf binnen, Wouter. Wij doen dit.”", naar: einde }
   gilde:
     regels:
-      - { spreker: wouter, tekst: "“Een vrouw. Groene mantel. Vorige week. Ze wilde in de kapel, in de kist van Vader Anselm. Ze kon het slot niet open.”" }
+      - { spreker: wouter, tekst: "“Een vrouw. Groene mantel. Vorige week. Ze wilde in de kapel, in de kist van Father Anselm. Ze kon het slot niet open.”" }
       - { spreker: wouter, tekst: "“Ze huilde, priesteres. Ze stond daar bij het graf van haar familie en ze huilde. Toen ging ze weg.”" }
     gevolgen: [{ vlag: ysolde_huilde }]
     telefoon:

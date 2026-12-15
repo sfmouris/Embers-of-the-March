@@ -109,10 +109,10 @@ knopen:
     regels:
       - { spreker: ysolde, tekst: "“Nou? Ga je me tegenhouden? Of kijk je toe?”" }
     antwoorden:
-      - tekst: "“Er is een derde weg. Het Zegel van Anselm en de formule van Corvijn. Help ons.”"
+      - tekst: "“Er is een derde weg. Het Zegel van Anselm en de formule van Corvin. Help ons.”"
         voorwaarde: { vlag: [zegel_gevonden, formule_gevonden, ysolde_huilde], niet_vlag: zegel_bij_ysolde }
         proef: { vaardigheid: overtuigen, dc: 12, gelukt: overtuigd, mislukt: niet_overtuigd }
-      - tekst: "“Er is een derde weg. Het Zegel van Anselm en de formule van Corvijn. Help ons.”"
+      - tekst: "“Er is een derde weg. Het Zegel van Anselm en de formule van Corvin. Help ons.”"
         voorwaarde: { vlag: [zegel_gevonden, formule_gevonden], niet_vlag: [ysolde_huilde, zegel_bij_ysolde] }
         proef: { vaardigheid: overtuigen, dc: 16, gelukt: overtuigd, mislukt: niet_overtuigd }
       - { tekst: "“Stap weg van het hart, Ysolde. Laatste kans.”", naar: gevecht }

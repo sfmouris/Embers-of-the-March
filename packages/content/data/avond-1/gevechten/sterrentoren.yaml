@@ -21,7 +21,7 @@ gebeurtenissen:
 blaf:
   magma_mefiet: ["“Hihihi! Warm!”", "“Meester is dood! Meester is DOOD!”", "“Niet de boeken! Wel de boeken!”"]
 winst:
-  - vertel: [{ spreker: verteller, tekst: "Het ruikt naar verbrand papier. Corvijn zou woedend zijn." }]
+  - vertel: [{ spreker: verteller, tekst: "Het ruikt naar verbrand papier. Corvin zou woedend zijn." }]
 verlies:
   - vertel: [{ spreker: verteller, tekst: "Jullie strompelen de trap af, rokend. Boven giechelen de Mephits. Na een kwartier zijn ze in slaap gevallen. Jullie proberen het opnieuw." }]
   - gevolgen: [{ tijd: 20 }, { leven: { wie: allen, hoeveel: "+1d8" } }]

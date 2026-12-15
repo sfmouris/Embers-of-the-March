@@ -5,15 +5,15 @@ uiterlijk: Brede dwerg met een vlecht vol koperen ringen, roet op haar wangen en
 speelstijl: Overzicht houden. Je ziet het leven van iedereen en kunt van afstand helpen. Je bent ook nog eens taai.
 intro:
   - Jij bent Gerda Anvil, priesteres van de Eternal Hearth. Zestig jaar oud, wat voor een dwerg jong is.
-  - Sinds je kind was hoor je gefluister in het vuur. Zachte woorden, nooit helemaal te verstaan. Je leermeester, Vader Anselm, zei dat het de stem van de Hearth was. Dat het een gave was.
+  - Sinds je kind was hoor je gefluister in het vuur. Zachte woorden, nooit helemaal te verstaan. Je leermeester, Father Anselm, zei dat het de stem van de Hearth was. Dat het een gave was.
   - Anselm stierf vorige winter. Je hebt hem zelf begraven op het Knekelhof. Sinds die dag is het gefluister luider geworden. En het klinkt bekend.
   - Vanavond wijd jij de Hearth opnieuw. Het is de eerste keer dat je het alleen doet.
 band:
   met: bram
-  tekst: Na Grauwbrug verzorgde jij de gewonden die Bram binnenbracht. Zes man, één voor één. Jij gelooft zijn verhaal. Je bent de enige.
+  tekst: Na Greybridge verzorgde jij de gewonden die Bram binnenbracht. Zes man, één voor één. Jij gelooft zijn verhaal. Je bent de enige.
 geheim:
   tekst: Midden in het gefluister van de Hearth hoorde je vorige week je eigen naam. In de stem van Anselm.
-  doel: Geef Vader Anselm rust.
+  doel: Geef Father Anselm rust.
   beloning: Lukt het, dan spreekt Anselm een zegen uit. Je krijgt in avond 2 een extra Spell Slot van level 1.
 kaarten:
   - id: aanval_strijdhamer

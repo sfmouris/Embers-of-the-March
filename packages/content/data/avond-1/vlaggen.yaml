@@ -14,25 +14,25 @@
 - { id: briefje_gevonden, betekenis: "Het briefje met Sparrow's naam bleef zichtbaar; Bram zag het. Logboek." }
 - { id: taverne_brand_geblust, betekenis: "De brand in de taverne is op tijd geblust." }
 - { id: joost_vriend, betekenis: "Joost is de groep dankbaar en helpt later. Bewaren voor avond 2." }
-- { id: sleutel_bij_roet, betekenis: "Groep weet dat Roet de nagemaakte sleutel heeft. Logboek." }
+- { id: sleutel_bij_roet, betekenis: "Groep weet dat Soot de nagemaakte sleutel heeft. Logboek." }
 - { id: hint_zielen, betekenis: "Groep kreeg een hint dat de Hearth op zielen brandt. Logboek." }
-- { id: hoorde_van_roet, betekenis: "Joost noemde Roet. Logboek." }
+- { id: hoorde_van_roet, betekenis: "Joost noemde Soot. Logboek." }
 - { id: stad_gezien, betekenis: "De stadskaart is één keer uitgelegd." }
 - { id: bezocht_smidswijk, betekenis: "Smidswijk is bezocht." }
 - { id: bezocht_knekelhof, betekenis: "Knekelhof is bezocht." }
 - { id: bezocht_sterrentoren, betekenis: "Sterrentoren is bezocht." }
 - { id: grete_bevrijd, betekenis: "Grete werd voor het gevecht bevrijd en vecht mee." }
-- { id: bram_riep_roet, betekenis: "Bram riep Roet bij de voordeur. Logboek." }
-- { id: roet_brug_genoemd, betekenis: "Roet gaf bijna toe wat er op de brug gebeurde. Logboek." }
-- { id: roet_gaf_op, betekenis: "Roet legde in het gevecht zijn zwaard neer. Voor de regelmotor." }
-- { id: roet_bekende, betekenis: "Roet bekende de waarheid over Grauwbrug waar de groep bij was." }
+- { id: bram_riep_roet, betekenis: "Bram riep Soot bij de voordeur. Logboek." }
+- { id: roet_brug_genoemd, betekenis: "Soot gaf bijna toe wat er op de brug gebeurde. Logboek." }
+- { id: roet_gaf_op, betekenis: "Soot legde in het gevecht zijn zwaard neer. Voor de regelmotor." }
+- { id: roet_bekende, betekenis: "Soot bekende de waarheid over Greybridge waar de groep bij was." }
 - { id: bram_doel_gehaald, betekenis: "Bram haalde zijn geheime doel. Avond 2: titel Brugdrager." }
-- { id: roet_overgehaald, betekenis: "Roet vecht in de grot drie rondes mee." }
-- { id: roet_gespaard, betekenis: "Roet leeft en ging naar huis. Bewaren voor avond 2." }
-- { id: roet_dood, betekenis: "Bram of de groep doodde Roet. Bewaren voor avond 2." }
+- { id: roet_overgehaald, betekenis: "Soot vecht in de grot drie rondes mee." }
+- { id: roet_gespaard, betekenis: "Soot leeft en ging naar huis. Bewaren voor avond 2." }
+- { id: roet_dood, betekenis: "Bram of de groep doodde Soot. Bewaren voor avond 2." }
 - { id: mus_heeft_sleutel, betekenis: "Sparrow pakte haar nagemaakte sleutel terug." }
 - { id: mus_betrapt_sleutel, betekenis: "Bram zag Sparrow de sleutel pakken. Logboek." }
-- { id: sleutelkopie_bij_groep, betekenis: "De sleutel bleef aan Roets riem en de groep zag hem. Logboek." }
+- { id: sleutelkopie_bij_groep, betekenis: "De sleutel bleef aan Soots riem en de groep zag hem. Logboek." }
 - { id: mus_ontmaskerd, betekenis: "De groep weet dat Sparrow de sleutel maakte (niet door haar eigen bekentenis)." }
 - { id: grotsleutel, betekenis: "Groep heeft de sleutel van de grote poort van de Sintelgrot." }
 - { id: zegel_gevonden, betekenis: "Groep vond het Zegel van Rust in het Knekelhof." }
@@ -61,7 +61,7 @@
 - { id: ritueel_voltooid, betekenis: "Het ritueel is gelukt. Einde 3 kan gekozen worden." }
 - { id: gerda_doel_gehaald, betekenis: "Anselm rust. Avond 2: Gerda één extra Spell Slot van level 1." }
 - { id: aelwen_gebonden, betekenis: "Aelwen bond het hart met de splinter. Ze is nu deel van de Hearth. Avond 2." }
-- { id: smidswijk_verloren, betekenis: "Gevecht in de Smidswijk verloren. Roet is weg, Grete gaf de sleutel." }
+- { id: smidswijk_verloren, betekenis: "Gevecht in de Smidswijk verloren. Soot is weg, Grete gaf de sleutel." }
 - { id: knekelhof_verloren, betekenis: "Gevecht op het Knekelhof verloren. Wouter sleepte de groep de kapel in." }
 - { id: knekelhof_laat, betekenis: "Groep kwam na 03:00 op het Knekelhof. Extra schaduw. Voor de regelmotor." }
 - { id: voordeel_smidswijk, betekenis: "Advantage in ronde 1 in de Smidswijk. Voor de regelmotor." }

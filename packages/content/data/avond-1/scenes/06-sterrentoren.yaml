@@ -12,7 +12,7 @@ stappen:
       - { spreker: verteller, tekst: "Binnen branden blauwe lampen die niemand heeft aangestoken. Een wenteltrap. Boeken op elke tree. En helemaal bovenin een ronde kamer met een vloer van koper en glas." }
       - { spreker: verteller, tekst: "In de vloer zitten vier ringen, in elkaar, als de jaarringen van een boom. Op elke ring een sterrenbeeld. Ze staan allemaal scheef." }
   - telefoon:
-      aelwen: "Je bent hier honderden keren geweest. Maar nooit kreeg je deze vloer te zien. Corvijn hield deze kamer op slot. Je hart bonkt."
+      aelwen: "Je bent hier honderden keren geweest. Maar nooit kreeg je deze vloer te zien. Corvin hield deze kamer op slot. Je hart bonkt."
       mus: "Dit is de toren waar je Aelwen zag binnensluipen. Ze doet alsof ze hier nooit is geweest. Ze liegt slecht."
       gerda: "Op de muur staan namen gekrast. Tientallen. Je herkent er een paar uit het register van de Hearth. Mensen die stierven en verbrand werden."
       bram: "Op de vensterbank ligt een kruisboogbout met groene veren. Chandlers' Guild. Ze zijn hier geweest. Ze vonden niet wat ze zochten, of wel."
@@ -72,7 +72,7 @@ stappen:
       te_laat:
         - vertel:
             - { spreker: verteller, tekst: "De blauwe lampen knallen een voor een uit hun glas. Uit elke lamp springt iets. Klein, gloeiend, met armen van druipende steen." }
-            - { spreker: verteller, tekst: "Corvijns huisdieren. Hij hield nooit van bezoek.", vfx: vfx.vijand.mefieten_springen }
+            - { spreker: verteller, tekst: "Corvins huisdieren. Hij hield nooit van bezoek.", vfx: vfx.vijand.mefieten_springen }
         - telefoon:
             allen: "Mephits! Versla ze. Wie aan de beurt is en niet vecht, mag een ring draaien. Het raadsel loopt door."
         - gevecht: sterrentoren
@@ -93,7 +93,7 @@ stappen:
   - gevolgen: [{ voorwerp: formule_haard }, { vlag: formule_gevonden }]
   - telefoon:
       aelwen: "In het kistje naast de spiegel ligt een splinter van rode steen, zo groot als een vingerkootje. Hij gloeit. Als je dichterbij komt, hoor je iets. Geen woorden. Een koor. Dit is je geheime doel."
-      gerda: "Twee mensen en een lange adem. Corvijn en Anselm werkten aan hetzelfde. Als jullie de zielen willen bevrijden, heb jij een rol."
+      gerda: "Twee mensen en een lange adem. Corvin en Anselm werkten aan hetzelfde. Als jullie de zielen willen bevrijden, heb jij een rol."
   - keuze:
       id: aelwen_splinter
       vraag: "Neem je de splinter van het oude Fireheart?"
@@ -115,7 +115,7 @@ stappen:
           gevolgen: [{ vlag: aelwen_liet_splinter }]
           dan:
             - telefoon:
-                aelwen: "Je klapt het kistje dicht. Corvijn zou je dom vinden. Misschien is dat goed."
+                aelwen: "Je klapt het kistje dicht. Corvin zou je dom vinden. Misschien is dat goed."
   - vertel:
       - { spreker: verteller, tekst: "Beneden in de stad slaat de klok. Door het raam van de toren zien jullie de mist. Hij ligt nu in de straten." }
   - gevolgen: [{ naar: stad }]

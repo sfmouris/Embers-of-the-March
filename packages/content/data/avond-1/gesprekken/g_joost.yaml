@@ -26,9 +26,9 @@ knopen:
   smidswijk:
     regels:
       - { spreker: joost, tekst: "“Het smidsgilde heeft al een week huurlingen in huis. Oud-soldaten. Grete Hamerslag, de meester, laat zich niet meer zien. Dat is niets voor Grete.”" }
-      - { spreker: joost, tekst: "“Hun aanvoerder dronk hier vorige week. Oude kapitein van de Grenswacht. Roet, heette hij.”" }
+      - { spreker: joost, tekst: "“Hun aanvoerder dronk hier vorige week. Oude kapitein van de Border Watch. Soot, heette hij.”" }
     telefoon:
-      bram: "Roet. Hij was hier. Aan deze toog. Je hand knijpt in je kroes tot je knokkels wit worden."
+      bram: "Soot. Hij was hier. Aan deze toog. Je hand knijpt in je kroes tot je knokkels wit worden."
     gevolgen: [{ vlag: hoorde_van_roet }]
     antwoorden:
       - { tekst: "“En het Knekelhof?”", naar: knekelhof }
@@ -48,7 +48,7 @@ knopen:
     regels:
       - { spreker: joost, tekst: "“De toren van die magiër? Dicht sinds hij dood is. Maar 's nachts brandt er licht. Blauw licht. Ik heb het zelf gezien, en ik drink niet zoveel als Wouter.”" }
     telefoon:
-      aelwen: "Blauw licht. Corvijns lampen branden nog. Dat betekent dat zijn werkkamer nog werkt."
+      aelwen: "Blauw licht. Corvins lampen branden nog. Dat betekent dat zijn werkkamer nog werkt."
     antwoorden:
       - { tekst: "“Wat hoor je over de Smidswijk?”", naar: smidswijk }
       - { tekst: "“En het Knekelhof?”", naar: knekelhof }

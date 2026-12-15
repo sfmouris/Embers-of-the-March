@@ -14,7 +14,7 @@ stappen:
       - { spreker: verteller, tekst: "Op het altaar ligt het Fireheart. Het klopt. Langzaam. Als een hart." }
   - telefoon:
       gerda: "Het gefluister is terug. Honderd keer harder. Het zijn er duizenden. En één ervan roept jou."
-      aelwen: "Het hart trekt aan alles: aan het licht, aan de hitte, aan jou. Corvijn had gelijk. Het is geen vuur. Het is een kooi."
+      aelwen: "Het hart trekt aan alles: aan het licht, aan de hitte, aan jou. Corvin had gelijk. Het is geen vuur. Het is een kooi."
       bram: "Bij de ingang van de grot staan twee mannen in groene kleden met sikkels. Achter hen bewegen schaduwen die geen schaduw zijn. Je trekt je zwaard."
       mus: "Bij het altaar staat een vrouw in een groene mantel. Ze heeft jullie al gezien. Ze zwaait. Naar jou."
   - als: { klok_na: "05:00" }

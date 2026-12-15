@@ -26,7 +26,7 @@
   kleur: "#a86f1f"
   letter: C
 - id: roet
-  naam: Hendrik Roet
+  naam: Henrik Soot
   srd: Warrior Veteran
   leven: 52
   pantser: 17
@@ -44,7 +44,7 @@
     bijLeven: 26
     vlag: roet_gaf_op
     tekst:
-      - { spreker: Hendrik Roet, tekst: "“Genoeg. Genoeg! Ik ben te oud om te sterven voor een kaarsenmaakster.”" }
+      - { spreker: Henrik Soot, tekst: "“Genoeg. Genoeg! Ik ben te oud om te sterven voor een kaarsenmaakster.”" }
 - id: bezield_harnas
   naam: Animated Armor
   srd: Animated Armor

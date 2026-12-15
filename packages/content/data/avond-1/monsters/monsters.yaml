@@ -18,7 +18,7 @@
   beschrijving: "Een soldaat van rook en stof. Valt uiteen als je er hard genoeg tegenaan slaat."
 
 - id: roet
-  naam: Hendrik Roet
+  naam: Henrik Soot
   srd: Warrior Veteran (SRD 5.2.1)
   aanpassing: "Leven 65 naar 52, schade 2d6+3 naar 2d6+1 (*). Geeft zich over op 26 leven of minder."
   leven: 52
@@ -111,7 +111,7 @@
   kwetsbaar: [kou]
   immuun: [vuur, gif]
   xp: 100
-  beschrijving: "Klein, giechelend en druipend. Corvijn hield ze als lampen. Ze vonden dat nooit leuk."
+  beschrijving: "Klein, giechelend en druipend. Corvin hield ze als lampen. Ze vonden dat nooit leuk."
 
 - id: ysolde
   naam: Ysolde Chandler

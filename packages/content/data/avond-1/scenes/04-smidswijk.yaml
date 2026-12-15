@@ -12,8 +12,8 @@ stappen:
       - { spreker: verteller, tekst: "Door de open poort zien jullie het. Een hal vol aambeelden, een smeltput die oranje gloeit, kettingen aan het plafond. En tussen de werkbanken lopen mannen met kruisbogen." }
       - { spreker: verteller, tekst: "Achterin, aan een pilaar, zit een vrouw vastgebonden. Brede schouders, verschroeide schort. Grete Hamerslag, meester van het gilde." }
   - telefoon:
-      bram: "Bij de smeltput staat een man met zijn rug naar jullie toe. Je zou die rug overal herkennen. Twaalf jaar heb je erachter gemarcheerd. Hendrik Roet."
-      mus: "Aan Roets riem hangt een sleutelbos. Eén sleutel is zwaarder dan de rest. Hij gloeit zacht. Dat is de jouwe."
+      bram: "Bij de smeltput staat een man met zijn rug naar jullie toe. Je zou die rug overal herkennen. Twaalf jaar heb je erachter gemarcheerd. Henrik Soot."
+      mus: "Aan Soots riem hangt een sleutelbos. Eén sleutel is zwaarder dan de rest. Hij gloeit zacht. Dat is de jouwe."
       gerda: "Twee harnassen staan langs de muur. Leeg. Maar je voelt iets in ze. Hetzelfde gefluister als in de Hearth."
       aelwen: "De harnassen langs de muur zijn bezield. Slordig werk, maar sterk. Donder en vuur doen het goed tegen ijzer."
   - keuze:
@@ -39,14 +39,14 @@ stappen:
                   - gevolgen: [{ vlag: grete_bevrijd }, { vlag: voordeel_smidswijk }]
                 mislukt:
                   - vertel:
-                      - { spreker: verteller, tekst: "Een ketting rinkelt. Een kruisboog draait. Roet draait zich om, langzaam, en glimlacht." }
+                      - { spreker: verteller, tekst: "Een ketting rinkelt. Een kruisboog draait. Soot draait zich om, langzaam, en glimlacht." }
         - id: voordeur
           tekst: Door de voordeur. Bram roept hem.
           uitleg: "Geen verrassing. Wel een gesprek voor het gevecht, en Bram mag het eerste woord."
           gevolgen: [{ vlag: bram_riep_roet }]
   - gesprek: g_roet_voor
   - gevecht: smidswijk
-  # Na verlies is Roet weg en gaf Grete de sleutel al (smidswijk_verloren).
+  # Na verlies is Soot weg en gaf Grete de sleutel al (smidswijk_verloren).
   - als: { niet_vlag: smidswijk_verloren }
     dan:
       - gesprek: g_roet_na
@@ -54,10 +54,10 @@ stappen:
       - als: { niet_vlag: mus_heeft_sleutel }
         dan:
           - telefoon:
-              mus: "Roet ligt op de grond of staat met zijn handen omhoog. De sleutelbos hangt nog aan zijn riem. Iedereen kijkt naar zijn gezicht. Niemand naar zijn riem."
+              mus: "Soot ligt op de grond of staat met zijn handen omhoog. De sleutelbos hangt nog aan zijn riem. Iedereen kijkt naar zijn gezicht. Niemand naar zijn riem."
           - keuze:
               id: mus_pakt_sleutel
-              vraag: "Pak je de gloeiende sleutel van Roets riem?"
+              vraag: "Pak je de gloeiende sleutel van Soots riem?"
               vorm: eigen
               wie: mus
               seconden: 20
@@ -80,13 +80,13 @@ stappen:
                           - gevolgen: [{ vlag: mus_heeft_sleutel }, { voorwerp: haardsleutel_kopie, aan: mus }, { vlag: mus_betrapt_sleutel }]
                           - telefoon:
                               mus: "Je hebt hem. Maar iemand zag je."
-                              bram: "Je ziet Sparrow iets van Roets riem trekken en in haar mouw steken. Een sleutel. Gloeiend."
+                              bram: "Je ziet Sparrow iets van Soots riem trekken en in haar mouw steken. Een sleutel. Gloeiend."
                 - id: laten
                   tekst: Laten hangen
                   gevolgen: [{ vlag: sleutelkopie_bij_groep }]
                   dan:
                     - vertel:
-                        - { spreker: verteller, tekst: "Aan Roets riem gloeit een sleutel. Zwaar en warm. Hij past op geen enkel slot in dit gebouw." }
+                        - { spreker: verteller, tekst: "Aan Soots riem gloeit een sleutel. Zwaar en warm. Hij past op geen enkel slot in dit gebouw." }
                     - als: { vlag: roet_overgehaald }
                       dan:
                         - vertel:

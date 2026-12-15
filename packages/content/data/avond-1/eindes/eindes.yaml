@@ -36,7 +36,7 @@
     bram: "De stad juicht ook voor jou. Een paar mensen zeggen sorry. De oude wachter van de kermis geeft je een hand. Je bent niet meer de man die wegliep. Je bent de man die bleef."
     mus: "Niemand vraagt waar de sleutel vandaan kwam. Je schuld bij The Fox is er nog. Je stad ook. Daar valt mee te leven."
     gerda: "Je wijdt de Hearth opnieuw. Het gefluister is terug, en je weet nu wie het zijn. Elke ochtend zeg je zijn naam. Anselm. Het is het minste wat je kunt doen."
-    aelwen: "Corvijns formule werkte. Natuurlijk werkte die. In je boek schrijf je een nieuwe zin: 'Er moet een betere manier zijn.' Je onderstreept hem twee keer."
+    aelwen: "Corvins formule werkte. Natuurlijk werkte die. In je boek schrijf je een nieuwe zin: 'Er moet een betere manier zijn.' Je onderstreept hem twee keer."
   vlaggen_avond_2: [einde_herstel, haard_brandt, zielen_gevangen]
 
 - id: einde_breek
@@ -96,5 +96,5 @@
     bram: "Bij zonsopgang zijn er nog steeds Asgrauwen buiten de muren. Maar het zijn er minder. Elke dag een paar minder. Jij leert de stad hoe je een muur houdt. Dat kun je als geen ander."
     mus: "Je hebt een stad gered die je altijd hebt bestolen. Dat is raar. Je pikt een appel van de markt. Gewoon om te voelen of je het nog kunt."
     gerda: "Je bent de priesteres van een vuur dat niemand meer gevangen houdt. De Hearth fluistert niet meer. Hij zingt. Zacht. Je zingt mee."
-    aelwen: "De formule werkte. Jouw versie, niet die van Corvijn. Je schrijft het op in je eigen boek, met je eigen naam erboven. Voor het eerst."
+    aelwen: "De formule werkte. Jouw versie, niet die van Corvin. Je schrijft het op in je eigen boek, met je eigen naam erboven. Voor het eerst."
   vlaggen_avond_2: [einde_rust, haard_wit, zielen_vrij_langzaam]

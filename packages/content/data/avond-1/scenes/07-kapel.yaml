@@ -53,14 +53,14 @@ stappen:
     dan:
       - keuze:
           id: kapel_bram
-          vraag: "Vertel je wat er echt gebeurde op de brug van Grauwbrug?"
+          vraag: "Vertel je wat er echt gebeurde op de brug van Greybridge?"
           vorm: eigen
           wie: bram
           seconden: 60
           opties:
             - id: vertellen
               tekst: Vertellen
-              uitleg: "Zeg het hardop. Het is niet je geheime doel, dat moest Roet zeggen. Maar het is wel de waarheid."
+              uitleg: "Zeg het hardop. Het is niet je geheime doel, dat moest Soot zeggen. Maar het is wel de waarheid."
               gevolgen: [{ vlag: bram_vertelde }]
             - id: zwijgen
               tekst: Zwijgen
@@ -101,7 +101,7 @@ stappen:
     anders:
       - keuze:
           id: kapel_aelwen_corvijn
-          vraag: "Vertel je dat je Corvijns aantekeningen wilde hebben voor jezelf?"
+          vraag: "Vertel je dat je Corvins aantekeningen wilde hebben voor jezelf?"
           vorm: eigen
           wie: aelwen
           seconden: 60

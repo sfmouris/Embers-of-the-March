@@ -35,7 +35,7 @@ stappen:
       - { spreker: verteller, tekst: "Tussen al die mensen staan er vier die vannacht niet zullen slapen. Ze weten het alleen nog niet." }
   # Elke held krijgt een eigen lichtbundel op tafel. Telefoon trilt bij jouw zin.
   - vertel:
-      - { spreker: verteller, tekst: "Een oud-soldaat met een gedeukt schild. Ze noemen hem de man die wegliep bij Grauwbrug. Hij laat ze praten.", vfx: vfx.held.lichtbundel_bram }
+      - { spreker: verteller, tekst: "Een oud-soldaat met een gedeukt schild. Ze noemen hem de man die wegliep bij Greybridge. Hij laat ze praten.", vfx: vfx.held.lichtbundel_bram }
   - telefoon: { bram: "Dat ben jij. Een paar mensen kijken weg als je langsloopt. Je bent het gewend." }
   - vertel:
       - { spreker: verteller, tekst: "Een halfling met een te grote pet. Drie beurzen lichter dan een uur geleden. Niet de hare.", vfx: vfx.held.lichtbundel_mus }
@@ -45,7 +45,7 @@ stappen:
   - telefoon: { gerda: "Dat ben jij. Het vuur fluistert vanavond harder dan ooit. Je doet alsof je het niet hoort." }
   - vertel:
       - { spreker: verteller, tekst: "Een elf met inkt op haar vingers. Ze kijkt niet naar het vuur. Ze kijkt naar de verzegelde toren erachter.", vfx: vfx.held.lichtbundel_aelwen }
-  - telefoon: { aelwen: "Dat ben jij. Het zegel op de toren van Corvijn is vanavond anders. Iemand heeft eraan gezeten." }
+  - telefoon: { aelwen: "Dat ben jij. Het zegel op de toren van Corvin is vanavond anders. Iemand heeft eraan gezeten." }
 
   # --- Kermis: oefenen met lopen en gooien. Alle vier tegelijk. ---
   - vertel:

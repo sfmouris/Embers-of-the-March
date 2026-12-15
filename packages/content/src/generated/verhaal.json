@@ -28,7 +28,7 @@
      "telefoon": {
       "bram": "Jouw band met een ander: Drie jaar geleden betrapte je Sparrow bij een inbraak in het tolhuis. Je liet haar lopen. Ze weet niet waarom.",
       "mus": "Jouw band met een ander: Vorige week zag je Aelwen 's nachts de Sterrentoren in sluipen, met een sleutel die niet van haar was.",
-      "gerda": "Jouw band met een ander: Na Grauwbrug verzorgde jij de gewonden die Bram binnenbracht. Jij gelooft zijn verhaal. Je bent de enige.",
+      "gerda": "Jouw band met een ander: Na Greybridge verzorgde jij de gewonden die Bram binnenbracht. Jij gelooft zijn verhaal. Je bent de enige.",
       "aelwen": "Jouw band met een ander: Je vindt Gerda's geloof kinderachtig. Maar voor wat jij wilt, heb je een priester nodig."
      }
     },
@@ -142,7 +142,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Een oud-soldaat met een gedeukt schild. Ze noemen hem de man die wegliep bij Grauwbrug. Hij laat ze praten.",
+       "tekst": "Een oud-soldaat met een gedeukt schild. Ze noemen hem de man die wegliep bij Greybridge. Hij laat ze praten.",
        "vfx": "vfx.held.lichtbundel_bram"
       }
      ]
@@ -191,7 +191,7 @@
     },
     {
      "telefoon": {
-      "aelwen": "Dat ben jij. Het zegel op de toren van Corvijn is vanavond anders. Iemand heeft eraan gezeten."
+      "aelwen": "Dat ben jij. Het zegel op de toren van Corvin is vanavond anders. Iemand heeft eraan gezeten."
      }
     },
     {
@@ -942,7 +942,7 @@
         },
         {
          "spreker": "verteller",
-         "tekst": "De Smidswijk, waar Roet de wacht houdt en de sleutel van de grot ligt. Het Knekelhof, waar de graven leeg zijn. De Sterrentoren, waar een dode magiër zijn geheimen bewaarde."
+         "tekst": "De Smidswijk, waar Soot de wacht houdt en de sleutel van de grot ligt. Het Knekelhof, waar de graven leeg zijn. De Sterrentoren, waar een dode magiër zijn geheimen bewaarde."
         },
         {
          "spreker": "verteller",
@@ -1018,7 +1018,7 @@
        {
         "id": "smidswijk",
         "tekst": "De Smidswijk",
-        "uitleg": "Hendrik Roet en zijn huurlingen. De sleutel van de Sintelgrot. Zwaar gevecht.",
+        "uitleg": "Henrik Soot en zijn huurlingen. De sleutel van de Sintelgrot. Zwaar gevecht.",
         "voorwaarde": {
          "niet_vlag": "bezocht_smidswijk"
         },
@@ -1140,8 +1140,8 @@
     },
     {
      "telefoon": {
-      "bram": "Bij de smeltput staat een man met zijn rug naar jullie toe. Je zou die rug overal herkennen. Twaalf jaar heb je erachter gemarcheerd. Hendrik Roet.",
-      "mus": "Aan Roets riem hangt een sleutelbos. Eén sleutel is zwaarder dan de rest. Hij gloeit zacht. Dat is de jouwe.",
+      "bram": "Bij de smeltput staat een man met zijn rug naar jullie toe. Je zou die rug overal herkennen. Twaalf jaar heb je erachter gemarcheerd. Henrik Soot.",
+      "mus": "Aan Soots riem hangt een sleutelbos. Eén sleutel is zwaarder dan de rest. Hij gloeit zacht. Dat is de jouwe.",
       "gerda": "Twee harnassen staan langs de muur. Leeg. Maar je voelt iets in ze. Hetzelfde gefluister als in de Hearth.",
       "aelwen": "De harnassen langs de muur zijn bezield. Slordig werk, maar sterk. Donder en vuur doen het goed tegen ijzer."
      }
@@ -1195,7 +1195,7 @@
              "vertel": [
               {
                "spreker": "verteller",
-               "tekst": "Een ketting rinkelt. Een kruisboog draait. Roet draait zich om, langzaam, en glimlacht."
+               "tekst": "Een ketting rinkelt. Een kruisboog draait. Soot draait zich om, langzaam, en glimlacht."
               }
              ]
             }
@@ -1238,13 +1238,13 @@
        "dan": [
         {
          "telefoon": {
-          "mus": "Roet ligt op de grond of staat met zijn handen omhoog. De sleutelbos hangt nog aan zijn riem. Iedereen kijkt naar zijn gezicht. Niemand naar zijn riem."
+          "mus": "Soot ligt op de grond of staat met zijn handen omhoog. De sleutelbos hangt nog aan zijn riem. Iedereen kijkt naar zijn gezicht. Niemand naar zijn riem."
          }
         },
         {
          "keuze": {
           "id": "mus_pakt_sleutel",
-          "vraag": "Pak je de gloeiende sleutel van Roets riem?",
+          "vraag": "Pak je de gloeiende sleutel van Soots riem?",
           "vorm": "eigen",
           "wie": "mus",
           "seconden": 20,
@@ -1298,7 +1298,7 @@
                 {
                  "telefoon": {
                   "mus": "Je hebt hem. Maar iemand zag je.",
-                  "bram": "Je ziet Sparrow iets van Roets riem trekken en in haar mouw steken. Een sleutel. Gloeiend."
+                  "bram": "Je ziet Sparrow iets van Soots riem trekken en in haar mouw steken. Een sleutel. Gloeiend."
                  }
                 }
                ]
@@ -1319,7 +1319,7 @@
               "vertel": [
                {
                 "spreker": "verteller",
-                "tekst": "Aan Roets riem gloeit een sleutel. Zwaar en warm. Hij past op geen enkel slot in dit gebouw."
+                "tekst": "Aan Soots riem gloeit een sleutel. Zwaar en warm. Hij past op geen enkel slot in dit gebouw."
                }
               ]
              },
@@ -1449,9 +1449,9 @@
     },
     {
      "telefoon": {
-      "gerda": "Rechts achter de kapel ligt het graf van Vader Anselm. Je weet de weg blind. Je hebt hier elke week bloemen gebracht.",
-      "bram": "Bij de muur staat een rij grijze stenen. Grenswacht. Een van de namen ken je. Jorrit Klaver. Jij droeg hem van de brug. Hij stierf een jaar later aan koorts.",
-      "aelwen": "In de kapel brandt licht. Geen kaars. Gewijde grond geeft zelf licht als er ondoden in de buurt zijn. Corvijn schreef daar een verhandeling over.",
+      "gerda": "Rechts achter de kapel ligt het graf van Father Anselm. Je weet de weg blind. Je hebt hier elke week bloemen gebracht.",
+      "bram": "Bij de muur staat een rij grijze stenen. Border Watch. Een van de namen ken je. Jorrit Klaver. Jij droeg hem van de brug. Hij stierf een jaar later aan koorts.",
+      "aelwen": "In de kapel brandt licht. Geen kaars. Gewijde grond geeft zelf licht als er ondoden in de buurt zijn. Corvin schreef daar een verhandeling over.",
       "mus": "Bij de poort ligt een gildekaars, half opgebrand. Groen. Iemand van het Chandlers' Guild was hier, en niet lang geleden."
      }
     },
@@ -1530,7 +1530,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Achter de kapel ligt het graf van Vader Anselm. De steen is opzij geschoven. Het graf is leeg. Geen kist, geen lijk. Alleen een dun laagje grijze as."
+       "tekst": "Achter de kapel ligt het graf van Father Anselm. De steen is opzij geschoven. Het graf is leeg. Geen kist, geen lijk. Alleen een dun laagje grijze as."
       }
      ]
     },
@@ -1706,7 +1706,7 @@
      "dan": [
       {
        "telefoon": {
-        "aelwen": "In het dagboek, als Gerda het opent, zie je een tekening die je kent. Corvijns handschrift in de kantlijn. Ze werkten samen. De formule en het Zegel horen bij elkaar."
+        "aelwen": "In het dagboek, als Gerda het opent, zie je een tekening die je kent. Corvins handschrift in de kantlijn. Ze werkten samen. De formule en het Zegel horen bij elkaar."
        }
       }
      ]
@@ -1759,7 +1759,7 @@
     },
     {
      "telefoon": {
-      "aelwen": "Je bent hier honderden keren geweest. Maar nooit kreeg je deze vloer te zien. Corvijn hield deze kamer op slot. Je hart bonkt.",
+      "aelwen": "Je bent hier honderden keren geweest. Maar nooit kreeg je deze vloer te zien. Corvin hield deze kamer op slot. Je hart bonkt.",
       "mus": "Dit is de toren waar je Aelwen zag binnensluipen. Ze doet alsof ze hier nooit is geweest. Ze liegt slecht.",
       "gerda": "Op de muur staan namen gekrast. Tientallen. Je herkent er een paar uit het register van de Hearth. Mensen die stierven en verbrand werden.",
       "bram": "Op de vensterbank ligt een kruisboogbout met groene veren. Chandlers' Guild. Ze zijn hier geweest. Ze vonden niet wat ze zochten, of wel."
@@ -1910,7 +1910,7 @@
          },
          {
           "spreker": "verteller",
-          "tekst": "Corvijns huisdieren. Hij hield nooit van bezoek.",
+          "tekst": "Corvins huisdieren. Hij hield nooit van bezoek.",
           "vfx": "vfx.vijand.mefieten_springen"
          }
         ]
@@ -1993,7 +1993,7 @@
     {
      "telefoon": {
       "aelwen": "In het kistje naast de spiegel ligt een splinter van rode steen, zo groot als een vingerkootje. Hij gloeit. Als je dichterbij komt, hoor je iets. Geen woorden. Een koor. Dit is je geheime doel.",
-      "gerda": "Twee mensen en een lange adem. Corvijn en Anselm werkten aan hetzelfde. Als jullie de zielen willen bevrijden, heb jij een rol."
+      "gerda": "Twee mensen en een lange adem. Corvin en Anselm werkten aan hetzelfde. Als jullie de zielen willen bevrijden, heb jij een rol."
      }
     },
     {
@@ -2044,7 +2044,7 @@
         "dan": [
          {
           "telefoon": {
-           "aelwen": "Je klapt het kistje dicht. Corvijn zou je dom vinden. Misschien is dat goed."
+           "aelwen": "Je klapt het kistje dicht. Corvin zou je dom vinden. Misschien is dat goed."
           }
          }
         ]
@@ -2200,7 +2200,7 @@
       {
        "keuze": {
         "id": "kapel_bram",
-        "vraag": "Vertel je wat er echt gebeurde op de brug van Grauwbrug?",
+        "vraag": "Vertel je wat er echt gebeurde op de brug van Greybridge?",
         "vorm": "eigen",
         "wie": "bram",
         "seconden": 60,
@@ -2208,7 +2208,7 @@
          {
           "id": "vertellen",
           "tekst": "Vertellen",
-          "uitleg": "Zeg het hardop. Het is niet je geheime doel, dat moest Roet zeggen. Maar het is wel de waarheid.",
+          "uitleg": "Zeg het hardop. Het is niet je geheime doel, dat moest Soot zeggen. Maar het is wel de waarheid.",
           "gevolgen": [
            {
             "vlag": "bram_vertelde"
@@ -2301,7 +2301,7 @@
       {
        "keuze": {
         "id": "kapel_aelwen_corvijn",
-        "vraag": "Vertel je dat je Corvijns aantekeningen wilde hebben voor jezelf?",
+        "vraag": "Vertel je dat je Corvins aantekeningen wilde hebben voor jezelf?",
         "vorm": "eigen",
         "wie": "aelwen",
         "seconden": 60,
@@ -2487,7 +2487,7 @@
     {
      "telefoon": {
       "gerda": "Het gefluister is terug. Honderd keer harder. Het zijn er duizenden. En één ervan roept jou.",
-      "aelwen": "Het hart trekt aan alles: aan het licht, aan de hitte, aan jou. Corvijn had gelijk. Het is geen vuur. Het is een kooi.",
+      "aelwen": "Het hart trekt aan alles: aan het licht, aan de hitte, aan jou. Corvin had gelijk. Het is geen vuur. Het is een kooi.",
       "bram": "Bij de ingang van de grot staan twee mannen in groene kleden met sikkels. Achter hen bewegen schaduwen die geen schaduw zijn. Je trekt je zwaard.",
       "mus": "Bij het altaar staat een vrouw in een groene mantel. Ze heeft jullie al gezien. Ze zwaait. Naar jou."
      }
@@ -2803,14 +2803,14 @@
      "dan": [
       {
        "telefoon": {
-        "bram": "Geheim doel gehaald: Roet bekende, waar iedereen bij was. Titel voor avond 2: Brugdrager."
+        "bram": "Geheim doel gehaald: Soot bekende, waar iedereen bij was. Titel voor avond 2: Brugdrager."
        }
       }
      ],
      "anders": [
       {
        "telefoon": {
-        "bram": "Geheim doel niet gehaald: Roet heeft nooit bekend. Het verhaal van de brug is nog steeds het zijne. Avond 2 geeft misschien een nieuwe kans."
+        "bram": "Geheim doel niet gehaald: Soot heeft nooit bekend. Het verhaal van de brug is nog steeds het zijne. Avond 2 geeft misschien een nieuwe kans."
        }
       }
      ]
@@ -3188,11 +3188,11 @@
       },
       {
        "spreker": "joost",
-       "tekst": "“Hun aanvoerder dronk hier vorige week. Oude kapitein van de Grenswacht. Roet, heette hij.”"
+       "tekst": "“Hun aanvoerder dronk hier vorige week. Oude kapitein van de Border Watch. Soot, heette hij.”"
       }
      ],
      "telefoon": {
-      "bram": "Roet. Hij was hier. Aan deze toog. Je hand knijpt in je kroes tot je knokkels wit worden."
+      "bram": "Soot. Hij was hier. Aan deze toog. Je hand knijpt in je kroes tot je knokkels wit worden."
      },
      "gevolgen": [
       {
@@ -3251,7 +3251,7 @@
       }
      ],
      "telefoon": {
-      "aelwen": "Blauw licht. Corvijns lampen branden nog. Dat betekent dat zijn werkkamer nog werkt."
+      "aelwen": "Blauw licht. Corvins lampen branden nog. Dat betekent dat zijn werkkamer nog werkt."
      },
      "antwoorden": [
       {
@@ -3292,7 +3292,7 @@
      },
      "antwoorden": [
       {
-       "tekst": "“Ik droeg zes man van die brug, Roet. Jij reed weg.”",
+       "tekst": "“Ik droeg zes man van die brug, Soot. Jij reed weg.”",
        "naar": "brug"
       },
       {
@@ -3406,7 +3406,7 @@
      "regels": [
       {
        "spreker": "verteller",
-       "tekst": "Roet zit op één knie. Zijn zwaard ligt naast hem. Hij ademt zwaar en lacht er tussendoor."
+       "tekst": "Soot zit op één knie. Zijn zwaard ligt naast hem. Hij ademt zwaar en lacht er tussendoor."
       },
       {
        "spreker": "roet",
@@ -3414,7 +3414,7 @@
       }
      ],
      "telefoon": {
-      "bram": "Dit is jouw moment. Wat je nu kiest, draagt Roet mee naar de grot. Of niet.",
+      "bram": "Dit is jouw moment. Wat je nu kiest, draagt Soot mee naar de grot. Of niet.",
       "allen": "Bram is de aanvoerder. Stuur hem een voorstel als je iets wilt zeggen. Het licht op op zijn telefoon."
      },
      "antwoorden": [
@@ -3595,7 +3595,7 @@
       }
      ],
      "telefoon": {
-      "allen": "Roet vecht in de grot drie rondes met jullie mee. Hij doet wat Bram zegt."
+      "allen": "Soot vecht in de grot drie rondes met jullie mee. Hij doet wat Bram zegt."
      },
      "gevolgen": [
       {
@@ -3625,7 +3625,7 @@
      "regels": [
       {
        "spreker": "verteller",
-       "tekst": "Roet staat op. Hij pakt zijn zwaard niet. Hij kijkt Bram lang aan en loopt de nacht in."
+       "tekst": "Soot staat op. Hij pakt zijn zwaard niet. Hij kijkt Bram lang aan en loopt de nacht in."
       }
      ],
      "naar": "einde"
@@ -3634,7 +3634,7 @@
      "regels": [
       {
        "spreker": "verteller",
-       "tekst": "Het is snel voorbij. Roet zegt niets meer. De smeltput pruttelt door alsof er niets gebeurd is."
+       "tekst": "Het is snel voorbij. Soot zegt niets meer. De smeltput pruttelt door alsof er niets gebeurd is."
       }
      ],
      "telefoon": {
@@ -3768,8 +3768,8 @@
       }
      ],
      "telefoon": {
-      "mus": "Hij heeft het over jou. “Iemand die sloten doet.” Hij kijkt je niet aan. Nog niet. De sleutel is bij Roet, in de Smidswijk. Als je hem daar terugpakt, weet niemand het ooit.",
-      "bram": "Een oude kapitein bij de smeden. Dat is Roet. Hij werkt voor haar."
+      "mus": "Hij heeft het over jou. “Iemand die sloten doet.” Hij kijkt je niet aan. Nog niet. De sleutel is bij Soot, in de Smidswijk. Als je hem daar terugpakt, weet niemand het ooit.",
+      "bram": "Een oude kapitein bij de smeden. Dat is Soot. Hij werkt voor haar."
      },
      "gevolgen": [
       {
@@ -3889,7 +3889,7 @@
      ],
      "telefoon": {
       "gerda": "Niet op hout. Het gefluister. De namen. Je wilt er niet aan denken waar het vuur dan wel op brandt.",
-      "aelwen": "Corvijn zei ooit hetzelfde. “Een vuur dat tweehonderd jaar brandt, brandt niet op hout. Het brandt op iets wat niet opraakt.”"
+      "aelwen": "Corvin zei ooit hetzelfde. “Een vuur dat tweehonderd jaar brandt, brandt niet op hout. Het brandt op iets wat niet opraakt.”"
      },
      "gevolgen": [
       {
@@ -3992,7 +3992,7 @@
      "regels": [
       {
        "spreker": "wouter",
-       "tekst": "“Een vrouw. Groene mantel. Vorige week. Ze wilde in de kapel, in de kist van Vader Anselm. Ze kon het slot niet open.”"
+       "tekst": "“Een vrouw. Groene mantel. Vorige week. Ze wilde in de kapel, in de kist van Father Anselm. Ze kon het slot niet open.”"
       },
       {
        "spreker": "wouter",
@@ -4327,7 +4327,7 @@
      ],
      "antwoorden": [
       {
-       "tekst": "“Er is een derde weg. Het Zegel van Anselm en de formule van Corvijn. Help ons.”",
+       "tekst": "“Er is een derde weg. Het Zegel van Anselm en de formule van Corvin. Help ons.”",
        "voorwaarde": {
         "vlag": [
          "zegel_gevonden",
@@ -4345,7 +4345,7 @@
        }
       },
       {
-       "tekst": "“Er is een derde weg. Het Zegel van Anselm en de formule van Corvijn. Help ons.”",
+       "tekst": "“Er is een derde weg. Het Zegel van Anselm en de formule van Corvin. Help ons.”",
        "voorwaarde": {
         "vlag": [
          "zegel_gevonden",
@@ -4630,7 +4630,7 @@
        "tekst": "“Linkerflank, Haverford. Ik neem rechts.”"
       }
      ],
-     "wat": "Roet vecht mee als bondgenoot, 3 rondes. Hij doet wat Bram op de telefoon kiest: aanvallen of een held dekken (aanvallen op die held nadeel).",
+     "wat": "Soot vecht mee als bondgenoot, 3 rondes. Hij doet wat Bram op de telefoon kiest: aanvallen of een held dekken (aanvallen op die held nadeel).",
      "voorwaarde": {
       "vlag": "roet_overgehaald"
      },
@@ -4644,7 +4644,7 @@
        "tekst": "“Mijn knieën. Ik zei het toch. Ga. Ik houd de ingang.”"
       }
      ],
-     "wat": "Roet stapt uit het gevecht en blijft bij de ingang.",
+     "wat": "Soot stapt uit het gevecht en blijft bij de ingang.",
      "voorwaarde": {
       "vlag": "roet_overgehaald"
      },
@@ -5244,13 +5244,13 @@
   {
    "id": "smidswijk",
    "kaart": "smidswijk",
-   "doel": "Versla Roet en de bezielde harnassen.",
-   "nevendoel": "Laat Roet leven. Op 26 leven geeft hij zich over.",
+   "doel": "Versla Soot en de bezielde harnassen.",
+   "nevendoel": "Laat Soot leven. Op 26 leven geeft hij zich over.",
    "vijanden": [
     {
      "monster": "roet",
      "aantal": 1,
-     "naam": "Hendrik Roet",
+     "naam": "Henrik Soot",
      "waar": "Bij de smeltput, midden in de hal.",
      "gedrag": [
       "Val Bram aan als die binnen 9 m is. Anders de held met het meeste leven.",
@@ -5320,11 +5320,11 @@
        "tekst": "“Weet je nog, Haverford? Linkerflank. Altijd de linkerflank.”"
       }
      ],
-     "wat": "Roet probeert Bram te omsingelen. Telefoon van Bram: 'Hij doet het oude manoeuvre. Je weet wat er komt. Je hebt voordeel op je volgende aanval op Roet.'",
+     "wat": "Soot probeert Bram te omsingelen. Telefoon van Bram: 'Hij doet het oude manoeuvre. Je weet wat er komt. Je hebt voordeel op je volgende aanval op Soot.'",
      "gevolgen": []
     },
     {
-     "wanneer": "Roet op 26 leven of minder",
+     "wanneer": "Soot op 26 leven of minder",
      "regels": [
       {
        "spreker": "roet",
@@ -5332,7 +5332,7 @@
        "vfx": "vfx.vijand.zwaard_neerleggen"
       }
      ],
-     "wat": "Roet legt zijn zwaard neer en stapt uit het gevecht. De harnassen vechten door.",
+     "wat": "Soot legt zijn zwaard neer en stapt uit het gevecht. De harnassen vechten door.",
      "gevolgen": [
       {
        "vlag": "roet_gaf_op"
@@ -5475,7 +5475,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Het ruikt naar verbrand papier. Corvijn zou woedend zijn."
+       "tekst": "Het ruikt naar verbrand papier. Corvin zou woedend zijn."
       }
      ]
     }
@@ -5951,7 +5951,7 @@
     "bram": "De stad juicht ook voor jou. Een paar mensen zeggen sorry. De oude wachter van de kermis geeft je een hand. Je bent niet meer de man die wegliep. Je bent de man die bleef.",
     "mus": "Niemand vraagt waar de sleutel vandaan kwam. Je schuld bij The Fox is er nog. Je stad ook. Daar valt mee te leven.",
     "gerda": "Je wijdt de Hearth opnieuw. Het gefluister is terug, en je weet nu wie het zijn. Elke ochtend zeg je zijn naam. Anselm. Het is het minste wat je kunt doen.",
-    "aelwen": "Corvijns formule werkte. Natuurlijk werkte die. In je boek schrijf je een nieuwe zin: 'Er moet een betere manier zijn.' Je onderstreept hem twee keer."
+    "aelwen": "Corvins formule werkte. Natuurlijk werkte die. In je boek schrijf je een nieuwe zin: 'Er moet een betere manier zijn.' Je onderstreept hem twee keer."
    },
    "vlaggen_avond_2": [
     "einde_herstel",
@@ -6133,7 +6133,7 @@
     "bram": "Bij zonsopgang zijn er nog steeds Asgrauwen buiten de muren. Maar het zijn er minder. Elke dag een paar minder. Jij leert de stad hoe je een muur houdt. Dat kun je als geen ander.",
     "mus": "Je hebt een stad gered die je altijd hebt bestolen. Dat is raar. Je pikt een appel van de markt. Gewoon om te voelen of je het nog kunt.",
     "gerda": "Je bent de priesteres van een vuur dat niemand meer gevangen houdt. De Hearth fluistert niet meer. Hij zingt. Zacht. Je zingt mee.",
-    "aelwen": "De formule werkte. Jouw versie, niet die van Corvijn. Je schrijft het op in je eigen boek, met je eigen naam erboven. Voor het eerst."
+    "aelwen": "De formule werkte. Jouw versie, niet die van Corvin. Je schrijft het op in je eigen boek, met je eigen naam erboven. Voor het eerst."
    },
    "vlaggen_avond_2": [
     "einde_rust",
@@ -6178,9 +6178,9 @@
   },
   {
    "id": "roet",
-   "naam": "Hendrik Roet",
-   "rol": "Oud-kapitein van de Grenswacht, nu huurling van het Chandlers' Guild.",
-   "stem": "Vijftiger, schor, moe. Klinkt kalm, maar breekt als het over Grauwbrug gaat.",
+   "naam": "Henrik Soot",
+   "rol": "Oud-kapitein van de Border Watch, nu huurling van het Chandlers' Guild.",
+   "stem": "Vijftiger, schor, moe. Klinkt kalm, maar breekt als het over Greybridge gaat.",
    "portret": "roet"
   },
   {
@@ -6191,14 +6191,14 @@
   },
   {
    "id": "anselm",
-   "naam": "Vader Anselm",
+   "naam": "Father Anselm",
    "rol": "Leermeester van Gerda, gevangen in de Hearth.",
    "stem": "Lieve oude stem met een echo, alsof hij door een schoorsteen praat.",
    "portret": "anselm"
   },
   {
    "id": "corvijn",
-   "naam": "Meester Corvijn",
+   "naam": "Meester Corvin",
    "rol": "Overleden hofmagiër, leermeester van Aelwen. Spreekt via een opgenomen echo.",
    "stem": "Scherp, snel, vol van zichzelf. Hoest tussen de zinnen."
   },
@@ -6281,7 +6281,7 @@
   },
   {
    "id": "sleutel_bij_roet",
-   "betekenis": "Groep weet dat Roet de nagemaakte sleutel heeft. Logboek."
+   "betekenis": "Groep weet dat Soot de nagemaakte sleutel heeft. Logboek."
   },
   {
    "id": "hint_zielen",
@@ -6289,7 +6289,7 @@
   },
   {
    "id": "hoorde_van_roet",
-   "betekenis": "Joost noemde Roet. Logboek."
+   "betekenis": "Joost noemde Soot. Logboek."
   },
   {
    "id": "stad_gezien",
@@ -6313,19 +6313,19 @@
   },
   {
    "id": "bram_riep_roet",
-   "betekenis": "Bram riep Roet bij de voordeur. Logboek."
+   "betekenis": "Bram riep Soot bij de voordeur. Logboek."
   },
   {
    "id": "roet_brug_genoemd",
-   "betekenis": "Roet gaf bijna toe wat er op de brug gebeurde. Logboek."
+   "betekenis": "Soot gaf bijna toe wat er op de brug gebeurde. Logboek."
   },
   {
    "id": "roet_gaf_op",
-   "betekenis": "Roet legde in het gevecht zijn zwaard neer. Voor de regelmotor."
+   "betekenis": "Soot legde in het gevecht zijn zwaard neer. Voor de regelmotor."
   },
   {
    "id": "roet_bekende",
-   "betekenis": "Roet bekende de waarheid over Grauwbrug waar de groep bij was."
+   "betekenis": "Soot bekende de waarheid over Greybridge waar de groep bij was."
   },
   {
    "id": "bram_doel_gehaald",
@@ -6333,15 +6333,15 @@
   },
   {
    "id": "roet_overgehaald",
-   "betekenis": "Roet vecht in de grot drie rondes mee."
+   "betekenis": "Soot vecht in de grot drie rondes mee."
   },
   {
    "id": "roet_gespaard",
-   "betekenis": "Roet leeft en ging naar huis. Bewaren voor avond 2."
+   "betekenis": "Soot leeft en ging naar huis. Bewaren voor avond 2."
   },
   {
    "id": "roet_dood",
-   "betekenis": "Bram of de groep doodde Roet. Bewaren voor avond 2."
+   "betekenis": "Bram of de groep doodde Soot. Bewaren voor avond 2."
   },
   {
    "id": "mus_heeft_sleutel",
@@ -6353,7 +6353,7 @@
   },
   {
    "id": "sleutelkopie_bij_groep",
-   "betekenis": "De sleutel bleef aan Roets riem en de groep zag hem. Logboek."
+   "betekenis": "De sleutel bleef aan Soots riem en de groep zag hem. Logboek."
   },
   {
    "id": "mus_ontmaskerd",
@@ -6469,7 +6469,7 @@
   },
   {
    "id": "smidswijk_verloren",
-   "betekenis": "Gevecht in de Smidswijk verloren. Roet is weg, Grete gaf de sleutel."
+   "betekenis": "Gevecht in de Smidswijk verloren. Soot is weg, Grete gaf de sleutel."
   },
   {
    "id": "knekelhof_verloren",

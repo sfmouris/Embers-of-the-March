@@ -23,21 +23,21 @@
   rol: Smidsmeester, gevangen in haar eigen gildehuis.
   stem: Kort, grof, geen woord te veel. Lacht zelden, maar dan hard.
 - id: roet
-  naam: Hendrik Roet
-  rol: Oud-kapitein van de Grenswacht, nu huurling van het Chandlers' Guild.
-  stem: Vijftiger, schor, moe. Klinkt kalm, maar breekt als het over Grauwbrug gaat.
+  naam: Henrik Soot
+  rol: Oud-kapitein van de Border Watch, nu huurling van het Chandlers' Guild.
+  stem: Vijftiger, schor, moe. Klinkt kalm, maar breekt als het over Greybridge gaat.
   portret: roet
 - id: wouter
   naam: Wouter Schop
   rol: Doodgraver van het Knekelhof.
   stem: Oude man, zacht, droog. Telt hardop als hij zenuwachtig is.
 - id: anselm
-  naam: Vader Anselm
+  naam: Father Anselm
   rol: Leermeester van Gerda, gevangen in de Hearth.
   stem: Lieve oude stem met een echo, alsof hij door een schoorsteen praat.
   portret: anselm
 - id: corvijn
-  naam: Meester Corvijn
+  naam: Meester Corvin
   rol: Overleden hofmagiër, leermeester van Aelwen. Spreekt via een opgenomen echo.
   stem: Scherp, snel, vol van zichzelf. Hoest tussen de zinnen.
 - id: ysolde

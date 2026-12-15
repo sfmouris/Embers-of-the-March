@@ -14,7 +14,7 @@ stappen:
     dan:
       - vertel:
           - { spreker: verteller, tekst: "Kolvenmark ligt onder jullie als een kaart. Drie plekken gloeien op. Drie plekken waar Ysolde iets heeft achtergelaten, of iets heeft weggehaald." }
-          - { spreker: verteller, tekst: "De Smidswijk, waar Roet de wacht houdt en de sleutel van de grot ligt. Het Knekelhof, waar de graven leeg zijn. De Sterrentoren, waar een dode magiër zijn geheimen bewaarde." }
+          - { spreker: verteller, tekst: "De Smidswijk, waar Soot de wacht houdt en de sleutel van de grot ligt. Het Knekelhof, waar de graven leeg zijn. De Sterrentoren, waar een dode magiër zijn geheimen bewaarde." }
           - { spreker: verteller, tekst: "Elke wijk kost een uur. De zon wacht niet. Kies goed." }
       - gevolgen: [{ vlag: stad_gezien }]
     anders:
@@ -38,7 +38,7 @@ stappen:
       opties:
         - id: smidswijk
           tekst: De Smidswijk
-          uitleg: "Hendrik Roet en zijn huurlingen. De sleutel van de Sintelgrot. Zwaar gevecht."
+          uitleg: "Henrik Soot en zijn huurlingen. De sleutel van de Sintelgrot. Zwaar gevecht."
           voorwaarde: { niet_vlag: bezocht_smidswijk }
           gevolgen: [{ vlag: bezocht_smidswijk }, { tijd: 60 }, { mist: 1 }, { naar: smidswijk }]
         - id: knekelhof

@@ -1,0 +1,57 @@
+id: riool
+naam: Het riool onder de markt
+kaart:
+  beeld: /kaarten/rioolingang.jpg
+  kolommen: 30
+  rijen: 17
+  terrein: |
+    ##############################
+    ##############################
+    ##############################
+    ##############################
+    ##############################
+    #........v...........v......L#
+    #...........................L#
+    #wwwwwwwwwwwwwwwwwwwwwwwwwwww#
+    #wwwwwwwwwwwwwwwwwwwwwwwwwwww#
+    #wwwwwwwwwwwwwwwwwwwwwwwwwwww#
+    #............................#
+    #......v..............v......#
+    ##############################
+    ##############################
+    ##############################
+    ##############################
+    ##############################
+  legenda:
+    "#": { naam: rioolmuur, begaanbaar: false, zicht: true }
+    ".": { naam: richel, begaanbaar: true }
+    "w": { naam: rioolwater, begaanbaar: true, moeilijk: true }
+    "v": { naam: kisten, begaanbaar: false, dekking: true }
+    "L": { naam: ijzeren luik, begaanbaar: false }
+  lichten:
+    - { cel: [14, 5], straal: 4, kleur: "#7bd66b", flakker: 0.2 }
+intro:
+  - tekst: Verderop brandt een kaars op een richel. Groen. Achter de kaars staan de wachters van het Guild met sikkels.
+helden:
+  bram: [3, 6]
+  mus: [3, 5]
+  gerda: [2, 6]
+  aelwen: [1, 5]
+vijanden:
+  - { monster: kaarsdrager, cel: [14, 6], id: kaarsdrager_1 }
+  - { monster: kleerkast, cel: [26, 6], id: rioolwacht }
+  - { monster: kaarsdrager, cel: [15, 5], id: kaarsdrager_2, vanafHelden: 2 }
+  - { monster: kaarsdrager, cel: [14, 10], id: kaarsdrager_3, vanafHelden: 4 }
+voordeelRonde1: [voordeel_riool]
+doelen:
+  - { id: versla, tekst: Versla de wachters van het Guild }
+kreten:
+  kaarsdrager: ["“Het vuur gaat naar huis!”", "“Jullie zijn te laat.”"]
+  kleerkast: ["“Hier kom je niet langs, kaaskop.”"]
+afloop:
+  gewonnen:
+    - als: []
+      tekst:
+        - tekst: Het luik gaat open met een zucht van warme lucht.
+  verloren:
+    - tekst: Jullie spoelen een gang verder aan. Het luik staat open. De wachters zijn naar beneden gerend om Ysolde te waarschuwen.

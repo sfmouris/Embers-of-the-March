@@ -10,7 +10,7 @@ knopen:
     telefoon:
       bram: "Iedereen hoort wat hij zegt. Antwoord hem. Je mag je antwoord ook hardop zeggen, in je eigen woorden."
     antwoorden:
-      - { tekst: "“Ik droeg zes man van die brug, Roet. Jij reed weg.”", naar: brug }
+      - { tekst: "“Ik droeg zes man van die brug, Soot. Jij reed weg.”", naar: brug }
       - { tekst: "“Waarom werk je voor haar?”", naar: waarom }
       - { tekst: "“Geef je over. Nu kan het nog.”", naar: overgeven }
   brug:
@@ -52,10 +52,10 @@ start: begin
 knopen:
   begin:
     regels:
-      - { spreker: verteller, tekst: "Roet zit op één knie. Zijn zwaard ligt naast hem. Hij ademt zwaar en lacht er tussendoor." }
+      - { spreker: verteller, tekst: "Soot zit op één knie. Zijn zwaard ligt naast hem. Hij ademt zwaar en lacht er tussendoor." }
       - { spreker: roet, tekst: "“Daar sta je dan, Haverford. Boven me. Doe wat je moet doen.”" }
     telefoon:
-      bram: "Dit is jouw moment. Wat je nu kiest, draagt Roet mee naar de grot. Of niet."
+      bram: "Dit is jouw moment. Wat je nu kiest, draagt Soot mee naar de grot. Of niet."
       allen: "Bram is de aanvoerder. Stuur hem een voorstel als je iets wilt zeggen. Het licht op op zijn telefoon."
     antwoorden:
       - tekst: "“Vertel ze wat er op de brug gebeurde. Allemaal. Nu.”"
@@ -102,7 +102,7 @@ knopen:
       - { spreker: roet, tekst: "“Goed. Drie rondes. Langer houden mijn knieën het niet. Dan sta ik naast je, Haverford. Deze keer wel.”" }
     gevolgen: [{ vlag: roet_overgehaald }, { vfx: vfx.held.bondgenoot }]
     telefoon:
-      allen: "Roet vecht in de grot drie rondes met jullie mee. Hij doet wat Bram zegt."
+      allen: "Soot vecht in de grot drie rondes met jullie mee. Hij doet wat Bram zegt."
     naar: einde
   niet_mee:
     regels:
@@ -111,11 +111,11 @@ knopen:
     naar: einde
   gespaard:
     regels:
-      - { spreker: verteller, tekst: "Roet staat op. Hij pakt zijn zwaard niet. Hij kijkt Bram lang aan en loopt de nacht in." }
+      - { spreker: verteller, tekst: "Soot staat op. Hij pakt zijn zwaard niet. Hij kijkt Bram lang aan en loopt de nacht in." }
     naar: einde
   dood:
     regels:
-      - { spreker: verteller, tekst: "Het is snel voorbij. Roet zegt niets meer. De smeltput pruttelt door alsof er niets gebeurd is." }
+      - { spreker: verteller, tekst: "Het is snel voorbij. Soot zegt niets meer. De smeltput pruttelt door alsof er niets gebeurd is." }
     telefoon:
       bram: "Het voelt niet zoals je dacht. Het voelt als niets."
       gerda: "Je zegt een gebed voor hem. Niet omdat hij het verdient. Omdat jij priesteres bent. En omdat je nu weet waar zijn ziel heen gaat."
