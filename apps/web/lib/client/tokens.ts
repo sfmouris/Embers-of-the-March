@@ -9,11 +9,24 @@ export const TOKEN_TEX: Record<string, string> = {
   kleerkast: '/tokens/kleerkast.webp',
   kaarsknecht: '/tokens/kaarsknecht.webp',
   devos: '/tokens/devos.webp',
+  // Avond 1 na de taverne
+  roet: '/tokens/roet.webp',
+  bezield_harnas: '/tokens/bezield_harnas.webp',
+  skelet: '/tokens/skelet.webp',
+  skelet_schutter: '/tokens/skelet.webp',
+  ghoul: '/tokens/ghoul.webp',
+  schaduw: '/tokens/schaduw.webp',
+  magma_mefiet: '/tokens/magma_mefiet.webp',
+  kaarsdrager: '/tokens/kaarsdrager.webp',
+  asflard: '/tokens/asflard.webp',
+  ysolde: '/tokens/ysolde.webp',
+  joost: '/tokens/joost.webp',
 };
 
 /** Groot portret als dat er is, anders null (dan tekent de lijst een letter). */
 export function portretVoor(defId: string): string | null {
   if (defId === 'devos') return '/portret/vos.webp';
+  if (defId === 'roet' || defId === 'ysolde') return `/portret/${defId}.webp`;
   if (defId === 'huurling' || defId === 'huurling_devos') return '/portret/huurling.webp';
   const klein = TOKEN_TEX[defId];
   return klein ? klein.replace(/\.webp$/, '-groot.webp') : null;

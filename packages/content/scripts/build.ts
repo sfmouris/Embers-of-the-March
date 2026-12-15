@@ -105,6 +105,17 @@ for (const s of content.scenes) {
   for (const c of s.vuur?.start ?? []) walk(c, 'vuur');
 }
 
+// Elk monster en elke npc op een kaart heeft een poppetje (apps/web/lib/client/tokens.ts).
+const tokenFile = join(root, '../../apps/web/lib/client/tokens.ts');
+if (existsSync(tokenFile)) {
+  const tokenSrc = readFileSync(tokenFile, 'utf8');
+  const heeftToken = (id: string) => new RegExp(`^\\s+${id}: '`, 'm').test(tokenSrc);
+  for (const s of content.scenes) {
+    const ids = [...s.vijanden.map(v => v.monster), ...s.gebeurtenissen.flatMap(g => g.versterking.map(v => v.monster)), ...s.npc.map(n => n.id)];
+    for (const id of new Set(ids)) if (!heeftToken(id)) errors.push(`scene ${s.id}: ${id} heeft geen poppetje in TOKEN_TEX (apps/web/lib/client/tokens.ts)`);
+  }
+}
+
 // Huisstijl (Scott): wat een personage zegt staat tussen aanhalingstekens.
 const checkSpraak = (t: unknown, waar: string) => {
   if (!t || typeof t !== 'object') return;
