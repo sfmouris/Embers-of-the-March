@@ -1,0 +1,18 @@
+id: gerda
+naam: Gerda Anvil
+roepnaam: Gerda
+klasse: Cleric (Life Domain)
+volk: Dwarf
+leven: 27
+pantser: 18
+snelheid: 9
+kleur: "#d9c25a"
+letter: G
+redding: { kra: 2, beh: 0, gez: 2, int: 0, wij: 5, cha: 2 }
+spreukplaatsen: { "1": 4, "2": 2 }
+vaardigheden: [strijdhamer, heilige_vlam, leidende_schicht, helend_woord, zegen, sprinten, blussen]
+rol: Genezen en steunen
+speelstijl: "Houd de levensbalken in de gaten. Jij houdt iedereen overeind."
+achtergrond: "Dwergpriesteres van de Hearth. Ze hoort al haar hele leven gefluister in het vuur en dacht dat het haar god was."
+geheim: "Het gefluister in het vuur klinkt steeds meer als je oude leermeester, Father Anselm. Hij is vorig jaar begraven. Doel: zoek uit waarom je hem hoort."
+band: "Je verzorgde Bram na Greybridge en gelooft zijn verhaal."

@@ -1,0 +1,18 @@
+{
+ "aelwen": {
+  "geheim": "Corvin probeerde een nieuw Fireheart te maken. Jij weet dat, en je wilt die kennis zelf. Doel: haal de splinter van het oude hart uit zijn toren.",
+  "band": "Je vindt Gerda's geloof dom, maar je hebt haar nodig voor de formule."
+ },
+ "bram": {
+  "geheim": "Je vluchtte niet. Je droeg gewonden weg nadat Captain Henrik Soot ze liet liggen en jou de schuld gaf. Doel: laat Soot bekennen waar de anderen bij zijn.",
+  "band": "Je arresteerde Sparrow ooit. Je liet haar lopen, en zij weet niet waarom."
+ },
+ "gerda": {
+  "geheim": "Het gefluister in het vuur klinkt steeds meer als je oude leermeester, Father Anselm. Hij is vorig jaar begraven. Doel: zoek uit waarom je hem hoort.",
+  "band": "Je verzorgde Bram na Greybridge en gelooft zijn verhaal."
+ },
+ "mus": {
+  "geheim": "Je hebt een schuld bij The Fox. Twee dagen geleden kopieerde je voor een onbekende klant een vreemde sleutel. Het was de sleutel van de Eternal Hearth. Doel: vind de kopie terug voor de anderen weten wat je deed.",
+  "band": "Je zag Aelwen 's nachts de toren van haar meester in sluipen."
+ }
+}

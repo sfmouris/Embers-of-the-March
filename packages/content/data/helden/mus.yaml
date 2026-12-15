@@ -1,0 +1,19 @@
+id: mus
+naam: Sparrow Shortlane
+roepnaam: Sparrow
+klasse: Rogue (Thief)
+volk: Halfling
+leven: 21
+pantser: 15
+snelheid: 9
+kleur: "#5d9a4a"
+letter: S
+redding: { kra: -1, beh: 5, gez: 1, int: 2, wij: 1, cha: 1 }
+sluipaanval: 2d6
+geluk: true
+vaardigheden: [kortzwaard, korte_boog, listige_actie, sprinten, blussen]
+rol: Hard op één doel, verkenner
+speelstijl: "Slim lopen loont. Sta naast een vijand die al bezig is met een vriend."
+achtergrond: "Kleine dievegge uit de havenbuurt, snel met sloten en sneller met haar mond."
+geheim: "Je hebt een schuld bij The Fox. Twee dagen geleden kopieerde je voor een onbekende klant een vreemde sleutel. Het was de sleutel van de Eternal Hearth. Doel: vind de kopie terug voor de anderen weten wat je deed."
+band: "Je zag Aelwen 's nachts de toren van haar meester in sluipen."

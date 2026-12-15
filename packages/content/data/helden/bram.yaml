@@ -1,0 +1,18 @@
+id: bram
+naam: Bram Haverford
+roepnaam: Bram
+klasse: Fighter (Champion)
+volk: Human
+leven: 28
+pantser: 19
+snelheid: 9
+kleur: "#c9792f"
+letter: B
+redding: { kra: 5, beh: 1, gez: 4, int: 0, wij: 1, cha: 0 }
+kritiekVanaf: 19
+vaardigheden: [langzwaard, handbijl, tweede_adem, golf_van_actie, sprinten, blussen]
+rol: Muur en voorhoede
+speelstijl: "Weinig knoppen, grote klappen."
+achtergrond: "Oud-soldaat van de Border Watch. Iedereen denkt dat hij vluchtte bij de slag om Greybridge."
+geheim: "Je vluchtte niet. Je droeg gewonden weg nadat Captain Henrik Soot ze liet liggen en jou de schuld gaf. Doel: laat Soot bekennen waar de anderen bij zijn."
+band: "Je arresteerde Sparrow ooit. Je liet haar lopen, en zij weet niet waarom."
