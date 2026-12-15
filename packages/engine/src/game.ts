@@ -529,8 +529,11 @@ function volgende(ctx: Ctx) {
     s.side = 'vijanden';
     s.activeHeroId = null;
     s.activeId = u.id;
+    const van = ctx.out.length;
     emit(ctx, { t: 'turn', unitId: u.id });
     runEnemyTurn(ctx, u);
+    // Vijanden spelen sneller af: anders kijkt de groep 30 seconden naar een rij vijandbeurten.
+    for (const e of ctx.out.slice(van)) e.snel = true;
     checkEnd(ctx);
   }
 }
