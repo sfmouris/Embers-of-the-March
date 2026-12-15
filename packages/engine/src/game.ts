@@ -942,7 +942,9 @@ function heal(ctx: Ctx, u: Unit, target: Unit, v: Vaardigheid, thr?: Throw) {
   target.hp = Math.min(target.maxHp, target.hp + d.total);
   if (wasDown) {
     target.down = false;
-    // Wie opstaat, speelt zijn volgende plek in de volgorde gewoon mee.
+    // Wie opstaat voor zijn plek in de volgorde deze ronde, speelt die beurt nog.
+    const plek = (ctx.s.order ?? []).indexOf(target.id);
+    if (target.side === 'held' && plek > (ctx.s.beurt ?? -1)) target.turn.done = false;
     emit(ctx, { t: 'revive', unitId: target.id });
   }
   emit(ctx, { t: 'heal', unitId: target.id, amount: target.hp - before, hp: target.hp });

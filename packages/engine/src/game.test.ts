@@ -189,6 +189,17 @@ describe('gevecht', () => {
     expect(s.units.find(u => u.id === 'devos')!.hp).toBeGreaterThan(1);
     expect(s.units.find(u => u.id === 'bram')!.turn.bonus).toBe(0);
   });
+  it('wie opstaat voor zijn plek in de volgorde, speelt die beurt nog', () => {
+    let s = aanZet(vechtHeldenEerst(), 'bram');
+    const b = s.units.find(u => u.id === 'bram')!;
+    const m = s.units.find(u => u.id === 'mus')!;
+    m.x = b.x + 1; m.y = b.y;
+    m.hp = 0; m.down = true; m.turn.done = true;
+    s = run(s, { t: 'ability', token: 'tok-bram', abilityId: 'drankje', targetId: 'mus' });
+    const m2 = s.units.find(u => u.id === 'mus')!;
+    expect(m2.down).toBe(false);
+    expect(m2.turn.done).toBe(false);
+  });
   it('blussen haalt vuur weg', () => {
     let s = aanZet(vechtHeldenEerst(), 'bram');
     const b = s.units.find(u => u.id === 'bram')!;

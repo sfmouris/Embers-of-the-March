@@ -145,7 +145,8 @@ function naarScene(s: GameState, id: string) {
   st.aanvoerder = kiesAanvoerder(s, sc.aanvoerder);
   st.stack = [{ ref: `scene:${id}/stappen`, i: 0 }];
   st.wacht = null;
-  if (sc.quest) st.quest = { hoofd: sc.quest.hoofd ?? st.quest?.hoofd, stap: sc.quest.stap };
+  // Scène zonder eigen stap (zoals het einde): de oude stap verdwijnt, de hoofdopdracht ook.
+  st.quest = sc.quest ? { hoofd: sc.quest.hoofd ?? st.quest?.hoofd, stap: sc.quest.stap } : undefined;
 }
 
 /** Eerste zin: het nevendoel in het draaiboek bevat ook regeluitleg. */
