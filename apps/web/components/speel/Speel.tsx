@@ -145,7 +145,6 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
     for (const e of events) {
       if (e.t === 'toast' && (!e.heroId || e.heroId === me)) setToast({ id: e.seq, text: e.tekst });
       if (e.t === 'damage' && e.unitId && meer.includes(e.unitId)) vibrate(220);
-      if (e.t === 'phase' && e.side === 'helden' && meer.length) vibrate([90, 60, 90]);
       if (e.t === 'roll' && (e.unitId === me || e.targetId === me)) {
         const u = st.units.find(x => x.id === e.unitId);
         const kept = e.dice.filter(d => !d.dropped).map(d => d.value).join('+');
@@ -504,13 +503,20 @@ function Gevecht(props: {
   const beurt = beurtStatus(state, heroId, waiting);
   const kanNu = beurt.kan;
 
-  // "Jouw beurt" pas als de tafel klaar is met animeren, niet tijdens de intro.
+  // "Jouw beurt" één keer per beurt, pas als de tafel klaar is met animeren.
+  const beurtSleutel = state.activeHeroId === heroId ? `${state.sceneId}:${state.round}:${state.beurt ?? 0}:${heroId}` : '';
+  const gesplasht = useRef('');
   useEffect(() => {
-    if (!kanNu) return;
+    if (!beurtSleutel || !kanNu || gesplasht.current === beurtSleutel) return;
+    gesplasht.current = beurtSleutel;
+    vibrate([90, 60, 90]);
     setSplash(Date.now());
-    const t = setTimeout(() => setSplash(0), 1900);
+  }, [beurtSleutel, kanNu]);
+  useEffect(() => {
+    if (!splash) return;
+    const t = setTimeout(() => setSplash(0), 1600);
     return () => clearTimeout(t);
-  }, [kanNu]);
+  }, [splash]);
 
   // Beurt kwijt (andere held, nieuwe ronde, herstart): open keuzes sluiten, niets ouds meer versturen.
   const sleutel = `${heroId}:${state.round}:${state.side}:${state.phase}:${state.activeHeroId ?? ''}`;
@@ -548,6 +554,35 @@ function Gevecht(props: {
     );
   }
 
+  // Begin van het gevecht: iedereen gooit Initiative.
+  if (state.phase === 'gevecht' && state.initWacht) {
+    const gegooid = state.init?.[heroId] !== undefined;
+    const nog = state.units.filter(u => u.side === 'held' && state.init?.[u.id] === undefined);
+    return (
+      <div className="gevecht init-tel" style={{ ['--kleur' as string]: me.color }}>
+        <header className="kop2">
+          <span className="kop2-portret"><img src={`/tokens/${heroId}-groot.webp`} alt="" /></span>
+          <div className="kop2-tekst"><div className="kop2-rij"><b>{held.roepnaam}</b><span className="kop2-pantser">AC {me.ac}</span></div></div>
+          {props.isHost && <button className="regie-knop" onClick={() => setRegie(true)} aria-label="Regie" aria-haspopup="dialog">⚙</button>}
+        </header>
+        {!gegooid && !waiting ? (
+          <Werp titel={`Initiative: gooi de d20 (${bonusTekst(initBonusVan(heroId))})`} die={20} color={me.color} onThrow={thr => act({ t: 'initiatief', token, throw: thr })} />
+        ) : (
+          <div className="init-wacht">
+            <h2>{gegooid ? `Initiative ${state.init![heroId]}` : 'Kijk naar de tafel'}</h2>
+            <p>{nog.length ? `Wacht op ${nog.map(u => u.short).join(', ')}.` : 'De volgorde komt op het grote scherm.'}</p>
+          </div>
+        )}
+        {regie && (
+          <Regie onClose={() => setRegie(false)}>
+            <RegieKnop label="Gooi voor wie nog niet gooide" onClick={() => { setRegie(false); void act({ t: 'regie', token: hostToken, actie: 'initiatief' }); }} />
+            <p className="regie-uitleg">Handig als iemand even weg is. Het spel gooit dan voor die held.</p>
+          </Regie>
+        )}
+      </div>
+    );
+  }
+
   const myTurnPossible = kanNu;
   const pct = Math.max(0, (100 * me.hp) / me.maxHp);
   /** Eén opdracht tegelijk: een tweede tik doet niets tot de eerste terug is. */
@@ -572,9 +607,8 @@ function Gevecht(props: {
       {splash !== 0 && (
         <div key={splash} className="beurt-splash" aria-hidden>
           <div>
-            <span className="vlam" />
             <img src={`/tokens/${heroId}-groot.webp`} alt="" />
-            <b>{state.activeHeroId ? 'Jouw beurt!' : 'Jullie beurt!'}</b>
+            <b>Jouw beurt!</b>
           </div>
         </div>
       )}
@@ -659,9 +693,16 @@ function Gevecht(props: {
               </div>
             </div>
           ) : (
-            <button className="einde2" onClick={eindig} disabled={bezig}>
-              <img src="/ui/lakzegel.webp" alt="" /> Einde beurt
-            </button>
+            <div className="onder-knoppen">
+              {kanWachten(gs, me) && (
+                <button className="wacht2" onClick={() => void verstuur({ t: 'wacht', token })} disabled={bezig} title="Schuif je beurt één plek op in de volgorde">
+                  Wacht even
+                </button>
+              )}
+              <button className="einde2" onClick={eindig} disabled={bezig}>
+                <img src="/ui/lakzegel.webp" alt="" /> Einde beurt
+              </button>
+            </div>
           )}
         </div>
       )}
@@ -670,7 +711,7 @@ function Gevecht(props: {
         <Regie onClose={() => setRegie(false)}>
           <RegieKnop label="Sla op en stop" onClick={() => { setRegie(false); void act({ t: 'regie', token: hostToken, actie: 'opslaan' }); }} />
           <p className="regie-uitleg">Stopt de avond voor iedereen. Volgende keer kies je bij het maken van een tafel <b>Verder spelen</b>.</p>
-          <RegieKnop label="Vijanden nu aan zet" onClick={() => act({ t: 'regie', token: hostToken, actie: 'vijandbeurt' })} />
+          <RegieKnop label="Sla de held over die aan zet is" onClick={() => act({ t: 'regie', token: hostToken, actie: 'vijandbeurt' })} />
           <RegieKnop label="Gevecht winnen (inkorten)" onClick={() => act({ t: 'regie', token: hostToken, actie: 'winnen' })} />
           <RegieKnop label="Gevecht opnieuw" onClick={() => act({ t: 'regie', token: hostToken, actie: 'herstart' })} />
           <RegieKnop label="Terug naar de lobby" onClick={() => act({ t: 'regie', token: hostToken, actie: 'lobby' })} />
@@ -693,15 +734,44 @@ function Gevecht(props: {
  */
 function beurtStatus(state: PublicState, heroId: string, wachten: boolean): { kan: boolean; tekst: string; kort: string } {
   const me = state.units.find(u => u.id === heroId);
-  const actief = state.activeHeroId ? state.units.find(u => u.id === state.activeHeroId) : null;
+  const nu = state.activeId ? state.units.find(u => u.id === state.activeId) : null;
   if (!me || state.phase !== 'gevecht') return { kan: false, tekst: 'Kijk naar de tafel.', kort: 'Even wachten' };
   if (wachten) return { kan: false, tekst: 'Kijk naar de tafel.', kort: 'Even wachten' };
-  if (state.side === 'vijanden') return { kan: false, tekst: 'De vijanden zijn aan zet.', kort: 'Vijanden aan zet' };
   if (me.down) return { kan: false, tekst: 'Je bent Unconscious.', kort: 'Unconscious' };
-  if (me.turn.done) return { kan: false, tekst: 'Klaar voor deze round.', kort: 'Klaar deze round' };
-  if (actief && actief.id !== heroId) return { kan: false, tekst: `${actief.short} is aan zet.`, kort: `${actief.short} is aan zet` };
-  if (actief?.id === heroId) return { kan: true, tekst: 'Jij bent aan zet.', kort: '' };
-  return { kan: true, tekst: 'Wie begint? Kies een Action.', kort: '' };
+  if (state.activeHeroId === heroId) return { kan: true, tekst: 'Jij bent aan zet.', kort: '' };
+  const wie = nu ? `${nu.short} is aan zet` : 'Even wachten';
+  const n = beurtenTot(state, heroId);
+  const later = n === 0 ? 'Volgende ronde weer.' : n === 1 ? 'Jij bent hierna.' : `Jij bent over ${n} beurten.`;
+  return { kan: false, tekst: `${wie}. ${later}`, kort: wie };
+}
+
+/** Hoeveel beurten nog tot deze held deze ronde aan zet is (0 = deze ronde niet meer). */
+function beurtenTot(state: PublicState, heroId: string): number {
+  const order = state.order ?? [];
+  const i = state.beurt ?? 0;
+  let n = 0;
+  for (let j = i + 1; j < order.length; j++) {
+    const u = state.units.find(x => x.id === order[j]);
+    if (!u || u.dead || (u.side === 'held' && (u.down || u.turn.done))) continue;
+    n++;
+    if (u.id === heroId) return n;
+  }
+  return 0;
+}
+
+/** Wacht even kan alleen aan het begin van je beurt, en niet als je al de laatste bent. */
+function kanWachten(gs: GameState, me: Unit): boolean {
+  if (me.turn.action < 1 || me.turn.bonus < 1 || me.turn.move < me.speed) return false;
+  return (gs.order ?? []).slice((gs.beurt ?? 0) + 1).some(id => {
+    const u = gs.units.find(x => x.id === id);
+    return u && !u.dead && !(u.side === 'held' && (u.down || u.turn.done));
+  });
+}
+
+const bonusTekst = (b: number) => (b >= 0 ? `+${b}` : `${b}`);
+function initBonusVan(heroId: string) {
+  const h = getHeld(heroId);
+  return h.initiatief ?? h.redding.beh;
 }
 
 /** Regiepaneel als echt dialoogvenster: focus erin, Escape sluit, focus terug naar de knop. */
@@ -1120,18 +1190,23 @@ function Blussen({ gs, me, v, start, onCursor, onBack, onPick }: { gs: GameState
 
 /** De worp: veeg de steen omhoog, de tafel op. */
 function Gooien({ v, color, doel, onBack, onThrow }: { v: Vaardigheid; color: string; doel?: string; onBack: () => void; onThrow: (t: Throw) => Promise<boolean> }) {
+  const die = v.aanval ? 20 : v.schade ? Number(v.schade.dobbel.match(/d(\d+)/)?.[1] ?? 20) : v.genezing ? Number(v.genezing.match(/d(\d+)/)?.[1] ?? 8) : 20;
+  return <Werp titel={`${v.naam}${doel ? ` op ${doel}` : ''}: gooi de d${die}`} die={die} color={color} onBack={onBack} onThrow={onThrow} />;
+}
+
+/** Een steen om omhoog te vegen. Zonder onBack is er geen terugknop (Initiative). */
+function Werp({ titel, die, color, onBack, onThrow }: { titel: string; die: number; color: string; onBack?: () => void; onThrow: (t: Throw) => Promise<boolean> }) {
   const [drag, setDrag] = useState({ x: 0, y: 0 });
   const [gone, setGone] = useState(false);
   const [hint, setHint] = useState('Veeg de steen omhoog, de tafel op');
   const s = useRef<{ x: number; y: number; t: number } | null>(null);
-  const die = v.aanval ? 20 : v.schade ? Number(v.schade.dobbel.match(/d(\d+)/)?.[1] ?? 20) : v.genezing ? Number(v.genezing.match(/d(\d+)/)?.[1] ?? 8) : 20;
   const terugzetten = () => {
     s.current = null;
     setDrag({ x: 0, y: 0 });
   };
   return (
     <div className="modus gooi">
-      <p className="modus-titel">{v.naam}{doel ? ` op ${doel}` : ''}: gooi de d{die}</p>
+      <p className="modus-titel">{titel}</p>
       <div
         className="gooivlak"
         onPointerDown={e => {
@@ -1170,7 +1245,7 @@ function Gooien({ v, color, doel, onBack, onThrow }: { v: Vaardigheid; color: st
         </div>
         <span className="gooi-hint" aria-live="polite">{gone ? 'Kijk naar de tafel!' : hint}</span>
       </div>
-      {!gone && <div className="modus-knoppen"><button onClick={onBack}>Terug</button></div>}
+      {!gone && onBack && <div className="modus-knoppen"><button onClick={onBack}>Terug</button></div>}
     </div>
   );
 }

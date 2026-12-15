@@ -9,6 +9,7 @@ import { useRoom } from '@/lib/client/useRoom';
 import type { CursorMsg, PublicState } from '@/lib/shared/net';
 import type { Stage } from './pixi/stage';
 import { VerhaalBeeld } from './VerhaalBeeld';
+import { portretVoor } from '@/lib/client/tokens';
 
 interface Narration {
   id: number;
@@ -147,7 +148,7 @@ export default function Tafel({ code }: { code: string }) {
         break;
       case 'phase':
         setGevechtLoopt(true);
-        setBanner({ id: e.seq, text: e.side === 'helden' ? `Round ${e.round}` : 'De vijanden', sub: e.side === 'helden' ? 'De helden zijn aan zet. Kies zelf wie begint.' : 'Houd je vast.' });
+        setBanner({ id: e.seq, text: `Round ${e.round}`, sub: 'Volg de volgorde bovenaan.' });
         break;
       case 'damage':
       case 'heal':
@@ -214,7 +215,8 @@ export default function Tafel({ code }: { code: string }) {
   const tv = state.settings.scherm === 'tv';
   // Na hervatten: helden wachten tot hun speler ze terugneemt.
   const terug = state.phase !== 'lobby' && state.players.some(p => p.vrij);
-  const beurtTekst = state.phase !== 'gevecht' ? '' : state.side === 'vijanden' ? 'Vijanden aan zet' : actief ? `${actief.short} aan zet` : 'Helden: wie begint?';
+  const nu = state.activeId ? state.units.find(u => u.id === state.activeId) : null;
+  const beurtTekst = state.phase !== 'gevecht' ? '' : state.initWacht ? 'Gooi Initiative' : nu ? `${nu.short} aan zet` : actief ? `${actief.short} aan zet` : '';
 
   return (
     <div className={`tafel ${tv ? 'tv' : 'beamer'} ${state.phase === 'gevecht' || state.phase === 'afloop' ? 'met-stroken' : ''}`}>
@@ -315,6 +317,8 @@ export default function Tafel({ code }: { code: string }) {
         </>
       )}
 
+      {state.phase === 'gevecht' && !state.gestopt && !terug && (state.initWacht ? <InitWacht state={state} /> : <Volgorde state={state} />)}
+
       {banner && (
         <div key={banner.id} className="banner">
           <div className="banner-tekst">{banner.text}</div>
@@ -356,7 +360,7 @@ function HeldenVak(props: { unit: Unit; hp: number; active: boolean; flash?: str
   const { unit: u, hp } = props;
   const h = getHeld(u.id);
   const pct = Math.max(0, Math.min(100, (100 * hp) / u.maxHp));
-  const done = props.side === 'helden' && u.turn.done && !u.down;
+  const done = u.turn.done && !u.down;
   const status = u.down ? 'Unconscious' : props.active ? 'Aan zet' : done ? 'Klaar' : '';
   return (
     <div className={`strook-held ${props.active ? 'actief' : ''} ${props.flash ?? ''} ${u.down ? 'neer' : ''} ${done ? 'klaar' : ''}`} style={{ ['--kleur' as string]: u.color }}>
@@ -369,5 +373,49 @@ function HeldenVak(props: { unit: Unit; hp: number; active: boolean; flash?: str
         <div className="sh-hp"><i style={{ width: `${pct}%` }} /><span>{hp}/{u.maxHp}</span></div>
       </div>
     </div>
+  );
+}
+
+/** Begin van een gevecht: wie heeft Initiative al gegooid? */
+function InitWacht({ state }: { state: PublicState }) {
+  const helden = state.units.filter(u => u.side === 'held');
+  return (
+    <div className="init-bord">
+      <h2>Initiative</h2>
+      <p>Gooi de d20 op je telefoon. Hoog begint.</p>
+      <ul>
+        {helden.map(u => (
+          <li key={u.id} className={state.init?.[u.id] !== undefined ? 'klaar' : ''} style={{ ['--kleur' as string]: u.color }}>
+            <img src={`/tokens/${u.id}-groot.webp`} alt="" />
+            <b>{u.short}</b>
+            <em>{state.init?.[u.id] ?? '...'}</em>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Beurtvolgorde: wie nu aan zet is staat groot, daarna de rest van de ronde, dan wie al geweest is. */
+function Volgorde({ state }: { state: PublicState }) {
+  const order = (state.order ?? []).map(id => state.units.find(u => u.id === id)).filter((u): u is Unit => !!u && !u.dead);
+  if (!order.length) return null;
+  const i = Math.max(0, order.findIndex(u => u.id === state.activeId));
+  // Draai de lijst zodat wie aan zet is vooraan staat.
+  const rij = [...order.slice(i), ...order.slice(0, i)];
+  return (
+    <ol className="volgorde" aria-label="Beurtvolgorde">
+      {rij.map((u, n) => {
+        const portret = u.side === 'held' ? `/tokens/${u.id}-groot.webp` : portretVoor(u.defId);
+        const geweest = n > 0 && n >= order.length - i;
+        return (
+          <li key={u.id} className={`${n === 0 ? 'nu' : ''} ${u.side} ${u.down ? 'neer' : ''} ${geweest ? 'geweest' : ''}`} style={{ ['--kleur' as string]: u.color }}>
+            {portret ? <img src={portret} alt="" /> : <span className="vg-letter">{u.letter}</span>}
+            {n === 0 && <b>{u.short}</b>}
+            <em>{state.init?.[u.id] ?? ''}</em>
+          </li>
+        );
+      })}
+    </ol>
   );
 }

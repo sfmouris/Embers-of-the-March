@@ -68,9 +68,10 @@ export function simulate(heroes: string[], seed: number) {
   let s = createGame('SIM', seed);
   for (const h of heroes) s = applyCommand(s, { t: 'join', heroId: h, name: h, token: `t-${h}` }).state;
   s = applyCommand(s, { t: 'start', token: `t-${heroes[0]}` }).state;
+  s = applyCommand(s, { t: 'regie', token: `t-${heroes[0]}`, actie: 'initiatief' }).state;
   let guard = 0;
   while (s.phase === 'gevecht' && guard++ < 400) {
-    const next = s.units.find(u => u.side === 'held' && !u.down && !u.turn.done);
+    const next = s.units.find(u => u.id === s.activeHeroId);
     if (!next) break;
     const before = s.version;
     s = heroTurn(s, next);

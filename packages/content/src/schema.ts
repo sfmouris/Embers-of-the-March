@@ -67,6 +67,8 @@ export const Held = z.object({
   portret: z.string().optional(),
   /** Reddingsworp-bonussen */
   redding: z.object({ kra: z.number(), beh: z.number(), gez: z.number(), int: z.number(), wij: z.number(), cha: z.number() }),
+  /** Initiative-bonus (Dexterity-modifier). Leeg = de Dexterity saving throw. */
+  initiatief: z.number().int().optional(),
   spreukplaatsen: z.record(z.string(), z.number().int()).default({}),
   kritiekVanaf: z.number().int().min(18).max(20).default(20),
   sluipaanval: Dice.optional(),
@@ -112,6 +114,8 @@ export const Monster = z.object({
   pantser: z.number().int().positive(),
   snelheid: z.number().positive(),
   redding: z.object({ kra: z.number(), beh: z.number(), gez: z.number(), int: z.number(), wij: z.number(), cha: z.number() }),
+  /** Initiative-bonus. Leeg = de Dexterity saving throw. */
+  initiatief: z.number().int().optional(),
   aanvallen: z.array(MonsterAanval).min(1),
   /** Aantal aanvallen per beurt */
   meervoudig: z.number().int().positive().default(1),

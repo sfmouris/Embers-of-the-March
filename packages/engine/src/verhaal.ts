@@ -461,6 +461,9 @@ function naGevecht(ctx: Ctx) {
   s.fire = [];
   s.round = 0;
   s.activeHeroId = null;
+  s.activeId = null;
+  s.order = [];
+  s.initWacht = false;
   // Tekst na afloop kwam al uit het gevecht; uit het draaiboek alleen de rest.
   st.stack.push({ ref: `gevecht:${id}/${gewonnen ? 'winst' : 'verlies'}`, i: 0, zonderVertel: true });
   loop(ctx);

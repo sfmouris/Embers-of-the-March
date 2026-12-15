@@ -35,6 +35,8 @@ export function eventMs(e: GameEventBody): number {
       return 1600;
     case 'turn':
       return 500;
+    case 'volgorde':
+      return 1200;
     case 'move':
       return e.teleport ? 900 : 200 + Math.max(1, e.path.length - 1) * 170;
     case 'roll':

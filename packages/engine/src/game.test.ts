@@ -9,6 +9,30 @@ function lobby(heroes = ['bram', 'mus', 'gerda', 'aelwen']) {
   return s;
 }
 
+/** Gevecht gestart en iedereen heeft Initiative gegooid. Wie aan zet is hangt van de worpen af. */
+function vecht(heroes?: string[]) {
+  let s = run(lobby(heroes), { t: 'start', token: 'tok-bram' });
+  for (const h of s.units.filter(u => u.side === 'held')) s = run(s, { t: 'initiatief', token: `tok-${h.id}` });
+  return s;
+}
+
+/** Gevecht waarin de helden vóór alle vijanden gaan (Bram, Mus, Gerda, Aelwen): vaste posities. */
+function vechtHeldenEerst(): GameState {
+  const s = structuredClone(run(lobby(), { t: 'start', token: 'tok-bram' }));
+  s.init = { ...s.init, bram: 40, mus: 39, gerda: 38, aelwen: 37 };
+  return run(s, { t: 'regie', token: 'tok-bram', actie: 'initiatief' });
+}
+
+/** Zet een held aan zet (voor tests die één held iets laten doen). */
+function aanZet(s: GameState, id: string): GameState {
+  const t = structuredClone(s);
+  t.activeHeroId = id;
+  t.activeId = id;
+  t.beurt = t.order!.indexOf(id);
+  t.side = 'helden';
+  return t;
+}
+
 describe('lobby', () => {
   it('eerste speler is gastheer en kiest zijn held', () => {
     const s = lobby(['gerda', 'bram']);
@@ -67,35 +91,64 @@ describe('scherm', () => {
 });
 
 describe('gevecht', () => {
-  it('start met helden, vijanden, De Vos en vuur', () => {
+  it('start met helden, vijanden, De Vos en vuur, en wacht op Initiative', () => {
     const s = run(lobby(), { t: 'start', token: 'tok-bram' });
     expect(s.phase).toBe('gevecht');
     expect(s.units.filter(u => u.side === 'held')).toHaveLength(4);
     expect(s.units.filter(u => u.side === 'vijand')).toHaveLength(6);
     expect(s.units.find(u => u.id === 'devos')).toBeTruthy();
     expect(s.fire.length).toBe(2);
-    expect(s.round).toBe(1);
+    expect(s.initWacht).toBe(true);
+    expect(s.round).toBe(0);
+    expect(() => applyCommand(s, { t: 'endTurn', token: 'tok-mus' })).toThrow('Initiative');
   });
   it('minder helden, minder vijanden', () => {
     const s = run(lobby(['bram', 'mus']), { t: 'start', token: 'tok-bram' });
     expect(s.units.filter(u => u.side === 'vijand')).toHaveLength(4);
   });
-  it('bewegen kost meters en claimt de beurt', () => {
+  it('na alle Initiative-worpen: één volgorde, helden en vijanden door elkaar, precies één aan zet', () => {
+    const s = vecht();
+    expect(s.initWacht).toBe(false);
+    expect(s.round).toBe(1);
+    expect(s.order).toHaveLength(10);
+    const init = s.init!;
+    for (let i = 1; i < s.order!.length; i++) expect(init[s.order![i - 1]]).toBeGreaterThanOrEqual(init[s.order![i]]);
+    // Zelfde soort vijand, zelfde worp
+    const h = s.units.filter(u => u.defId === 'huurling').map(u => init[u.id]);
+    expect(new Set(h).size).toBe(1);
+    expect(s.activeHeroId).toBeTruthy();
+    const ander = s.units.find(u => u.side === 'held' && u.id !== s.activeHeroId)!;
+    expect(() => applyCommand(s, { t: 'endTurn', token: `tok-${ander.id}` })).toThrow('beurt van');
+  });
+  it('twee keer Initiative gooien kan niet; gastheer kan de rest laten gooien', () => {
     let s = run(lobby(), { t: 'start', token: 'tok-bram' });
+    s = run(s, { t: 'initiatief', token: 'tok-mus', throw: { dx: 0, dy: -1, power: 1 } });
+    expect(() => applyCommand(s, { t: 'initiatief', token: 'tok-mus' })).toThrow('al gegooid');
+    s = run(s, { t: 'regie', token: 'tok-bram', actie: 'initiatief' });
+    expect(s.initWacht).toBe(false);
+    expect(Object.keys(s.init!).length).toBe(10);
+  });
+  it('vijanden voor de eerste held spelen meteen hun beurt', () => {
+    const s = vecht();
+    const eerste = s.order!.indexOf(s.activeHeroId!);
+    const ervoor = s.order!.slice(0, eerste).filter(id => !id.startsWith('devos'));
+    for (const id of ervoor) expect(s.events.some(e => e.t === 'turn' && e.unitId === id)).toBe(true);
+  });
+  it('bewegen kost meters', () => {
+    let s = aanZet(vechtHeldenEerst(), 'bram');
     s = run(s, { t: 'move', token: 'tok-bram', to: { x: 11, y: 14 } });
     const b = s.units.find(u => u.id === 'bram')!;
     expect([b.x, b.y]).toEqual([11, 14]);
     expect(b.turn.move).toBe(4.5);
-    expect(s.activeHeroId).toBe('bram');
-    expect(() => applyCommand(s, { t: 'move', token: 'tok-mus', to: { x: 12, y: 13 } })).toThrow('Bram is nog aan zet');
+    expect(() => applyCommand(s, { t: 'move', token: 'tok-mus', to: { x: 12, y: 13 } })).toThrow('beurt van Bram');
   });
   it('door de haard lopen kan niet', () => {
-    const s = run(lobby(), { t: 'start', token: 'tok-bram' });
+    const s = vechtHeldenEerst();
     const b = s.units.find(u => u.id === 'bram')!;
     expect(reachable(s, b, 9).has('14,9')).toBe(false);
   });
   it('vuurschicht gooit een d20 en raakt of mist met halve schade', () => {
-    let s = run(lobby(), { t: 'start', token: 'tok-bram' });
+    let s = aanZet(vechtHeldenEerst(), 'aelwen');
     const r = applyCommand(s, { t: 'ability', token: 'tok-aelwen', abilityId: 'vuurschicht', targetId: 'kleerkast_1', throw: { dx: 0, dy: -1, power: 0.8 } });
     const roll = r.events.find(e => e.t === 'roll');
     expect(roll && roll.t === 'roll' && roll.dice[0].sides).toBe(20);
@@ -104,16 +157,30 @@ describe('gevecht', () => {
     s = r.state;
     expect(() => applyCommand(s, { t: 'ability', token: 'tok-aelwen', abilityId: 'vuurschicht', targetId: 'kleerkast_1' })).toThrow('actie is op');
   });
-  it('na alle helden zijn de vijanden aan zet en begint ronde 2', () => {
-    let s = run(lobby(), { t: 'start', token: 'tok-bram' });
-    for (const h of ['bram', 'mus', 'gerda', 'aelwen']) s = run(s, { t: 'endTurn', token: `tok-${h}` });
+  it('na de laatste in de volgorde begint ronde 2', () => {
+    let s = vecht();
+    for (let i = 0; i < 4 && s.round === 1 && s.phase === 'gevecht'; i++) s = run(s, { t: 'endTurn', token: `tok-${s.activeHeroId}` });
     expect(s.round).toBe(2);
-    expect(s.side).toBe('helden');
-    expect(s.events.some(e => e.t === 'phase' && e.side === 'vijanden')).toBe(true);
     expect(s.events.some(e => e.t === 'move' && e.unitId.startsWith('huurling'))).toBe(true);
   });
+  it('Wacht even schuift je één plek op, maar alleen aan het begin van je beurt', () => {
+    let s = vecht();
+    const wie = s.activeHeroId!;
+    const plek = s.order!.indexOf(wie);
+    s = run(s, { t: 'wacht', token: `tok-${wie}` });
+    expect(s.order!.indexOf(wie)).toBeGreaterThan(plek);
+    let t = aanZet(vechtHeldenEerst(), 'bram');
+    t = run(t, { t: 'move', token: 'tok-bram', to: { x: 11, y: 14 } });
+    expect(() => applyCommand(t, { t: 'wacht', token: 'tok-bram' })).toThrow('begin van je beurt');
+  });
+  it('gastheer kan de held die aan zet is overslaan', () => {
+    let s = vecht();
+    const wie = s.activeHeroId!;
+    s = run(s, { t: 'regie', token: 'tok-bram', actie: 'vijandbeurt' });
+    expect(s.activeHeroId).not.toBe(wie);
+  });
   it('blussen haalt vuur weg', () => {
-    let s = run(lobby(), { t: 'start', token: 'tok-bram' });
+    let s = aanZet(vechtHeldenEerst(), 'bram');
     const b = s.units.find(u => u.id === 'bram')!;
     b.x = 5; b.y = 12; // naast het vuur in de voorraadkamer
     s = run(s, { t: 'ability', token: 'tok-bram', abilityId: 'blussen', point: { x: 4, y: 12 } });
@@ -121,21 +188,29 @@ describe('gevecht', () => {
     expect(s.flags.brand_geblust).toBe(true);
   });
   it('inkortknop wint het gevecht met de juiste afloop', () => {
-    let s = run(lobby(), { t: 'start', token: 'tok-bram' });
+    let s = vecht();
     s = run(s, { t: 'regie', token: 'tok-bram', actie: 'winnen' });
     expect(s.phase).toBe('afloop');
     expect(s.afloop?.result).toBe('gewonnen');
     expect(s.afloop?.tekst[0].tekst).toContain('Was onder de nagels');
   });
   it('dezelfde seed geeft dezelfde worpen', () => {
-    const a = run(run(lobby(), { t: 'start', token: 'tok-bram' }), { t: 'ability', token: 'tok-aelwen', abilityId: 'vuurschicht', targetId: 'kleerkast_1' });
-    const b = run(run(lobby(), { t: 'start', token: 'tok-bram' }), { t: 'ability', token: 'tok-aelwen', abilityId: 'vuurschicht', targetId: 'kleerkast_1' });
+    const a = run(aanZet(vechtHeldenEerst(), 'aelwen'), { t: 'ability', token: 'tok-aelwen', abilityId: 'vuurschicht', targetId: 'kleerkast_1' });
+    const b = run(aanZet(vechtHeldenEerst(), 'aelwen'), { t: 'ability', token: 'tok-aelwen', abilityId: 'vuurschicht', targetId: 'kleerkast_1' });
     expect(a.units).toEqual(b.units);
+  });
+  it('oude stand zonder volgorde krijgt er een zodra iemand iets doet', () => {
+    const s = vecht();
+    const oud = structuredClone(s);
+    delete oud.order;
+    oud.activeHeroId = null;
+    const n = run(oud, { t: 'regie', token: 'tok-bram', actie: 'vijandbeurt' });
+    expect(n.order?.length).toBe(10);
   });
 });
 
 describe('opslaan en verder spelen', () => {
-  const bezig = () => run(lobby(), { t: 'start', token: 'tok-bram' });
+  const bezig = () => vecht();
   it('gastheer slaat op en stopt; daarna kan niemand meer iets', () => {
     const s = run(bezig(), { t: 'regie', token: 'tok-bram', actie: 'opslaan' });
     expect(s.bewaard).toBe(true);

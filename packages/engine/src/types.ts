@@ -68,12 +68,13 @@ export interface Throw {
   power: number;
 }
 
-export type RollKind = 'aanval' | 'redding' | 'schade' | 'genezing';
+export type RollKind = 'aanval' | 'redding' | 'schade' | 'genezing' | 'initiatief';
 
 export type GameEventBody =
   | { t: 'narrate'; spreker?: string; tekst: string }
   | { t: 'phase'; side: 'helden' | 'vijanden'; round: number }
   | { t: 'turn'; unitId: string }
+  | { t: 'volgorde'; order: string[] }
   | { t: 'move'; unitId: string; path: Cell[]; teleport?: boolean }
   | {
       t: 'roll';
@@ -116,7 +117,18 @@ export interface GameState {
   owner?: string;
   round: number;
   side: 'helden' | 'vijanden';
+  /** Held die nu aan zet is (null als een vijand aan zet is of het gevecht nog niet loopt) */
   activeHeroId: string | null;
+  /** Wie nu aan zet is, held of vijand (SRD 5.2.1: Initiative, één volgorde voor iedereen) */
+  activeId?: string | null;
+  /** Initiative-volgorde van dit gevecht: unit-ids, helden en vijanden door elkaar */
+  order?: string[];
+  /** Plek in `order` van wie nu aan zet is */
+  beurt?: number;
+  /** Initiative per unit-id */
+  init?: Record<string, number>;
+  /** Begin van een gevecht: wacht tot de helden Initiative gooien */
+  initWacht?: boolean;
   units: Unit[];
   /** Brandende vakken als "x,y" */
   fire: string[];
@@ -163,6 +175,8 @@ export type Command =
   | { t: 'move'; token: string; to: Cell }
   | { t: 'ability'; token: string; abilityId: string; targetId?: string; point?: Cell; throw?: Throw }
   | { t: 'endTurn'; token: string }
+  | { t: 'initiatief'; token: string; throw?: Throw }
+  | { t: 'wacht'; token: string }
   | { t: 'regie'; token: string; actie: RegieActie }
   | { t: 'verhaal'; token: string; actie: VerhaalActie };
 
@@ -212,7 +226,7 @@ export interface VerhaalStand {
   klaar?: boolean;
 }
 
-export type RegieActie = 'overslaan' | 'herstart' | 'winnen' | 'stem' | 'scherm' | 'lobby' | 'vijandbeurt' | 'opslaan' | 'muziek+' | 'muziek-' | 'effecten+' | 'effecten-';
+export type RegieActie = 'overslaan' | 'herstart' | 'winnen' | 'stem' | 'scherm' | 'lobby' | 'vijandbeurt' | 'opslaan' | 'muziek+' | 'muziek-' | 'effecten+' | 'effecten-' | 'initiatief';
 
 /** Volume als een oude stand nog geen waarde heeft */
 export const GELUID_STANDAARD = { muziek: 40, effecten: 80 } as const;

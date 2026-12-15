@@ -944,3 +944,46 @@ a.keuze-knop { justify-content: center; text-decoration: none; }
 .vt-berichten p.nieuw { box-shadow: 0 0 0 3px var(--gold), 0 0 18px #ffd27a88; animation: inschuif .4s ease-out; }
 .vt-leeg { background: none !important; color: var(--mute) !important; }
 .afloop-verder { width: 100%; margin-top: 12px; min-height: 58px; }
+
+/* -- beurtsysteem met initiative (dec 2026) */
+/* Volgorde bovenaan de kaart: wie nu aan zet is groot, dan de rest van de ronde. */
+.volgorde { position: absolute; z-index: 15; top: calc(var(--strook, 0px) + var(--u) * .8); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: calc(var(--u) * .5); margin: 0; padding: calc(var(--u) * .4) calc(var(--u) * .8); list-style: none; border-radius: calc(var(--u) * 3); background: #140b06cc; box-shadow: 0 0 0 calc(var(--u) * .12) #c8944a88, 0 calc(var(--u) * .4) calc(var(--u) * 1.5) #000a; pointer-events: none; }
+.volgorde li { position: relative; display: flex; align-items: center; gap: calc(var(--u) * .5); transition: opacity .3s, filter .3s; }
+.volgorde img, .volgorde .vg-letter { width: calc(var(--u) * 3); height: calc(var(--u) * 3); border-radius: 50%; object-fit: cover; background: #2a1208; box-shadow: 0 0 0 calc(var(--u) * .15) var(--kleur, #8a2a22); }
+.volgorde .vg-letter { display: grid; place-items: center; font: 800 calc(var(--u) * 1.3) / 1 var(--sans); color: #fff1d0; background: var(--kleur, #8a2a22); }
+.volgorde li.vijand img { box-shadow: 0 0 0 calc(var(--u) * .15) #c8382a; }
+.volgorde li.nu img, .volgorde li.nu .vg-letter { width: calc(var(--u) * 4.4); height: calc(var(--u) * 4.4); box-shadow: 0 0 0 calc(var(--u) * .22) var(--gold), 0 0 calc(var(--u) * 1.4) #ffd27a; }
+.volgorde li.nu b { font: 800 calc(var(--u) * 1.5) / 1 var(--serif); color: #fff1d0; margin-right: calc(var(--u) * .6); }
+.volgorde li em { position: absolute; right: calc(var(--u) * -.3); bottom: calc(var(--u) * -.3); min-width: calc(var(--u) * 1.4); padding: 0 calc(var(--u) * .2); border-radius: calc(var(--u) * .7); background: #1b0d05; color: var(--gold); font: 800 calc(var(--u) * .8) / calc(var(--u) * 1.4) var(--sans); font-style: normal; text-align: center; }
+.volgorde li.nu em { display: none; }
+.volgorde li.geweest { opacity: .45; filter: saturate(.4); }
+.volgorde li.geweest:first-of-type, .volgorde li:not(.geweest) + li.geweest { margin-left: calc(var(--u) * .8); }
+.volgorde li.neer { filter: grayscale(1) brightness(.6); }
+
+/* Initiative gooien: bord op het grote scherm */
+.init-bord { position: absolute; z-index: 30; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: calc(var(--u) * 2) calc(var(--u) * 3); border-radius: calc(var(--u) * 1.4); background: #140b06e8; box-shadow: 0 0 0 calc(var(--u) * .15) #c8944a, 0 calc(var(--u) * 1) calc(var(--u) * 4) #000c; color: var(--ink); text-align: center; font-family: var(--sans); }
+.init-bord h2 { margin: 0; font: 800 calc(var(--u) * 3.2) / 1 var(--serif); color: var(--gold); }
+.init-bord p { margin: calc(var(--u) * .6) 0 calc(var(--u) * 1.4); font-size: calc(var(--u) * 1.4); }
+.init-bord ul { display: flex; gap: calc(var(--u) * 2); justify-content: center; margin: 0; padding: 0; list-style: none; }
+.init-bord li { display: grid; justify-items: center; gap: calc(var(--u) * .4); opacity: .55; transition: opacity .3s, transform .3s; }
+.init-bord li.klaar { opacity: 1; transform: translateY(calc(var(--u) * -.4)); }
+.init-bord img { width: calc(var(--u) * 6); height: calc(var(--u) * 6); border-radius: 50%; box-shadow: 0 0 0 calc(var(--u) * .2) var(--kleur); }
+.init-bord b { font-size: calc(var(--u) * 1.3); }
+.init-bord em { font: 800 calc(var(--u) * 2.4) / 1 var(--serif); font-style: normal; color: #fff1d0; }
+
+/* Telefoon: Initiative, Wacht even */
+.init-tel .init-wacht { flex: 1; display: grid; place-content: center; text-align: center; gap: 8px; padding: 24px; }
+.init-tel .init-wacht h2 { margin: 0; font: 800 34px var(--serif); color: var(--gold); }
+.init-tel .init-wacht p { margin: 0; font-size: 17px; color: var(--ink); }
+.init-tel .modus.gooi { flex: 1; }
+.onder-knoppen { display: flex; gap: 10px; align-items: stretch; }
+.onder-knoppen .einde2 { flex: 1; }
+.wacht2 { flex: none; padding: 0 16px; min-height: 54px; border-radius: 12px; border: 2px solid #c8944a88; background: #2a1608; color: var(--ink); font: 800 15px var(--sans); }
+.wacht2:active { background: #4a2a12; }
+
+/* "Jouw beurt": licht genoeg voor elke telefoon, alleen opacity en transform. */
+.beurt-splash { background: #1b0a04e6 !important; animation: splash 1.5s ease-out forwards; will-change: opacity; }
+.beurt-splash .vlam { display: none; }
+.beurt-splash img { box-shadow: 0 0 0 4px #ffe6a0, 0 0 0 8px #5a3414 !important; animation: splash-in 1.5s ease-out forwards; will-change: transform; }
+.beurt-splash b { filter: none !important; text-shadow: 0 3px 0 #3a1a08; color: #ffd27a; background: none !important; -webkit-background-clip: initial !important; background-clip: initial !important; animation: splash-in 1.5s ease-out forwards; will-change: transform; }
+@keyframes splash-in { 0% { transform: scale(.7); } 25% { transform: scale(1.05); } 40%, 100% { transform: scale(1); } }

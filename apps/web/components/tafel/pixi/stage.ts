@@ -1,3 +1,4 @@
+import { TOKEN_TEX } from '@/lib/client/tokens';
 import { Application, Assets, Container, Graphics, RenderTexture, Sprite, Text, Texture } from 'pixi.js';
 import { getScene, getVaardigheid, type Scene } from '@embers/content';
 import {
@@ -31,17 +32,6 @@ export const ease = {
   back: (t: number) => 1 + 2.70158 * (t - 1) ** 3 + 1.70158 * (t - 1) ** 2,
 };
 
-const TOKEN_TEX: Record<string, string> = {
-  bram: '/tokens/bram.webp',
-  mus: '/tokens/mus.webp',
-  gerda: '/tokens/gerda.webp',
-  aelwen: '/tokens/aelwen.webp',
-  huurling: '/tokens/huurling.webp',
-  huurling_devos: '/tokens/huurling.webp',
-  kleerkast: '/tokens/kleerkast.webp',
-  kaarsknecht: '/tokens/kaarsknecht.webp',
-  devos: '/tokens/devos.webp',
-};
 
 export const CORNER_PT: Record<Corner, { x: number; y: number; flip: boolean }> = {
   linksonder: { x: 70, y: 1050, flip: false },
@@ -468,6 +458,7 @@ export class Stage {
     switch (e.t) {
       case 'narrate':
       case 'toast':
+      case 'volgorde':
         return wait(ms);
       case 'phase':
         for (const tk of this.tokens.values()) tk.active = false;
@@ -818,6 +809,8 @@ export class Stage {
         return { text: `${parts} tegen DC ${e.vs}: ${e.outcome === 'gered' ? 'save' : 'failed save'}`, color: e.outcome === 'gered' ? 0xc9e4ff : 0xffb08a };
       case 'genezing':
         return { text: `+${e.total} HP`, color: 0xbff59a };
+      case 'initiatief':
+        return { text: `Initiative ${parts}`, color: 0xffe6a0 };
       default:
         return { text: `${e.total} damage`, color: 0xffd0a0 };
     }
