@@ -468,7 +468,8 @@ function naGevecht(ctx: Ctx) {
   const st = v(s);
   const id = st.gevecht!;
   const gewonnen = s.afloop?.result === 'gewonnen';
-  for (const u of s.units) if (u.side === 'held') st.hp[u.id] = Math.max(1, u.hp);
+  // Leven gaat mee naar het volgende gevecht, maar na een gevecht heb je altijd minstens de helft terug.
+  for (const u of s.units) if (u.side === 'held') st.hp[u.id] = Math.max(Math.ceil(u.maxHp / 2), u.hp);
   // Uitkomst van het gevecht naar verhaalvlaggen.
   for (const [f, aan] of Object.entries(s.flags)) if (aan && f !== 'voordeel_r1') st.vlaggen[f] = true;
   if (id === 'taverne') {

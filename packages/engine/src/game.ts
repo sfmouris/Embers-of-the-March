@@ -399,6 +399,9 @@ function startScene(ctx: Ctx) {
   s.init = {};
   s.initWacht = true;
   for (const t of scene.intro) emit(ctx, { t: 'narrate', spreker: t.spreker, tekst: t.tekst });
+  // Gewond uit een eerder gevecht of een val: zeg het hardop, zodat niemand denkt dat het een fout is.
+  const gewond = s.units.filter(u => u.side === 'held' && u.hp < u.maxHp);
+  if (gewond.length) emit(ctx, { t: 'toast', tekst: `Nog gewond van eerder: ${gewond.map(u => `${u.short} ${u.hp}/${u.maxHp} HP`).join(', ')}.` });
   if (s.fire.length) emit(ctx, { t: 'fire', add: s.fire.map(unkey), remove: [] });
   // Vijanden gooien meteen, één worp per soort (SRD 5.2.1). De helden gooien zelf op hun telefoon.
   rolVijanden(ctx);
