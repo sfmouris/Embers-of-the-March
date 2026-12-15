@@ -1221,3 +1221,31 @@ img.tint-wit { filter: saturate(.2) brightness(1.4) drop-shadow(0 2px 3px #000c)
 .proef-telefoon { width: calc(390px * var(--proef-schaal, .5)); height: calc(844px * var(--proef-schaal, .5) + 16px); overflow: hidden; }
 .proef-telefoon iframe { width: 390px; height: 844px; border: 0; border-radius: 18px; background: #000; transform: scale(var(--proef-schaal, .5)); transform-origin: top left; margin: 0 calc(390px * (var(--proef-schaal, .5) - 1)) calc(844px * (var(--proef-schaal, .5) - 1)) 0; }
 @media (min-height: 1000px) { .proef { --proef-schaal: .55; } }
+
+/* -- verhaal: wie er is staat op de kaart; wie spreekt licht op */
+.vb-veld { position: absolute; left: 50%; top: 21%; transform: translateX(-50%); width: 62%; height: 44%; display: grid; grid-template-rows: 1fr 1fr; align-items: center; pointer-events: none; }
+.vb-rij { display: flex; justify-content: center; gap: calc(var(--u) * 3); }
+.vb-figuur { position: relative; display: grid; justify-items: center; gap: calc(var(--u) * .3); transition: transform .35s cubic-bezier(.2, .9, .3, 1.3), filter .35s, opacity .35s; animation: figuur-in .6s cubic-bezier(.2, .9, .3, 1.2) backwards; }
+.vb-figuur img { width: calc(var(--u) * 7); height: calc(var(--u) * 7); border-radius: 50%; object-fit: cover; }
+.vb-figuur.npc img { background: radial-gradient(#5a3a22, #2a1a0f); box-shadow: 0 0 0 calc(var(--u) * .25) #c8944a, 0 calc(var(--u) * .5) calc(var(--u) * 1.4) #000c; }
+.vb-figuur.held img { width: calc(var(--u) * 6); height: calc(var(--u) * 6); filter: drop-shadow(0 calc(var(--u) * .4) calc(var(--u) * .6) #000c); background: radial-gradient(circle, color-mix(in srgb, var(--kleur) 45%, transparent), transparent 70%); }
+.vb-figuur span { font: 800 calc(var(--u) * 1) / 1 var(--serif); color: #fff1d0; text-shadow: 0 1px 3px #000, 0 0 6px #000; white-space: nowrap; }
+.vb-veld.iemand-spreekt .vb-figuur:not(.spreekt) { filter: saturate(.6) brightness(.75); }
+.vb-figuur.spreekt { transform: scale(1.22); z-index: 1; }
+.vb-figuur.spreekt img { box-shadow: 0 0 0 calc(var(--u) * .3) var(--gold), 0 0 calc(var(--u) * 3) #ffd27acc; }
+.vb-figuur.held.spreekt img { filter: drop-shadow(0 0 calc(var(--u) * 1.2) #ffd27a); }
+.vb-figuur.spreekt::after { content: '…'; position: absolute; top: calc(var(--u) * -1.4); right: calc(var(--u) * -1.2); padding: 0 calc(var(--u) * .6); border-radius: calc(var(--u) * 1); background: #f3e4c4; color: var(--inkt); font: 800 calc(var(--u) * 1.3) / 1.1 var(--serif); animation: wolk 1s ease-in-out infinite alternate; }
+@keyframes figuur-in { from { opacity: 0; transform: translateY(calc(var(--u) * 1)) scale(.8); } }
+@keyframes wolk { to { transform: translateY(calc(var(--u) * -.3)); } }
+@media (prefers-reduced-motion: reduce) { .vb-figuur, .vb-figuur.spreekt::after { animation: none; } }
+
+/* -- verteltekst onderin als ondertitel, kleiner; lange tekst scrolt binnen de rol */
+.tafel .verteller { top: auto; bottom: calc(var(--u) * 2.2); transform: translateX(-50%); width: min(70%, calc(var(--u) * 78)); font-size: calc(var(--u) * 1.4); line-height: 1.35; padding: calc(var(--u) * 1.5) calc(var(--u) * 5) calc(var(--u) * 1.5); animation: onder-in .35s ease-out; }
+.tafel .verteller.met-portret { padding-left: calc(var(--u) * 7.5); text-align: left; }
+.tafel .verteller-tekst { max-height: calc(var(--u) * 5.6); overflow-y: auto; scrollbar-width: none; }
+.tafel .verteller .vt-portret { left: calc(var(--u) * -2.5); width: calc(var(--u) * 9); }
+.tafel .verteller.onthul { top: auto; }
+.tafel .verteller.onthul .vt-portret { width: calc(var(--u) * 12); }
+.tafel.met-stroken .verteller { bottom: calc(var(--strook, 0px) + var(--u) * 1.5); }
+.tafel:has(.verhaal-beeld) .verteller { left: 50%; bottom: calc(var(--u) * 10.5); width: min(64%, calc(var(--u) * 72)); font-size: calc(var(--u) * 1.4); }
+@keyframes onder-in { from { opacity: 0; transform: translate(-50%, 20px); } }

@@ -107,6 +107,7 @@ function vertel(ctx: Ctx, regels: Any[]) {
     let nieuw: { rol: string } | undefined;
     if (p) {
       const st = v(ctx.s);
+      inBeeld(ctx.s, p.id);
       const ontmoet = (st.ontmoet ??= []);
       if (!ontmoet.some(o => o.id === p.id)) {
         ontmoet.push({ id: p.id, naam: p.naam, rol: p.rol });
@@ -115,6 +116,13 @@ function vertel(ctx: Ctx, regels: Any[]) {
     }
     emit(ctx, { t: 'narrate', spreker: naamVan(ctx.s, r.spreker), wie, nieuw, tekst: tekst(ctx.s, r.tekst) });
   }
+}
+
+/** Zet een personage in beeld op het grote scherm (tot de volgende scène). */
+function inBeeld(s: GameState, id: string) {
+  const st = v(s);
+  const lijst = (st.aanwezig ??= []);
+  if (!lijst.includes(id)) lijst.push(id);
 }
 
 function maxHp(h: string) {
@@ -145,6 +153,7 @@ function naarScene(s: GameState, id: string) {
   st.aanvoerder = kiesAanvoerder(s, sc.aanvoerder);
   st.stack = [{ ref: `scene:${id}/stappen`, i: 0 }];
   st.wacht = null;
+  st.aanwezig = [];
   // Scène zonder eigen stap (zoals het einde): de oude stap verdwijnt, de hoofdopdracht ook.
   st.quest = sc.quest ? { hoofd: sc.quest.hoofd ?? st.quest?.hoofd, stap: sc.quest.stap } : undefined;
 }
@@ -389,6 +398,7 @@ function knoop(ctx: Ctx, gesprekId: string, knoopId: string, wie: string) {
       .filter(x => voorwaarde(s, x.a.voorwaarde));
     if (antwoorden.length) {
       const met = data.personages.find(x => x.id === g.met)?.naam ?? g.met;
+      if (data.personages.some(x => x.id === g.met)) inBeeld(s, g.met);
       st.wacht = {
         t: 'gesprek', id: g.id, met, knoop: knoopId, wie,
         antwoorden: antwoorden.map(x => ({ i: x.i, tekst: tekst(s, x.a.tekst), ...(x.a.proef ? { proef: `${x.a.proef.vaardigheid} DC ${x.a.proef.dc}` } : {}) })),

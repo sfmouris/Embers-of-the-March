@@ -9,19 +9,10 @@ import { useRoom } from '@/lib/client/useRoom';
 import type { CursorMsg, PublicState } from '@/lib/shared/net';
 import type { Stage } from './pixi/stage';
 import { VerhaalBeeld } from './VerhaalBeeld';
-import { portretSpreker, portretVoor } from '@/lib/client/tokens';
+import { Verteller, typeDuur, type Narration } from './Verteller';
+import { portretVoor } from '@/lib/client/tokens';
 import { questVan } from '../Quest';
 
-interface Narration {
-  id: number;
-  spreker?: string;
-  wie?: string;
-  nieuw?: { rol: string };
-  tekst: string;
-  shown: number;
-  /** Hoe lang deze tekst in beeld blijft (gelijk aan de tijd die de server rekent) */
-  ms: number;
-}
 
 const CORNERS: Corner[] = ['linksboven', 'rechtsboven', 'linksonder', 'rechtsonder'];
 
@@ -148,12 +139,9 @@ export default function Tafel({ code }: { code: string }) {
         }
         break;
       case 'narrate':
-        setNarr({ id: e.seq, spreker: e.spreker, wie: e.wie, nieuw: e.nieuw, tekst: e.tekst, shown: 0, ms: eventMs(e) });
-        // Brabbelstem zolang de tekst uittypt (zelfde tempo als het uittypen hieronder).
-        if (stateRef.current?.settings.stem !== false) {
-          const stap = Math.max(12, Math.min(40, (eventMs(e) * 0.55) / e.tekst.length));
-          geluid.brabbel(e.wie ?? e.spreker, e.tekst.length, stap * e.tekst.length);
-        }
+        setNarr({ id: e.seq, spreker: e.spreker, wie: e.wie, nieuw: e.nieuw, tekst: e.tekst });
+        // Brabbelstem zolang de tekst uittypt.
+        if (stateRef.current?.settings.stem !== false) geluid.brabbel(e.wie ?? e.spreker, e.tekst.length, typeDuur(e.tekst));
         break;
       case 'phase':
         setGevechtLoopt(true);
@@ -180,24 +168,17 @@ export default function Tafel({ code }: { code: string }) {
     }
   };
 
-  // Typemachine voor de verteller
-  useEffect(() => {
-    if (!narr || narr.shown >= narr.tekst.length) return;
-    const step = Math.max(12, Math.min(40, (narr.ms * 0.55) / narr.tekst.length));
-    const t = setTimeout(() => setNarr(n => (n && n.id === narr.id ? { ...n, shown: Math.min(n.tekst.length, n.shown + 1) } : n)), step);
-    return () => clearTimeout(t);
-  }, [narr]);
   // Tafel net geopend of herladen: toon de verteltekst die nog op de gastheer wacht.
   const eersteOngelezen = state ? ongelezen(state)[0] : undefined;
   useEffect(() => {
     if (!eersteOngelezen || stageRef.current?.busy) return;
-    setNarr(n => (n && n.id >= eersteOngelezen.seq ? n : { id: eersteOngelezen.seq, spreker: eersteOngelezen.spreker, wie: eersteOngelezen.wie, nieuw: eersteOngelezen.nieuw, tekst: eersteOngelezen.tekst, shown: eersteOngelezen.tekst.length, ms: 0 }));
+    setNarr(n => (n && n.id >= eersteOngelezen.seq ? n : { id: eersteOngelezen.seq, spreker: eersteOngelezen.spreker, wie: eersteOngelezen.wie, nieuw: eersteOngelezen.nieuw, tekst: eersteOngelezen.tekst, direct: true }));
   }, [eersteOngelezen]);
 
   // Seintje aan de telefoons: welke verteltekst staat helemaal in beeld en speelt de tafel nog.
   // Verder op de telefoon van de gastheer werkt pas als de tv zover is.
   const getoondRef = useRef(0);
-  if (narr && narr.shown >= narr.tekst.length) getoondRef.current = Math.max(getoondRef.current, narr.id);
+  const narrKlaar = useCallback((id: number) => { getoondRef.current = Math.max(getoondRef.current, id); }, []);
   const sendSein = room.sendCursor;
   useEffect(() => {
     let vorige = '';
@@ -310,7 +291,7 @@ export default function Tafel({ code }: { code: string }) {
         </div>
       )}
 
-      {state.phase === 'verhaal' && state.verhaal && !state.gestopt && !terug && <VerhaalBeeld state={state} />}
+      {state.phase === 'verhaal' && state.verhaal && !state.gestopt && !terug && <VerhaalBeeld state={state} spreekt={narr?.wie} />}
 
       {(state.phase === 'gevecht' || state.phase === 'afloop') && (
         <>
@@ -366,19 +347,7 @@ export default function Tafel({ code }: { code: string }) {
         </div>
       )}
 
-      {narr && (
-        <div key={narr.id} className={`verteller ${narr.nieuw ? 'onthul' : ''} ${portretSpreker(narr.wie, narr.spreker) ? 'met-portret' : ''}`}>
-          {portretSpreker(narr.wie, narr.spreker) && (
-            <div className="vt-portret">
-              <img src={portretSpreker(narr.wie, narr.spreker)!} alt="" />
-              {narr.nieuw && <div className="vt-onthul"><b>{narr.spreker}</b><span>{narr.nieuw.rol}</span></div>}
-            </div>
-          )}
-          {narr.spreker && <div className="spreker">{narr.spreker}</div>}
-          <div className="verteller-tekst">{narr.tekst.slice(0, narr.shown)}<span className="rest">{narr.tekst.slice(narr.shown)}</span></div>
-          {narr.shown >= narr.tekst.length && (state.gelezen ?? Infinity) < narr.id && <div className="verteller-verder" aria-hidden>▼</div>}
-        </div>
-      )}
+      {narr && <Verteller key={narr.id} narr={narr} wachtOpVerder={(state.gelezen ?? Infinity) < narr.id} onKlaar={narrKlaar} />}
 
       {showEnd && state.afloop && (
         <div className={`afloop ${state.afloop.result}`}>

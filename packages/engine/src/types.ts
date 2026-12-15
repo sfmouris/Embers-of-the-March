@@ -235,6 +235,8 @@ export interface VerhaalStand {
   quest?: Quest;
   /** Personages die de groep al ontmoette, in volgorde van verschijnen */
   ontmoet?: { id: string; naam: string; rol: string }[];
+  /** Personages die in deze scène in beeld zijn (wie sprak of met wie je praat); leeg bij een nieuwe scène */
+  aanwezig?: string[];
 }
 
 export interface Quest { hoofd?: string; stap?: string; doel?: string; neven?: string }

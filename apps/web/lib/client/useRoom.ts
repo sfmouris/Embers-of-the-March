@@ -44,7 +44,8 @@ export function useRoom(
   optsRef.current = opts;
   const cursorRef = useRef<(m: KanaalMsg) => void>(() => {});
   const kanaal = useCallback((m: KanaalMsg) => {
-    if (isTafelMsg(m)) setTafel({ ...m, op: performance.now() });
+    // Meerdere grote schermen (proefstand, tweede tabblad): de verste verteltekst telt.
+    if (isTafelMsg(m)) setTafel(t => ({ ...m, getoond: Math.max(m.getoond, t && performance.now() - t.op < 5000 ? t.getoond : 0), op: performance.now() }));
     else optsRef.current.onCursor?.(m);
   }, []);
 
