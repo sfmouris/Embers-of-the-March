@@ -159,4 +159,14 @@ describe('opslaan en verder spelen', () => {
     expect(s.players.filter(p => p.host).map(p => p.heroId)).toEqual(['gerda']);
     expect(() => applyCommand(s, { t: 'join', heroId: 'gerda', name: '', token: 'x' })).toThrow();
   });
+  it('regelt muziek- en effectvolume in stappen van 20, tussen 0 en 100', () => {
+    let s = lobby();
+    s = run(s, { t: 'regie', token: 'tok-bram', actie: 'muziek-' });
+    expect(s.settings.muziek).toBe(20);
+    s = run(run(s, { t: 'regie', token: 'tok-bram', actie: 'muziek-' }), { t: 'regie', token: 'tok-bram', actie: 'muziek-' });
+    expect(s.settings.muziek).toBe(0);
+    for (let i = 0; i < 3; i++) s = run(s, { t: 'regie', token: 'tok-bram', actie: 'effecten+' });
+    expect(s.settings.effecten).toBe(100);
+    expect(() => applyCommand(s, { t: 'regie', token: 'tok-mus', actie: 'muziek+' })).toThrow('gastheer');
+  });
 });

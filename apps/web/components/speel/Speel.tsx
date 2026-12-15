@@ -9,6 +9,7 @@ import {
   HERO_CORNERS,
   fmtM,
   hasSight,
+  GELUID_STANDAARD,
   idx,
   inBounds,
   key,
@@ -365,6 +366,18 @@ function Wachten({ state, heroId, token, isHost, onStart, onScherm, onLeave, onE
 }
 
 /** Gastheer kiest waar het grote scherm staat: beamer plat boven tafel, of een tv rechtop. */
+/** Volume van muziek of effecten op het grote scherm, in stappen van 20%. 0 = uit. */
+function VolumeRij({ label, waarde, onMin, onPlus }: { label: string; waarde: number; onMin: () => void; onPlus: () => void }) {
+  return (
+    <div className="volume-rij">
+      <span>{label} op het grote scherm</span>
+      <button className="keuze-knop" onClick={onMin} disabled={waarde <= 0} aria-label={`${label} zachter`}>−</button>
+      <b>{waarde <= 0 ? 'Uit' : `${waarde}%`}</b>
+      <button className="keuze-knop" onClick={onPlus} disabled={waarde >= 100} aria-label={`${label} harder`}>+</button>
+    </div>
+  );
+}
+
 function SchermKeuze({ tv, onScherm }: { tv: boolean; onScherm: () => void }) {
   return (
     <div className="scherm-keuze" role="radiogroup" aria-label="Groot scherm">
@@ -641,6 +654,8 @@ function Gevecht(props: {
             <input type="checkbox" checked={state.settings.stem} onChange={() => act({ t: 'regie', token: hostToken, actie: 'stem' })} />
             Vertellersstem op het grote scherm
           </label>
+          <VolumeRij label="Muziek" waarde={state.settings.muziek ?? GELUID_STANDAARD.muziek} onMin={() => act({ t: 'regie', token: hostToken, actie: 'muziek-' })} onPlus={() => act({ t: 'regie', token: hostToken, actie: 'muziek+' })} />
+          <VolumeRij label="Effecten" waarde={state.settings.effecten ?? GELUID_STANDAARD.effecten} onMin={() => act({ t: 'regie', token: hostToken, actie: 'effecten-' })} onPlus={() => act({ t: 'regie', token: hostToken, actie: 'effecten+' })} />
           <SchermKeuze tv={state.settings.scherm === 'tv'} onScherm={() => act({ t: 'regie', token: hostToken, actie: 'scherm' })} />
         </Regie>
       )}
