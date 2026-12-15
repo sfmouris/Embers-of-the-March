@@ -1291,3 +1291,6 @@ img.tint-wit { filter: saturate(.2) brightness(1.4) drop-shadow(0 2px 3px #000c)
 .scene-kiezer summary { cursor: pointer; font-weight: 800; color: var(--gold); padding: 6px 0; }
 .scene-kiezer[open] { gap: 6px; }
 .scene-kiezer > b { margin-top: 6px; font: 800 14px var(--serif); color: #c8b89a; }
+.lopen-wissel { display: flex; justify-content: center; gap: 4px; padding: 3px; margin: 0 auto 6px; border-radius: 99px; background: #1b120bcc; box-shadow: inset 0 0 0 1px #c8944a66; width: max-content; }
+.lopen-wissel button { border: 0; padding: 6px 16px; border-radius: 99px; background: transparent; color: #f3e4c4; font-weight: 700; }
+.lopen-wissel button.aan { background: var(--gold); color: #1b120b; }

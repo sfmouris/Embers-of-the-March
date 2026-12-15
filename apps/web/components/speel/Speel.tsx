@@ -1128,10 +1128,21 @@ function Lopen({ gs, me, flip, onCursor, onBack, onGo }: { gs: GameState; me: Un
     vibrate(8);
     onCursor('move', c.x, c.y);
   };
+  // Kaartje of slepen (touchpad met markering op het grote scherm). De telefoon onthoudt de keuze.
+  const [sleep, setSleep] = useState(() => opslag.get('embers:lopen') === 'slepen');
+  const wissel = (v: boolean) => { setSleep(v); opslag.set('embers:lopen', v ? 'slepen' : 'kaartje'); };
+  const t = terrainOf(gs.sceneId);
+  const [beginPunt] = useState<Cell>({ x: me.x, y: me.y });
   return (
     <div className="modus">
       <p className="modus-titel">Move: nog {fmtM(me.turn.move)}</p>
-      <MiniKaart gs={gs} me={me} reach={reach} cell={cell} pad={pad?.path ?? null} flip={flip} onPick={kies} />
+      <div className="lopen-wissel" role="radiogroup" aria-label="Plek kiezen">
+        <button role="radio" aria-checked={!sleep} className={!sleep ? 'aan' : ''} onClick={() => wissel(false)}>Kaartje</button>
+        <button role="radio" aria-checked={sleep} className={sleep ? 'aan' : ''} onClick={() => wissel(true)}>Slepen</button>
+      </div>
+      {sleep
+        ? <Touchpad start={beginPunt} flip={flip} bounds={{ cols: t.cols, rows: t.rows }} hint="Sleep met je duim. Kijk naar het grote scherm: groen kan, rood niet." onMove={c => { const n = { x: Math.round(c.x), y: Math.round(c.y) }; if (n.x !== cell.x || n.y !== cell.y) setCell(n); onCursor('move', c.x, c.y); }} />
+        : <MiniKaart gs={gs} me={me} reach={reach} cell={cell} pad={pad?.path ?? null} flip={flip} onPick={kies} />}
       <p className="modus-uitleg" aria-live="polite">{thuis ? 'Tik op een groen vak.' : ok ? `Loop ${fmtM(cost)} · daarna nog ${fmtM(me.turn.move - cost)}` : `Kan niet: ${vakReden(gs, me, cell)}.`}</p>
       <div className="modus-knoppen">
         <button onClick={onBack}>Terug</button>
