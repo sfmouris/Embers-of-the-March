@@ -151,6 +151,8 @@ export const Scene = z
     sfeer: z.array(VfxId).default([]),
     // Opdracht in beeld (scherm + telefoons). hoofd blijft staan tot een volgende scène hem vervangt.
     quest: z.object({ hoofd: z.string().optional(), stap: z.string() }).strict().optional(),
+    // Korte stand van zaken op elke telefoon bij binnenkomst: wat weten we, waar gaan we heen.
+    samenvatting: z.string().optional(),
     stappen: z.array(Stap),
   })
   .strict();

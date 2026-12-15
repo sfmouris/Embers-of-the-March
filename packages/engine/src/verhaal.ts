@@ -156,6 +156,7 @@ function naarScene(s: GameState, id: string) {
   st.aanwezig = [];
   // Scène zonder eigen stap (zoals het einde): de oude stap verdwijnt, de hoofdopdracht ook.
   st.quest = sc.quest ? { hoofd: sc.quest.hoofd ?? st.quest?.hoofd, stap: sc.quest.stap } : undefined;
+  if (sc.samenvatting) bericht(s, 'allen', `Waar staan we? ${sc.samenvatting}`);
 }
 
 /** Eerste zin: het nevendoel in het draaiboek bevat ook regeluitleg. */
@@ -237,7 +238,7 @@ function voerUit(ctx: Ctx, stap: Any, pad: string, frame: Frame): void {
     if (UITLEG_OVERSLAAN.has(stap.uitleg)) return;
     const u = data.uitleg.find(x => x.id === stap.uitleg);
     if (!u) return;
-    emit(ctx, { t: 'narrate', tekst: tekst(s, u.beamer) });
+    // De beamer-regel in het draaiboek beschrijft het beeld, het is geen verteltekst. Alleen de telefoon krijgt uitleg.
     bericht(s, 'allen', `${u.titel}: ${u.telefoon}`);
   } else if (stap.gesprek) {
     const g = data.gesprekken.find(x => x.id === stap.gesprek)!;

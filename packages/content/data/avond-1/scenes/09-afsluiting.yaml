@@ -30,8 +30,7 @@ stappen:
     anders: [{ telefoon: { aelwen: "Geheim doel niet gehaald: de splinter ligt nog in de toren. Of niet meer. Wie zou hem hebben gepakt?" } }]
   - wacht: 20
   - vertel:
-      - { spreker: verteller, tekst: "Ver buiten de stad, op de vlakte van de Mark, staat een ruiter op een heuvel. Ze kijkt naar Kolvenmark. Ze kijkt naar de rook, of naar het licht." }
-      - { spreker: verteller, tekst: "Dan draait ze haar paard en rijdt naar het oosten. Daar liggen nog meer steden met een vuur in hun hart." }
+      - { spreker: verteller, tekst: "Ver buiten de stad kijkt een ruiter naar Kolvenmark. Dan rijdt ze naar het oosten, waar meer steden een vuur in hun hart hebben." }
       - { spreker: verteller, tekst: "Embers of the March. Wordt vervolgd." }
   - vfx: vfx.groot.titelkaart
   - telefoon:

@@ -9,30 +9,28 @@ sfeer: [vfx.sfeer.haardvuur_taverne, vfx.sfeer.rook_plafond, vfx.sfeer.kaarslich
 quest:
   hoofd: "Steek de Hearth weer aan voor zonsopgang."
   stap: "Volg het wasspoor en vind wie de Hearth doofde."
+samenvatting: "Iemand stal het Fireheart en de Hearth is gedoofd. Bij zonsopgang komen de doden over de muur. Joss Kroft zegt dat The Fox meer weet. Hij zit in The Cracked Tankard."
 stappen:
   - als: { vlag: via_achterdeur }
     dan:
       - vertel:
-          - { spreker: verteller, tekst: "Het wasspoor leidt door drie stegen, over een schutting en eindigt bij een deur die jullie kennen. De achterdeur van The Cracked Tankard." }
-          - { spreker: verteller, tekst: "Door een kier zien jullie de gelagkamer. Zes mannen aan de tafel bij het raam. Te stil voor Fire Night. Te veel messen onder de jassen." }
+          - { spreker: verteller, tekst: "Het wasspoor eindigt bij de achterdeur van The Cracked Tankard. Door een kier: zes mannen bij het raam. Te stil voor Fire Night. Te veel messen." }
       - telefoon:
           allen: "Jullie zijn binnen zonder dat iemand het zag. Als het misgaat, hebben jullie de eerste ronde Advantage."
           mus: "Het wasspoor eindigt hier. Wie het Fireheart ook heeft, kwam door deze deur. Of iemand die voor diegene werkt."
     anders:
       - vertel:
-          - { spreker: verteller, tekst: "The Cracked Tankard is de oudste taverne van de stad. Het dak hangt scheef, de vloer plakt en de waard heeft een hart van goud. Vannacht is het er stiller dan anders." }
-          - { spreker: verteller, tekst: "Bij het raam zitten zes mannen. Ze drinken niet. Ze kijken naar de deur. Naar jullie." }
+          - { spreker: verteller, tekst: "The Cracked Tankard: scheef dak, plakvloer, een waard met een hart van goud. Bij het raam zitten zes mannen die niet drinken. Ze kijken naar jullie." }
   - vertel:
-      - { spreker: joost, tekst: "“Daar zijn jullie! Ga zitten, ga zitten. Op het huis. Niemand betaalt vannacht, het is toch het einde van de wereld.”" }
-      - { spreker: verteller, tekst: "Onder de toog snuffelt een enorme, slordige hond. Hij legt zijn kop op de voet van een van jullie en zucht diep." }
+      - { spreker: joost, tekst: "“Daar zijn jullie! Ga zitten, op het huis. Het is toch het einde van de wereld.”" }
+      - { spreker: verteller, tekst: "Een enorme, slordige hond legt zijn kop op jullie voeten en zucht." }
   - benoem:
       id: hond
       vraag: "Joss heeft zijn hond nooit een naam gegeven. “Hij luistert toch niet.” Hoe heet hij vanaf nu?"
       wie: aanvoerder
       voorstellen: ["Bokkepoot", "Tankard", "Meneer Worst", "Sintel"]
   - vertel:
-      - { spreker: joost, tekst: "“{naam:hond}? Hm. Ja. Hij kijkt alsof hij het goed vindt.”" }
-      - { spreker: joost, tekst: "“The Fox zit achterin. In het hokje bij de trap. Hij is al een uur niet naar buiten gekomen. Ik denk dat hij bang is voor die heren bij het raam.”" }
+      - { spreker: joost, tekst: "“{naam:hond}? Hij vindt het goed. The Fox zit achterin, bij de trap. Al een uur. Bang voor die heren bij het raam, denk ik.”" }
   - gesprek: g_joost
   - als: { niet_vlag: via_achterdeur }
     dan:
@@ -60,9 +58,7 @@ stappen:
               uitleg: Je gaat met de groep. The Fox zal voorzichtiger praten.
   # De huurlingen staan op. Gevecht.
   - vertel:
-      - { spreker: verteller, tekst: "Bij het raam schuift een stoel naar achteren. Dan nog een. Zes mannen staan op." }
-      - { spreker: huurling, tekst: "“The Fox. Je had je mond moeten houden vanmiddag. Ysolde houdt niet van kletsers.”" }
-      - { spreker: huurling, tekst: "“En jullie. Jullie hadden thuis moeten blijven.”" }
+      - { spreker: huurling, tekst: "“The Fox. Ysolde houdt niet van kletsers. En jullie hadden thuis moeten blijven.”" }
       - { spreker: joost, tekst: "“Niet in mijn taverne! NIET IN MIJN...”" , toon: roep }
       - { spreker: verteller, tekst: "Een van de mannen schopt tegen een olievat. Het rolt naar de haard. Glas breekt. Er klinkt een zachte plof.", vfx: vfx.terrein.olie_vlamt_op }
   - gevecht: taverne
@@ -79,17 +75,17 @@ sfeer: [vfx.sfeer.rook_plafond, vfx.sfeer.kaarslicht]
 quest:
   hoofd: "Steek de Hearth weer aan voor zonsopgang."
   stap: "Hoor van The Fox wie de dader is."
+samenvatting: "Huurlingen van het Chandlers' Guild wilden The Fox het zwijgen opleggen. Hij weet wie het hart stal."
 stappen:
   - als: { vlag: taverne_brand_geblust }
     dan:
       - vertel:
-          - { spreker: verteller, tekst: "Waar de olie brandde, sist natte as. The Cracked Tankard staat nog. Iets schever dan eerst." }
-          - { spreker: joost, tekst: "“Mijn taverne. Mijn prachtige, lelijke taverne. Ze staat nog. Jullie drinken hier de rest van je leven gratis.”" }
+          - { spreker: joost, tekst: "“Mijn prachtige, lelijke taverne staat nog! Jullie drinken hier de rest van je leven gratis.”" }
       - gevolgen: [{ vlag: joost_vriend }]
     anders:
       - vertel:
-          - { spreker: verteller, tekst: "Het vuur heeft de achterkamer genomen. Rook vult de gelagkamer. Iedereen moet naar buiten. Joss staat in de straat en kijkt naar zijn taverne. Hij zegt niets." }
-          - { spreker: joost, tekst: "“Gaat wel. Het was toch een krot. Het was mijn krot.”" }
+          - { spreker: verteller, tekst: "Het vuur neemt de achterkamer. Joss staat op straat en kijkt naar zijn taverne." }
+          - { spreker: joost, tekst: "“Het was een krot. Het was mijn krot.”" }
       - gevolgen: [{ tijd: 10 }]
   - als: { vlag: vos_dood }
     dan:
@@ -119,5 +115,5 @@ stappen:
     anders:
       - gesprek: g_vos
   - vertel:
-      - { spreker: verteller, tekst: "Buiten slaat de klok één keer. De mist ligt nu op de muren als een deken. Jullie hebben een naam: Ysolde Chandler. En jullie hebben een stad vol plekken waar het antwoord kan liggen." }
+      - { spreker: verteller, tekst: "De klok slaat één. Jullie hebben een naam: Ysolde Chandler. Nu nog vinden waar ze het hart heen bracht." }
   - gevolgen: [{ naar: stad }]
