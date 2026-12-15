@@ -1,0 +1,33 @@
+id: mus
+naam: Sparrow Shortlane
+roepnaam: Sparrow
+klasse: Rogue (Thief)
+volk: Halfling
+leven: 21
+pantser: 15
+snelheid: 9
+kleur: "#5d9a4a"
+letter: S
+redding: { kra: -1, beh: 5, gez: 1, int: 2, wij: 1, cha: 1 }
+sluipaanval: 2d6
+geluk: true
+vaardigheden: [kortzwaard, korte_boog, listige_actie, sprinten, blussen]
+rol: Hard op één doel, verkenner
+speelstijl: "Slim lopen loont. Sta naast een vijand die al bezig is met een vriend."
+achtergrond: "Kleine dievegge uit de havenbuurt, snel met sloten en sneller met haar mond."
+geheim: "De sleutel die jij namaakte, opende de kooi van het Fireheart. Jij hebt het mogelijk gemaakt."
+band: "Vorige week zag je Aelwen 's nachts de Sterrentoren in sluipen, met een sleutel die niet van haar was. Jij weet hoe dat eruitziet. Je hebt niets gezegd. Nog niet."
+# Uit het draaiboek (data/avond-1/helden). doel en beloning zijn geheim, net als geheim en band.
+intro:
+  - "Jij bent Sparrow. Je echte naam is Merel Shortlane, maar die gebruikt alleen je moeder, en die is dood."
+  - "Je groeide op tussen de touwen en de natte kisten van de haven. Je kunt elk slot in Kolvenmark openen. De meeste heb je ook geopend."
+  - "Je hebt een schuld bij The Fox, de heler van The Cracked Tankard. Veertig zilver. Twee dagen geleden kwam hij met een klus om die schuld te halveren. Een sleutel namaken, van een wasafdruk. Simpel werk."
+  - "Het was een rare sleutel. Te zwaar voor zijn maat, en warm, alsof hij net uit een oven kwam. Je stelde geen vragen. Dat doe je nooit."
+uiterlijk: "Halfling met een te grote pet, sproeten en vingers die nooit stilstaan. Draagt drie zakken die je niet ziet."
+doel: "Vind je nagemaakte sleutel terug voor de anderen weten wat je deed. Of vertel het zelf, op jouw moment."
+beloning: "Vind je hem stil terug, dan krijg je een gratis Sneak Attack in de grot. Beken je in de kapel, dan krijgt de groep Advantage in de eerste ronde tegen Ysolde."
+citaten:
+  - "“Ik had het al. Echt.”"
+  - "“Wie heeft hier de sleutel? O. Ik.”"
+  - "“Niet naar mij kijken.”"
+proeven: { atletiek: 1, vingervlugheid: 7, sluipen: 7, religie: 0, arcana: 0, overtuigen: 3, intimideren: 1, misleiden: 5 }

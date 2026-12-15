@@ -11,9 +11,9 @@ stappen:
   - uitleg: u_kleur
   - uitleg: u_lees
   - telefoon:
-      bram: "Jouw band met een ander: Drie jaar geleden betrapte je Mus bij een inbraak in het tolhuis. Je liet haar lopen. Ze weet niet waarom."
+      bram: "Jouw band met een ander: Drie jaar geleden betrapte je Sparrow bij een inbraak in het tolhuis. Je liet haar lopen. Ze weet niet waarom."
       mus: "Jouw band met een ander: Vorige week zag je Aelwen 's nachts de Sterrentoren in sluipen, met een sleutel die niet van haar was."
-      gerda: "Jouw band met een ander: Na Grauwbrug verzorgde jij de gewonden die Bram binnenbracht. Jij gelooft zijn verhaal. Je bent de enige."
+      gerda: "Jouw band met een ander: Na Greybridge verzorgde jij de gewonden die Bram binnenbracht. Jij gelooft zijn verhaal. Je bent de enige."
       aelwen: "Jouw band met een ander: Je vindt Gerda's geloof kinderachtig. Maar voor wat jij wilt, heb je een priester nodig."
   - wacht: 2
   - gevolgen: [{ naar: proloog }]

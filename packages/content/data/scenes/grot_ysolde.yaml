@@ -1,0 +1,93 @@
+id: grot_ysolde
+naam: Het eiland van zwart glas
+kaart:
+  beeld: /kaarten/sintelgrot-hart.jpg
+  kolommen: 30
+  rijen: 17
+  terrein: |
+    ##############################
+    ##############################
+    ####llllll.I...............###
+    ####llllll.I........I......###
+    ####l..lll.................###
+    ####......llllll...........###
+    #......II.llllll...ll......###
+    #.........ll......lllII....###
+    #.........bbaFFFFalllII....###
+    #.........llaFFFFalll......###
+    #......I..llaFFFFalll......###
+    ####......ll......lll......###
+    ####lllllllllllllllll......###
+    ####llllllllllllll........l###
+    ####lllllllllllllllllllllll###
+    ##############################
+    ##############################
+  legenda:
+    "#": { naam: rots, begaanbaar: false, zicht: true }
+    ".": { naam: grotvloer, begaanbaar: true }
+    "l": { naam: lava, begaanbaar: false, schade: 4d6, schadeType: vuur }
+    "I": { naam: pilaar, begaanbaar: false, dekking: true, zicht: true }
+    "b": { naam: brug van zwart glas, begaanbaar: true }
+    "a": { naam: altaar, begaanbaar: true, ritueel: true }
+    "F": { naam: Fireheart, begaanbaar: false, dekking: true }
+  lichten:
+    - { cel: [14, 9], straal: 7, kleur: "#ff5a2a", flakker: 0.3 }
+    - { cel: [9, 3], straal: 4, kleur: "#ff7a2a", flakker: 0.2 }
+    - { cel: [20, 12], straal: 4, kleur: "#ff7a2a", flakker: 0.2 }
+intro:
+  - tekst: Ysolde blaast haar kaars uit. Elke vlam in de grot buigt naar haar toe.
+helden:
+  bram: [12, 7]
+  mus: [13, 7]
+  gerda: [12, 11]
+  aelwen: [13, 11]
+vijanden:
+  - { monster: ysolde, cel: [19, 4], id: ysolde }
+voordeelRonde1: [voordeel_ysolde]
+gebeurtenissen:
+  - ronde: 1
+    als: [mus_bekende]
+    tekst: { tekst: "Sparrow wijst. “Ze laat altijd haar linkerkant open. Ik heb haar zien oefenen.”" }
+  - ronde: 2
+    versterking:
+      - { monster: asflard, cel: [16, 3], id: asflard_1, gedrag: altaar }
+      - { monster: asflard, cel: [17, 11], id: asflard_2, gedrag: altaar, vanafHelden: 3 }
+  - ronde: 4
+    versterking:
+      - { monster: asflard, cel: [25, 4], id: asflard_3, gedrag: altaar }
+      - { monster: asflard, cel: [25, 11], id: asflard_4, gedrag: altaar, vanafHelden: 3 }
+  - ronde: 6
+    versterking:
+      - { monster: asflard, cel: [16, 3], id: asflard_5, gedrag: altaar }
+      - { monster: asflard, cel: [17, 11], id: asflard_6, gedrag: altaar, vanafHelden: 3 }
+ritueel:
+  helden: 2
+  rondes: 3
+  rondesSnel: 2
+  snelAls: [aelwen_gerda_band, aelwen_splinter]
+  vereist: [zegel_gevonden, formule_gevonden, "!zegel_bij_ysolde"]
+  vlag: ritueel_voltooid
+  tekst:
+    - { ronde: 1, tekst: { tekst: "Het hart klopt langzamer. Uit de wanden stijgen bleke lichtjes op." } }
+    - { ronde: 2, tekst: { spreker: Father Anselm, tekst: "“Gerda. Ik ben er. Ik ben hier.”" } }
+    - { ronde: 3, tekst: { tekst: "Het hart houdt op met kloppen. Het licht niet meer rood op. Het licht wit. En het is stil." } }
+doelen:
+  - { id: versla, tekst: Versla Ysolde }
+  - { id: ritueel, tekst: Of houd het ritueel op het altaar drie rondes vol }
+kreten:
+  ysolde: ["“Hoor je ze niet?”", "“Ze hebben het KOUD!”", "“Ik wil alleen dat ze naar huis gaan.”", "“Jullie zijn geen helden. Jullie zijn stokers.”"]
+  asflard: ["(een stem van een kind) “Mama?”", "(een soldaat) “Houd de linie!”"]
+afloop:
+  gewonnen:
+    - als: [ritueel_voltooid]
+      tekst:
+        - tekst: Ysolde zit op haar knieën naast het altaar. Haar kaars is uit. Het Fireheart klopt, langzaam, alsof het wacht wat jullie gaan doen.
+    - als: []
+      tekst:
+        - spreker: Ysolde Chandler
+          tekst: "“Goed. Goed dan. Ik heb het geprobeerd, grootmoeder.”"
+        - tekst: Ysolde zit op haar knieën naast het altaar. Haar kaars is uit. Het Fireheart klopt, langzaam, alsof het wacht wat jullie gaan doen.
+  verloren:
+    - tekst: Jullie vallen. Een voor een. Het laatste wat jullie zien, is Ysolde die haar hand op het hart legt.
+    - spreker: Ysolde Chandler
+      tekst: "“Het spijt me. Echt.”"

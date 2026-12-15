@@ -5,51 +5,51 @@ start: begin
 knopen:
   begin:
     regels:
-      - { spreker: joost, tekst: "Vraag maar. Een waard hoort alles. Vooral wat hij niet wil horen." }
+      - { spreker: joost, tekst: "“Vraag maar. Een waard hoort alles. Vooral wat hij niet wil horen.”" }
     antwoorden:
-      - { tekst: "Wie zijn die mannen bij het raam?", naar: mannen }
-      - { tekst: "Wat hoor je over de Smidswijk?", naar: smidswijk }
-      - { tekst: "En het Knekelhof?", naar: knekelhof }
-      - { tekst: "Weet je iets van de Sterrentoren?", naar: toren }
-      - { tekst: "Genoeg gepraat. Naar De Vos.", naar: einde }
+      - { tekst: "“Wie zijn die mannen bij het raam?”", naar: mannen }
+      - { tekst: "“Wat hoor je over de Smidswijk?”", naar: smidswijk }
+      - { tekst: "“En het Knekelhof?”", naar: knekelhof }
+      - { tekst: "“Weet je iets van de Sterrentoren?”", naar: toren }
+      - { tekst: "“Genoeg gepraat. Naar The Fox.”", naar: einde }
   mannen:
     regels:
-      - { spreker: joost, tekst: "Zeggen dat ze handelaren zijn. Handelaren in wat, vraag ik. Kaarsen, zeggen ze. Kaarsen! Met handen zo groot als bierkroezen." }
-      - { spreker: joost, tekst: "Ze kochten vanmiddag al mijn lampolie op. Zes vaten. Ze staan daar, achter de haard. Ik vind het niet fijn." }
+      - { spreker: joost, tekst: "“Zeggen dat ze handelaren zijn. Handelaren in wat, vraag ik. Kaarsen, zeggen ze. Kaarsen! Met handen zo groot als bierkroezen.”" }
+      - { spreker: joost, tekst: "“Ze kochten vanmiddag al mijn lampolie op. Zes vaten. Ze staan daar, achter de haard. Ik vind het niet fijn.”" }
     telefoon:
       aelwen: "Zes vaten lampolie naast een open haard. Iemand wil dat deze taverne brandt, en het moet lijken op een ongeluk."
     antwoorden:
-      - { tekst: "Wat hoor je over de Smidswijk?", naar: smidswijk }
-      - { tekst: "En het Knekelhof?", naar: knekelhof }
-      - { tekst: "Weet je iets van de Sterrentoren?", naar: toren }
-      - { tekst: "Genoeg gepraat. Naar De Vos.", naar: einde }
+      - { tekst: "“Wat hoor je over de Smidswijk?”", naar: smidswijk }
+      - { tekst: "“En het Knekelhof?”", naar: knekelhof }
+      - { tekst: "“Weet je iets van de Sterrentoren?”", naar: toren }
+      - { tekst: "“Genoeg gepraat. Naar The Fox.”", naar: einde }
   smidswijk:
     regels:
-      - { spreker: joost, tekst: "Het smidsgilde heeft al een week huurlingen in huis. Oud-soldaten. Grete Hamerslag, de meester, laat zich niet meer zien. Dat is niets voor Grete." }
-      - { spreker: joost, tekst: "Hun aanvoerder dronk hier vorige week. Oude kapitein van de Grenswacht. Roet, heette hij." }
+      - { spreker: joost, tekst: "“Het smidsgilde heeft al een week huurlingen in huis. Oud-soldaten. Grete Hamerslag, de meester, laat zich niet meer zien. Dat is niets voor Grete.”" }
+      - { spreker: joost, tekst: "“Hun aanvoerder dronk hier vorige week. Oude kapitein van de Border Watch. Soot, heette hij.”" }
     telefoon:
-      bram: "Roet. Hij was hier. Aan deze toog. Je hand knijpt in je kroes tot je knokkels wit worden."
+      bram: "Soot. Hij was hier. Aan deze toog. Je hand knijpt in je kroes tot je knokkels wit worden."
     gevolgen: [{ vlag: hoorde_van_roet }]
     antwoorden:
-      - { tekst: "En het Knekelhof?", naar: knekelhof }
-      - { tekst: "Weet je iets van de Sterrentoren?", naar: toren }
-      - { tekst: "Genoeg gepraat. Naar De Vos.", naar: einde }
+      - { tekst: "“En het Knekelhof?”", naar: knekelhof }
+      - { tekst: "“Weet je iets van de Sterrentoren?”", naar: toren }
+      - { tekst: "“Genoeg gepraat. Naar The Fox.”", naar: einde }
   knekelhof:
     regels:
-      - { spreker: joost, tekst: "Wouter de doodgraver zweert dat er graven leeg zijn. Leeg van binnenuit, zegt hij. Ik zeg: Wouter drinkt." }
-      - { spreker: joost, tekst: "Maar Wouter drinkt al veertig jaar en dit zegt hij pas sinds een maand." }
+      - { spreker: joost, tekst: "“Wouter de doodgraver zweert dat er graven leeg zijn. Leeg van binnenuit, zegt hij. Ik zeg: Wouter drinkt.”" }
+      - { spreker: joost, tekst: "“Maar Wouter drinkt al veertig jaar en dit zegt hij pas sinds een maand.”" }
     telefoon:
       gerda: "Anselm ligt op het Knekelhof. Jij hebt hem daar zelf neergelegd."
     antwoorden:
-      - { tekst: "Wat hoor je over de Smidswijk?", naar: smidswijk }
-      - { tekst: "Weet je iets van de Sterrentoren?", naar: toren }
-      - { tekst: "Genoeg gepraat. Naar De Vos.", naar: einde }
+      - { tekst: "“Wat hoor je over de Smidswijk?”", naar: smidswijk }
+      - { tekst: "“Weet je iets van de Sterrentoren?”", naar: toren }
+      - { tekst: "“Genoeg gepraat. Naar The Fox.”", naar: einde }
   toren:
     regels:
-      - { spreker: joost, tekst: "De toren van die magiër? Dicht sinds hij dood is. Maar 's nachts brandt er licht. Blauw licht. Ik heb het zelf gezien, en ik drink niet zoveel als Wouter." }
+      - { spreker: joost, tekst: "“De toren van die magiër? Dicht sinds hij dood is. Maar 's nachts brandt er licht. Blauw licht. Ik heb het zelf gezien, en ik drink niet zoveel als Wouter.”" }
     telefoon:
-      aelwen: "Blauw licht. Corvijns lampen branden nog. Dat betekent dat zijn werkkamer nog werkt."
+      aelwen: "Blauw licht. Corvins lampen branden nog. Dat betekent dat zijn werkkamer nog werkt."
     antwoorden:
-      - { tekst: "Wat hoor je over de Smidswijk?", naar: smidswijk }
-      - { tekst: "En het Knekelhof?", naar: knekelhof }
-      - { tekst: "Genoeg gepraat. Naar De Vos.", naar: einde }
+      - { tekst: "“Wat hoor je over de Smidswijk?”", naar: smidswijk }
+      - { tekst: "“En het Knekelhof?”", naar: knekelhof }
+      - { tekst: "“Genoeg gepraat. Naar The Fox.”", naar: einde }

@@ -1,0 +1,49 @@
+- id: vuurschicht
+  naam: Fire Bolt
+  uitleg: Werp een vlam tot 36 m. +5 om te raken, 1d10 fire damage. Mis je, dan doet hij toch de helft.
+  kosten: actie
+  doel: vijand
+  bereik: 36
+  aanval: { bonus: 5 }
+  schade: { dobbel: 1d10, type: vuur }
+  halfBijMis: true
+  vfx: vuurschicht
+  kleur: "#c2541f"
+  icoon: "🔥"
+- id: brandende_handen
+  naam: Burning Hands
+  uitleg: Een waaier van vuur van 4,5 m. Wie erin staat, maakt een Dexterity saving throw (DC 13). Mislukt 3d6 fire damage, gelukt de helft. Pas op voor vrienden. Kost een level 1 spell slot.
+  kosten: actie
+  doel: gebied
+  bereik: 4.5
+  plaats: 1
+  vorm: { type: kegel, lengte: 4.5 }
+  redding: { stat: beh, dc: 13, half: true }
+  schade: { dobbel: 3d6, type: vuur }
+  vfx: brandende_handen
+  kleur: "#c2541f"
+  icoon: "🖐️"
+- id: verbrijzelen
+  naam: Shatter
+  uitleg: Een knal van 3 m rond een plek tot 18 m ver. Constitution saving throw (DC 13). Mislukt 3d8 thunder damage, gelukt de helft. Kost een level 2 spell slot.
+  kosten: actie
+  doel: gebied
+  bereik: 18
+  plaats: 2
+  vorm: { type: bol, straal: 3 }
+  redding: { stat: gez, dc: 13, half: true }
+  schade: { dobbel: 3d8, type: donder }
+  vfx: verbrijzelen
+  kleur: "#6a4fb0"
+  icoon: "💥"
+- id: mistige_stap
+  naam: Misty Step
+  uitleg: Verdwijn in zilveren mist en verschijn tot 9 m verder, als Bonus Action. Kost een level 2 spell slot.
+  kosten: bonus
+  doel: plek
+  bereik: 9
+  plaats: 2
+  vfx: mistige_stap
+  gooien: false
+  kleur: "#6a7fa0"
+  icoon: "🌫️"

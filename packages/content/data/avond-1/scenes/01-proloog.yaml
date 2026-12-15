@@ -1,8 +1,8 @@
 # PROLOOG. Doel: binnen 10 minuten na de QR-code het eerste gevecht.
 # Opbouw: koude opening (2 min) > helden in beeld (1 min) > kermis = oefenen (3 min)
-#          > de Haard dooft (1 min) > oefengevecht (4 min) > opdracht en eerste stemming.
+#          > de Hearth dooft (1 min) > oefengevecht (4 min) > opdracht en eerste stemming.
 id: proloog
-titel: Vuurnacht
+titel: Fire Night
 akte: Proloog
 kaart: markt
 minuten: 15
@@ -19,7 +19,7 @@ stappen:
       - { spreker: verteller, tekst: "Ze vochten tot er geen soldaten meer waren om te sterven. En toen stonden de doden op, en vochten verder.", vfx: vfx.groot.asgrauwen_silhouetten }
       - { spreker: verteller, tekst: "Grijs als as. Stil als sneeuw. Ze vergaten voor wie ze streden. Ze vergaten alleen niet hoe." }
       - { spreker: verteller, tekst: "Op de plek waar de laatste koning viel, bouwden de overlevenden een stad. Kolvenmark. En in het hart van de stad staken ze een vuur aan.", vfx: vfx.groot.haard_ontsteekt }
-      - { spreker: verteller, tekst: "Zolang de Haard brandt, blijven de doden buiten de muren. Tweehonderd jaar lang heeft hij niet één nacht gedoofd." }
+      - { spreker: verteller, tekst: "Zolang de Hearth brandt, blijven de doden buiten de muren. Tweehonderd jaar lang heeft hij niet één nacht gedoofd." }
       - { spreker: verteller, tekst: "Vannacht wel." , toon: fluister }
   - wacht: 1
   - vfx: vfx.groot.titelkaart
@@ -29,23 +29,23 @@ stappen:
   # --- Het feest. De markt vult de tafel. ---
   - vfx: vfx.overgang.perkament_brandt_weg
   - vertel:
-      - { spreker: verteller, tekst: "Het is Vuurnacht in Kolvenmark. De nacht waarin de stad haar Haard opnieuw wijdt." }
+      - { spreker: verteller, tekst: "Het is Fire Night in Kolvenmark. De nacht waarin de stad haar Hearth opnieuw wijdt." }
       - { spreker: verteller, tekst: "Overal lantaarns. Brood met honing. Kinderen met vlaggetjes van rood papier. Op de muren lopen de wachters hun rondes, maar zelfs zij kijken vaker naar binnen dan naar buiten." }
-      - { spreker: menigte, tekst: "Vuur dat waakt, vuur dat blijft! Vuur dat waakt, vuur dat blijft!", toon: zang }
+      - { spreker: menigte, tekst: "“Vuur dat waakt, vuur dat blijft! Vuur dat waakt, vuur dat blijft!”", toon: zang }
       - { spreker: verteller, tekst: "Tussen al die mensen staan er vier die vannacht niet zullen slapen. Ze weten het alleen nog niet." }
   # Elke held krijgt een eigen lichtbundel op tafel. Telefoon trilt bij jouw zin.
   - vertel:
-      - { spreker: verteller, tekst: "Een oud-soldaat met een gedeukt schild. Ze noemen hem de man die wegliep bij Grauwbrug. Hij laat ze praten.", vfx: vfx.held.lichtbundel_bram }
+      - { spreker: verteller, tekst: "Een oud-soldaat met een gedeukt schild. Ze noemen hem de man die wegliep bij Greybridge. Hij laat ze praten.", vfx: vfx.held.lichtbundel_bram }
   - telefoon: { bram: "Dat ben jij. Een paar mensen kijken weg als je langsloopt. Je bent het gewend." }
   - vertel:
       - { spreker: verteller, tekst: "Een halfling met een te grote pet. Drie beurzen lichter dan een uur geleden. Niet de hare.", vfx: vfx.held.lichtbundel_mus }
   - telefoon: { mus: "Dat ben jij. In je zak rammelen andermans munten. En iets wat je liever niet zou voelen: de warmte van die rare sleutel, nog steeds in je vingers." }
   - vertel:
-      - { spreker: verteller, tekst: "Een dwergpriesteres met roet op haar wangen. Vannacht wijdt zij de Haard. Voor het eerst alleen.", vfx: vfx.held.lichtbundel_gerda }
+      - { spreker: verteller, tekst: "Een dwergpriesteres met roet op haar wangen. Vannacht wijdt zij de Hearth. Voor het eerst alleen.", vfx: vfx.held.lichtbundel_gerda }
   - telefoon: { gerda: "Dat ben jij. Het vuur fluistert vanavond harder dan ooit. Je doet alsof je het niet hoort." }
   - vertel:
       - { spreker: verteller, tekst: "Een elf met inkt op haar vingers. Ze kijkt niet naar het vuur. Ze kijkt naar de verzegelde toren erachter.", vfx: vfx.held.lichtbundel_aelwen }
-  - telefoon: { aelwen: "Dat ben jij. Het zegel op de toren van Corvijn is vanavond anders. Iemand heeft eraan gezeten." }
+  - telefoon: { aelwen: "Dat ben jij. Het zegel op de toren van Corvin is vanavond anders. Iemand heeft eraan gezeten." }
 
   # --- Kermis: oefenen met lopen en gooien. Alle vier tegelijk. ---
   - vertel:
@@ -64,7 +64,7 @@ stappen:
         - vertel: [{ spreker: verteller, tekst: "De bel galmt over het hele plein. Een paar mensen klappen. Een paar niet.", vfx: vfx.kermis.bel }]
         - telefoon: { bram: "Iemand bij de bierkraam knikt naar je. Een oude wachter. Hij heft zijn kroes. Niet iedereen gelooft het verhaal." }
       mislukt:
-        - vertel: [{ spreker: verteller, tekst: "Het blokje komt tot halverwege en zakt terug. 'Weglopen kan hij wel,' roept iemand. Gelach." }]
+        - vertel: [{ spreker: verteller, tekst: "Het blokje komt tot halverwege en zakt terug. “Weglopen kan hij wel,” roept iemand. Gelach." }]
         - telefoon: { bram: "Je kent die stem niet. Maar je onthoudt hem." }
   - proef:
       id: kermis_mus
@@ -75,25 +75,25 @@ stappen:
       helpen: false
       gelukt:
         - vertel: [{ spreker: verteller, tekst: "Pff. Pff. Pff. Drie kaarsjes uit. De kraamhouder geeft met tegenzin een zakje gesuikerde noten.", vfx: vfx.kermis.kaarsjes_uit }]
-        - telefoon: { mus: "Terwijl je de noten pakt, zie je iets. Een man in een groen gildekleed staat bij de Haard. Hij kijkt niet naar het feest. Onder zijn nagels zit was. Hij ziet jou kijken en loopt weg." }
+        - telefoon: { mus: "Terwijl je de noten pakt, zie je iets. Een man in een groen gildekleed staat bij de Hearth. Hij kijkt niet naar het feest. Onder zijn nagels zit was. Hij ziet jou kijken en loopt weg." }
         - gevolgen: [{ vlag: mus_zag_gildeman }]
       mislukt:
         - vertel: [{ spreker: verteller, tekst: "Twee kaarsjes uit. De derde flakkert en blijft branden. Dat is vreemd. Er staat geen wind." }]
-        - telefoon: { mus: "Je kijkt om je heen. Bij de Haard staat een man in een groen kleed. Hij kijkt naar het kaarsje dat bleef branden. Dan naar jou." }
+        - telefoon: { mus: "Je kijkt om je heen. Bij de Hearth staat een man in een groen kleed. Hij kijkt naar het kaarsje dat bleef branden. Dan naar jou." }
   - proef:
       id: kermis_gerda
       vaardigheid: religie
       dc: 10
       vorm: gerda
-      vraag: "Zegen het Vuurnachtbrood voor de kinderen. Gooi je d20 omhoog."
+      vraag: "Zegen het Fire Night-brood voor de kinderen. Gooi je d20 omhoog."
       helpen: false
       gelukt:
         - vertel: [{ spreker: verteller, tekst: "Gerda zegent het brood. De korst gloeit even goudgeel op. De kinderen gillen van plezier.", vfx: vfx.spreuk.gouden_vonkjes }]
-        - telefoon: { gerda: "Terwijl je de zegen uitspreekt, wordt het gefluister ineens heel helder. Eén woord. 'Gerda.' Het is zijn stem. Het is Anselm." }
+        - telefoon: { gerda: "Terwijl je de zegen uitspreekt, wordt het gefluister ineens heel helder. Eén woord. “Gerda.” Het is zijn stem. Het is Anselm." }
         - gevolgen: [{ vlag: gerda_hoorde_anselm }]
       mislukt:
         - vertel: [{ spreker: verteller, tekst: "Gerda zegent het brood. Er gebeurt niets bijzonders. Het brood smaakt naar brood. De kinderen vinden het prima." }]
-        - telefoon: { gerda: "Je raakt de draad kwijt. Het gefluister uit de Haard is te luid. Even dacht je je naam te horen." }
+        - telefoon: { gerda: "Je raakt de draad kwijt. Het gefluister uit de Hearth is te luid. Even dacht je je naam te horen." }
   - proef:
       id: kermis_aelwen
       vaardigheid: arcana
@@ -103,7 +103,7 @@ stappen:
       helpen: false
       gelukt:
         - vertel: [{ spreker: verteller, tekst: "Aelwen ziet het meteen. Een goedkoop trucje met poeder. Maar achter de vuurkunstenaar ziet ze iets wat geen truc is." }]
-        - telefoon: { aelwen: "De vlammen van de Haard zijn niet oranje. Ze zijn bleek, bijna wit, en ze buigen de verkeerde kant op. Naar beneden. Alsof iets eronder ze naar zich toe trekt." }
+        - telefoon: { aelwen: "De vlammen van de Hearth zijn niet oranje. Ze zijn bleek, bijna wit, en ze buigen de verkeerde kant op. Naar beneden. Alsof iets eronder ze naar zich toe trekt." }
         - gevolgen: [{ vlag: aelwen_zag_haard }]
       mislukt:
         - vertel: [{ spreker: verteller, tekst: "De vuurkunstenaar blaast een draak van vlammen. Aelwen applaudisseert tegen haar zin." }]
@@ -111,13 +111,13 @@ stappen:
 
   # --- De wijding. Gerda leest hardop voor. ---
   - vertel:
-      - { spreker: verteller, tekst: "Middernacht nadert. De klokken luiden. De menigte vormt een kring om de Haard." }
-      - { spreker: aldert, tekst: "Burgers van Kolvenmark! Tweehonderd jaar! Tweehonderd jaar warmte, tweehonderd jaar veiligheid! Priesteres, als u zo vriendelijk wilt zijn." }
+      - { spreker: verteller, tekst: "Middernacht nadert. De klokken luiden. De menigte vormt een kring om de Hearth." }
+      - { spreker: aldert, tekst: "“Burgers van Kolvenmark! Tweehonderd jaar! Tweehonderd jaar warmte, tweehonderd jaar veiligheid! Priesteres, als u zo vriendelijk wilt zijn.”" }
   - telefoon:
-      gerda: "Jij wijdt de Haard. Sta op en lees dit HARDOP voor aan tafel: 'Vuur dat waakt, vuur dat blijft. Wie rust zoekt, vindt hier warmte. Wie kwaad wil, vindt hier licht.' Tik op 'Gelezen' als je klaar bent."
-      bram: "Gerda wijdt de Haard. Kijk naar haar."
-      mus: "Gerda wijdt de Haard. Je kijkt naar de kooi van zwart ijzer om het Vuurhart. Het slot. Daar ken je de vorm van."
-      aelwen: "Gerda wijdt de Haard. Je let op het vuur. Het buigt nog steeds naar beneden."
+      gerda: "Jij wijdt de Hearth. Sta op en lees dit HARDOP voor aan tafel: “Vuur dat waakt, vuur dat blijft. Wie rust zoekt, vindt hier warmte. Wie kwaad wil, vindt hier licht.” Tik op 'Gelezen' als je klaar bent."
+      bram: "Gerda wijdt de Hearth. Kijk naar haar."
+      mus: "Gerda wijdt de Hearth. Je kijkt naar de kooi van zwart ijzer om het Fireheart. Het slot. Daar ken je de vorm van."
+      aelwen: "Gerda wijdt de Hearth. Je let op het vuur. Het buigt nog steeds naar beneden."
   - wacht: 2
   - vfx: vfx.groot.haard_flakkert
   - vertel:
@@ -127,8 +127,8 @@ stappen:
   - wacht: 3
   - vertel:
       - { spreker: verteller, tekst: "Geen vuur. Geen licht. Alleen de maan, en een kring van duizend mensen die tegelijk hun adem inhouden.", toon: fluister }
-      - { spreker: verteller, tekst: "De kooi van zwart ijzer staat open. Het Vuurhart is weg." }
-      - { spreker: menigte, tekst: "Het hart! Waar is het hart?", toon: roep }
+      - { spreker: verteller, tekst: "De kooi van zwart ijzer staat open. Het Fireheart is weg." }
+      - { spreker: menigte, tekst: "“Het hart! Waar is het hart?”", toon: roep }
   - telefoon:
       mus: "De kooi staat open. Niet opengebroken. Open. Met een sleutel. Je maag draait om."
       gerda: "Het gefluister is weg. Voor het eerst in je leven is het stil in je hoofd. Het is erger dan het lawaai."
@@ -137,29 +137,29 @@ stappen:
   - vfx: vfx.groot.mist_over_muur
   - vertel:
       - { spreker: verteller, tekst: "Op de muren roept een wachter. Dan nog een. Over de kantelen kruipt mist. Grijs als as." }
-      - { spreker: verteller, tekst: "En uit de mist stappen vormen. Halfvergane soldaten, gemaakt van rook en oude woede. Asflarden. De voorhoede van de doden." }
-      - { spreker: aldert, tekst: "Wacht! Waar is de wacht?! Jullie daar, jullie hebben wapens! Doe iets!", toon: roep }
+      - { spreker: verteller, tekst: "En uit de mist stappen vormen. Halfvergane soldaten, gemaakt van rook en oude woede. Ash Husks. De voorhoede van de doden." }
+      - { spreker: aldert, tekst: "“Wacht! Waar is de wacht?! Jullie daar, jullie hebben wapens! Doe iets!”", toon: roep }
   - uitleg: u_beurt
   - uitleg: u_kaart
   - gevecht: proloog_markt
 
   # --- Na het oefengevecht ---
   - vertel:
-      - { spreker: verteller, tekst: "De laatste asflard valt uiteen in een wolk stof. Op de muren hebben de wachters het overgenomen. Voor nu." }
+      - { spreker: verteller, tekst: "De laatste Ash Husk valt uiteen in een wolk stof. Op de muren hebben de wachters het overgenomen. Voor nu." }
       - { spreker: verteller, tekst: "Burgemeester Vrijbloed komt naar jullie toe. Zijn ambtsketen hangt scheef. Zijn handen trillen." }
   - gesprek: g_aldert
   - benoem:
       id: groepsnaam
       vraag: "De burgemeester roept het al over het plein. Hoe noemt de stad jullie vanaf nu? De aanvoerder kiest, de anderen mogen voorstellen sturen."
       wie: aanvoerder
-      voorstellen: ["De Laatste Vonk", "De Nachtwacht", "Het Doofpotgezelschap", "De Vier van Vuurnacht"]
+      voorstellen: ["De Laatste Vonk", "De Nachtwacht", "Het Doofpotgezelschap", "De Vier van Fire Night"]
   - vertel:
-      - { spreker: aldert, tekst: "{naam:groepsnaam}! Dat is wat jullie zijn. Vind dat hart. Voor de zon opkomt." }
+      - { spreker: aldert, tekst: "“{naam:groepsnaam}! Dat is wat jullie zijn. Vind dat hart. Voor de zon opkomt.”" }
       - { spreker: verteller, tekst: "Boven de muur hangt de maan op het hoogste punt. Middernacht. Nog zes uur tot zonsopgang.", vfx: vfx.sfeer.maan_middernacht }
   - uitleg: u_stem
   - keuze:
       id: proloog_route
-      vraag: "Joost de waard zei dat De Vos iets weet. Hoe gaan jullie naar de Gebarsten Kroes?"
+      vraag: "Joost de waard zei dat The Fox iets weet. Hoe gaan jullie naar The Cracked Tankard?"
       vorm: stemming
       seconden: 60
       opties:
@@ -169,6 +169,6 @@ stappen:
           gevolgen: [{ tijd: 15 }, { naar: taverne_aankomst }]
         - id: wasspoor
           tekst: Het spoor van gesmolten was volgen
-          uitleg: Er loopt een spoor van druppels was vanaf de Haard de steeg in. Kost tijd, maar jullie weten niet waar het heen gaat.
+          uitleg: Er loopt een spoor van druppels was vanaf de Hearth de steeg in. Kost tijd, maar jullie weten niet waar het heen gaat.
           gevolgen: [{ tijd: 30 }, { vlag: via_achterdeur }, { naar: taverne_aankomst }]
   - uitleg: u_klaar

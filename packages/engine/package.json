@@ -1,0 +1,27 @@
+{
+  "name": "@embers/engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "sim": "tsx src/sim.ts"
+  },
+  "dependencies": {
+    "@embers/content": "workspace:*",
+    "@embers/rules-5e": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "tsx": "^4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./verhaal": "./src/verhaal.ts"
+  }
+}

@@ -1,0 +1,32 @@
+id: bram
+naam: Bram Haverford
+roepnaam: Bram
+klasse: Fighter (Champion)
+volk: Human
+leven: 28
+pantser: 19
+snelheid: 9
+kleur: "#c9792f"
+letter: B
+redding: { kra: 5, beh: 1, gez: 4, int: 0, wij: 1, cha: 0 }
+kritiekVanaf: 19
+vaardigheden: [langzwaard, handbijl, tweede_adem, golf_van_actie, sprinten, blussen]
+rol: Muur en voorhoede
+speelstijl: "Weinig knoppen, grote klappen."
+achtergrond: "Oud-soldaat van de Border Watch. Iedereen denkt dat hij vluchtte bij de slag om Greybridge."
+geheim: "Henrik Soot leeft. Je hoorde vanmiddag in de haven dat hij terug is in de stad, met geld van iemand anders op zak."
+band: "Drie jaar geleden betrapte je Sparrow bij een inbraak in het tolhuis. Je liet haar lopen. Ze weet niet waarom. Jij wel. Ze deed je denken aan een van de jongens op de brug."
+# Uit het draaiboek (data/avond-1/helden). doel en beloning zijn geheim, net als geheim en band.
+intro:
+  - "Jij bent Bram Haverford. Twaalf jaar droeg je de grijze mantel van de Border Watch. Nu draag je hem niet meer."
+  - "Iedereen in Kolvenmark kent je verhaal, of denkt dat te kennen. Bij de slag om Greybridge liep je weg. Zo zegt men het. Je hebt het nooit tegengesproken."
+  - "De waarheid ligt anders. Jij droeg zes gewonden van de brug, één voor één, terwijl je kapitein Henrik Soot met de paarden vertrok. Toen het stof ging liggen, vertelde Soot het verhaal. Niemand vroeg naar het jouwe."
+  - "Vanavond is het Fire Night. Je bent hier voor het bier en om niet alleen te zijn. Meer verwacht je er niet van."
+uiterlijk: "Brede mens van in de veertig, grijze stoppels, een deuk in zijn schild in de vorm van een hoefijzer."
+doel: "Laat Soot hardop bekennen wat er bij Greybridge gebeurde, waar de anderen bij zijn."
+beloning: "Lukt het, dan krijg je Heroic Inspiration terug en de titel \"Brugdrager\" in avond 2."
+citaten:
+  - "“Achter mij blijven.”"
+  - "“Ik ben niet weggelopen. Niet die dag.”"
+  - "“Nog één. Altijd nog één.”"
+proeven: { atletiek: 5, vingervlugheid: 1, sluipen: 1, religie: 0, arcana: 0, overtuigen: 1, intimideren: 3, misleiden: 0 }

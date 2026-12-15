@@ -1,0 +1,65 @@
+import type { GameEventBody } from './types';
+
+/**
+ * Hoe lang de beamer ongeveer over een gebeurtenis doet (ms). De server telt dit op,
+ * zodat telefoons pas weer knoppen tonen als de animatie klaar is.
+ * De beamer gebruikt dezelfde tabel om zijn animaties te timen.
+ */
+export const VFX_MS: Record<string, number> = {
+  zwaard: 700,
+  dolk: 600,
+  hamer: 750,
+  slag: 650,
+  bijl: 800,
+  pijl: 750,
+  vuurschicht: 1100,
+  brandende_handen: 1300,
+  verbrijzelen: 1300,
+  heilige_vlam: 1200,
+  leidende_schicht: 1100,
+  helend_woord: 1200,
+  zegen: 1400,
+  tweede_adem: 1100,
+  golf: 1000,
+  water: 1000,
+  sprint: 600,
+  schaduwstap: 700,
+  mistige_stap: 900,
+};
+
+export function eventMs(e: GameEventBody): number {
+  switch (e.t) {
+    case 'narrate':
+      return Math.min(9000, 1600 + e.tekst.length * 42);
+    case 'phase':
+      return 1600;
+    case 'turn':
+      return 500;
+    case 'move':
+      return e.teleport ? 900 : 200 + Math.max(1, e.path.length - 1) * 170;
+    case 'roll':
+      return e.dice.some(d => d.sides === 20) ? (e.throw ? 2000 : 1500) : 1000;
+    case 'vfx':
+      return VFX_MS[e.name] ?? 900;
+    case 'damage':
+      return 650;
+    case 'heal':
+      return 800;
+    case 'down':
+      return 1100;
+    case 'death':
+      return 1000;
+    case 'revive':
+      return 900;
+    case 'fire':
+      return 500;
+    case 'spawn':
+      return 1000;
+    case 'condition':
+      return 600;
+    case 'end':
+      return 1500;
+    case 'toast':
+      return 0;
+  }
+}

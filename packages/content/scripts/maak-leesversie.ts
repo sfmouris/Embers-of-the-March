@@ -3,11 +3,13 @@
  * Draai met: npx tsx packages/content/scripts/maak-leesversie.ts [uitvoer.md]
  */
 import { readFileSync, readdirSync, writeFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { parseAllDocuments } from "yaml";
 
-const map = join(__dirname, "..", "data", "avond-1");
-const uit = process.argv[2] ?? join(__dirname, "..", "..", "..", "docs", "draaiboek-avond-1.md");
+const hier = dirname(fileURLToPath(import.meta.url));
+const map = join(hier, "..", "data", "avond-1");
+const uit = process.argv[2] ?? join(hier, "..", "..", "..", "docs", "draaiboek-avond-1.md");
 
 const lees = (p: string): any[] =>
   parseAllDocuments(readFileSync(p, "utf8")).flatMap((d) => { const j = d.toJS(); return j == null ? [] : Array.isArray(j) ? j : [j]; });
@@ -16,7 +18,7 @@ const alles = (sub: string): any[] => {
   return readdirSync(d).sort().filter((n) => n.endsWith(".yaml")).flatMap((n) => lees(join(d, n)));
 };
 const personages = Object.fromEntries(lees(join(map, "personages.yaml")).map((p) => [p.id, p.naam]));
-const heldNaam: Record<string, string> = { bram: "Bram", mus: "Mus", gerda: "Gerda", aelwen: "Aelwen", allen: "Iedereen", aanvoerder: "Aanvoerder" };
+const heldNaam: Record<string, string> = { bram: "Bram", mus: "Sparrow", gerda: "Gerda", aelwen: "Aelwen", allen: "Iedereen", aanvoerder: "Aanvoerder" };
 const wie = (id: string) => personages[id] ?? heldNaam[id] ?? id;
 const gesprekken = Object.fromEntries(alles("gesprekken").map((g) => [g.id, g]));
 const gevechten = Object.fromEntries(alles("gevechten").map((g) => [g.id, g]));

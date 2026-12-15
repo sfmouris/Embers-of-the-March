@@ -1,6 +1,6 @@
-# RUST. Kapel bij de Haard. Korte rust tegelijk op alle telefoons. Geheimen delen.
+# RUST. Kapel bij de Hearth. Korte rust tegelijk op alle telefoons. Geheimen delen.
 id: kapel
-titel: De kapel bij de Haard
+titel: De kapel bij de Hearth
 akte: Rust
 kaart: stad
 minuten: 12
@@ -8,12 +8,12 @@ aanvoerder: gerda
 sfeer: [vfx.sfeer.kaarslicht, vfx.sfeer.mist_muur]
 stappen:
   - vertel:
-      - { spreker: verteller, tekst: "Naast de gedoofde Haard staat een kleine kapel. Gerda heeft de sleutel. Binnen is het koud en stil. Het ruikt naar was en oude rook." }
+      - { spreker: verteller, tekst: "Naast de gedoofde Hearth staat een kleine kapel. Gerda heeft de sleutel. Binnen is het koud en stil. Het ruikt naar was en oude rook." }
       - { spreker: verteller, tekst: "Achter het altaar loopt een trap naar beneden. Naar de oude gangen onder de markt, en verder, naar de Sintelgrot." }
       - { spreker: verteller, tekst: "Jullie hebben een half uur. Neem het. Wat beneden wacht, wacht wel even." }
   - gevolgen: [{ tijd: 30 }, { rust: kort }]
   - telefoon:
-      allen: "Korte rust. Iedereen tegelijk, op je eigen telefoon. Gooi je levensdobbelstenen om te genezen. Bram krijgt Tweede Adem en Golf van Actie terug. Aelwen krijgt mana terug met Arcaan Herstel."
+      allen: "Short Rest. Iedereen tegelijk, op je eigen telefoon. Gooi je Hit Dice om te genezen. Bram krijgt Second Wind en Action Surge terug. Aelwen krijgt Spell Slots terug met Arcane Recovery."
   - vertel:
       - { spreker: verteller, tekst: "Het is het soort stilte waarin mensen dingen zeggen die ze anders nooit zouden zeggen." }
   # Elke held krijgt tegelijk een eigen vraag. Wat ze kiezen, zien de anderen pas als ze het zeggen.
@@ -28,8 +28,8 @@ stappen:
           opties:
             - id: bekennen
               tekst: Bekennen
-              uitleg: "Zeg het hardop, in je eigen woorden. De groep krijgt voordeel in de eerste ronde tegen Ysolde, want jij weet hoe haar mensen denken."
-              gevolgen: [{ vlag: mus_bekende }, { voordeel: { wie: allen, wanneer: "eerste ronde ysolde" } }]
+              uitleg: "Zeg het hardop, in je eigen woorden. De groep krijgt Advantage in de eerste ronde tegen Ysolde, want jij weet hoe haar mensen denken."
+              gevolgen: [{ vlag: mus_bekende }, { vlag: voordeel_ysolde }]
             - id: zwijgen
               tekst: Zwijgen
               uitleg: "Ysolde weet het wel. Zij kan het zeggen, op het slechtste moment."
@@ -44,8 +44,8 @@ stappen:
           opties:
             - id: sorry
               tekst: Sorry zeggen, en het menen
-              uitleg: "Hardop, in je eigen woorden. De groep krijgt voordeel in de eerste ronde tegen Ysolde."
-              gevolgen: [{ vlag: mus_bekende }, { voordeel: { wie: allen, wanneer: "eerste ronde ysolde" } }]
+              uitleg: "Hardop, in je eigen woorden. De groep krijgt Advantage in de eerste ronde tegen Ysolde."
+              gevolgen: [{ vlag: mus_bekende }, { vlag: voordeel_ysolde }]
             - id: schouders
               tekst: Schouders ophalen
               uitleg: "Het is gebeurd. Je had geen keus. Toch?"
@@ -53,14 +53,14 @@ stappen:
     dan:
       - keuze:
           id: kapel_bram
-          vraag: "Vertel je wat er echt gebeurde op de brug van Grauwbrug?"
+          vraag: "Vertel je wat er echt gebeurde op de brug van Greybridge?"
           vorm: eigen
           wie: bram
           seconden: 60
           opties:
             - id: vertellen
               tekst: Vertellen
-              uitleg: "Zeg het hardop. Het is niet je geheime doel, dat moest Roet zeggen. Maar het is wel de waarheid."
+              uitleg: "Zeg het hardop. Het is niet je geheime doel, dat moest Soot zeggen. Maar het is wel de waarheid."
               gevolgen: [{ vlag: bram_vertelde }]
             - id: zwijgen
               tekst: Zwijgen
@@ -83,7 +83,7 @@ stappen:
   - als: { vlag: aelwen_splinter }
     dan:
       - telefoon:
-          aelwen: "De splinter onder je huid klopt. In de stilte van de kapel hoor je het koor weer. Eén stem valt op. Een oude man. Hij zegt een naam. 'Gerda.'"
+          aelwen: "De splinter onder je huid klopt. In de stilte van de kapel hoor je het koor weer. Eén stem valt op. Een oude man. Hij zegt een naam. “Gerda.”"
       - keuze:
           id: kapel_aelwen
           vraag: "Zeg je tegen Gerda wat je hoort?"
@@ -101,7 +101,7 @@ stappen:
     anders:
       - keuze:
           id: kapel_aelwen_corvijn
-          vraag: "Vertel je dat je Corvijns aantekeningen wilde hebben voor jezelf?"
+          vraag: "Vertel je dat je Corvins aantekeningen wilde hebben voor jezelf?"
           vorm: eigen
           wie: aelwen
           seconden: 60
@@ -141,13 +141,13 @@ stappen:
       mus: "Je kent dit riool. Je bent hier als kind vaker geweest dan je lief is. Links is een zijgang. Je kunt de anderen erdoor leiden en ze in de rug vallen."
   - keuze:
       id: riool_zijgang
-      vraag: "Mus kent een zijgang. Nemen jullie die?"
+      vraag: "Sparrow kent een zijgang. Nemen jullie die?"
       vorm: aanvoerder
       seconden: 30
       opties:
         - id: zijgang
           tekst: Door de zijgang
-          gevolgen: [{ voordeel: { wie: allen, wanneer: "eerste ronde riool" } }]
+          gevolgen: [{ vlag: voordeel_riool }]
         - id: recht
           tekst: Recht op ze af
   - gevecht: riool

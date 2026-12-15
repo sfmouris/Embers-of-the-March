@@ -1,0 +1,59 @@
+id: proloog_markt
+naam: Marktplein bij de Hearth
+kaart:
+  beeld: /kaarten/markt.jpg
+  kolommen: 30
+  rijen: 17
+  terrein: |
+    ##############################
+    ##############################
+    ##############################
+    ##..........................##
+    ##...KKKKKK........KKKKK....##
+    ##...KKKKKK........KKKKK....##
+    ##...KKKKKK..HHHH..KKKKK....##
+    ##...KKKKKK.HHHHHH.KKKKK....##
+    ##..........HHHHHH..........##
+    ##..........HHHHHH..........##
+    ##..........HHHHHH..........##
+    ##...KKKKKK..HHHH...KKKKK...##
+    ##...KKKKKK.........KKKKK...##
+    ##...KKKKKK.........KKKKK...##
+    ##...KKKKKK.........KKKKK...##
+    ##..........................##
+    ##############################
+  legenda:
+    "#": { naam: stadsmuur, begaanbaar: false, zicht: true }
+    ".": { naam: plein, begaanbaar: true }
+    "K": { naam: kermiskraam, begaanbaar: false, dekking: true, brandbaar: true }
+    "H": { naam: gedoofde Hearth, begaanbaar: false, dekking: true, zicht: true }
+  lichten:
+    - { cel: [7, 5], straal: 3, kleur: "#ffd27a" }
+    - { cel: [21, 5], straal: 3, kleur: "#ffd27a" }
+    - { cel: [7, 12], straal: 3, kleur: "#ffd27a" }
+    - { cel: [22, 12], straal: 3, kleur: "#ffd27a" }
+intro:
+  - tekst: Ash Husks. Eén voor elk van jullie. Zo lijkt het tenminste.
+helden:
+  bram: [12, 13]
+  mus: [14, 13]
+  gerda: [16, 13]
+  aelwen: [18, 13]
+vijanden:
+  - { monster: asflard, cel: [12, 4], id: asflard_1 }
+  - { monster: asflard, cel: [14, 4], id: asflard_2, vanafHelden: 2 }
+  - { monster: asflard, cel: [16, 4], id: asflard_3, vanafHelden: 3 }
+  - { monster: asflard, cel: [18, 4], id: asflard_4, vanafHelden: 4 }
+gebeurtenissen:
+  - ronde: 3
+    tekst: { tekst: "Op de muur steken de wachters eindelijk fakkels aan. Pijlen zoeven over het plein. De laatste Ash Husks vallen." }
+maxRondes: 3
+doelen:
+  - { id: versla, tekst: Versla de Ash Husks die over de muur komen }
+afloop:
+  gewonnen:
+    - als: []
+      tekst:
+        - tekst: De laatste Ash Husk valt uiteen in een wolk stof. Op de muren hebben de wachters het overgenomen. Voor nu.
+  verloren:
+    - tekst: De wacht grijpt in. Pijlen vegen het plein schoon.

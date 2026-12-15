@@ -11,10 +11,10 @@ stappen:
   - vertel:
       - { spreker: verteller, tekst: "De Sintelgrot. Honderd jaar heeft hier niemand gestaan. Het is er heet als in een oven." }
       - { spreker: verteller, tekst: "Door de wanden lopen aderen van gloeiende steen. Smalle richels hangen boven een meer van lava. En in het midden, op een eiland van zwart glas, staat een altaar." }
-      - { spreker: verteller, tekst: "Op het altaar ligt het Vuurhart. Het klopt. Langzaam. Als een hart." }
+      - { spreker: verteller, tekst: "Op het altaar ligt het Fireheart. Het klopt. Langzaam. Als een hart." }
   - telefoon:
       gerda: "Het gefluister is terug. Honderd keer harder. Het zijn er duizenden. En één ervan roept jou."
-      aelwen: "Het hart trekt aan alles: aan het licht, aan de hitte, aan jou. Corvijn had gelijk. Het is geen vuur. Het is een kooi."
+      aelwen: "Het hart trekt aan alles: aan het licht, aan de hitte, aan jou. Corvin had gelijk. Het is geen vuur. Het is een kooi."
       bram: "Bij de ingang van de grot staan twee mannen in groene kleden met sikkels. Achter hen bewegen schaduwen die geen schaduw zijn. Je trekt je zwaard."
       mus: "Bij het altaar staat een vrouw in een groene mantel. Ze heeft jullie al gezien. Ze zwaait. Naar jou."
   - als: { klok_na: "05:00" }
@@ -25,12 +25,12 @@ stappen:
   - als: { vlag: roet_overgehaald }
     dan:
       - vertel:
-          - { spreker: roet, tekst: "Haverkamp. Voorhoede. Zoals vroeger. Alleen nu blijf ik staan." }
+          - { spreker: roet, tekst: "“Haverford. Voorhoede. Zoals vroeger. Alleen nu blijf ik staan.”" }
   - gevecht: grot_voorhal
   - gevolgen: [{ naar: grot_ysolde }]
 ---
 id: grot_ysolde
-titel: Ysolde Kaarsmaker
+titel: Ysolde Chandler
 akte: Akte 3
 kaart: sintelgrot
 minuten: 40
@@ -38,7 +38,7 @@ aanvoerder: rouleer
 sfeer: [vfx.sfeer.lava_gloed, vfx.sfeer.sintelregen, vfx.sfeer.hitte_trilling, vfx.sfeer.hart_klopt]
 stappen:
   - vertel:
-      - { spreker: verteller, tekst: "De laatste schaduw verwaait. Over een smalle brug van zwart glas lopen jullie naar het eiland. Ysolde Kaarsmaker wacht. Ze heeft geen wapen in haar handen. Alleen een kaars." }
+      - { spreker: verteller, tekst: "De laatste schaduw verwaait. Over een smalle brug van zwart glas lopen jullie naar het eiland. Ysolde Chandler wacht. Ze heeft geen wapen in haar handen. Alleen een kaars." }
   - gesprek: g_ysolde
   - als: { vlag: mus_zwijgt, niet_vlag: mus_ontmaskerd }
     dan:
@@ -60,12 +60,12 @@ aanvoerder: gerda
 sfeer: [vfx.sfeer.lava_gloed, vfx.sfeer.hart_klopt, vfx.sfeer.zielen_stroom]
 stappen:
   - vertel:
-      - { spreker: ysolde, tekst: "Twee aan het altaar. Ik houd het hart stil. Jullie anderen: houd ze weg. Ze weten niet dat we ze willen helpen. Ze weten alleen honger." }
+      - { spreker: ysolde, tekst: "“Twee aan het altaar. Ik houd het hart stil. Jullie anderen: houd ze weg. Ze weten niet dat we ze willen helpen. Ze weten alleen honger.”" }
       - { spreker: verteller, tekst: "Uit de wanden stappen ze. Asgrauwen. Soldaten van tweehonderd jaar geleden, en daartussen nieuwere gezichten. Burgers. Een bakker. Een kind." }
   - telefoon:
       gerda: "Jij en Aelwen moeten op het altaar staan en elke beurt je actie aan het ritueel geven. De anderen beschermen jullie."
       aelwen: "Jij en Gerda moeten op het altaar staan en elke beurt je actie aan het ritueel geven. De anderen beschermen jullie."
-      bram: "Houd de doden van het altaar weg. Gebruik Dekken. Je bent de muur."
+      bram: "Houd de doden van het altaar weg. Gebruik Dodge. Je bent de muur."
       mus: "Houd de doden van het altaar weg. Of zorg dat ze jou willen in plaats van hen."
   - gevecht: grot_ritueel
   - gevolgen: [{ vlag: ritueel_voltooid }, { naar: eindstemming }]
@@ -84,7 +84,7 @@ stappen:
   - als: { vlag: ysolde_verslagen }
     dan:
       - vertel:
-          - { spreker: ysolde, tekst: "Doe wat je moet doen. Maar kijk ze aan als je het doet. Kijk naar hun gezichten." }
+          - { spreker: ysolde, tekst: "“Doe wat je moet doen. Maar kijk ze aan als je het doet. Kijk naar hun gezichten.”" }
   - als: { vlag: zielen_waarheid_bekend }
     dan:
       - vertel:
@@ -97,12 +97,12 @@ stappen:
       mus: "Ysolde bood jou een uitweg. Iedereen bood jou altijd een uitweg. Dit keer kies je zelf."
   - keuze:
       id: eindkeuze
-      vraag: "Wat doen jullie met het Vuurhart?"
+      vraag: "Wat doen jullie met het Fireheart?"
       vorm: stemming
       seconden: 90
       opties:
         - id: herstel
-          tekst: Herstel de Haard
+          tekst: Herstel de Hearth
           uitleg: "Breng het hart terug. De stad is veilig. De zielen blijven gevangen."
           voorwaarde: { of: [{ voorwerp: formule_haard }, { vlag: aelwen_splinter }] }
           gevolgen: [{ einde: einde_herstel }]
