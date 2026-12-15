@@ -1,5 +1,5 @@
-import type { Vaardigheid } from '@embers/content';
-import { distM, hasCover, hasSight, terrainOf } from './grid';
+import { getHeld, type Vaardigheid } from '@embers/content';
+import { adjacent, distM, hasCover, hasSight, terrainOf } from './grid';
 import type { GameState, Unit } from './types';
 
 /**
@@ -16,6 +16,28 @@ export interface DoelInfo {
   pantser: number;
   /** Extra pantser door dekking (alleen bij aanvallen op afstand) */
   dekking: number;
+  /** Advantage of Disadvantage op deze aanval */
+  kant: 'voordeel' | 'nadeel' | null;
+  /** Sneak Attack telt bij een treffer */
+  sluip: boolean;
+}
+
+/** Advantage/Disadvantage voor een aanval, zoals heroAttack die rekent. */
+export function aanvalKant(s: GameState, u: Unit, v: Vaardigheid, doel: Unit): 'voordeel' | 'nadeel' | null {
+  const adv = !!doel.marked || !!u.turn.mikken || (s.round === 1 && !!s.flags.voordeel_r1);
+  const dis = v.bereik > 1.5 && s.units.some(x => !x.dead && x.side === 'vijand' && adjacent(x, u));
+  return adv === dis ? null : adv ? 'voordeel' : 'nadeel';
+}
+
+/** Telt Sneak Attack bij een treffer? Rogue, één keer per beurt, met Advantage of een bondgenoot naast het doel. */
+export function sluipKans(s: GameState, u: Unit, v: Vaardigheid, doel: Unit): boolean {
+  if (u.side !== 'held' || !v.aanval || !v.schade || u.turn.sneak) return false;
+  let held;
+  try { held = getHeld(u.id); } catch { return false; }
+  if (!held.sluipaanval) return false;
+  const kant = aanvalKant(s, u, v, doel);
+  if (kant === 'nadeel') return false;
+  return kant === 'voordeel' || s.units.some(x => x.id !== u.id && !x.dead && !x.down && x.side !== 'vijand' && adjacent(x, doel));
 }
 
 export function doelInfo(s: GameState, u: Unit, v: Vaardigheid, doel: Unit): DoelInfo {
@@ -28,13 +50,14 @@ export function doelInfo(s: GameState, u: Unit, v: Vaardigheid, doel: Unit): Doe
   else if (v.doel === 'vijand' && !zicht) reden = 'Geen zicht';
   else if (v.genezing && doel.hp >= doel.maxHp) reden = 'Al fit';
   const dekking = v.aanval && v.bereik > 1.5 && hasCover(t, u, doel) ? 2 : 0;
-  return { afstand, reden, pantser: doel.ac, dekking };
+  const aanval = !!v.aanval && doel.side === 'vijand';
+  return { afstand, reden, pantser: doel.ac, dekking, kant: aanval ? aanvalKant(s, u, v, doel) : null, sluip: aanval && sluipKans(s, u, v, doel) };
 }
 
 /** Alle mogelijke doelen voor een vaardigheid, geldige eerst en dan op afstand. */
 export function doelenVoor(s: GameState, u: Unit, v: Vaardigheid): (DoelInfo & { unit: Unit })[] {
   return s.units
-    .filter(x => !x.dead && (v.doel === 'vijand' ? x.side === 'vijand' : x.side === 'held'))
+    .filter(x => !x.dead && (v.doel === 'vijand' ? x.side === 'vijand' : x.side === 'held' || (x.side === 'npc' && !!v.genezing)))
     .map(x => ({ unit: x, ...doelInfo(s, u, v, x) }))
     .sort((a, b) => Number(!!a.reden) - Number(!!b.reden) || a.afstand - b.afstand);
 }

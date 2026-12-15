@@ -1,4 +1,4 @@
-import { publicState, type GameState } from '@embers/engine';
+import { ongelezen, publicState, type GameState } from '@embers/engine';
 import { MAX_PUBLIC_EVENTS, type BewaardeAvond, type CursorMsg, type PublicState, type StateMsg } from '../shared/net';
 import { memoryStore } from './memoryStore';
 import { supabaseStore } from './supabaseStore';
@@ -50,5 +50,8 @@ export function getStore(): RoomStore {
 
 export function toPublic(state: GameState): PublicState {
   const p = publicState(state);
-  return { ...p, events: p.events.slice(-MAX_PUBLIC_EVENTS) };
+  // De laatste gebeurtenissen, plus alle verteltekst die nog op "Verder" wacht.
+  const laatste = p.events.slice(-MAX_PUBLIC_EVENTS);
+  const eerder = ongelezen(state).filter(e => e.seq < (laatste[0]?.seq ?? Infinity));
+  return { ...p, events: [...eerder, ...laatste] };
 }

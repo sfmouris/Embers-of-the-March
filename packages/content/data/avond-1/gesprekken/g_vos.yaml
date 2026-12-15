@@ -19,7 +19,7 @@ knopen:
     gevolgen: [{ tijd: 10 }]
     antwoorden:
       - { tekst: "“Goed. Tien zilver.”", gevolgen: [{ vlag: vos_betaald }], naar: praat }
-      - { tekst: "“Joost, mag je hond even bij hem zitten?”", naar: hond }
+      - { tekst: "“Joss, mag je hond even bij hem zitten?”", naar: hond }
   hond:
     regels:
       - { spreker: verteller, tekst: "{naam:hond} gaat naast The Fox zitten. Heel dichtbij. Hij gromt niet. Hij kijkt alleen. Lang." }

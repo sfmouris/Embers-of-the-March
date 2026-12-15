@@ -6,6 +6,8 @@ kaart: stad
 minuten: 12
 aanvoerder: gerda
 sfeer: [vfx.sfeer.kaarslicht, vfx.sfeer.mist_muur]
+quest:
+  stap: "Rust uit voor je afdaalt naar de Sintelgrot."
 stappen:
   - vertel:
       - { spreker: verteller, tekst: "Naast de gedoofde Hearth staat een kleine kapel. Gerda heeft de sleutel. Binnen is het koud en stil. Het ruikt naar was en oude rook." }
@@ -118,7 +120,7 @@ stappen:
   - als: { vlag: grotsleutel }
     dan:
       - vertel:
-          - { spreker: verteller, tekst: "Onderaan de trap is een poort van zwart ijzer. De sleutel van Grete past. Hij draait zwaar, en dan open. Een warme wind waait jullie tegemoet." }
+          - { spreker: verteller, tekst: "Onderaan de trap is een poort van zwart ijzer. De sleutel van Greta past. Hij draait zwaar, en dan open. Een warme wind waait jullie tegemoet." }
       - gevolgen: [{ naar: grot_voorhal }]
     anders:
       - vertel:
@@ -133,6 +135,8 @@ kaart: riool
 minuten: 15
 aanvoerder: mus
 sfeer: [vfx.sfeer.druppels, vfx.sfeer.mist_laag]
+quest:
+  stap: "Vind de weg naar de Sintelgrot."
 stappen:
   - vertel:
       - { spreker: verteller, tekst: "Het riool van Kolvenmark stinkt precies zo erg als jullie hoopten dat het niet zou stinken." }

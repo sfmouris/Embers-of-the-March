@@ -53,10 +53,10 @@ gebeurtenissen:
   - wanneer: "4 of minder brandvakken aan het einde van het gevecht"
     wat: "Brand onder controle."
     gevolgen: [{ vlag: taverne_brand_geblust }]
-  - wanneer: "Joost gered (geen vijand naast hem in ronde 2)"
+  - wanneer: "Joss gered (geen vijand naast hem in ronde 2)"
     regels:
       - { spreker: joost, tekst: "“Dit is voor mijn tafels!”", toon: roep }
-    wat: "Joost gooit een bierkroes naar de dichtstbijzijnde vijand: 1d4 stomp, en die vijand heeft nadeel op zijn volgende aanval."
+    wat: "Joss gooit een bierkroes naar de dichtstbijzijnde vijand: 1d4 stomp, en die vijand heeft nadeel op zijn volgende aanval."
   - wanneer: "de laatste messentrekker valt of vlucht"
     regels:
       - { spreker: huurling, tekst: "“Zeg tegen Ysolde dat het niet aan ons lag!”", toon: roep }
@@ -69,6 +69,6 @@ winst:
   - vertel: [{ spreker: verteller, tekst: "De laatste huurling struikelt door de voordeur de nacht in. Binnen hangt rook. En stilte." }]
 verlies:
   - vertel:
-      - { spreker: verteller, tekst: "Alles wordt zwart. Dan ruik je bier. Joost giet een emmer over je hoofd." }
+      - { spreker: verteller, tekst: "Alles wordt zwart. Dan ruik je bier. Joss giet een emmer over je hoofd." }
       - { spreker: joost, tekst: "“Ze zijn weg. Met The Fox. Jullie leven nog. Dat is iets.”" }
   - gevolgen: [{ vlag: vos_dood }, { vlag: weet_kaarsengilde }, { tijd: 20 }, { leven: { wie: allen, hoeveel: "+1d8" } }]

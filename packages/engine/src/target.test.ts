@@ -6,7 +6,18 @@ const run = (s: GameState, cmd: Command) => applyCommand(s, cmd).state;
 function start() {
   let s = createGame('TEST', 42);
   for (const h of ['bram', 'mus', 'gerda', 'aelwen']) s = run(s, { t: 'join', heroId: h, name: '', token: `tok-${h}` });
-  return run(s, { t: 'start', token: 'tok-bram' });
+  // Helden gaan voor de vijanden, zodat iedereen nog op zijn beginplek staat.
+  const t = structuredClone(run(s, { t: 'start', token: 'tok-bram' }));
+  t.init = { ...t.init, bram: 40, mus: 39, gerda: 38, aelwen: 37 };
+  return run(t, { t: 'regie', token: 'tok-bram', actie: 'initiatief' });
+}
+/** Zet een held aan zet. */
+function aanZet(s: GameState, id: string): GameState {
+  const t = structuredClone(s);
+  t.activeHeroId = id;
+  t.activeId = id;
+  t.beurt = t.order!.indexOf(id);
+  return t;
 }
 const unit = (s: GameState, id: string) => s.units.find(u => u.id === id)!;
 
@@ -21,7 +32,7 @@ describe('doelkeuze (telefoon en beamer rekenen zoals de server)', () => {
     expect(info.reden).toBeNull();
     expect(info.pantser).toBe(12);
     // De server rekent met dezelfde dekking als de telefoon toont.
-    const r = applyCommand(s, { t: 'ability', token: 'tok-bram', abilityId: 'handbijl', targetId: 'kleerkast_2', throw: { dx: 0, dy: -1, power: 0.6 } });
+    const r = applyCommand(aanZet(s, 'bram'), { t: 'ability', token: 'tok-bram', abilityId: 'handbijl', targetId: 'kleerkast_2', throw: { dx: 0, dy: -1, power: 0.6 } });
     const roll = r.state.events.find(e => e.t === 'roll' && e.kind === 'aanval');
     expect(roll && roll.t === 'roll' ? roll.vs : undefined).toBe(info.pantser + info.dekking);
   });
@@ -31,8 +42,8 @@ describe('doelkeuze (telefoon en beamer rekenen zoals de server)', () => {
       const u = unit(s, hero);
       for (const d of doelenVoor(s, u, getVaardigheid(abil))) {
         const cmd: Command = { t: 'ability', token: `tok-${hero}`, abilityId: abil, targetId: d.unit.id, throw: { dx: 0, dy: -1, power: 0.6 } };
-        if (d.reden) expect(() => applyCommand(s, cmd)).toThrow();
-        else expect(() => applyCommand(s, cmd)).not.toThrow();
+        if (d.reden) expect(() => applyCommand(aanZet(s, hero), cmd)).toThrow();
+        else expect(() => applyCommand(aanZet(s, hero), cmd)).not.toThrow();
       }
     }
   });

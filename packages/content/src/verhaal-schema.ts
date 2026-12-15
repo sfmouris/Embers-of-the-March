@@ -149,6 +149,8 @@ export const Scene = z
     klok: Klok.optional(), // nachtklok bij binnenkomst (als vast)
     aanvoerder: z.union([HeldId, z.literal("rouleer")]),
     sfeer: z.array(VfxId).default([]),
+    // Opdracht in beeld (scherm + telefoons). hoofd blijft staan tot een volgende scène hem vervangt.
+    quest: z.object({ hoofd: z.string().optional(), stap: z.string() }).strict().optional(),
     stappen: z.array(Stap),
   })
   .strict();

@@ -22,7 +22,7 @@ knopen:
   raad:
     regels:
       - { spreker: ysolde, tekst: "“Dat heb ik gedaan. Drie keer. De burgemeester bedankte me voor mijn zorgen en liet me de trap af brengen.”" }
-      - { spreker: ysolde, tekst: "“Vrijbloed weet het, kinderen. Alle burgemeesters weten het. Het staat in de ambtsketen gegraveerd. Aan de binnenkant.”" }
+      - { spreker: ysolde, tekst: "“Freeblood weet het, kinderen. Alle burgemeesters weten het. Het staat in de ambtsketen gegraveerd. Aan de binnenkant.”" }
     gevolgen: [{ vlag: aldert_wist_het }]
     telefoon:
       bram: "De burgemeester. Zijn trillende handen. Je dacht dat het angst was. Misschien was het schuld."

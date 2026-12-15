@@ -170,7 +170,7 @@ export class Die3D extends Container {
   readonly sides: number;
   private g = new Graphics();
   private shadow = new Graphics();
-  private numText: Text;
+  private texts: Text[];
   q: Quat = qnorm([Math.random(), Math.random(), Math.random(), Math.random()]);
   /** Draaisnelheid (as * hoek per ms) */
   spin: V3 = [0, 0, 0];
@@ -190,12 +190,15 @@ export class Die3D extends Container {
     this.look = look;
     const m = model(sides);
     this.faceNums = m.faces.map((_, i) => i + 1);
-    this.numText = new Text({
-      text: '',
-      style: { fontFamily: 'Alegreya, Georgia, serif', fontWeight: '800', fontSize: Math.round(size * 0.5), fill: look.ink, align: 'center' },
+    this.texts = m.faces.map(() => {
+      const t = new Text({
+        text: '',
+        style: { fontFamily: 'Alegreya, Georgia, serif', fontWeight: '800', fontSize: Math.round(size * 0.5), fill: look.ink, align: 'center', stroke: { color: look.edge, width: Math.max(2, size / 28) } },
+      });
+      t.anchor.set(0.5);
+      return t;
     });
-    this.numText.anchor.set(0.5);
-    this.addChild(this.shadow, this.g, this.numText);
+    this.addChild(this.shadow, this.g, ...this.texts);
   }
 
   /** Draait de steen zo dat het dichtstbijzijnde vlak recht naar boven wijst. */
@@ -232,34 +235,62 @@ export class Die3D extends Container {
     const pn = m.normals.map(n => qrot(this.q, n));
     let topFace = 0;
     let topZ = -2;
-    const order = m.faces.map((_, i) => i).filter(i => pn[i][2] > 0.01).sort((a, b) => pn[a][2] - pn[b][2]);
-    for (const i of order) {
-      const f = m.faces[i];
-      const n = pn[i];
-      const lambert = 0.55 + 0.6 * Math.max(0, dot(n, LIGHT));
-      const col = this.gold ? shade(0xffcf5a, lambert) : shade(this.look.body, lambert);
-      g.poly(f.flatMap(vi => [pv[vi][0] * s, pv[vi][1] * s])).fill({ color: col, alpha: this.dim ? 0.45 : 1 }).stroke({ width: Math.max(1.5, this.size / 30), color: this.look.edge, alpha: 0.8, join: 'round' });
+    pn.forEach((n, i) => {
       if (n[2] > topZ) {
         topZ = n[2];
         topFace = i;
       }
+    });
+    // Het getal van de server ligt bovenop: wissel nummers zodat elk getal maar één keer voorkomt.
+    if (numberOverride !== undefined) {
+      const j = this.faceNums.indexOf(numberOverride);
+      if (j >= 0 && j !== topFace) [this.faceNums[j], this.faceNums[topFace]] = [this.faceNums[topFace], this.faceNums[j]];
     }
-    // Glans
-    g.circle(-s * 0.25, -s * 0.3, s * 0.18).fill({ color: 0xffffff, alpha: 0.1 });
-    const val = numberOverride ?? (this.faceNums[topFace] % (this.sides === 10 ? 10 : 99) || this.sides);
-    this.shown = val;
-    const c = m.faces[topFace].reduce((a, vi) => [a[0] + pv[vi][0] / m.faces[topFace].length, a[1] + pv[vi][1] / m.faces[topFace].length], [0, 0]);
-    this.numText.text = String(val);
-    this.numText.x = c[0] * s;
-    this.numText.y = c[1] * s + (this.sides === 4 ? s * 0.08 : 0);
-    const squash = Math.max(0.2, topZ);
-    this.numText.scale.set(squash * (this.sides >= 12 ? 0.75 : this.sides === 4 ? 0.62 : 0.85));
-    this.numText.alpha = this.dim ? 0.5 : Math.min(1, topZ * 1.4);
-    this.numText.style.fill = this.gold ? 0x3a1d00 : this.look.ink;
+    const base = this.gold ? 0xffcf5a : this.look.body;
+    const alpha = this.dim ? 0.45 : 1;
+    const order = m.faces.map((_, i) => i).filter(i => pn[i][2] > 0.01).sort((a, b) => pn[a][2] - pn[b][2]);
+    const randDik = Math.max(1.5, this.size / 34);
+    for (const i of order) {
+      const f = m.faces[i];
+      const n = pn[i];
+      const licht = Math.max(0, dot(n, LIGHT));
+      const lambert = 0.5 + 0.65 * licht;
+      const pts = f.map(vi => [pv[vi][0] * s, pv[vi][1] * s]);
+      const c = pts.reduce((a, p) => [a[0] + p[0] / pts.length, a[1] + p[1] / pts.length], [0, 0]);
+      // Vlak, dan een iets lichter binnenvlak: zo lijken de randen afgeschuind.
+      g.poly(pts.flat()).fill({ color: shade(base, lambert * 0.92), alpha }).stroke({ width: randDik, color: this.look.edge, alpha: 0.85, join: 'round' });
+      const binnen = pts.flatMap(p => [c[0] + (p[0] - c[0]) * 0.8, c[1] + (p[1] - c[1]) * 0.8]);
+      g.poly(binnen).fill({ color: shade(base, lambert * 1.08), alpha });
+      // Glans op vlakken die naar het licht kijken.
+      const glans = Math.pow(licht, 10);
+      if (glans > 0.03) g.poly(binnen).fill({ color: 0xffffff, alpha: glans * 0.35 * alpha });
+    }
+    // Getallen op elk zichtbaar vlak, schuin mee met het vlak.
+    for (let i = 0; i < m.faces.length; i++) {
+      const t = this.texts[i];
+      const n = pn[i];
+      if (n[2] < 0.3) {
+        t.visible = false;
+        continue;
+      }
+      const f = m.faces[i];
+      const c = f.reduce((a, vi) => [a[0] + pv[vi][0] / f.length, a[1] + pv[vi][1] / f.length], [0, 0]);
+      const val = this.faceNums[i] % (this.sides === 10 ? 10 : 99) || this.sides;
+      if (i === topFace) this.shown = val;
+      t.visible = true;
+      t.text = String(val);
+      t.x = c[0] * s;
+      t.y = c[1] * s + (this.sides === 4 ? s * 0.08 : 0) - this.lift;
+      const basis = this.sides >= 12 ? 0.75 : this.sides === 4 ? 0.62 : 0.85;
+      t.scale.set(basis * Math.max(0.2, n[2]) * (i === topFace ? 1 : 0.8), basis * Math.max(0.2, n[2]) * (i === topFace ? 1 : 0.8));
+      t.rotation = Math.atan2(n[1], n[0]) + Math.PI / 2;
+      if (n[2] > 0.92) t.rotation = 0;
+      t.alpha = (this.dim ? 0.5 : 1) * Math.min(1, (n[2] - 0.3) * 2.2);
+      t.style.fill = this.gold ? 0x3a1d00 : this.look.ink;
+    }
     // Schaduw op de tafel, verder weg als de steen hoger is
     this.shadow.clear();
     this.shadow.ellipse(this.lift * 0.35 + 6, this.lift * 0.6 + 8, s * (1 - this.lift * 0.002), s * 0.8).fill({ color: 0x000000, alpha: Math.max(0.12, 0.42 - this.lift * 0.002) });
     this.g.y = -this.lift;
-    this.numText.y -= this.lift;
   }
 }

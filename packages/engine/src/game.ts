@@ -1,6 +1,5 @@
 import {
   attackRoll,
-  combineEdge,
   rollDice,
   savingThrow,
   type DieResult,
@@ -24,6 +23,7 @@ import {
 } from './grid';
 import { eventMs } from './timing';
 import { runEnemyTurn } from './ai';
+import { aanvalKant, sluipKans } from './target';
 import {
   GameError,
   GELUID_STANDAARD,
@@ -101,6 +101,7 @@ export function createGame(code: string, seed: number, sceneId = 'taverne', owne
     flags: {},
     events: [],
     seq: 0,
+    gelezen: 0,
     settings: { stem: true, scherm },
     busyMs: 0,
     secret: { tokens: {} },
@@ -129,6 +130,12 @@ export function hervat(prev: GameState, opts: { scherm?: Scherm; koppel?: string
   return s;
 }
 
+/** Vertelteksten die nog op "Verder" van de gastheer wachten, oudste eerst. */
+export function ongelezen(s: Pick<GameState, 'events' | 'gelezen' | 'seq'>) {
+  const tot = s.gelezen ?? s.seq;
+  return s.events.filter((e): e is Extract<GameState['events'][number], { t: 'narrate' }> => e.t === 'narrate' && e.seq > tot);
+}
+
 /** De stand zoals schermen hem zien: zonder geheimen. */
 export function publicState(s: GameState): Omit<GameState, 'secret'> {
   const { secret: _secret, ...rest } = s;
@@ -147,6 +154,8 @@ export interface ApplyResult {
  */
 export function applyCommand(prev: GameState, cmd: Command): ApplyResult {
   const s: GameState = structuredClone(prev);
+  // Oude stand zonder "gelezen": alles wat er al was, telt als gelezen.
+  s.gelezen ??= s.seq;
   const ctx: Ctx = { s, rand: makeRand(s), out: [] };
   handle(ctx, cmd);
   const first = s.seq + 1;
@@ -259,11 +268,24 @@ function handle(ctx: Ctx, cmd: Command) {
       return;
     }
     case 'move':
-      return doMove(ctx, heroOf(s, cmd.token), cmd.to);
+      doMove(ctx, heroOf(s, cmd.token), cmd.to);
+      return naActie(ctx);
     case 'ability':
-      return doAbility(ctx, heroOf(s, cmd.token), cmd.abilityId, cmd.targetId, cmd.point, cmd.throw);
+      doAbility(ctx, heroOf(s, cmd.token), cmd.abilityId, cmd.targetId, cmd.point, cmd.throw);
+      return naActie(ctx);
     case 'endTurn':
       return endTurn(ctx, heroOf(s, cmd.token));
+    case 'gelezen': {
+      if (!isHost(s, cmd.token)) throw new GameError('Alleen de gastheer klikt verder.');
+      const wacht = ongelezen(s);
+      if (!wacht.length) return;
+      s.gelezen = cmd.alles ? wacht[wacht.length - 1].seq : wacht[0].seq;
+      return;
+    }
+    case 'initiatief':
+      return gooiInitiatief(ctx, heroOf(s, cmd.token), cmd.throw);
+    case 'wacht':
+      return wachtEven(ctx, heroOf(s, cmd.token));
   }
 }
 
@@ -370,22 +392,179 @@ function startScene(ctx: Ctx) {
   s.phase = 'gevecht';
   s.afloop = undefined;
   s.activeHeroId = null;
+  s.activeId = null;
   s.round = 0;
+  s.order = [];
+  s.beurt = 0;
+  s.init = {};
+  s.initWacht = true;
   for (const t of scene.intro) emit(ctx, { t: 'narrate', spreker: t.spreker, tekst: t.tekst });
   if (s.fire.length) emit(ctx, { t: 'fire', add: s.fire.map(unkey), remove: [] });
+  // Vijanden gooien meteen, één worp per soort (SRD 5.2.1). De helden gooien zelf op hun telefoon.
+  rolVijanden(ctx);
+  emit(ctx, { t: 'toast', tekst: 'Gooi Initiative op je telefoon.' });
+}
+
+// ---------------------------------------------------------------- initiative
+
+/** Initiative-bonus: Dexterity-modifier (of een eigen waarde in de content). */
+function initBonus(u: Unit): number {
+  if (u.side === 'held') {
+    const h = getHeld(u.defId);
+    return h.initiatief ?? h.redding.beh;
+  }
+  if (u.side === 'vijand') {
+    const m = getMonster(u.defId);
+    return m.initiatief ?? m.redding.beh;
+  }
+  return 0;
+}
+
+/** Vijanden zonder worp gooien, één worp per soort. */
+function rolVijanden(ctx: Ctx) {
+  const { s } = ctx;
+  s.init ??= {};
+  const perSoort: Record<string, number> = {};
+  for (const u of s.units) {
+    if (u.side !== 'vijand' || u.dead || s.init[u.id] !== undefined) continue;
+    perSoort[u.defId] ??= rollDice('1d20', ctx.rand).total + initBonus(u);
+    s.init[u.id] = perSoort[u.defId];
+  }
+}
+
+function gooiInitiatief(ctx: Ctx, heroId: string, thr?: Throw) {
+  const { s } = ctx;
+  if (s.phase !== 'gevecht' || !s.initWacht) throw new GameError('Initiative is al gegooid.');
+  s.init ??= {};
+  if (s.init[heroId] !== undefined) throw new GameError('Je hebt Initiative al gegooid.');
+  const u = unit(s, heroId);
+  rolHeld(ctx, u, thr);
+  const nog = s.units.filter(x => x.side === 'held' && s.init![x.id] === undefined);
+  if (nog.length === 0) begin(ctx);
+}
+
+function rolHeld(ctx: Ctx, u: Unit, thr?: Throw) {
+  const d = rollDice('1d20', ctx.rand);
+  const bonus = initBonus(u);
+  ctx.s.init![u.id] = d.total + bonus;
+  emit(ctx, { t: 'roll', unitId: u.id, kind: 'initiatief', label: `${u.short}: Initiative`, dice: d.dice, bonus, total: d.total + bonus, throw: thr });
+}
+
+/** Alle worpen binnen: volgorde maken en de eerste ronde beginnen. */
+function begin(ctx: Ctx) {
+  const { s } = ctx;
+  for (const u of s.units) if (u.side === 'held' && s.init![u.id] === undefined) rolHeld(ctx, u);
+  rolVijanden(ctx);
+  s.initWacht = false;
+  maakVolgorde(s);
+  emit(ctx, { t: 'volgorde', order: s.order! });
   startRound(ctx);
+}
+
+/** Hoog naar laag. Gelijk: hoogste bonus eerst, dan helden voor vijanden, dan vaste volgorde. */
+function maakVolgorde(s: GameState) {
+  const init = s.init ?? {};
+  const deelnemers = s.units.filter(u => u.side !== 'npc');
+  const plek = new Map(deelnemers.map((u, i) => [u.id, i]));
+  s.order = deelnemers
+    .sort((a, b) =>
+      (init[b.id] ?? 0) - (init[a.id] ?? 0) ||
+      initBonus(b) - initBonus(a) ||
+      (a.side === 'held' ? 0 : 1) - (b.side === 'held' ? 0 : 1) ||
+      plek.get(a.id)! - plek.get(b.id)!)
+    .map(u => u.id);
+}
+
+/** Nieuwe vijand midden in een gevecht: gooit en schuift op zijn plek in de volgorde. */
+function voegInVolgorde(ctx: Ctx, u: Unit) {
+  const { s } = ctx;
+  if (!s.order || s.initWacht) return;
+  rolVijanden(ctx);
+  const mijn = s.init![u.id] ?? 0;
+  let i = s.order.findIndex(id => (s.init![id] ?? 0) < mijn);
+  if (i < 0) i = s.order.length;
+  s.order.splice(i, 0, u.id);
+  if (i <= (s.beurt ?? 0)) s.beurt = (s.beurt ?? 0) + 1;
+}
+
+/** Oude stand (van voor initiative) midden in een gevecht: volgorde nu maken. */
+function zorgVoorVolgorde(ctx: Ctx) {
+  const { s } = ctx;
+  if (s.phase !== 'gevecht' || s.initWacht || s.order?.length) return;
+  s.init ??= {};
+  for (const u of s.units) if (u.side === 'held' && s.init[u.id] === undefined) s.init[u.id] = rollDice('1d20', ctx.rand).total + initBonus(u);
+  rolVijanden(ctx);
+  maakVolgorde(s);
+  s.beurt = -1;
+  volgende(ctx);
+}
+
+/**
+ * Naar wie hierna aan zet is. Vijanden spelen meteen hun beurt; bij een held stopt het
+ * tot die speler zijn beurt beëindigt. Na de laatste in de volgorde begint een nieuwe ronde.
+ */
+function volgende(ctx: Ctx) {
+  const { s } = ctx;
+  for (let guard = 0; guard < 200; guard++) {
+    if (s.phase !== 'gevecht') return;
+    s.beurt = (s.beurt ?? -1) + 1;
+    const order = s.order ?? [];
+    if (s.beurt >= order.length) {
+      s.activeHeroId = null;
+      s.activeId = null;
+      spreadFire(ctx);
+      startRound(ctx);
+      return;
+    }
+    const u = s.units.find(x => x.id === order[s.beurt!]);
+    if (!u || u.dead) continue;
+    if (u.side === 'held') {
+      if (u.down || u.turn.done) continue;
+      s.side = 'helden';
+      s.activeHeroId = u.id;
+      s.activeId = u.id;
+      emit(ctx, { t: 'turn', unitId: u.id });
+      return;
+    }
+    s.side = 'vijanden';
+    s.activeHeroId = null;
+    s.activeId = u.id;
+    emit(ctx, { t: 'turn', unitId: u.id });
+    runEnemyTurn(ctx, u);
+    checkEnd(ctx);
+  }
+}
+
+/** "Wacht even" (Delay): schuif je beurt één plek op, achter wie na jou komt. */
+function wachtEven(ctx: Ctx, heroId: string) {
+  const { s } = ctx;
+  const u = claimTurn(ctx, heroId);
+  if (u.turn.action < 1 || u.turn.bonus < 1 || u.turn.move < u.speed) throw new GameError('Wachten kan alleen aan het begin van je beurt.');
+  const order = s.order ?? [];
+  const i = s.beurt ?? 0;
+  // Volgende die deze ronde nog aan zet komt.
+  let j = i + 1;
+  while (j < order.length) {
+    const n = s.units.find(x => x.id === order[j]);
+    if (n && !n.dead && !(n.side === 'held' && (n.down || n.turn.done))) break;
+    j++;
+  }
+  if (j >= order.length) throw new GameError('Je bent al de laatste deze ronde.');
+  order.splice(i, 1);
+  order.splice(j, 0, heroId);
+  emit(ctx, { t: 'volgorde', order: [...order] });
+  emit(ctx, { t: 'toast', tekst: `${u.short} wacht even.` });
+  s.beurt = i - 1;
+  volgende(ctx);
 }
 
 function startRound(ctx: Ctx) {
   const { s } = ctx;
   s.round += 1;
-  s.side = 'helden';
   s.activeHeroId = null;
+  s.activeId = null;
   for (const u of s.units) {
-    if (u.side === 'held') {
-      freshTurn(u);
-      if (u.down) u.turn.done = true;
-    }
+    if (u.side === 'held') freshTurn(u);
     for (const [c, left] of Object.entries(u.conditions)) {
       if (left === 1) delete u.conditions[c];
       else if (left > 1) u.conditions[c] = left - 1;
@@ -426,9 +605,12 @@ function startRound(ctx: Ctx) {
       if (v.gedrag) u.gedrag = v.gedrag;
       s.units.push(u);
       emit(ctx, { t: 'spawn', unitId: u.id });
+      voegInVolgorde(ctx, u);
     }
   }
   emit(ctx, { t: 'phase', side: 'helden', round: s.round });
+  s.beurt = -1;
+  volgende(ctx);
 }
 
 function freeCellNear(s: GameState, c: Cell): Cell | null {
@@ -483,7 +665,7 @@ function regie(ctx: Ctx, actie: RegieActie) {
   }
   if (actie === 'stem') {
     s.settings.stem = !s.settings.stem;
-    emit(ctx, { t: 'toast', tekst: s.settings.stem ? 'Vertellersstem aan.' : 'Vertellersstem uit.' });
+    emit(ctx, { t: 'toast', tekst: s.settings.stem ? 'Brabbelstemmen aan.' : 'Brabbelstemmen uit.' });
     return;
   }
   if (actie === 'lobby') {
@@ -501,10 +683,20 @@ function regie(ctx: Ctx, actie: RegieActie) {
     return;
   }
   if (s.phase !== 'gevecht') throw new GameError('Er loopt geen gevecht.');
+  if (actie === 'initiatief') {
+    if (!s.initWacht) throw new GameError('Initiative is al gegooid.');
+    begin(ctx);
+    return;
+  }
   if (actie === 'vijandbeurt') {
-    for (const u of s.units) if (u.side === 'held') u.turn.done = true;
-    s.activeHeroId = null;
-    enemyPhase(ctx);
+    // Sla de held over die nu aan zet is (speler weg of twijfelt te lang).
+    zorgVoorVolgorde(ctx);
+    if (s.initWacht) return begin(ctx);
+    const u = s.activeHeroId ? unit(s, s.activeHeroId) : null;
+    if (!u) throw new GameError('Er is nu geen held aan zet.');
+    u.turn.done = true;
+    emit(ctx, { t: 'toast', tekst: `${u.short} slaat de beurt over.` });
+    volgende(ctx);
     return;
   }
   // winnen: inkortknop
@@ -516,16 +708,13 @@ function regie(ctx: Ctx, actie: RegieActie) {
 function claimTurn(ctx: Ctx, heroId: string): Unit {
   const { s } = ctx;
   if (s.phase !== 'gevecht') throw new GameError('Er loopt geen gevecht.');
-  if (s.side !== 'helden') throw new GameError('De vijanden zijn aan zet.');
+  if (s.initWacht) throw new GameError('Gooi eerst Initiative.');
+  zorgVoorVolgorde(ctx);
   const u = unit(s, heroId);
   if (u.down) throw new GameError(`${u.short} is Unconscious. Een genezer kan helpen.`);
-  if (u.turn.done) throw new GameError('Je beurt is al geweest deze ronde.');
-  if (s.activeHeroId && s.activeHeroId !== heroId) {
-    throw new GameError(`${unit(s, s.activeHeroId).short} is nog aan zet.`);
-  }
-  if (!s.activeHeroId) {
-    s.activeHeroId = heroId;
-    emit(ctx, { t: 'turn', unitId: heroId });
+  if (s.activeHeroId !== heroId) {
+    const nu = s.activeId ? s.units.find(x => x.id === s.activeId) : null;
+    throw new GameError(nu ? `Het is de beurt van ${nu.short}.` : 'Je bent nog niet aan de beurt.');
   }
   return u;
 }
@@ -547,6 +736,8 @@ export function abilityBlock(s: GameState, u: Unit, v: Vaardigheid): string | nu
   if (v.plaats && (u.slots[String(v.plaats)] ?? 0) <= 0) return `Geen level ${v.plaats} spell slot meer.`;
   if (v.max && (u.uses[v.id] ?? 0) >= v.max) return 'Al gebruikt dit gevecht.';
   if (v.genezing && v.doel === 'zelf' && u.hp >= u.maxHp) return 'Je bent nog helemaal fit.';
+  if (v.mikken && u.turn.mikken) return 'Je mikt al.';
+  if (v.mikken && u.turn.move < u.speed) return 'Alleen als je deze beurt nog niet bewogen hebt.';
   if (v.doel === 'vuur' && s.fire.length === 0) return 'Er brandt niets.';
   if (v.doel === 'vuur' && !s.fire.some(k => distM(u, unkey(k)) <= v.bereik)) return 'Er is geen vuur naast je.';
   return null;
@@ -607,7 +798,8 @@ function doAbility(ctx: Ctx, heroId: string, abilityId: string, targetId?: strin
         break;
       }
       const target = targetId ? unit(s, targetId) : undefined;
-      if (!target || target.side !== 'held') throw new GameError('Kies een held.');
+      // Genezen mag ook op een bondgenoot die geen held is, zoals The Fox.
+      if (!target || target.dead || !(target.side === 'held' || (target.side === 'npc' && v.genezing))) throw new GameError('Kies een held of bondgenoot.');
       if (distM(u, target) > v.bereik) throw new GameError(`Te ver weg. Bereik is ${fmtM(v.bereik)}.`);
       if (v.genezing && target.hp >= target.maxHp) throw new GameError(`${target.short} is nog helemaal fit.`);
       spend(u, v);
@@ -626,6 +818,11 @@ function doAbility(ctx: Ctx, heroId: string, abilityId: string, targetId?: strin
       if (v.extraActie) {
         u.turn.action += 1;
         emit(ctx, { t: 'toast', heroId: u.id, tekst: 'Je krijgt een extra Action!' });
+      }
+      if (v.mikken) {
+        u.turn.move = 0;
+        u.turn.mikken = true;
+        emit(ctx, { t: 'toast', heroId: u.id, tekst: 'Je mikt. Je volgende aanval krijgt Advantage.' });
       }
       break;
     }
@@ -674,10 +871,9 @@ function heroAttack(ctx: Ctx, u: Unit, target: Unit, v: Vaardigheid, thr?: Throw
   const held = getHeld(u.id);
   const t = terrainOf(s.sceneId);
   const ranged = v.bereik > 1.5;
-  const foeAdjacent = living(s).some(x => x.side === 'vijand' && adjacent(x, u));
-  const adv = target.marked || (s.round === 1 && !!s.flags.voordeel_r1);
-  const dis = ranged && foeAdjacent;
-  const edge = combineEdge(adv, dis);
+  const edge = aanvalKant(s, u, v, target);
+  const sneakOk = sluipKans(s, u, v, target);
+  u.turn.mikken = false;
   if (target.marked) target.marked = false;
   const cover = ranged && hasCover(t, u, target) ? 2 : 0;
   const rays = v.aanval!.stralen;
@@ -699,9 +895,7 @@ function heroAttack(ctx: Ctx, u: Unit, target: Unit, v: Vaardigheid, thr?: Throw
     emit(ctx, { t: 'vfx', name: v.vfx, unitId: u.id, from: cell(u), to: cell(target), targetIds: [target.id], hit, crit });
     if (!v.schade) continue;
     if (hit || v.halfBijMis) {
-      const sneakOk = !!held.sluipaanval && !u.turn.sneak && edge !== 'nadeel' &&
-        (edge === 'voordeel' || living(s).some(x => x.id !== u.id && x.side !== 'vijand' && !x.down && adjacent(x, target)));
-      const extra = hit && sneakOk ? [held.sluipaanval!] : [];
+      const extra = hit && sneakOk && !u.turn.sneak ? [held.sluipaanval!] : [];
       if (extra.length) u.turn.sneak = true;
       const d = rollDice(v.schade.dobbel, rand, { crit, extra });
       let amount = d.total;
@@ -752,8 +946,9 @@ function heal(ctx: Ctx, u: Unit, target: Unit, v: Vaardigheid, thr?: Throw) {
   target.hp = Math.min(target.maxHp, target.hp + d.total);
   if (wasDown) {
     target.down = false;
-    // Wie opstaat, mag deze ronde nog meedoen.
-    if (ctx.s.side === 'helden') target.turn = { move: target.speed, action: 1, bonus: 1, done: false, sneak: false };
+    // Wie opstaat voor zijn plek in de volgorde deze ronde, speelt die beurt nog.
+    const plek = (ctx.s.order ?? []).indexOf(target.id);
+    if (target.side === 'held' && plek > (ctx.s.beurt ?? -1)) target.turn.done = false;
     emit(ctx, { t: 'revive', unitId: target.id });
   }
   emit(ctx, { t: 'heal', unitId: target.id, amount: target.hp - before, hp: target.hp });
@@ -790,7 +985,6 @@ export function damage(ctx: Ctx, target: Unit, amount: number, type: string, cri
     target.turn.done = true;
     target.conditions = {};
     emit(ctx, { t: 'down', unitId: target.id });
-    if (s.activeHeroId === target.id) s.activeHeroId = null;
   } else {
     target.dead = true;
     emit(ctx, { t: 'death', unitId: target.id });
@@ -802,29 +996,16 @@ export function damage(ctx: Ctx, target: Unit, amount: number, type: string, cri
 }
 
 function endTurn(ctx: Ctx, heroId: string) {
-  const { s } = ctx;
   const u = claimTurn(ctx, heroId);
   u.turn.done = true;
-  s.activeHeroId = null;
-  const waiting = s.units.filter(x => x.side === 'held' && !x.down && !x.turn.done);
-  if (waiting.length === 0) enemyPhase(ctx);
+  volgende(ctx);
 }
 
-/** Zet de vijanden aan het werk, laat het vuur kruipen en begin een nieuwe ronde. */
-export function enemyPhase(ctx: Ctx) {
+/** Na een actie: ligt de held die aan zet is neer, dan gaat de beurt door. */
+function naActie(ctx: Ctx) {
   const { s } = ctx;
-  if (s.phase !== 'gevecht') return;
-  s.side = 'vijanden';
-  emit(ctx, { t: 'phase', side: 'vijanden', round: s.round });
-  for (const e of s.units.filter(x => x.side === 'vijand' && !x.dead)) {
-    if (s.phase !== 'gevecht') return;
-    if (e.dead) continue;
-    runEnemyTurn(ctx, e);
-    checkEnd(ctx);
-  }
-  if (s.phase !== 'gevecht') return;
-  spreadFire(ctx);
-  startRound(ctx);
+  if (s.phase !== 'gevecht' || !s.activeHeroId) return;
+  if (s.units.find(x => x.id === s.activeHeroId)?.down) volgende(ctx);
 }
 
 function spreadFire(ctx: Ctx) {
@@ -869,6 +1050,7 @@ export function checkEnd(ctx: Ctx) {
   const won = foes.length === 0;
   s.phase = 'afloop';
   s.activeHeroId = null;
+  s.activeId = null;
   if (won) {
     const variant = scene.afloop.gewonnen.find(g => g.als.every(f => vlagKlopt(s, f))) ?? scene.afloop.gewonnen[scene.afloop.gewonnen.length - 1];
     s.afloop = { result: 'gewonnen', tekst: variant.tekst };

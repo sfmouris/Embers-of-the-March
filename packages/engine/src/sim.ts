@@ -39,7 +39,11 @@ function heroTurn(s: GameState, h: Unit): GameState {
   const nearest = foes().sort((a, b) => distM(me(), a) - distM(me(), b))[0];
   if (!nearest) return s;
 
-  if (melee && (held.id === 'bram' || held.id === 'gerda' || held.id === 'mus')) {
+  // Sparrow: staat er geen vijand naast haar en is er een doel voor de boog, dan Steady Aim + schieten.
+  const mik = vs.find(v => v.mikken);
+  if (mik && !adjacent(me(), nearest) && !abilityBlock(s, me(), mik) && ranged.some(r => foes().some(f => distM(me(), f) <= r.bereik && hasSight(t, me(), f)))) {
+    s = tryCmd(s, { t: 'ability', token, abilityId: mik.id });
+  } else if (melee && (held.id === 'bram' || held.id === 'gerda' || held.id === 'mus')) {
     if (!adjacent(me(), nearest)) {
       const reach = reachable(s, me(), me().turn.move);
       let best: string | null = null;
@@ -68,16 +72,21 @@ export function simulate(heroes: string[], seed: number) {
   let s = createGame('SIM', seed);
   for (const h of heroes) s = applyCommand(s, { t: 'join', heroId: h, name: h, token: `t-${h}` }).state;
   s = applyCommand(s, { t: 'start', token: `t-${heroes[0]}` }).state;
+  s = applyCommand(s, { t: 'regie', token: `t-${heroes[0]}`, actie: 'initiatief' }).state;
   let guard = 0;
+  const schade: Record<string, number> = {};
   while (s.phase === 'gevecht' && guard++ < 400) {
-    const next = s.units.find(u => u.side === 'held' && !u.down && !u.turn.done);
+    const next = s.units.find(u => u.id === s.activeHeroId);
     if (!next) break;
     const before = s.version;
+    const hpVoor = s.units.filter(u => u.side === 'vijand').reduce((a, u) => a + Math.max(0, u.hp), 0);
     s = heroTurn(s, next);
+    const hpNa = s.units.filter(u => u.side === 'vijand').reduce((a, u) => a + Math.max(0, u.hp), 0);
+    schade[next.id] = (schade[next.id] ?? 0) + Math.max(0, hpVoor - hpNa);
     if (s.version === before) s = tryCmd(s, { t: 'endTurn', token: `t-${next.id}` });
   }
   const downs = s.events.filter(e => e.t === 'down').length;
-  return { result: s.afloop?.result ?? 'onbeslist', rounds: s.round, downs, devos: s.flags.devos_leeft, fire: s.fire.length };
+  return { result: s.afloop?.result ?? 'onbeslist', rounds: s.round, downs, devos: s.flags.devos_leeft, fire: s.fire.length, schade };
 }
 
 const isMain = process.argv[1]?.endsWith('sim.ts');
@@ -89,5 +98,6 @@ if (isMain) {
   const avg = (f: (r: (typeof res)[0]) => number) => (res.reduce((a, r) => a + f(r), 0) / n).toFixed(1);
   console.log(`${heroes.join(', ')}: ${n} gevechten`);
   console.log(`  gewonnen ${((won / n) * 100).toFixed(0)}%, gemiddeld ${avg(r => r.rounds)} rondes, ${avg(r => r.downs)} keer een held neer`);
+  console.log(`  schade per held: ${heroes.map(h => `${h} ${avg(r => r.schade[h] ?? 0)}`).join(', ')}`);
   console.log(`  De Vos leeft ${((res.filter(r => r.devos).length / n) * 100).toFixed(0)}%, brandende vakken aan het eind ${avg(r => r.fire)}`);
 }

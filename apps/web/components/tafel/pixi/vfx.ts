@@ -294,6 +294,11 @@ const EFFECTS: Record<string, (st: Stage, e: VfxEvent, a: Pt, b: Pt) => Promise<
   async schaduwstap(st, e, a) {
     st.parts.emit({ x: a.x, y: a.y, n: 30, tex: st.tex.smoke, colors: [0x1a1a2a, 0x2a2a3a], speed: [0.5, 2.5], life: [400, 900], size: [30, 50], grow: 1.6, alpha: 0.7, blend: 'normal' });
   },
+  async mikken(st, e, a) {
+    void shock(st, a, 0xfff2c0, 70, 500);
+    st.flashLight(a, 0xfff2c0, 200, 700);
+    sparks(st, a, [0xfff2c0, 0xffffff], 14);
+  },
   async mistige_stap(st, e, a) {
     st.parts.emit({ x: a.x, y: a.y, n: 30, tex: st.tex.dot, colors: [0xd8e2ff, 0xffffff], speed: [0.5, 2], life: [400, 800], size: [4, 8] });
   },

@@ -6,11 +6,13 @@ kaart: smidswijk
 minuten: 35
 aanvoerder: bram
 sfeer: [vfx.sfeer.ovengloed, vfx.sfeer.vonken, vfx.sfeer.rook_plafond]
+quest:
+  stap: "Bevrijd Greta en vind de sleutel van de grot."
 stappen:
   - vertel:
       - { spreker: verteller, tekst: "De Smidswijk ruikt naar ijzer en kolen. Vannacht branden de ovens van het gildehuis nog, terwijl de rest van de stad donker is." }
       - { spreker: verteller, tekst: "Door de open poort zien jullie het. Een hal vol aambeelden, een smeltput die oranje gloeit, kettingen aan het plafond. En tussen de werkbanken lopen mannen met kruisbogen." }
-      - { spreker: verteller, tekst: "Achterin, aan een pilaar, zit een vrouw vastgebonden. Brede schouders, verschroeide schort. Grete Hamerslag, meester van het gilde." }
+      - { spreker: verteller, tekst: "Achterin, aan een pilaar, zit een vrouw vastgebonden. Brede schouders, verschroeide schort. Greta Hammerstrike, meester van het gilde." }
   - telefoon:
       bram: "Bij de smeltput staat een man met zijn rug naar jullie toe. Je zou die rug overal herkennen. Twaalf jaar heb je erachter gemarcheerd. Henrik Soot."
       mus: "Aan Soots riem hangt een sleutelbos. Eén sleutel is zwaarder dan de rest. Hij gloeit zacht. Dat is de jouwe."
@@ -23,8 +25,8 @@ stappen:
       seconden: 45
       opties:
         - id: sluipen
-          tekst: Sluipen, en Grete eerst losmaken
-          uitleg: "Group Check Stealth. Lukt het, dan staat Grete aan jullie kant en begint het gevecht met Advantage."
+          tekst: Sluipen, en Greta eerst losmaken
+          uitleg: "Group Check Stealth. Lukt het, dan staat Greta aan jullie kant en begint het gevecht met Advantage."
           dan:
             - proef:
                 id: smids_sluipen
@@ -34,7 +36,7 @@ stappen:
                 vraag: "Iedereen gooit voor Stealth. De helft moet slagen."
                 gelukt:
                   - vertel:
-                      - { spreker: verteller, tekst: "Langs de achtermuur, onder de kettingen door. Een mes door het touw. Grete wrijft haar polsen." }
+                      - { spreker: verteller, tekst: "Langs de achtermuur, onder de kettingen door. Een mes door het touw. Greta wrijft haar polsen." }
                       - { spreker: grete, tekst: "“Eindelijk. Geef me een hamer. Nee, die grote.”" }
                   - gevolgen: [{ vlag: grete_bevrijd }, { vlag: voordeel_smidswijk }]
                 mislukt:
@@ -46,7 +48,7 @@ stappen:
           gevolgen: [{ vlag: bram_riep_roet }]
   - gesprek: g_roet_voor
   - gevecht: smidswijk
-  # Na verlies is Soot weg en gaf Grete de sleutel al (smidswijk_verloren).
+  # Na verlies is Soot weg en gaf Greta de sleutel al (smidswijk_verloren).
   - als: { niet_vlag: smidswijk_verloren }
     dan:
       - gesprek: g_roet_na
@@ -98,7 +100,7 @@ stappen:
           - vertel:
               - { spreker: grete, tekst: "“Jullie willen de Sintelgrot in. Dat zie ik aan jullie. Niemand kijkt zo naar mijn smeltput tenzij ze naar beneden willen.”" }
               - { spreker: grete, tekst: "“Hier. De sleutel van de grote poort. Honderd jaar niet gebruikt. Hij is zwaar. Dat hoort zo.”" }
-              - { spreker: grete, tekst: "“En als je die kaarsenvrouw ziet: zeg haar dat Grete Hamerslag haar huurlingen terugstuurt. In stukjes.”" }
+              - { spreker: grete, tekst: "“En als je die kaarsenvrouw ziet: zeg haar dat Greta Hammerstrike haar huurlingen terugstuurt. In stukjes.”" }
           - gevolgen: [{ voorwerp: grotsleutel }, { vlag: grotsleutel }]
   - vertel:
       - { spreker: verteller, tekst: "Buiten slaat de klok. Weer een uur. De mist ligt nu op de daken van de Smidswijk." }

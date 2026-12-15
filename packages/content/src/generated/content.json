@@ -31,6 +31,7 @@
     "brandende_handen",
     "verbrijzelen",
     "mistige_stap",
+    "drankje",
     "sprinten",
     "blussen"
    ],
@@ -38,7 +39,7 @@
    "speelstijl": "Sterk op afstand, kwetsbaar van dichtbij. Kies je plek goed.",
    "achtergrond": "Elfse leerling van de overleden hofmagiër Corvin. Corvin stierf vorige maand bij een 'ongeluk' in zijn toren.",
    "intro": [
-    "Jij bent Aelwen Thornvale. Elf jaar lang was je de leerling van Meester Corvin, hofmagiër van Kolvenmark.",
+    "Jij bent Aelwen Thornvale. Elf jaar lang was je de leerling van Master Corvin, hofmagiër van Kolvenmark.",
     "Een maand geleden vond men Corvin dood in zijn toren. Een ongeluk met een experiment, zei de burgemeester. De toren werd verzegeld. Zijn boeken ook.",
     "Jij weet waar hij aan werkte. Hij wilde een nieuw Fireheart maken. Een tweede Hearth, sterker dan de eerste. Hij was dichtbij. Je zag het in zijn ogen in de laatste week.",
     "Je hebt al eens ingebroken in de toren. Je vond niets. De echte aantekeningen moeten ergens anders liggen."
@@ -88,6 +89,7 @@
     "handbijl",
     "tweede_adem",
     "golf_van_actie",
+    "drankje",
     "sprinten",
     "blussen"
    ],
@@ -149,6 +151,7 @@
     "leidende_schicht",
     "helend_woord",
     "zegen",
+    "drankje",
     "sprinten",
     "blussen"
    ],
@@ -198,6 +201,7 @@
     "wij": 1,
     "cha": 1
    },
+   "initiatief": 3,
    "spreukplaatsen": {},
    "kritiekVanaf": 20,
    "sluipaanval": "2d6",
@@ -205,12 +209,14 @@
    "vaardigheden": [
     "kortzwaard",
     "korte_boog",
+    "gericht_mikken",
     "listige_actie",
+    "drankje",
     "sprinten",
     "blussen"
    ],
    "rol": "Hard op één doel, verkenner",
-   "speelstijl": "Slim lopen loont. Sta naast een vijand die al bezig is met een vriend.",
+   "speelstijl": "Blijf staan en gebruik Steady Aim voor een zekere Sneak Attack met je boog. Of sluip naast een vijand die al met een vriend vecht.",
    "achtergrond": "Kleine dievegge uit de havenbuurt, snel met sloten en sneller met haar mond.",
    "intro": [
     "Jij bent Sparrow. Je echte naam is Merel Shortlane, maar die gebruikt alleen je moeder, en die is dood.",
@@ -830,6 +836,7 @@
    "halfBijMis": true,
    "doelen": 1,
    "extraActie": false,
+   "mikken": false,
    "markeer": false,
    "vfx": "vuurschicht",
    "gooien": true,
@@ -860,6 +867,7 @@
    "halfBijMis": false,
    "doelen": 1,
    "extraActie": false,
+   "mikken": false,
    "markeer": false,
    "vfx": "brandende_handen",
    "gooien": true,
@@ -890,6 +898,7 @@
    "halfBijMis": false,
    "doelen": 1,
    "extraActie": false,
+   "mikken": false,
    "markeer": false,
    "vfx": "verbrijzelen",
    "gooien": true,
@@ -907,6 +916,7 @@
    "halfBijMis": false,
    "doelen": 1,
    "extraActie": false,
+   "mikken": false,
    "markeer": false,
    "vfx": "mistige_stap",
    "gooien": false,
@@ -923,6 +933,7 @@
    "halfBijMis": false,
    "doelen": 1,
    "extraActie": false,
+   "mikken": false,
    "markeer": false,
    "blus": 1,
    "vfx": "water",
@@ -941,11 +952,31 @@
    "doelen": 1,
    "extraBeweging": 9,
    "extraActie": false,
+   "mikken": false,
    "markeer": false,
    "vfx": "sprint",
    "gooien": false,
    "kleur": "#3f6a3a",
    "icoon": "🏃"
+  },
+  {
+   "id": "drankje",
+   "naam": "Potion of Healing",
+   "uitleg": "Drink het zelf of geef het aan iemand naast je, ook aan The Fox of een andere bondgenoot. Geneest 2d4+2 HP, als Bonus Action. Twee per gevecht.",
+   "kosten": "bonus",
+   "doel": "bondgenoot",
+   "bereik": 1.5,
+   "max": 2,
+   "halfBijMis": false,
+   "genezing": "2d4+2",
+   "doelen": 1,
+   "extraActie": false,
+   "mikken": false,
+   "markeer": false,
+   "vfx": "helend_woord",
+   "gooien": true,
+   "kleur": "#a8302a",
+   "icoon": "🧪"
   },
   {
    "id": "langzwaard",
@@ -965,6 +996,7 @@
    "halfBijMis": false,
    "doelen": 1,
    "extraActie": false,
+   "mikken": false,
    "markeer": false,
    "vfx": "zwaard",
    "gooien": true,
@@ -989,6 +1021,7 @@
    "halfBijMis": false,
    "doelen": 1,
    "extraActie": false,
+   "mikken": false,
    "markeer": false,
    "vfx": "bijl",
    "gooien": true,
@@ -1007,6 +1040,7 @@
    "genezing": "1d10+3",
    "doelen": 1,
    "extraActie": false,
+   "mikken": false,
    "markeer": false,
    "vfx": "tweede_adem",
    "gooien": true,
@@ -1024,6 +1058,7 @@
    "halfBijMis": false,
    "doelen": 1,
    "extraActie": true,
+   "mikken": false,
    "markeer": false,
    "vfx": "golf",
    "gooien": false,
@@ -1048,6 +1083,7 @@
    "halfBijMis": false,
    "doelen": 1,
    "extraActie": false,
+   "mikken": false,
    "markeer": false,
    "vfx": "hamer",
    "gooien": true,
@@ -1073,6 +1109,7 @@
    "halfBijMis": false,
    "doelen": 1,
    "extraActie": false,
+   "mikken": false,
    "markeer": false,
    "vfx": "heilige_vlam",
    "gooien": true,
@@ -1098,6 +1135,7 @@
    "halfBijMis": false,
    "doelen": 1,
    "extraActie": false,
+   "mikken": false,
    "markeer": true,
    "vfx": "leidende_schicht",
    "gooien": true,
@@ -1107,7 +1145,7 @@
   {
    "id": "helend_woord",
    "naam": "Healing Word",
-   "uitleg": "Genees een held tot 18 m met 2d4+6 HP, als Bonus Action. Ook een held die Unconscious is staat weer op. Kost een level 1 spell slot.",
+   "uitleg": "Genees een held of bondgenoot (zoals The Fox) tot 18 m met 2d4+6 HP, als Bonus Action. Ook een held die Unconscious is staat weer op. Kost een level 1 spell slot.",
    "kosten": "bonus",
    "doel": "bondgenoot",
    "bereik": 18,
@@ -1116,6 +1154,7 @@
    "genezing": "2d4+6",
    "doelen": 1,
    "extraActie": false,
+   "mikken": false,
    "markeer": false,
    "vfx": "helend_woord",
    "gooien": true,
@@ -1136,6 +1175,7 @@
     "naam": "gezegend"
    },
    "extraActie": false,
+   "mikken": false,
    "markeer": false,
    "vfx": "zegen",
    "gooien": false,
@@ -1145,7 +1185,7 @@
   {
    "id": "kortzwaard",
    "naam": "Shortsword",
-   "uitleg": "Steek een vijand naast je. +5 to hit, 1d6+3 piercing damage. Sneak Attack geeft 2d6 extra als een bondgenoot naast het doel staat.",
+   "uitleg": "Steek een vijand naast je. +5 to hit, 1d6+3 piercing damage. Sneak Attack (2d6 extra) als een bondgenoot naast het doel staat of als je Advantage hebt.",
    "kosten": "actie",
    "doel": "vijand",
    "bereik": 1.5,
@@ -1160,6 +1200,7 @@
    "halfBijMis": false,
    "doelen": 1,
    "extraActie": false,
+   "mikken": false,
    "markeer": false,
    "vfx": "dolk",
    "gooien": true,
@@ -1169,7 +1210,7 @@
   {
    "id": "korte_boog",
    "naam": "Shortbow",
-   "uitleg": "Schiet tot 24 m ver. +5 to hit, 1d6+3 piercing damage. Sneak Attack telt ook hier.",
+   "uitleg": "Schiet tot 24 m ver. +5 to hit, 1d6+3 piercing damage. Sneak Attack telt ook hier. Tip: gebruik eerst Steady Aim.",
    "kosten": "actie",
    "doel": "vijand",
    "bereik": 24,
@@ -1184,6 +1225,7 @@
    "halfBijMis": false,
    "doelen": 1,
    "extraActie": false,
+   "mikken": false,
    "markeer": false,
    "vfx": "pijl",
    "gooien": true,
@@ -1201,11 +1243,29 @@
    "doelen": 1,
    "extraBeweging": 9,
    "extraActie": false,
+   "mikken": false,
    "markeer": false,
    "vfx": "schaduwstap",
    "gooien": false,
    "kleur": "#3a3a5a",
    "icoon": "💨"
+  },
+  {
+   "id": "gericht_mikken",
+   "naam": "Steady Aim",
+   "uitleg": "Bonus Action, alleen als je deze beurt nog niet bewoog. Je blijft staan (Speed 0) en je volgende aanval deze beurt krijgt Advantage. Daarmee lukt Sneak Attack altijd, ook met de boog.",
+   "kosten": "bonus",
+   "doel": "zelf",
+   "bereik": 0,
+   "halfBijMis": false,
+   "doelen": 1,
+   "extraActie": false,
+   "mikken": true,
+   "markeer": false,
+   "vfx": "mikken",
+   "gooien": false,
+   "kleur": "#8a6a2a",
+   "icoon": "🎯"
   }
  ],
  "scenes": [
@@ -2429,17 +2489,17 @@
       "als": [],
       "tekst": [
        {
-        "tekst": "De botten liggen weer stil. Wouter komt uit zijn schuurtje en begint te tellen."
+        "tekst": "De botten liggen weer stil. Walter komt uit zijn schuurtje en begint te tellen."
        }
       ]
      }
     ],
     "verloren": [
      {
-      "tekst": "Jullie worden wakker in de kapel. Wouter heeft jullie naar binnen gesleept, één voor één. De ondoden staan buiten. Ze komen niet binnen."
+      "tekst": "Jullie worden wakker in de kapel. Walter heeft jullie naar binnen gesleept, één voor één. De ondoden staan buiten. Ze komen niet binnen."
      },
      {
-      "spreker": "Wouter Schop",
+      "spreker": "Walter Spade",
       "tekst": "“Achttien, negentien. Het licht. Ze haten het licht. Wacht hier maar tot het rustiger wordt.”"
      }
     ]
@@ -2998,7 +3058,7 @@
     {
      "ronde": 1,
      "tekst": {
-      "spreker": "Grete Hamerslag",
+      "spreker": "Greta Hammerstrike",
       "tekst": "“Die harnassen zijn van mij! Ik heb ze zelf gesmeed! Sla ze op de naden!”"
      },
      "als": [
@@ -3039,10 +3099,10 @@
     ],
     "verloren": [
      {
-      "tekst": "Jullie worden wakker op de stoep van het gildehuis. Iemand heeft jullie eruit gesleept. Grete Hamerslag zit op een ton en stopt een pijp."
+      "tekst": "Jullie worden wakker op de stoep van het gildehuis. Iemand heeft jullie eruit gesleept. Greta Hammerstrike zit op een ton en stopt een pijp."
      },
      {
-      "spreker": "Grete Hamerslag",
+      "spreker": "Greta Hammerstrike",
       "tekst": "“Ze zijn weg. Naar beneden, denk ik. Hier. De sleutel. Hij hing nog aan de muur. Dom van ze.”"
      }
     ]
@@ -3050,7 +3110,7 @@
    "bondgenoten": [
     {
      "id": "grete",
-     "naam": "Grete Hamerslag",
+     "naam": "Greta Hammerstrike",
      "cel": [
       12,
       5

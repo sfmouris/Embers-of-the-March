@@ -30,15 +30,18 @@ export const VFX_MS: Record<string, number> = {
 export function eventMs(e: GameEventBody): number {
   switch (e.t) {
     case 'narrate':
-      return Math.min(9000, 1600 + e.tekst.length * 42);
+      // Alleen het uittypen: daarna wacht de tekst op "Verder" van de gastheer.
+      return Math.min(3500, 400 + e.tekst.length * 18);
     case 'phase':
       return 1600;
     case 'turn':
       return 500;
+    case 'volgorde':
+      return 1200;
     case 'move':
       return e.teleport ? 900 : 200 + Math.max(1, e.path.length - 1) * 170;
     case 'roll':
-      return e.dice.some(d => d.sides === 20) ? (e.throw ? 2000 : 1500) : 1000;
+      return e.dice.some(d => d.sides === 20) ? (e.throw ? 2600 : 1700) : 1000;
     case 'vfx':
       return VFX_MS[e.name] ?? 900;
     case 'damage':

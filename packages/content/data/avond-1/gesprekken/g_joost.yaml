@@ -25,7 +25,7 @@ knopen:
       - { tekst: "“Genoeg gepraat. Naar The Fox.”", naar: einde }
   smidswijk:
     regels:
-      - { spreker: joost, tekst: "“Het smidsgilde heeft al een week huurlingen in huis. Oud-soldaten. Grete Hamerslag, de meester, laat zich niet meer zien. Dat is niets voor Grete.”" }
+      - { spreker: joost, tekst: "“Het smidsgilde heeft al een week huurlingen in huis. Oud-soldaten. Greta Hammerstrike, de meester, laat zich niet meer zien. Dat is niets voor Greta.”" }
       - { spreker: joost, tekst: "“Hun aanvoerder dronk hier vorige week. Oude kapitein van de Border Watch. Soot, heette hij.”" }
     telefoon:
       bram: "Soot. Hij was hier. Aan deze toog. Je hand knijpt in je kroes tot je knokkels wit worden."
@@ -36,8 +36,8 @@ knopen:
       - { tekst: "“Genoeg gepraat. Naar The Fox.”", naar: einde }
   knekelhof:
     regels:
-      - { spreker: joost, tekst: "“Wouter de doodgraver zweert dat er graven leeg zijn. Leeg van binnenuit, zegt hij. Ik zeg: Wouter drinkt.”" }
-      - { spreker: joost, tekst: "“Maar Wouter drinkt al veertig jaar en dit zegt hij pas sinds een maand.”" }
+      - { spreker: joost, tekst: "“Walter de doodgraver zweert dat er graven leeg zijn. Leeg van binnenuit, zegt hij. Ik zeg: Walter drinkt.”" }
+      - { spreker: joost, tekst: "“Maar Walter drinkt al veertig jaar en dit zegt hij pas sinds een maand.”" }
     telefoon:
       gerda: "Anselm ligt op het Knekelhof. Jij hebt hem daar zelf neergelegd."
     antwoorden:
@@ -46,7 +46,7 @@ knopen:
       - { tekst: "“Genoeg gepraat. Naar The Fox.”", naar: einde }
   toren:
     regels:
-      - { spreker: joost, tekst: "“De toren van die magiër? Dicht sinds hij dood is. Maar 's nachts brandt er licht. Blauw licht. Ik heb het zelf gezien, en ik drink niet zoveel als Wouter.”" }
+      - { spreker: joost, tekst: "“De toren van die magiër? Dicht sinds hij dood is. Maar 's nachts brandt er licht. Blauw licht. Ik heb het zelf gezien, en ik drink niet zoveel als Walter.”" }
     telefoon:
       aelwen: "Blauw licht. Corvins lampen branden nog. Dat betekent dat zijn werkkamer nog werkt."
     antwoorden:

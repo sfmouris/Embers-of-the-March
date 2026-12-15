@@ -13,6 +13,8 @@ export interface TurnState {
   done: boolean;
   /** Sluipaanval al gebruikt deze beurt */
   sneak: boolean;
+  /** Steady Aim actief: volgende aanval deze beurt met Advantage */
+  mikken?: boolean;
 }
 
 export interface Unit {
@@ -68,12 +70,14 @@ export interface Throw {
   power: number;
 }
 
-export type RollKind = 'aanval' | 'redding' | 'schade' | 'genezing';
+export type RollKind = 'aanval' | 'redding' | 'schade' | 'genezing' | 'initiatief';
 
 export type GameEventBody =
-  | { t: 'narrate'; spreker?: string; tekst: string }
+  /** wie = id van held of personage (voor portret en stemgeluid); nieuw = eerste keer in beeld */
+  | { t: 'narrate'; spreker?: string; wie?: string; nieuw?: { rol: string }; tekst: string }
   | { t: 'phase'; side: 'helden' | 'vijanden'; round: number }
   | { t: 'turn'; unitId: string }
+  | { t: 'volgorde'; order: string[] }
   | { t: 'move'; unitId: string; path: Cell[]; teleport?: boolean }
   | {
       t: 'roll';
@@ -116,13 +120,26 @@ export interface GameState {
   owner?: string;
   round: number;
   side: 'helden' | 'vijanden';
+  /** Held die nu aan zet is (null als een vijand aan zet is of het gevecht nog niet loopt) */
   activeHeroId: string | null;
+  /** Wie nu aan zet is, held of vijand (SRD 5.2.1: Initiative, één volgorde voor iedereen) */
+  activeId?: string | null;
+  /** Initiative-volgorde van dit gevecht: unit-ids, helden en vijanden door elkaar */
+  order?: string[];
+  /** Plek in `order` van wie nu aan zet is */
+  beurt?: number;
+  /** Initiative per unit-id */
+  init?: Record<string, number>;
+  /** Begin van een gevecht: wacht tot de helden Initiative gooien */
+  initWacht?: boolean;
   units: Unit[];
   /** Brandende vakken als "x,y" */
   fire: string[];
   flags: Record<string, boolean>;
   events: GameEvent[];
   seq: number;
+  /** Laatste verteltekst (seq) die de gastheer heeft doorgeklikt. Tekst erna staat te wachten op "Verder". */
+  gelezen?: number;
   afloop?: { result: 'gewonnen' | 'verloren'; tekst: { spreker?: string; tekst: string }[] };
   /** scherm: 'tafel' = beamer plat boven tafel (spelers rondom), 'tv' = scherm rechtop voor de bank. Ontbreekt in oude standen = 'tafel'. */
   settings: {
@@ -163,6 +180,10 @@ export type Command =
   | { t: 'move'; token: string; to: Cell }
   | { t: 'ability'; token: string; abilityId: string; targetId?: string; point?: Cell; throw?: Throw }
   | { t: 'endTurn'; token: string }
+  | { t: 'initiatief'; token: string; throw?: Throw }
+  | { t: 'wacht'; token: string }
+  /** Gastheer klikt de verteltekst door. alles = sla alle wachtende tekst over. */
+  | { t: 'gelezen'; token: string; alles?: boolean }
   | { t: 'regie'; token: string; actie: RegieActie }
   | { t: 'verhaal'; token: string; actie: VerhaalActie };
 
@@ -210,9 +231,15 @@ export interface VerhaalStand {
   gevecht?: string;
   einde?: string;
   klaar?: boolean;
+  /** Opdracht in beeld: hoofdopdracht, stap van deze scène en het doel van het gevecht */
+  quest?: Quest;
+  /** Personages die de groep al ontmoette, in volgorde van verschijnen */
+  ontmoet?: { id: string; naam: string; rol: string }[];
 }
 
-export type RegieActie = 'overslaan' | 'herstart' | 'winnen' | 'stem' | 'scherm' | 'lobby' | 'vijandbeurt' | 'opslaan' | 'muziek+' | 'muziek-' | 'effecten+' | 'effecten-';
+export interface Quest { hoofd?: string; stap?: string; doel?: string; neven?: string }
+
+export type RegieActie = 'overslaan' | 'herstart' | 'winnen' | 'stem' | 'scherm' | 'lobby' | 'vijandbeurt' | 'opslaan' | 'muziek+' | 'muziek-' | 'effecten+' | 'effecten-' | 'initiatief';
 
 /** Volume als een oude stand nog geen waarde heeft */
 export const GELUID_STANDAARD = { muziek: 40, effecten: 80 } as const;

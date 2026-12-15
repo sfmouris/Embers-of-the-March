@@ -2,17 +2,21 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import QRCode from 'qrcode';
 import { content, getHeld, getScene } from '@embers/content';
-import { eventMs, GELUID_STANDAARD, HERO_CORNERS, type Corner, type GameEvent, type Unit } from '@embers/engine';
+import { eventMs, GELUID_STANDAARD, HERO_CORNERS, ongelezen, type Corner, type GameEvent, type Unit } from '@embers/engine';
 import { geluid, sceneMuziek, type Track } from '@/lib/client/geluid';
 import { geluidBijEvent } from './geluidBijEvent';
 import { useRoom } from '@/lib/client/useRoom';
 import type { CursorMsg, PublicState } from '@/lib/shared/net';
 import type { Stage } from './pixi/stage';
 import { VerhaalBeeld } from './VerhaalBeeld';
+import { portretSpreker, portretVoor } from '@/lib/client/tokens';
+import { questVan } from '../Quest';
 
 interface Narration {
   id: number;
   spreker?: string;
+  wie?: string;
+  nieuw?: { rol: string };
   tekst: string;
   shown: number;
   /** Hoe lang deze tekst in beeld blijft (gelijk aan de tijd die de server rekent) */
@@ -37,8 +41,12 @@ export default function Tafel({ code }: { code: string }) {
   /** Het gevecht zelf is begonnen (eerste ronde-banner gezien); daarvoor speelt de rustige scènemuziek */
   const [gevechtLoopt, setGevechtLoopt] = useState(false);
   const [geluidAan, setGeluidAan] = useState(false);
+  /** Initiative-worpen die nog over het scherm rollen: het getal pas tonen als de steen ligt */
+  const [initRolt, setInitRolt] = useState<string[]>([]);
 
   const onEvents = useCallback((events: GameEvent[], state: PublicState) => {
+    const rollen = events.filter(e => e.t === 'roll' && e.kind === 'initiatief').map(e => (e as Extract<GameEvent, { t: 'roll' }>).unitId);
+    if (rollen.length) setInitRolt(r => [...r, ...rollen]);
     if (stageRef.current) stageRef.current.play(events, state);
     else pendingRef.current.push({ events, state });
   }, []);
@@ -60,6 +68,7 @@ export default function Tafel({ code }: { code: string }) {
       if (!alive) return st.destroy();
       stageRef.current = st;
       st.onEvent = e => handleEvent(e);
+      st.leesTot = () => stateRef.current?.gelezen ?? Infinity;
       st.onIdle = () => {
         setHpOverride({});
         if (stateRef.current?.phase === 'afloop') setShowEnd(true);
@@ -119,35 +128,27 @@ export default function Tafel({ code }: { code: string }) {
     QRCode.toDataURL(url, { margin: 4, width: 520, color: { dark: '#1b120b', light: '#f6e8d2' } }).then(setQr);
   }, [info, code]);
 
-  const speak = useCallback((text: string, spreker?: string) => {
-    if (!stateRef.current?.settings.stem || typeof speechSynthesis === 'undefined') return;
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'nl-NL';
-    const voices = speechSynthesis.getVoices().filter(v => v.lang.startsWith('nl'));
-    if (voices.length) u.voice = voices[spreker ? Math.min(1, voices.length - 1) : 0];
-    u.rate = 1.02;
-    u.pitch = spreker ? 0.85 : 1;
-    // Muziek zakt onder de stem en komt daarna rustig terug.
-    const terug = setTimeout(() => geluid.duik(false), Math.min(15000, 2500 + text.length * 90));
-    u.onstart = () => geluid.duik(true);
-    u.onend = u.onerror = () => {
-      clearTimeout(terug);
-      geluid.duik(false);
-    };
-    speechSynthesis.cancel();
-    speechSynthesis.speak(u);
-  }, []);
 
   const handleEvent = (e: GameEvent) => {
     geluidBijEvent(e, stateRef.current);
     switch (e.t) {
+      case 'roll':
+        if (e.kind === 'initiatief') {
+          const id = e.unitId;
+          setTimeout(() => setInitRolt(r => r.filter(x => x !== id)), Math.min(1600, eventMs(e) * 0.65));
+        }
+        break;
       case 'narrate':
-        setNarr({ id: e.seq, spreker: e.spreker, tekst: e.tekst, shown: 0, ms: eventMs(e) });
-        speak(e.tekst, e.spreker);
+        setNarr({ id: e.seq, spreker: e.spreker, wie: e.wie, nieuw: e.nieuw, tekst: e.tekst, shown: 0, ms: eventMs(e) });
+        // Brabbelstem zolang de tekst uittypt (zelfde tempo als het uittypen hieronder).
+        if (stateRef.current?.settings.stem !== false) {
+          const stap = Math.max(12, Math.min(40, (eventMs(e) * 0.55) / e.tekst.length));
+          geluid.brabbel(e.wie ?? e.spreker, e.tekst.length, stap * e.tekst.length);
+        }
         break;
       case 'phase':
         setGevechtLoopt(true);
-        setBanner({ id: e.seq, text: e.side === 'helden' ? `Round ${e.round}` : 'De vijanden', sub: e.side === 'helden' ? 'De helden zijn aan zet. Kies zelf wie begint.' : 'Houd je vast.' });
+        setBanner({ id: e.seq, text: `Round ${e.round}`, sub: 'Volg de volgorde bovenaan.' });
         break;
       case 'damage':
       case 'heal':
@@ -177,13 +178,20 @@ export default function Tafel({ code }: { code: string }) {
     const t = setTimeout(() => setNarr(n => (n && n.id === narr.id ? { ...n, shown: Math.min(n.tekst.length, n.shown + 1) } : n)), step);
     return () => clearTimeout(t);
   }, [narr]);
-  const narrId = narr?.id;
-  const narrMs = narr?.ms ?? 0;
+  // Tafel net geopend of herladen: toon de verteltekst die nog op de gastheer wacht.
+  const eersteOngelezen = state ? ongelezen(state)[0] : undefined;
   useEffect(() => {
-    if (narrId === undefined) return;
-    const t = setTimeout(() => setNarr(n => (n?.id === narrId ? null : n)), narrMs + 200);
+    if (!eersteOngelezen || stageRef.current?.busy) return;
+    setNarr(n => (n && n.id >= eersteOngelezen.seq ? n : { id: eersteOngelezen.seq, spreker: eersteOngelezen.spreker, wie: eersteOngelezen.wie, nieuw: eersteOngelezen.nieuw, tekst: eersteOngelezen.tekst, shown: eersteOngelezen.tekst.length, ms: 0 }));
+  }, [eersteOngelezen]);
+
+  // Verteltekst verdwijnt pas als de gastheer verder klikt (of als er nieuwe tekst komt).
+  const gelezen = state?.gelezen;
+  useEffect(() => {
+    if (gelezen === undefined) return;
+    const t = setTimeout(() => setNarr(n => (n && n.id <= gelezen ? null : n)), 150);
     return () => clearTimeout(t);
-  }, [narrId, narrMs]);
+  }, [gelezen, narr?.id]);
   useEffect(() => {
     if (!banner) return;
     const t = setTimeout(() => setBanner(b => (b?.id === banner.id ? null : b)), 1700);
@@ -208,13 +216,15 @@ export default function Tafel({ code }: { code: string }) {
   const scene = getScene(state.sceneId);
   const heroes = state.units.filter(u => u.side === 'held');
   const foesLeft = state.units.filter(u => u.side === 'vijand' && !u.dead).length;
+  const quest = questVan(state);
   const joinUrl = info ? `${info.joinOrigin}/speel/${code}` : '';
   const actief = state.activeHeroId ? heroes.find(u => u.id === state.activeHeroId) : null;
   // Tv: alles rechtop voor mensen op de bank. Tafel: beamer van boven, spelers rondom.
   const tv = state.settings.scherm === 'tv';
   // Na hervatten: helden wachten tot hun speler ze terugneemt.
   const terug = state.phase !== 'lobby' && state.players.some(p => p.vrij);
-  const beurtTekst = state.phase !== 'gevecht' ? '' : state.side === 'vijanden' ? 'Vijanden aan zet' : actief ? `${actief.short} aan zet` : 'Helden: wie begint?';
+  const nu = state.activeId ? state.units.find(u => u.id === state.activeId) : null;
+  const beurtTekst = state.phase !== 'gevecht' ? '' : state.initWacht ? 'Gooi Initiative' : nu ? `${nu.short} aan zet` : actief ? `${actief.short} aan zet` : '';
 
   return (
     <div className={`tafel ${tv ? 'tv' : 'beamer'} ${state.phase === 'gevecht' || state.phase === 'afloop' ? 'met-stroken' : ''}`}>
@@ -284,18 +294,19 @@ export default function Tafel({ code }: { code: string }) {
               <div className="strook-midden">
                 <span className="strook-ronde">{state.phase === 'gevecht' && state.round > 0 ? `Round ${state.round}` : scene.naam}</span>
                 <span className="strook-beurt">{beurtTekst}</span>
+                {quest?.doel && <span className="strook-quest">{quest.doel}</span>}
                 <span className="strook-doelen">
                   <span className={foesLeft === 0 ? 'klaar' : ''}>{foesLeft ? `${foesLeft} vijanden` : 'Vijanden verslagen'}</span>
-                  <span className={state.flags.devos_leeft ? '' : 'mislukt'}>{state.flags.devos_leeft ? 'The Fox leeft' : 'The Fox gevallen'}</span>
-                  <span className={state.flags.brand_geblust ? 'klaar' : 'vuur'}>{state.flags.brand_geblust ? 'Brand geblust' : `${state.fire.length} vakken vuur`}</span>
+                  {state.sceneId === 'taverne' && <span className={state.flags.devos_leeft ? '' : 'mislukt'}>{state.flags.devos_leeft ? 'The Fox leeft' : 'The Fox gevallen'}</span>}
+                  {(state.fire.length > 0 || state.flags.brand_geblust) && <span className={state.flags.brand_geblust ? 'klaar' : 'vuur'}>{state.flags.brand_geblust ? 'Brand geblust' : `${state.fire.length} vakken vuur`}</span>}
                 </span>
               </div>
             );
             if (tv) {
-              // Tv: bovenaan de stand, onderaan alle vier de helden naast elkaar, alles rechtop.
+              // Tv: de kaart vult het hele scherm. De stand staat in een hoek, de helden zweven onderaan.
               return (
                 <>
-                  <div className="strook boven">{midden}</div>
+                  <div className="tv-stand">{midden}</div>
                   <div className="strook onder">{CORNERS.filter(c => heroes.some(h => (state.players.find(p => p.heroId === h.id)?.corner ?? HERO_CORNERS[h.id]) === c)).map(vak)}</div>
                 </>
               );
@@ -315,6 +326,8 @@ export default function Tafel({ code }: { code: string }) {
         </>
       )}
 
+      {state.phase === 'gevecht' && !state.gestopt && !terug && (state.initWacht ? <InitWacht state={state} rolt={initRolt} /> : <Volgorde state={state} />)}
+
       {banner && (
         <div key={banner.id} className="banner">
           <div className="banner-tekst">{banner.text}</div>
@@ -323,9 +336,16 @@ export default function Tafel({ code }: { code: string }) {
       )}
 
       {narr && (
-        <div key={narr.id} className="verteller">
+        <div key={narr.id} className={`verteller ${narr.nieuw ? 'onthul' : ''} ${portretSpreker(narr.wie, narr.spreker) ? 'met-portret' : ''}`}>
+          {portretSpreker(narr.wie, narr.spreker) && (
+            <div className="vt-portret">
+              <img src={portretSpreker(narr.wie, narr.spreker)!} alt="" />
+              {narr.nieuw && <div className="vt-onthul"><b>{narr.spreker}</b><span>{narr.nieuw.rol}</span></div>}
+            </div>
+          )}
           {narr.spreker && <div className="spreker">{narr.spreker}</div>}
           <div className="verteller-tekst">{narr.tekst.slice(0, narr.shown)}<span className="rest">{narr.tekst.slice(narr.shown)}</span></div>
+          {narr.shown >= narr.tekst.length && (state.gelezen ?? Infinity) < narr.id && <div className="verteller-verder" aria-hidden>▼</div>}
         </div>
       )}
 
@@ -340,12 +360,12 @@ export default function Tafel({ code }: { code: string }) {
       )}
 
       {!geluidAan && (muziekVol > 0 || effectVol > 0) && (
-        <button className="geluid-aan" onClick={() => geluid.ontgrendel()}>Klik hier voor muziek en geluid</button>
+        <button className="geluid-aan" onClick={() => geluid.ontgrendel()} title="Muziek en geluid aanzetten">🔇 <span>Tik voor geluid</span></button>
       )}
 
       {!room.connected && state && <div className="verbinding">Verbinding herstellen...</div>}
-      <button className="volledig" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())}>
-        Volledig scherm (F)
+      <button className="volledig" title="Volledig scherm (F)" aria-label="Volledig scherm" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())}>
+        ⛶
       </button>
     </div>
   );
@@ -356,7 +376,7 @@ function HeldenVak(props: { unit: Unit; hp: number; active: boolean; flash?: str
   const { unit: u, hp } = props;
   const h = getHeld(u.id);
   const pct = Math.max(0, Math.min(100, (100 * hp) / u.maxHp));
-  const done = props.side === 'helden' && u.turn.done && !u.down;
+  const done = u.turn.done && !u.down;
   const status = u.down ? 'Unconscious' : props.active ? 'Aan zet' : done ? 'Klaar' : '';
   return (
     <div className={`strook-held ${props.active ? 'actief' : ''} ${props.flash ?? ''} ${u.down ? 'neer' : ''} ${done ? 'klaar' : ''}`} style={{ ['--kleur' as string]: u.color }}>
@@ -369,5 +389,49 @@ function HeldenVak(props: { unit: Unit; hp: number; active: boolean; flash?: str
         <div className="sh-hp"><i style={{ width: `${pct}%` }} /><span>{hp}/{u.maxHp}</span></div>
       </div>
     </div>
+  );
+}
+
+/** Begin van een gevecht: wie heeft Initiative al gegooid? */
+function InitWacht({ state, rolt }: { state: PublicState; rolt: string[] }) {
+  const helden = state.units.filter(u => u.side === 'held');
+  return (
+    <div className="init-bord">
+      <h2>Initiative</h2>
+      <p>Gooi de d20 op je telefoon. Hoog begint.</p>
+      <ul>
+        {helden.map(u => (
+          <li key={u.id} className={state.init?.[u.id] !== undefined && !rolt.includes(u.id) ? 'klaar' : ''} style={{ ['--kleur' as string]: u.color }}>
+            <img src={`/tokens/${u.id}-groot.webp`} alt="" />
+            <b>{u.short}</b>
+            <em>{rolt.includes(u.id) ? '🎲' : state.init?.[u.id] ?? '...'}</em>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Beurtvolgorde: wie nu aan zet is staat groot, daarna de rest van de ronde, dan wie al geweest is. */
+function Volgorde({ state }: { state: PublicState }) {
+  const order = (state.order ?? []).map(id => state.units.find(u => u.id === id)).filter((u): u is Unit => !!u && !u.dead);
+  if (!order.length) return null;
+  const i = Math.max(0, order.findIndex(u => u.id === state.activeId));
+  // Draai de lijst zodat wie aan zet is vooraan staat.
+  const rij = [...order.slice(i), ...order.slice(0, i)];
+  return (
+    <ol className="volgorde" aria-label="Beurtvolgorde">
+      {rij.map((u, n) => {
+        const portret = u.side === 'held' ? `/tokens/${u.id}-groot.webp` : portretVoor(u.defId);
+        const geweest = n > 0 && n >= order.length - i;
+        return (
+          <li key={u.id} className={`${n === 0 ? 'nu' : ''} ${u.side} ${u.down ? 'neer' : ''} ${geweest ? 'geweest' : ''}`} style={{ ['--kleur' as string]: u.color }}>
+            {portret ? <img src={portret} alt="" /> : <span className="vg-letter">{u.letter}</span>}
+            {n === 0 && <b>{u.short}</b>}
+            {u.side === 'vijand' && <em>{u.letter}{/(\d+)$/.exec(u.short)?.[1] ?? ''}</em>}
+          </li>
+        );
+      })}
+    </ol>
   );
 }

@@ -172,6 +172,46 @@ class Geluid {
     this.duikBus.gain.setTargetAtTime(aan ? DUIK : 1, this.ctx.currentTime, aan ? 0.12 : 0.6);
   }
 
+  /**
+   * Brabbelstem: korte klankjes alsof iemand praat, zonder echte woorden.
+   * Elk personage heeft een eigen toonhoogte en klank. Duurt ongeveer `ms`.
+   */
+  brabbel(wie: string | undefined, letters: number, ms: number) {
+    if (!this.ctx || this.ctx.state !== 'running' || !this.effectBus || this.effectVol === 0) return;
+    const ctx = this.ctx;
+    const st = stemVan(wie);
+    const stap = st.tempo / 1000;
+    const aantal = Math.max(2, Math.min(Math.round(letters / 3), Math.floor(ms / st.tempo)));
+    const klinkers = [420, 650, 900, 1250, 1800, 2400];
+    let t = ctx.currentTime + 0.05;
+    const bus = ctx.createGain();
+    bus.gain.value = st.vol;
+    bus.connect(this.effectBus);
+    for (let i = 0; i < aantal; i++) {
+      // Af en toe een korte pauze, zoals tussen woorden.
+      if (i > 0 && Math.random() < 0.18) t += stap * 0.9;
+      const duur = stap * (0.7 + Math.random() * 0.5);
+      const osc = ctx.createOscillator();
+      osc.type = st.golf;
+      const toon = st.toon * (0.86 + Math.random() * 0.36) * (i === aantal - 1 ? 0.85 : 1);
+      osc.frequency.setValueAtTime(toon, t);
+      osc.frequency.linearRampToValueAtTime(toon * (0.92 + Math.random() * 0.16), t + duur);
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = klinkers[Math.floor(Math.random() * klinkers.length)] * st.klank;
+      filter.Q.value = 4;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(1, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + duur);
+      osc.connect(filter).connect(g).connect(bus);
+      osc.start(t);
+      osc.stop(t + duur + 0.02);
+      t += stap * (0.85 + Math.random() * 0.3);
+    }
+    setTimeout(() => bus.disconnect(), (t - ctx.currentTime) * 1000 + 300);
+  }
+
   /** Speel een effect, eventueel na `ms` vertraging. */
   speel(naam: Effect, opts: { ms?: number; vol?: number; rate?: number } = {}) {
     if (!this.ctx || this.ctx.state !== 'running' || !this.effectBus || this.effectVol === 0) return;
@@ -185,6 +225,34 @@ class Geluid {
     src.connect(g).connect(this.effectBus);
     src.start(this.ctx.currentTime + Math.max(0, (opts.ms ?? 0) / 1000));
   }
+}
+
+interface Stem { toon: number; golf: OscillatorType; klank: number; tempo: number; vol: number }
+/** Eigen stem per personage of held: toonhoogte (Hz), golfvorm, kleur, ms per lettergreep. */
+const STEMMEN: Record<string, Stem> = {
+  verteller: { toon: 120, golf: 'triangle', klank: 0.8, tempo: 105, vol: 0.5 },
+  aldert: { toon: 160, golf: 'triangle', klank: 1, tempo: 70, vol: 0.9 },
+  joost: { toon: 105, golf: 'sawtooth', klank: 0.8, tempo: 90, vol: 0.5 },
+  vos: { toon: 210, golf: 'triangle', klank: 1.2, tempo: 72, vol: 0.9 },
+  grete: { toon: 175, golf: 'square', klank: 0.9, tempo: 95, vol: 0.35 },
+  roet: { toon: 95, golf: 'sawtooth', klank: 0.75, tempo: 110, vol: 0.5 },
+  wouter: { toon: 140, golf: 'triangle', klank: 0.9, tempo: 115, vol: 0.8 },
+  anselm: { toon: 125, golf: 'sine', klank: 1, tempo: 105, vol: 1 },
+  corvijn: { toon: 190, golf: 'square', klank: 1.1, tempo: 65, vol: 0.35 },
+  ysolde: { toon: 240, golf: 'sine', klank: 1.15, tempo: 95, vol: 1 },
+  huurling: { toon: 130, golf: 'sawtooth', klank: 0.85, tempo: 80, vol: 0.45 },
+  menigte: { toon: 200, golf: 'sawtooth', klank: 1, tempo: 55, vol: 0.4 },
+  bram: { toon: 110, golf: 'triangle', klank: 0.85, tempo: 95, vol: 0.9 },
+  mus: { toon: 260, golf: 'triangle', klank: 1.25, tempo: 65, vol: 0.85 },
+  gerda: { toon: 185, golf: 'triangle', klank: 1, tempo: 85, vol: 0.9 },
+  aelwen: { toon: 230, golf: 'sine', klank: 1.15, tempo: 80, vol: 1 },
+};
+function stemVan(wie?: string): Stem {
+  if (!wie) return STEMMEN.verteller;
+  if (STEMMEN[wie]) return STEMMEN[wie];
+  let h = 0;
+  for (const c of wie) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return { toon: 110 + (h % 140), golf: 'triangle', klank: 0.8 + (h % 5) / 10, tempo: 70 + (h % 40), vol: 0.8 };
 }
 
 export const geluid = new Geluid();

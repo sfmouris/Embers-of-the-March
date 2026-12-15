@@ -21,3 +21,14 @@
   gooien: false
   kleur: "#3f6a3a"
   icoon: "🏃"
+- id: drankje
+  naam: Potion of Healing
+  uitleg: Drink het zelf of geef het aan iemand naast je, ook aan The Fox of een andere bondgenoot. Geneest 2d4+2 HP, als Bonus Action. Twee per gevecht.
+  kosten: bonus
+  doel: bondgenoot
+  bereik: 1.5
+  max: 2
+  genezing: 2d4+2
+  vfx: helend_woord
+  kleur: "#a8302a"
+  icoon: "🧪"

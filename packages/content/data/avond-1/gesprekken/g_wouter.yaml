@@ -10,7 +10,7 @@ knopen:
     antwoorden:
       - { tekst: "“Wat is er met de graven gebeurd?”", naar: graven }
       - { tekst: "“Was hier iemand van het Chandlers' Guild?”", naar: gilde }
-      - { tekst: "“Blijf binnen, Wouter. Wij doen dit.”", naar: einde }
+      - { tekst: "“Blijf binnen, Walter. Wij doen dit.”", naar: einde }
   graven:
     regels:
       - { spreker: wouter, tekst: "“Sinds een maand. Elke nacht een paar. Ik leg ze erin, en 's morgens zijn ze weg. Alleen as. Warme as.”" }
@@ -19,7 +19,7 @@ knopen:
       gerda: "Warme as. Zoals je zou vinden in een haard. De doden van Kolvenmark gaan niet de grond in. Ze gaan het vuur in."
     antwoorden:
       - { tekst: "“Was hier iemand van het Chandlers' Guild?”", naar: gilde }
-      - { tekst: "“Blijf binnen, Wouter. Wij doen dit.”", naar: einde }
+      - { tekst: "“Blijf binnen, Walter. Wij doen dit.”", naar: einde }
   gilde:
     regels:
       - { spreker: wouter, tekst: "“Een vrouw. Groene mantel. Vorige week. Ze wilde in de kapel, in de kist van Father Anselm. Ze kon het slot niet open.”" }
@@ -29,4 +29,4 @@ knopen:
       mus: "Ze huilde? De vrouw die een hele stad in gevaar brengt? Daar klopt iets niet. Of juist wel."
     antwoorden:
       - { tekst: "“Wat is er met de graven gebeurd?”", naar: graven }
-      - { tekst: "“Blijf binnen, Wouter. Wij doen dit.”", naar: einde }
+      - { tekst: "“Blijf binnen, Walter. Wij doen dit.”", naar: einde }

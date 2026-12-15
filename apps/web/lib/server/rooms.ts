@@ -2,7 +2,8 @@ import { applyCommand, createGame, GameError, hervat, type Command, type Scherm 
 import { installeerVerhaal } from '@embers/engine/verhaal';
 
 // Het draaiboek van avond 1 draait alleen op de server.
-installeerVerhaal();
+// EMBERS_ALLEEN_GEVECHT=1 (alleen lokaal testen): start meteen het taverne-gevecht, zonder verhaal.
+if (process.env.EMBERS_ALLEEN_GEVECHT !== '1') installeerVerhaal();
 import { getStore, toPublic } from './store';
 import type { StateMsg } from '../shared/net';
 

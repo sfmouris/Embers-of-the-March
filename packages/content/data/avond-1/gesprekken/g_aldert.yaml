@@ -53,7 +53,7 @@ knopen:
   joost:
     regels:
       - { spreker: joost, tekst: "“Burgemeester! Burgemeester, wacht!”", toon: roep }
-      - { spreker: verteller, tekst: "Een brede man met een schort vol bier baant zich een weg door de menigte. Joost Kroes, waard van The Cracked Tankard." }
+      - { spreker: verteller, tekst: "Een brede man met een schort vol bier baant zich een weg door de menigte. Joss Kroft, waard van The Cracked Tankard." }
       - { spreker: joost, tekst: "“The Fox. Reinout Valk. Hij zat vanmiddag aan mijn toog op te scheppen. Dat hij een klus had gedaan voor 'iemand met was onder de nagels'. Dat hij vannacht rijk zou zijn.”" }
       - { spreker: joost, tekst: "“Hij zit nu in mijn taverne. Als ie nog leeft.”" }
     telefoon:

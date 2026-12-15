@@ -7,6 +7,8 @@ kaart: stad
 minuten: 3
 aanvoerder: rouleer
 sfeer: [vfx.sfeer.maan_rand, vfx.sfeer.mist_muur, vfx.sfeer.lantaarns_stad]
+quest:
+  stap: "Kies een wijk. Elke wijk kost een uur."
 stappen:
   - vfx: vfx.stad.mist_stap
   # Teksten per bezoek. De eerste keer uitleg, daarna de klok.

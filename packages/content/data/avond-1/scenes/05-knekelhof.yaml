@@ -6,6 +6,8 @@ kaart: knekelhof
 minuten: 35
 aanvoerder: gerda
 sfeer: [vfx.sfeer.mist_laag, vfx.sfeer.maan_rand, vfx.sfeer.kapel_licht]
+quest:
+  stap: "Zoek uit waarom de graven leeg zijn."
 stappen:
   - vertel:
       - { spreker: verteller, tekst: "Het Knekelhof ligt tegen de stadsmuur, en de muur lekt. De mist van de Asgrauwen stroomt over de rand en blijft tussen de graven hangen, kniehoog, als melk." }
@@ -87,7 +89,7 @@ stappen:
   # Anselm spreekt
   - vfx: vfx.groot.ziel_anselm_klein
   - vertel:
-      - { spreker: verteller, tekst: "In de lantaarn van Wouter buigt de vlam opzij. Er klinkt een stem. Zacht, ver weg, alsof iemand door een schoorsteen praat." }
+      - { spreker: verteller, tekst: "In de lantaarn van Walter buigt de vlam opzij. Er klinkt een stem. Zacht, ver weg, alsof iemand door een schoorsteen praat." }
       - { spreker: anselm, tekst: "“Gerda. Mijn meisje. Het is zo warm, Gerda. Het is zo warm en het houdt niet op.”", toon: fluister }
       - { spreker: anselm, tekst: "“Ze neemt het hart naar beneden. Laat haar niet alles kapot maken. Maar laat ons hier ook niet. Alsjeblieft.”", toon: fluister }
   - telefoon:

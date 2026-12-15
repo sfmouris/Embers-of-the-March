@@ -34,7 +34,7 @@
   icoon: "✨"
 - id: helend_woord
   naam: Healing Word
-  uitleg: Genees een held tot 18 m met 2d4+6 HP, als Bonus Action. Ook een held die Unconscious is staat weer op. Kost een level 1 spell slot.
+  uitleg: Genees een held of bondgenoot (zoals The Fox) tot 18 m met 2d4+6 HP, als Bonus Action. Ook een held die Unconscious is staat weer op. Kost een level 1 spell slot.
   kosten: bonus
   doel: bondgenoot
   bereik: 18
