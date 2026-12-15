@@ -590,7 +590,7 @@ function Gevecht(props: {
           <div className="kop2-tekst"><div className="kop2-rij"><b>{held.roepnaam}</b><span className="kop2-pantser">AC {me.ac}</span></div></div>
           {props.isHost && <button className="regie-knop" onClick={() => setRegie(true)} aria-label="Regie" aria-haspopup="dialog">⚙</button>}
         </header>
-        {!gegooid && !waiting ? (
+        {!gegooid && !ongelezen(state).length ? (
           <Werp titel={`Initiative: gooi de d20 (${bonusTekst(initBonusVan(heroId))})`} die={20} color={me.color} onThrow={thr => act({ t: 'initiatief', token, throw: thr })} />
         ) : (
           <div className="init-wacht">

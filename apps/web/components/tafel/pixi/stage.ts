@@ -431,6 +431,8 @@ export class Stage {
     return this.playing;
   }
 
+  private losseWorpen: Promise<void>[] = [];
+
   private async run() {
     this.playing = true;
     while (this.queue.length && !this.destroyed) {
@@ -439,6 +441,15 @@ export class Stage {
       const ms = eventMs(e);
       // Bij een lange achterstand versnellen we, zodat de beamer de telefoons bijhoudt.
       const speed = this.queue.length > 40 ? 0.35 : 1;
+      // Initiative gooit iedereen tegelijk: die stenen rollen naast elkaar, niet na elkaar.
+      if (e.t === 'roll' && e.kind === 'initiatief') {
+        void this.handle(e, ms).catch(err => console.error('animatie', e, err));
+        this.losseWorpen.push(wait(ms));
+        await wait(120);
+        continue;
+      }
+      // Daarna eerst de losse worpen laten uitrollen.
+      if (this.losseWorpen.length) await Promise.all(this.losseWorpen.splice(0));
       try {
         const anim = this.handle(e, ms * speed);
         await Promise.race([anim, wait(ms * speed + 1500)]);
@@ -449,6 +460,7 @@ export class Stage {
       // Verteltekst blijft staan tot de gastheer op "Verder" tikt.
       while (e.t === 'narrate' && !this.destroyed && (this.leesTot?.() ?? Infinity) < e.seq) await wait(120);
     }
+    if (this.losseWorpen.length) await Promise.all(this.losseWorpen.splice(0));
     this.playing = false;
     if (this.state && !this.destroyed) this.sync(this.state);
     this.onIdle?.();
