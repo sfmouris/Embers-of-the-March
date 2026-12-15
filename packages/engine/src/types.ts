@@ -124,13 +124,20 @@ export interface GameState {
   busyMs: number;
   /** Geheimen die nooit naar een scherm gaan */
   /** koppel: geheime id van het grote scherm dat op deze tafel wacht (zie /scherm) */
-  secret: { tokens: Record<string, string>; koppel?: string };
+  secret: {
+    tokens: Record<string, string>;
+    koppel?: string;
+    /** Sleutel van wie de tafel maakte zonder account. Wie hem meestuurt bij 'join' wordt gastheer. */
+    gastheer?: string;
+    /** Tokens van helden die met de gastheersleutel instapten. */
+    gastheerTokens?: string[];
+  };
 }
 
 export type Scherm = 'tafel' | 'tv';
 
 export type Command =
-  | { t: 'join'; heroId: string; name: string; token: string }
+  | { t: 'join'; heroId: string; name: string; token: string; gastheer?: string }
   | { t: 'leave'; token: string }
   | { t: 'start'; token: string }
   | { t: 'move'; token: string; to: Cell }

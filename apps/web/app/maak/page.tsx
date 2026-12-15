@@ -55,6 +55,13 @@ function Maak() {
       const r = await fetch(`/api/rooms?${q}`, { method: 'POST', headers: { ...(await authHeader()), ...(account.beta ? { 'x-beta-code': beta } : {}) } });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error);
+      if (j.gastheer) {
+        try {
+          localStorage.setItem(`embers:gastheer:${j.code}`, j.gastheer);
+        } catch {
+          /* zonder opslag wordt de eerste speler gastheer */
+        }
+      }
       router.push(`/speel/${j.code}`);
     } catch (e) {
       setErr((e as Error).message || 'Er ging iets mis.');

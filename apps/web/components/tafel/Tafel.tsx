@@ -179,6 +179,7 @@ export default function Tafel({ code }: { code: string }) {
           <div className="lobby-kaart">
             <h1 className="met-logo"><img className="lobby-logo" src="/ui/logo.webp" alt="Embers of the March" /></h1>
             <p className="lobby-sub">De Nacht van de Doofpot</p>
+            <h2 className="lobby-oproep">Spelers, scan deze code</h2>
             {qr && <img className="lobby-qr" src={qr} alt={`QR-code naar ${joinUrl}`} />}
             <p className="lobby-url">Scan met je telefoon of ga naar <b>{joinUrl.replace(/^https?:\/\//, '')}</b></p>
             <p className="lobby-code">Tafelcode <b>{code}</b></p>

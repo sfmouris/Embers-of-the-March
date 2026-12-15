@@ -822,3 +822,28 @@ a.keuze-knop { justify-content: center; text-decoration: none; }
 .maak-lijst { margin: 0; padding-left: 22px; display: grid; gap: 10px; text-align: left; font-size: 16px; line-height: 1.4; color: #3a2414; }
 .maak-knoppen { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .maak-knoppen .link { font-size: 16px; }
+
+/* -- startpagina per apparaat (dec 2026): groot scherm = gastheer-QR, telefoon = meedoen */
+.verborgen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.scherm-start { display: grid; grid-template-columns: auto minmax(0, calc(var(--u) * 38)); grid-template-areas: 'kop kop' 'qr uitleg'; align-items: center; column-gap: calc(var(--u) * 4); row-gap: calc(var(--u) * 1.5); padding: calc(var(--u) * 2.5) calc(var(--u) * 4); border-radius: calc(var(--u) * 1.4); background: #140b06d9; box-shadow: 0 0 0 calc(var(--u) * .15) #c8944a88, 0 calc(var(--u) * 1) calc(var(--u) * 4) #000c; }
+.scherm-start-kop { grid-area: kop; display: grid; justify-items: center; gap: calc(var(--u) * .4); }
+.scherm-start-kop .lobby-logo { width: calc(var(--u) * 20); }
+.scherm-start-qr { grid-area: qr; display: grid; justify-items: center; gap: calc(var(--u) * .6); }
+.scherm-start-qr .lobby-qr { width: calc(var(--u) * 21); margin: 0; }
+.scherm-start-qr .lobby-qr.leeg { aspect-ratio: 1; background: #f6e8d222; }
+.scherm-start .scherm-url { margin: 0; font-size: calc(var(--u) * 1.15); color: var(--mute); }
+.scherm-start .scherm-url b { color: var(--ink); }
+.scherm-start-uitleg { grid-area: uitleg; display: grid; gap: calc(var(--u) * 1.2); color: var(--ink); }
+.scherm-start-uitleg h2 { margin: 0; font: 800 calc(var(--u) * 3) / 1.1 var(--serif); color: var(--gold); text-shadow: 0 0 calc(var(--u) * 2) #ff8a2a66; }
+.scherm-start-uitleg ol { margin: 0; padding: 0; list-style: none; counter-reset: stap; display: grid; gap: calc(var(--u) * 1); }
+.scherm-start-uitleg li { counter-increment: stap; display: grid; grid-template-columns: calc(var(--u) * 2.8) 1fr; gap: calc(var(--u) * 1); align-items: center; font-size: calc(var(--u) * 1.5); line-height: 1.35; }
+.scherm-start-uitleg li::before { content: counter(stap); display: grid; place-items: center; width: calc(var(--u) * 2.8); aspect-ratio: 1; border-radius: 50%; font: 800 calc(var(--u) * 1.5) / 1 var(--serif); color: #2a1a0e; background: radial-gradient(circle at 35% 30%, #ffe2a8, #c8944a); }
+.scherm-start-spelers { margin: 0; font-size: calc(var(--u) * 1.25); color: var(--mute); border-top: 1px solid #c8944a55; padding-top: calc(var(--u) * 1); }
+.scherm-wissel { position: absolute; right: calc(var(--u) * 1.5); bottom: calc(var(--u) * 1.2); background: none; border: 0; color: var(--mute); font: 600 calc(var(--u) * 1) var(--sans); text-decoration: underline; cursor: pointer; opacity: .7; }
+.home-blokken.een { grid-template-columns: minmax(0, 420px); }
+.home-scan { font-size: 15px; text-align: center; }
+.home .home-code input { width: 140px; }
+.home-gastheer h2 { font-size: 20px !important; }
+.home-gastheer .maak-lijst { font-size: 15px; }
+.home .home-wissel { justify-self: center; color: var(--mute); font-size: 13px; opacity: .8; }
+.lobby-oproep { margin: calc(var(--u) * .6) 0 0; font: 800 calc(var(--u) * 2.4) / 1.1 var(--serif); color: var(--gold); text-shadow: 0 0 calc(var(--u) * 2) #ff8a2a66; }

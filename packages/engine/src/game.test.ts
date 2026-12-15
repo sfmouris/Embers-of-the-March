@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyCommand, createGame, GameError, reachable, type GameState, type Command } from './index';
+import { applyCommand, createGame, GameError, publicState, reachable, type GameState, type Command } from './index';
 
 const run = (s: GameState, cmd: Command) => applyCommand(s, cmd).state;
 
@@ -26,6 +26,18 @@ describe('lobby', () => {
     expect(s.players.map(p => [p.heroId, p.host, p.uid])).toEqual([['mus', false, 'ander'], ['bram', true, 'leider'], ['gerda', true, 'leider']]);
     expect(() => applyCommand(s, { t: 'start', token: 'ander:mus' })).toThrow('gastheer');
     expect(applyCommand(s, { t: 'start', token: 'leider:gerda' }).state.phase).not.toBe('lobby');
+  });
+  it('zonder accounts wordt wie de tafel maakte gastheer, ook als een ander eerder instapt', () => {
+    let s = createGame('TEST', 42);
+    s.secret.gastheer = 'sleutel';
+    s = run(s, { t: 'join', heroId: 'mus', name: '', token: 'tok-mus' });
+    expect(s.players[0].host).toBe(true);
+    s = run(s, { t: 'join', heroId: 'bram', name: '', token: 'tok-bram', gastheer: 'sleutel' });
+    s = run(s, { t: 'join', heroId: 'gerda', name: '', token: 'tok-gerda', gastheer: 'sleutel' });
+    s = run(s, { t: 'join', heroId: 'aelwen', name: '', token: 'tok-aelwen', gastheer: 'fout' });
+    expect(s.players.map(p => [p.heroId, p.host])).toEqual([['mus', false], ['bram', true], ['gerda', true], ['aelwen', false]]);
+    expect(() => applyCommand(s, { t: 'start', token: 'tok-mus' })).toThrow('gastheer');
+    expect(JSON.stringify(publicState(s))).not.toContain('sleutel');
   });
   it('alleen de gastheer start', () => {
     const s = lobby(['bram', 'mus']);
