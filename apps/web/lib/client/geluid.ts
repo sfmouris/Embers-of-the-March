@@ -37,7 +37,7 @@ const TRACKS: Record<Track, { file: string; loop: boolean }> = {
 export function sceneMuziek(sceneId: string): { rust: Track; gevecht: Track } {
   const id = sceneId.toLowerCase();
   if (id.includes('taverne')) return { rust: 'taverne', gevecht: 'gevecht-taverne' };
-  if (id.includes('baas') || id.includes('hart')) return { rust: 'grot', gevecht: 'gevecht-baas' };
+  if (id.includes('baas') || id.includes('hart') || id.includes('ysolde') || id.includes('ritueel')) return { rust: 'grot', gevecht: 'gevecht-baas' };
   if (id.includes('grot') || id.includes('riool') || id.includes('kerkhof') || id.includes('knekel')) return { rust: 'grot', gevecht: 'gevecht' };
   return { rust: 'stad', gevecht: 'gevecht' };
 }

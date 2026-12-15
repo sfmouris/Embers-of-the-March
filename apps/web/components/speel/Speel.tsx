@@ -27,6 +27,7 @@ import { useRoom } from '@/lib/client/useRoom';
 import { authHeader, useAccount } from '@/lib/client/auth';
 import { Inloggen, KiesNaam } from '@/components/account/Inloggen';
 import type { PublicState } from '@/lib/shared/net';
+import { VerhaalTel } from './Verhaal';
 
 type Mode =
   | { m: 'hand' }
@@ -129,6 +130,7 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
   const helden = useHelden(code);
   const { token, heroId, setHeroId, mijn } = helden;
   const [erbij, setErbij] = useState(false);
+  const [regieOpen, setRegieOpen] = useState(false);
   const [toast, setToast] = useState<{ id: number; text: string; bad?: boolean } | null>(null);
   const heroRef = useRef<string | null>(null);
   heroRef.current = heroId;
@@ -262,7 +264,26 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
             <button className="keuze-knop" onClick={() => setErbij(true)}>Speel er een bij</button>
           </div>
         )}
-        <Gevecht state={state} heroId={me.heroId} token={token} hostToken={hostToken} act={act} busyUntil={room.busyUntil} sendCursor={room.sendCursor} feed={feed} isHost={isHost} />
+        {state.phase === 'verhaal' && state.verhaal ? (
+          <VerhaalTel state={state} heroId={me.heroId} token={token} hostToken={hostToken} isHost={isHost} act={act} onRegie={() => setRegieOpen(true)} />
+        ) : (
+          <Gevecht state={state} heroId={me.heroId} token={token} hostToken={hostToken} act={act} busyUntil={room.busyUntil} sendCursor={room.sendCursor} feed={feed} isHost={isHost} />
+        )}
+        {regieOpen && (
+          <Regie onClose={() => setRegieOpen(false)}>
+            <RegieKnop label="Sla deze stap over" onClick={() => { setRegieOpen(false); void act({ t: 'regie', token: hostToken, actie: 'overslaan' }); }} />
+            <p className="regie-uitleg">Hangt het verhaal? Dit kiest, gooit of beslist voor de groep en gaat door.</p>
+            <RegieKnop label="Sla op en stop" onClick={() => { setRegieOpen(false); void act({ t: 'regie', token: hostToken, actie: 'opslaan' }); }} />
+            <label className="stem-schakel">
+              <input type="checkbox" checked={state.settings.stem} onChange={() => act({ t: 'regie', token: hostToken, actie: 'stem' })} />
+              Vertellersstem op het grote scherm
+            </label>
+            <VolumeRij label="Muziek" waarde={state.settings.muziek ?? GELUID_STANDAARD.muziek} onMin={() => act({ t: 'regie', token: hostToken, actie: 'muziek-' })} onPlus={() => act({ t: 'regie', token: hostToken, actie: 'muziek+' })} />
+            <VolumeRij label="Effecten" waarde={state.settings.effecten ?? GELUID_STANDAARD.effecten} onMin={() => act({ t: 'regie', token: hostToken, actie: 'effecten-' })} onPlus={() => act({ t: 'regie', token: hostToken, actie: 'effecten+' })} />
+            <SchermKeuze tv={state.settings.scherm === 'tv'} onScherm={() => act({ t: 'regie', token: hostToken, actie: 'scherm' })} />
+            <RegieKnop label="Terug naar de lobby" onClick={() => { setRegieOpen(false); void act({ t: 'regie', token: hostToken, actie: 'lobby' }); }} />
+          </Regie>
+        )}
         </>
       )}
     </div>
@@ -513,6 +534,9 @@ function Gevecht(props: {
         <h1>{state.afloop.result === 'gewonnen' ? 'Overwinning!' : 'Verslagen'}</h1>
         {state.afloop.tekst.map((t, i) => <p key={i}>{t.spreker && <b>{t.spreker}: </b>}{t.tekst}</p>)}
         <Geheim key={heroId} code={state.code} token={token} />
+ {props.isHost && state.verhaal && (
+          <button className="groot afloop-verder" onClick={() => act({ t: 'verhaal', token: hostToken, actie: { soort: 'verder' } })}>Verder met het verhaal</button>
+        )}
         {props.isHost && (
           <div className="regie-knoppen">
             <RegieKnop label="Speel het gevecht opnieuw" onClick={() => act({ t: 'regie', token: hostToken, actie: 'herstart' })} />
