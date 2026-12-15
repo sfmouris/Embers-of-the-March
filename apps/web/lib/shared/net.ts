@@ -14,7 +14,7 @@ export interface StateMsg {
 /** Vluchtig bericht: waar een speler met het touchpad naar wijst. Gaat niet via de database. */
 export interface CursorMsg {
   heroId: string;
-  mode: 'move' | 'aim' | 'none';
+  mode: 'move' | 'aim' | 'none' | 'geluidtest';
   abilityId?: string;
   x: number;
   y: number;

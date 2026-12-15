@@ -306,6 +306,7 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
             <VolumeRij label="Muziek" waarde={state.settings.muziek ?? GELUID_STANDAARD.muziek} onMin={() => act({ t: 'regie', token: hostToken, actie: 'muziek-' })} onPlus={() => act({ t: 'regie', token: hostToken, actie: 'muziek+' })} />
             <VolumeRij label="Effecten" waarde={state.settings.effecten ?? GELUID_STANDAARD.effecten} onMin={() => act({ t: 'regie', token: hostToken, actie: 'effecten-' })} onPlus={() => act({ t: 'regie', token: hostToken, actie: 'effecten+' })} />
             <SchermKeuze tv={state.settings.scherm === 'tv'} onScherm={() => act({ t: 'regie', token: hostToken, actie: 'scherm' })} />
+            <Casten aan={!!state.settings.casten} onWissel={() => act({ t: 'regie', token: hostToken, actie: 'casten' })} onTest={() => room.sendCursor({ heroId: '@gastheer', mode: 'geluidtest', x: 0, y: 0 })} />
             <SceneKiezer onKies={actie => { setRegieOpen(false); void act({ t: 'regie', token: hostToken, actie }); }} />
             <RegieKnop label="Terug naar de lobby" onClick={() => { setRegieOpen(false); void act({ t: 'regie', token: hostToken, actie: 'lobby' }); }} />
           </Regie>
@@ -469,6 +470,31 @@ function VolumeRij({ label, waarde, onMin, onPlus }: { label: string; waarde: nu
       <button className="keuze-knop" onClick={onMin} disabled={waarde <= 0} aria-label={`${label} zachter`}>−</button>
       <b>{waarde <= 0 ? 'Uit' : `${waarde}%`}</b>
       <button className="keuze-knop" onClick={onPlus} disabled={waarde >= 100} aria-label={`${label} harder`}>+</button>
+    </div>
+  );
+}
+
+/** Casten naar een Chromecast: lichter beeld op het grote scherm, korte uitleg en een geluidstest. */
+function Casten({ aan, onWissel, onTest }: { aan: boolean; onWissel: () => void; onTest: () => void }) {
+  const [uitleg, setUitleg] = useState(false);
+  return (
+    <div className="casten-blok">
+      <label className="stem-schakel">
+        <input type="checkbox" checked={aan} onChange={onWissel} />
+        Ik cast naar een Chromecast (lichter beeld)
+      </label>
+      <div className="casten-knoppen">
+        <button className="keuze-knop" onClick={() => setUitleg(u => !u)}>{uitleg ? 'Verberg' : 'Hoe cast ik?'}</button>
+        <button className="keuze-knop" onClick={onTest}>Test geluid</button>
+      </div>
+      {uitleg && (
+        <ol className="casten-uitleg">
+          <li>Open het grote scherm in Chrome op je laptop.</li>
+          <li>Menu ⋮ › Casten › Bronnen › <b>Tabblad casten</b>, kies je Chromecast.</li>
+          <li>Zet het vinkje hierboven aan en druk op de laptop op <b>F</b> voor volledig scherm.</li>
+          <li>Tik op Test geluid. Hoor je niets op de tv? Klik één keer in het tabblad op de laptop.</li>
+        </ol>
+      )}
     </div>
   );
 }
@@ -777,6 +803,7 @@ function Gevecht(props: {
           <VolumeRij label="Muziek" waarde={state.settings.muziek ?? GELUID_STANDAARD.muziek} onMin={() => act({ t: 'regie', token: hostToken, actie: 'muziek-' })} onPlus={() => act({ t: 'regie', token: hostToken, actie: 'muziek+' })} />
           <VolumeRij label="Effecten" waarde={state.settings.effecten ?? GELUID_STANDAARD.effecten} onMin={() => act({ t: 'regie', token: hostToken, actie: 'effecten-' })} onPlus={() => act({ t: 'regie', token: hostToken, actie: 'effecten+' })} />
           <SchermKeuze tv={state.settings.scherm === 'tv'} onScherm={() => act({ t: 'regie', token: hostToken, actie: 'scherm' })} />
+          <Casten aan={!!state.settings.casten} onWissel={() => act({ t: 'regie', token: hostToken, actie: 'casten' })} onTest={() => sendCursor({ heroId: '@gastheer', mode: 'geluidtest', x: 0, y: 0 })} />
         </Regie>
       )}
     </div>

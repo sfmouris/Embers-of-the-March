@@ -150,6 +150,8 @@ export interface GameState {
     /** Volume muziek en effecten op het grote scherm, 0 (uit) tot 100. Ontbreekt in oude standen: zie GELUID_STANDAARD. */
     muziek?: number;
     effecten?: number;
+    /** Casten naar Chromecast: lichter beeld (lagere resolutie, 30 fps, minder deeltjes). */
+    casten?: boolean;
   };
   /** Hoe lang de beamer nog bezig is met de laatste reeks (ms), gezet door de server */
   busyMs: number;
@@ -244,7 +246,7 @@ export interface VerhaalStand {
 
 export interface Quest { hoofd?: string; stap?: string; doel?: string; neven?: string }
 
-export type RegieActie = `naar:${string}` | 'overslaan' | 'herstart' | 'winnen' | 'stem' | 'scherm' | 'lobby' | 'vijandbeurt' | 'opslaan' | 'muziek+' | 'muziek-' | 'effecten+' | 'effecten-' | 'initiatief';
+export type RegieActie = `naar:${string}` | 'overslaan' | 'herstart' | 'winnen' | 'stem' | 'scherm' | 'lobby' | 'vijandbeurt' | 'opslaan' | 'muziek+' | 'muziek-' | 'effecten+' | 'effecten-' | 'initiatief' | 'casten';
 
 /** Volume als een oude stand nog geen waarde heeft */
 export const GELUID_STANDAARD = { muziek: 40, effecten: 80 } as const;

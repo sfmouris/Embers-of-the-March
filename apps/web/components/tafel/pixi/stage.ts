@@ -258,6 +258,20 @@ export class Stage {
     }
   }
 
+  private casten = false;
+  /** Casten naar Chromecast: resolutie 1, 30 fps en de helft van de deeltjes. Zo blijft de stream vloeiend. */
+  setCasten(aan: boolean) {
+    if (aan === this.casten || this.destroyed) return;
+    this.casten = aan;
+    this.parts.zuinig = this.topParts.zuinig = aan ? 0.5 : 1;
+    this.app.ticker.maxFPS = aan ? 30 : 0;
+    const res = aan ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    this.app.renderer.resize(this.app.screen.width, this.app.screen.height, res);
+    if (aan) this.app.canvas.dataset.casten = '1';
+    else delete this.app.canvas.dataset.casten;
+    this.layout();
+  }
+
   layout() {
     const sw = this.app.screen.width;
     const sh = this.app.screen.height;

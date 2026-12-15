@@ -237,6 +237,7 @@ class Laag {
   private vuil = false;
   private w = 0;
   private h = 0;
+  private pr = 0;
 
   constructor(private host: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
@@ -265,9 +266,13 @@ class Laag {
       if (!this.host.isConnected) return weg(this.host);
       const w = this.host.clientWidth;
       const h = this.host.clientHeight;
-      if (w !== this.w || h !== this.h) {
+      // Bij casten tekent de steen op resolutie 1 (zie Stage.setCasten).
+      const pr = this.host.dataset.casten ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+      if (w !== this.w || h !== this.h || pr !== this.pr) {
         this.w = w;
         this.h = h;
+        this.pr = pr;
+        this.renderer.setPixelRatio(pr);
         this.renderer.setSize(w, h);
         this.cam.right = w;
         this.cam.bottom = -h;

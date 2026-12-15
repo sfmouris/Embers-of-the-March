@@ -50,7 +50,11 @@ export default function Tafel({ code }: { code: string }) {
     if (stageRef.current) stageRef.current.play(events, state);
     else pendingRef.current.push({ events, state });
   }, []);
-  const onCursor = useCallback((c: CursorMsg) => stageRef.current?.cursor(c), []);
+  const onCursor = useCallback((c: CursorMsg) => {
+    // De gastheer test vanaf zijn telefoon of het geluid via de tv/Chromecast komt.
+    if (c.mode === 'geluidtest') return void geluid.speel('natuurlijk-20');
+    stageRef.current?.cursor(c);
+  }, []);
   const room = useRoom(code, { onEvents, onCursor });
   const { state, info } = room;
   stateRef.current = state;
@@ -84,6 +88,11 @@ export default function Tafel({ code }: { code: string }) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sceneId]);
+
+  const casten = !!state?.settings.casten;
+  useEffect(() => {
+    if (stageReady) stageRef.current?.setCasten(casten);
+  }, [casten, stageReady]);
 
   useEffect(() => {
     if (state && stageRef.current && !stageRef.current.busy) stageRef.current.sync(state);
@@ -239,7 +248,7 @@ export default function Tafel({ code }: { code: string }) {
   const beurtTekst = state.phase !== 'gevecht' ? '' : state.initWacht ? 'Gooi Initiative' : nu ? `${nu.short} aan zet` : actief ? `${actief.short} aan zet` : '';
 
   return (
-    <div className={`tafel ${tv ? 'tv' : 'beamer'} ${state.phase === 'gevecht' || state.phase === 'afloop' ? 'met-stroken' : ''}`}>
+    <div className={`tafel ${tv ? 'tv' : 'beamer'} ${state.settings.casten ? 'casten' : ''} ${state.phase === 'gevecht' || state.phase === 'afloop' ? 'met-stroken' : ''}`}>
       <div ref={hostRef} className="tafel-canvas" />
       {!stageReady && <div className="tafel-laden">De taverne wordt opgebouwd...</div>}
 

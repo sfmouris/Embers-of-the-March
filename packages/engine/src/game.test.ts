@@ -89,6 +89,14 @@ describe('scherm', () => {
     s = run(s, { t: 'regie', token: 'tok-bram', actie: 'scherm' });
     expect(s.settings.scherm).toBe('tafel');
   });
+  it('casten zet alleen de gastheer aan en uit', () => {
+    let s = lobby(['bram', 'mus']);
+    expect(() => applyCommand(s, { t: 'regie', token: 'tok-mus', actie: 'casten' })).toThrow('gastheer');
+    s = run(s, { t: 'regie', token: 'tok-bram', actie: 'casten' });
+    expect(s.settings.casten).toBe(true);
+    s = run(s, { t: 'regie', token: 'tok-bram', actie: 'casten' });
+    expect(s.settings.casten).toBe(false);
+  });
 });
 
 describe('gevecht', () => {

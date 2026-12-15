@@ -668,6 +668,11 @@ function regie(ctx: Ctx, actie: RegieActie) {
     emit(ctx, { t: 'toast', tekst: 'De avond is opgeslagen. Tot de volgende keer!' });
     return;
   }
+  if (actie === 'casten') {
+    s.settings.casten = !s.settings.casten;
+    emit(ctx, { t: 'toast', tekst: s.settings.casten ? 'Casten aan: het grote scherm tekent lichter.' : 'Casten uit: volle kwaliteit.' });
+    return;
+  }
   if (actie === 'scherm') {
     s.settings.scherm = s.settings.scherm === 'tv' ? 'tafel' : 'tv';
     emit(ctx, { t: 'toast', tekst: s.settings.scherm === 'tv' ? 'Groot scherm: tv.' : 'Groot scherm: beamer.' });
