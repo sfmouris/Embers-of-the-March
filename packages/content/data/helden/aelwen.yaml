@@ -14,5 +14,19 @@ vaardigheden: [vuurschicht, brandende_handen, verbrijzelen, mistige_stap, sprint
 rol: Groepen raken, terrein beheersen
 speelstijl: "Sterk op afstand, kwetsbaar van dichtbij. Kies je plek goed."
 achtergrond: "Elfse leerling van de overleden hofmagiër Corvin. Corvin stierf vorige maand bij een 'ongeluk' in zijn toren."
-geheim: "Corvin probeerde een nieuw Fireheart te maken. Jij weet dat, en je wilt die kennis zelf. Doel: haal de splinter van het oude hart uit zijn toren."
-band: "Je vindt Gerda's geloof dom, maar je hebt haar nodig voor de formule."
+geheim: "In zijn laatste brief aan jou schreef Corvin één zin die je niet begreep. “Het oude hart heeft een splinter. Wie die draagt, hoort wat het vuur weet.”"
+band: "Je vindt Gerda's geloof kinderachtig. Een vuur is een vuur. Maar voor de formule van de Hearth heb je een priester nodig, en zij is de enige die je vertrouwt."
+# Uit het draaiboek (data/avond-1/helden). doel en beloning zijn geheim, net als geheim en band.
+intro:
+  - "Jij bent Aelwen Thornvale. Elf jaar lang was je de leerling van Meester Corvin, hofmagiër van Kolvenmark."
+  - "Een maand geleden vond men Corvin dood in zijn toren. Een ongeluk met een experiment, zei de burgemeester. De toren werd verzegeld. Zijn boeken ook."
+  - "Jij weet waar hij aan werkte. Hij wilde een nieuw Fireheart maken. Een tweede Hearth, sterker dan de eerste. Hij was dichtbij. Je zag het in zijn ogen in de laatste week."
+  - "Je hebt al eens ingebroken in de toren. Je vond niets. De echte aantekeningen moeten ergens anders liggen."
+uiterlijk: "Lange elf met as-blond haar, inktvlekken op haar vingers en een boek dat ze nooit dichtdoet."
+doel: "Haal de splinter van het oude Fireheart uit de Sterrentoren."
+beloning: "Draag je de splinter, dan doen je vuurspreuken 1d6 extra. Maar het vuur kent jou dan ook."
+citaten:
+  - "“Iedereen weg bij die kant.”"
+  - "“Dit is geen magie. Dit is werk.”"
+  - "“Corvin had gelijk. Natuurlijk had hij gelijk.”"
+proeven: { atletiek: 0, vingervlugheid: 2, sluipen: 2, religie: 3, arcana: 5, overtuigen: 0, intimideren: 0, misleiden: 2 }

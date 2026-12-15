@@ -1,0 +1,137 @@
+id: g_ysolde
+met: ysolde
+aanvoerder: rouleer
+start: begin
+knopen:
+  begin:
+    regels:
+      - { spreker: ysolde, tekst: "“Jullie zijn gekomen. Goed. Ik wilde dat iemand het zag.”" }
+      - { spreker: ysolde, tekst: "“Weten jullie wat dit is? Ze noemen het het Fireheart. Het is een graf. Het grootste graf van de Mark.”" }
+      - { spreker: ysolde, tekst: "“Mijn grootmoeder zit erin. Mijn vader. Mijn broer, sinds vorig jaar. Ik hoor ze, als ik dichtbij genoeg kom. Ze hebben het koud. Is dat niet grappig? In een vuur. Ze hebben het koud.”" }
+    telefoon:
+      gerda: "Ze heeft gelijk. Je weet dat ze gelijk heeft. Anselm zit er ook in."
+    antwoorden:
+      - { tekst: "“Als je het hart breekt, sterft de stad.”", naar: stad }
+      - { tekst: "“Waarom heb je het niet gewoon gezegd? Aan de raad, aan iemand?”", naar: raad }
+      - { tekst: "“Je hebt huurlingen op ons afgestuurd. Een taverne in brand gestoken.”", naar: huurlingen }
+  stad:
+    regels:
+      - { spreker: ysolde, tekst: "“De stad. Ja. De stad die tweehonderd jaar warm bleef door haar eigen doden te verbranden. Die stad.”" }
+      - { spreker: ysolde, tekst: "“Laat ze maar eens zelf op de muren staan. Zoals ieder ander dorp in de Mark. Zoals mensen.”" }
+    naar: keuzepunt
+  raad:
+    regels:
+      - { spreker: ysolde, tekst: "“Dat heb ik gedaan. Drie keer. De burgemeester bedankte me voor mijn zorgen en liet me de trap af brengen.”" }
+      - { spreker: ysolde, tekst: "“Vrijbloed weet het, kinderen. Alle burgemeesters weten het. Het staat in de ambtsketen gegraveerd. Aan de binnenkant.”" }
+    gevolgen: [{ vlag: aldert_wist_het }]
+    telefoon:
+      bram: "De burgemeester. Zijn trillende handen. Je dacht dat het angst was. Misschien was het schuld."
+    naar: keuzepunt
+  huurlingen:
+    regels:
+      - { spreker: ysolde, tekst: "“Ik heb mensen betaald om The Fox stil te houden. Niet om hem te doden. Het vuur was een ongeluk.”" }
+      - { spreker: ysolde, tekst: "“Nee. Dat is gelogen. Ik wist dat het kon gebeuren. Ik vond het niet erg genoeg. Zo ver ben ik al.”" }
+    naar: keuzepunt
+  keuzepunt:
+    regels:
+      - { spreker: verteller, tekst: "Ysolde houdt haar kaars boven het hart. De vlam buigt naar beneden, naar de steen, alsof hij naar huis wil." }
+    antwoorden:
+      - { tekst: "“Als je het hart breekt, sterft de stad.”", naar: stad }
+      - { tekst: "“Waarom heb je het niet gewoon gezegd? Aan de raad, aan iemand?”", naar: raad }
+      - { tekst: "“Je hebt huurlingen op ons afgestuurd. Een taverne in brand gestoken.”", naar: huurlingen }
+      - { tekst: "“Genoeg gepraat.”", naar: einde }
+---
+# Alleen als Sparrow haar geheim nog niet deelde. Sparrow is aanvoerder van dit stukje.
+id: g_ysolde_mus
+met: ysolde
+aanvoerder: mus
+start: mus_moment
+knopen:
+  mus_moment:
+    regels:
+      - { spreker: ysolde, tekst: "“En jij. Kleine Sparrow. Ik heb je nooit bedankt. Zonder jouw sleutel was ik hier niet.”" }
+      - { spreker: verteller, tekst: "Het wordt stil op het eiland. Iedereen kijkt naar Sparrow." }
+    gevolgen: [{ vlag: mus_ontmaskerd }]
+    antwoorden:
+      - { tekst: "Luisteren naar wat ze nog meer zegt.", voorwaarde: { voorwerp: zegel_van_rust }, naar: aanbod }
+      - { tekst: "Ze kijken naar je. Zeg iets.", voorwaarde: { niet_vlag: zegel_gevonden }, naar: mus_kiest }
+  aanbod:
+    regels:
+      - { spreker: ysolde, tekst: "“Ik weet van je schuld bij The Fox. Ik betaal hem. Alles. Geef mij alleen dat zilveren Zegel uit de tas van jullie priesteres. Jij kunt dat. Niemand ziet het.”" }
+    naar: mus_kiest
+  mus_kiest:
+    regels:
+      - { spreker: verteller, tekst: "Sparrow moet kiezen. Op haar telefoon staat de vraag. Niemand anders ziet wat ze kiest." }
+    telefoon:
+      mus: "Liegen: zeg dat Ysolde liegt (Deception DC 14). Bekennen: zeg de waarheid, hardop. Heeft de groep het Zegel, dan kun je ook verraden: pak het en geef het haar. Je schuld is dan weg."
+    antwoorden:
+      - tekst: "(Sparrow liegt) “Ik heb die vrouw nog nooit gezien.”"
+        voorwaarde: { aanvoerder: mus }
+        proef: { vaardigheid: misleiden, dc: 14, wie: mus, gelukt: leugen_lukt, mislukt: leugen_faalt }
+      - { tekst: "(Sparrow bekent) “Het was ik. Ik maakte de sleutel. Ik wist niet waarvoor.”", voorwaarde: { aanvoerder: mus }, gevolgen: [{ vlag: mus_bekende }, { vlag: voordeel_ysolde }], naar: bekend }
+      - { tekst: "(Sparrow verraadt) Pak het Zegel.", voorwaarde: { aanvoerder: mus, voorwerp: zegel_van_rust }, gevolgen: [{ vlag: mus_verraadde }, { neem_voorwerp: zegel_van_rust }, { vlag: zegel_bij_ysolde }], naar: verraad }
+  leugen_lukt:
+    regels:
+      - { spreker: verteller, tekst: "Sparrow kijkt Ysolde recht aan en haalt haar schouders op. Zo overtuigend dat zelfs Ysolde twijfelt." }
+      - { spreker: ysolde, tekst: "“Hm. Dan heb ik me vergist. Het is donker hier.”" }
+    gevolgen: [{ wis_vlag: mus_ontmaskerd }, { vlag: mus_loog }]
+    telefoon:
+      mus: "Je bent er weer mee weg. Je bent er altijd mee weg. Waarom voelt het dit keer niet zo?"
+    naar: keuzepunt_na_mus
+  leugen_faalt:
+    regels:
+      - { spreker: ysolde, tekst: "“Ach, kind. Ik heb je gezien in de werkplaats van The Fox. Je had wasresten op je mouw. Net als ik.”" }
+    naar: keuzepunt_na_mus
+  bekend:
+    regels:
+      - { spreker: ysolde, tekst: "“Eerlijk. Wat jammer. Eerlijke mensen zijn zo moeilijk om te kopen.”" }
+    naar: keuzepunt_na_mus
+  verraad:
+    regels:
+      - { spreker: verteller, tekst: "Sparrow is snel. Zo snel dat Gerda het pas merkt als het Zegel al in Ysoldes hand ligt." }
+      - { spreker: ysolde, tekst: "“Dank je. Je schuld is betaald. Je bent nu net zo schuldig als ik. Welkom.”" }
+    telefoon:
+      mus: "Het Zegel is weg. Je schuld ook. Je kunt het terughalen: sta naast Ysolde in het gevecht en speel Fast Hands."
+      gerda: "Je tas is lichter. Het Zegel. Sparrow."
+    naar: keuzepunt_na_mus
+  keuzepunt_na_mus:
+    regels:
+      - { spreker: verteller, tekst: "Ysolde draait zich weer naar het hart." }
+    naar: einde
+---
+# Het slot: een derde weg voorstellen, of vechten.
+id: g_ysolde_slot
+met: ysolde
+aanvoerder: rouleer
+start: keuze
+knopen:
+  keuze:
+    regels:
+      - { spreker: ysolde, tekst: "“Nou? Ga je me tegenhouden? Of kijk je toe?”" }
+    antwoorden:
+      - tekst: "“Er is een derde weg. Het Zegel van Anselm en de formule van Corvin. Help ons.”"
+        voorwaarde: { vlag: [zegel_gevonden, formule_gevonden, ysolde_huilde], niet_vlag: zegel_bij_ysolde }
+        proef: { vaardigheid: overtuigen, dc: 12, gelukt: overtuigd, mislukt: niet_overtuigd }
+      - tekst: "“Er is een derde weg. Het Zegel van Anselm en de formule van Corvin. Help ons.”"
+        voorwaarde: { vlag: [zegel_gevonden, formule_gevonden], niet_vlag: [ysolde_huilde, zegel_bij_ysolde] }
+        proef: { vaardigheid: overtuigen, dc: 16, gelukt: overtuigd, mislukt: niet_overtuigd }
+      - { tekst: "“Stap weg van het hart, Ysolde. Laatste kans.”", naar: gevecht }
+  overtuigd:
+    regels:
+      - { spreker: ysolde, tekst: "“Eén voor één. Zonder dat de muren vallen.”" }
+      - { spreker: ysolde, tekst: "“Daar heb ik tien jaar naar gezocht. En jullie vonden het in één nacht.”" }
+      - { spreker: verteller, tekst: "Ze laat de kaars zakken. Ze huilt niet. Ze lacht, heel kort, alsof iemand haar een grap vertelde die ze al lang kende." }
+      - { spreker: ysolde, tekst: "“Goed. Maar ze zullen niet blij zijn dat we komen. Ze weten niet meer wat helpen is.”" }
+    gevolgen: [{ vlag: ysolde_helpt }, { vfx: vfx.groot.ysolde_kaars_zakt }]
+    naar: einde
+  niet_overtuigd:
+    regels:
+      - { spreker: ysolde, tekst: "“Een zegel. Een formule. Mooie woorden van dode mannen die zelf nooit iets durfden.”" }
+      - { spreker: ysolde, tekst: "“Nee. Ik heb lang genoeg gewacht op mannen met formules.”" }
+    naar: gevecht
+  gevecht:
+    regels:
+      - { spreker: ysolde, tekst: "“Ik wilde dat het niet zo hoefde.”" }
+      - { spreker: ysolde, tekst: "“Grootmoeder. Vader. Kom maar.”", toon: roep }
+      - { spreker: verteller, tekst: "Ysolde blaast haar kaars uit. Elke vlam in de grot buigt naar haar toe.", vfx: vfx.groot.ysolde_fase_1 }
+    naar: einde

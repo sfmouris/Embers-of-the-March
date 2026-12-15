@@ -1,0 +1,57 @@
+id: sterrentoren
+naam: Bovenkamer van de Sterrentoren
+kaart:
+  beeld: /kaarten/sterrentoren-werkkamer.jpg
+  kolommen: 30
+  rijen: 17
+  terrein: |
+    ##############################
+    #############....#############
+    ###########........###########
+    ##########.kkk......##########
+    #########..kkk...kkk.#########
+    ########...kkk...kkk.k########
+    ########kk...rrrrkkk.k########
+    ########kk..rrrrrr.kkk########
+    ########kk..rrrrrr.kkk########
+    ########....rrrrrr.kkk########
+    ########.....rrrr....k########
+    #########kk..........#########
+    #########kk....SSS...#########
+    ##########.kkk.SSS..##########
+    ###########kkk.SSS.###########
+    ##############.S##############
+    ##############################
+  legenda:
+    "#": { naam: torenmuur, begaanbaar: false, zicht: true }
+    ".": { naam: vloer van koper en glas, begaanbaar: true }
+    "r": { naam: sterrenringen, begaanbaar: true }
+    "k": { naam: boekenkast, begaanbaar: false, dekking: true, brandbaar: true }
+    "S": { naam: wenteltrap, begaanbaar: true, moeilijk: true }
+  lichten:
+    - { cel: [8, 9], straal: 3, kleur: "#6fb6ff" }
+    - { cel: [19, 11], straal: 3, kleur: "#6fb6ff" }
+    - { cel: [14, 2], straal: 3, kleur: "#6fb6ff" }
+intro:
+  - tekst: De blauwe lampen knallen een voor een uit hun glas. Uit elke lamp springt iets. Klein, gloeiend, met armen van druipende steen.
+helden:
+  bram: [14, 12]
+  mus: [13, 12]
+  gerda: [15, 12]
+  aelwen: [16, 12]
+vijanden:
+  - { monster: magma_mefiet, cel: [8, 9], id: mefiet_1 }
+  - { monster: magma_mefiet, cel: [19, 11], id: mefiet_2, vanafHelden: 2 }
+  - { monster: magma_mefiet, cel: [14, 2], id: mefiet_3, vanafHelden: 4 }
+doelen:
+  - { id: versla, tekst: Versla de Magma Mephits }
+  - { id: raadsel, tekst: "Of los het raadsel op: dan vallen ze uit de lucht" }
+kreten:
+  magma_mefiet: ["“Hihihi! Warm!”", "“Meester is dood! Meester is DOOD!”", "“Niet de boeken! Wel de boeken!”"]
+afloop:
+  gewonnen:
+    - als: []
+      tekst:
+        - tekst: Het ruikt naar verbrand papier. Corvin zou woedend zijn.
+  verloren:
+    - tekst: Jullie strompelen de trap af, rokend. Boven giechelen de Mephits. Na een kwartier zijn ze in slaap gevallen. Jullie proberen het opnieuw.

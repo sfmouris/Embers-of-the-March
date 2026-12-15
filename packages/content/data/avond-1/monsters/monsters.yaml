@@ -1,0 +1,136 @@
+# Vijanden van avond 1 die nog niet in data/monsters staan (bouwthread).
+# Waarden uit SRD 5.2.1 (CC-BY-4.0). "aanpassing" zegt wat wij veranderden.
+# Bandit, Tough en Cultist staan al in data/monsters van de bouwthread; hier niet dubbel.
+# Balans wordt getoetst met nagespeelde gevechten; getallen met (*) zijn de eerste schatting.
+
+- id: asflard
+  naam: Ash Husk
+  srd: Zombie (SRD 5.2.1), sterk afgezwakt
+  aanpassing: "Oefenvijand voor de proloog. Valt bij elke treffer om. Leven 4 (*), geen Undead Fortitude."
+  leven: 4
+  pantser: 8
+  snelheid_m: 6
+  stats: { kra: 13, beh: 6, con: 10, int: 3, wij: 6, cha: 5 }
+  aanvallen:
+    - { naam: Asgreep, soort: nabij, raak: 3, bereik_m: 1.5, schade: "1d4+1 necrotisch", vfx: vfx.vijand.asgreep }
+  immuun: [gif]
+  xp: 10
+  beschrijving: "Een soldaat van rook en stof. Valt uiteen als je er hard genoeg tegenaan slaat."
+
+- id: roet
+  naam: Henrik Soot
+  srd: Warrior Veteran (SRD 5.2.1)
+  aanpassing: "Leven 65 naar 52, schade 2d6+3 naar 2d6+1 (*). Geeft zich over op 26 leven of minder."
+  leven: 52
+  pantser: 17
+  snelheid_m: 9
+  stats: { kra: 16, beh: 13, con: 14, int: 10, wij: 11, cha: 10 }
+  meervoudig: 2
+  aanvallen:
+    - { naam: Slagzwaard, soort: nabij, raak: 5, bereik_m: 1.5, schade: "2d6+1 snijdend", vfx: vfx.wapen.zwaardzwaai_zwaar }
+    - { naam: Zware kruisboog, soort: afstand, raak: 3, bereik_m: 30, schade: "1d10+1 stekend", vfx: vfx.wapen.bout }
+  eigenschappen:
+    - "Pareren (reactie): +2 pantser tegen één aanval van dichtbij als hij een wapen vasthoudt."
+    - "Overgave: op 26 leven of minder legt hij zijn zwaard neer. Het gevecht gaat door tot de harnassen vallen."
+  xp: 700
+  beschrijving: "Grijze oud-kapitein in een gedeukt borstkuras. Vecht als iemand die nooit heeft verloren en daar erg moe van is."
+
+- id: bezield_harnas
+  naam: Bezield harnas
+  srd: Animated Armor (SRD 5.2.1)
+  leven: 33
+  pantser: 18
+  snelheid_m: 7.5
+  stats: { kra: 14, beh: 11, con: 13, int: 1, wij: 3, cha: 1 }
+  meervoudig: 2
+  aanvallen:
+    - { naam: Klap, soort: nabij, raak: 4, bereik_m: 1.5, schade: "1d6+2 stomp", vfx: vfx.wapen.ijzerklap }
+  immuun: [gif, psychisch, betoverd, verlamd, versteend, bang]
+  xp: 200
+  beschrijving: "Leeg harnas met een bleek vuur achter het vizier. Ysolde bezielde het met een ziel uit de Hearth."
+
+- id: skelet
+  naam: Skelet van de Mark
+  srd: Skeleton (SRD 5.2.1)
+  leven: 13
+  pantser: 14
+  snelheid_m: 9
+  stats: { kra: 10, beh: 16, con: 15, int: 6, wij: 8, cha: 5 }
+  aanvallen:
+    - { naam: Kort zwaard, soort: nabij, raak: 5, bereik_m: 1.5, schade: "1d6+3 stekend", vfx: vfx.wapen.roestig_zwaard }
+    - { naam: Korte boog, soort: afstand, raak: 5, bereik_m: 24, schade: "1d6+3 stekend", vfx: vfx.wapen.pijl }
+  kwetsbaar: [stomp]
+  immuun: [gif]
+  xp: 50
+  beschrijving: "Oude soldaat van de oorlog om de Mark. Nog steeds in dienst."
+
+- id: ghoul
+  naam: Grafeter
+  srd: Ghoul (SRD 5.2.1)
+  leven: 22
+  pantser: 12
+  snelheid_m: 9
+  stats: { kra: 13, beh: 15, con: 10, int: 7, wij: 10, cha: 6 }
+  meervoudig: 2
+  aanvallen:
+    - { naam: Beet, soort: nabij, raak: 4, bereik_m: 1.5, schade: "1d6+2 stekend plus 1d6 necrotisch", vfx: vfx.vijand.beet }
+    - { naam: Klauw, soort: nabij, raak: 4, bereik_m: 1.5, schade: "1d4+2 snijdend", uitleg: "Geen elf en geen ondode? Gestel tegen 10, anders verlamd tot het einde van zijn volgende beurt." }
+  eigenschappen: ["Aanvalsregel: twee keer Beet, of Klauw op een held die nog niet verlamd is."]
+  immuun: [gif, betoverd]
+  xp: 200
+  beschrijving: "Iets wat ooit een mens was en nu alleen nog honger is. Klimt in ronde 2 uit een graf."
+
+- id: schaduw
+  naam: Asgrauwe schaduw
+  srd: Shadow (SRD 5.2.1)
+  leven: 27
+  pantser: 12
+  snelheid_m: 12
+  stats: { kra: 6, beh: 14, con: 13, int: 6, wij: 10, cha: 8 }
+  aanvallen:
+    - { naam: Zuigende veeg, soort: nabij, raak: 4, bereik_m: 1.5, schade: "1d6+2 necrotisch", uitleg: "Kracht van het doel zakt 1d4 tot een lange rust. Avond 1: geen dood op 0 Kracht, wel nadeel op Kracht.", vfx: vfx.vijand.schaduwveeg }
+  eigenschappen: ["Vormloos: glijdt door kieren.", "Op een schaduwvak: verstoppen als bonus."]
+  weerstand: [zuur, kou, vuur, bliksem, donder]
+  kwetsbaar: [stralend]
+  immuun: [necrotisch, gif]
+  xp: 100
+  beschrijving: "Een Asgrauwe: een ziel die de Hearth niet kon vasthouden. Grijs, zonder gezicht, koud."
+
+- id: magma_mefiet
+  naam: Magma Mephit
+  srd: Magma Mephit (SRD 5.2.1)
+  leven: 18
+  pantser: 11
+  snelheid_m: 9
+  vliegen_m: 9
+  stats: { kra: 8, beh: 12, con: 12, int: 7, wij: 10, cha: 10 }
+  aanvallen:
+    - { naam: Klauw, soort: nabij, raak: 3, bereik_m: 1.5, schade: "1d4+1 snijdend plus 1d6 vuur", vfx: vfx.vijand.magma_klauw }
+    - { naam: Vuuradem (6), soort: redding, dc: 11, bereik_m: 4.5, schade: "2d6 vuur, half bij redding (Behendigheid)", uitleg: "Kegel. Herlaadt op een 6.", vfx: vfx.vijand.vuuradem }
+  eigenschappen: ["Doodsknal: als hij sterft, ontploft hij. Iedereen binnen 1,5 m rolt Behendigheid 11 of 2d6 vuur (half bij redding)."]
+  kwetsbaar: [kou]
+  immuun: [vuur, gif]
+  xp: 100
+  beschrijving: "Klein, giechelend en druipend. Corvin hield ze als lampen. Ze vonden dat nooit leuk."
+
+- id: ysolde
+  naam: Ysolde Chandler
+  srd: Cultist Fanatic (SRD 5.2.1)
+  aanpassing: "Eindbaas. Leven 44 naar 88 (*), pantser 13 naar 14, twee fasen, kaarsvuur in plaats van necrotisch, eigen grotacties. Geen Command of Hold Person in avond 1."
+  leven: 88
+  pantser: 14
+  snelheid_m: 9
+  stats: { kra: 11, beh: 14, con: 12, int: 10, wij: 14, cha: 13 }
+  meervoudig: 1
+  aanvallen:
+    - { naam: Kaarsmes, soort: nabij, raak: 5, bereik_m: 1.5, schade: "1d8+2 snijdend plus 2d6 vuur", vfx: vfx.wapen.kaarsmes }
+    - { naam: Kaarsvlam, soort: afstand, raak: 5, bereik_m: 18, schade: "2d8 vuur", uitleg: "Ze knipt met haar vingers en een vlam springt van haar kaars naar het doel.", vfx: vfx.spreuk.kaarsvlam }
+  eigenschappen:
+    - "Fase 1 (88 tot 45): één aanval per beurt. Bonus: Asgrauwen roepen, 2 Ash Husks uit de muur (om de beurt)."
+    - "Fase 2 (44 of minder): twee aanvallen per beurt. De grot stort in (zie gevecht). Ze roept geen Ash Husks meer, maar haar kaars wordt een vlammenzweep (bereik 3 m)."
+    - "Trek aan de splinter (fase 2, één keer): als Aelwen de splinter draagt, rolt Aelwen Wijsheid 13. Mislukt: ze verliest haar volgende beurt. Gelukt: Ysolde krijgt zelf 2d6 vuur."
+    - "Wraak van het Zegel: heeft zij het Zegel (Sparrow verried), dan heeft ze Advantage op Saving Throws. Wie het met Fast Hands terugpakt, ontneemt haar dat."
+    - "Op 0 leven: ze valt op haar knieën en geeft op. Ze sterft niet, tenzij de groep dat kiest."
+  weerstand: [vuur]
+  xp: 1100
+  beschrijving: "Meesteres van het Chandlers' Guild. Rustig, helder, nooit boos. Vecht als iemand die al heeft verloren wat ze kon verliezen."

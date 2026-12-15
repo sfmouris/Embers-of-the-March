@@ -1,0 +1,55 @@
+# Personages van avond 1. "stem" is de regie voor de vooraf gemaakte stemmen.
+- id: verteller
+  naam: De Verteller
+  rol: Vertelt het verhaal op de beamer.
+  stem: Warm, laag, rustig tempo. Oude zeeman bij een vuur. Zakt naar fluisteren bij spanning.
+- id: aldert
+  naam: Burgemeester Aldert Vrijbloed
+  rol: Burgemeester van Kolvenmark. Geeft de opdracht.
+  stem: Zestiger, deftig maar bang. Praat te snel als hij zenuwachtig is.
+  portret: burgemeester
+- id: joost
+  naam: Joost Kroes
+  rol: Waard van The Cracked Tankard.
+  stem: Brede borst, hees van het roepen. Grapt als hij bang is.
+  portret: waard
+- id: vos
+  naam: The Fox
+  rol: Heler. Weet wie de sleutel bestelde.
+  stem: Glad, vleiend, net te beleefd. Wordt piepend als hij in nood zit.
+  portret: vos
+- id: grete
+  naam: Grete Hamerslag
+  rol: Smidsmeester, gevangen in haar eigen gildehuis.
+  stem: Kort, grof, geen woord te veel. Lacht zelden, maar dan hard.
+- id: roet
+  naam: Henrik Soot
+  rol: Oud-kapitein van de Border Watch, nu huurling van het Chandlers' Guild.
+  stem: Vijftiger, schor, moe. Klinkt kalm, maar breekt als het over Greybridge gaat.
+  portret: roet
+- id: wouter
+  naam: Wouter Schop
+  rol: Doodgraver van het Knekelhof.
+  stem: Oude man, zacht, droog. Telt hardop als hij zenuwachtig is.
+- id: anselm
+  naam: Father Anselm
+  rol: Leermeester van Gerda, gevangen in de Hearth.
+  stem: Lieve oude stem met een echo, alsof hij door een schoorsteen praat.
+  portret: anselm
+- id: corvijn
+  naam: Meester Corvin
+  rol: Overleden hofmagiër, leermeester van Aelwen. Spreekt via een opgenomen echo.
+  stem: Scherp, snel, vol van zichzelf. Hoest tussen de zinnen.
+- id: ysolde
+  naam: Ysolde Chandler
+  rol: Meesteres van het Chandlers' Guild. Stal het Fireheart.
+  stem: Vrouw van middelbare leeftijd. Zacht, helder, nooit boos. Klinkt als iemand die gelijk heeft.
+  portret: ysolde
+- id: menigte
+  naam: De menigte
+  rol: Burgers van Kolvenmark op het marktplein.
+  stem: Koor van stemmen, gejuich, geroezemoes.
+- id: huurling
+  naam: Guild Sellsword
+  rol: Aanvoerder van de messentrekkers in de taverne.
+  stem: Dertiger, rauw, spot graag.

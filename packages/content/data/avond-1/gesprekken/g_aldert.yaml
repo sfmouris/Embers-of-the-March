@@ -1,0 +1,61 @@
+id: g_aldert
+met: aldert
+aanvoerder: gerda
+start: begin
+knopen:
+  begin:
+    regels:
+      - { spreker: aldert, tekst: "“Jullie. Jullie vochten. Mijn wacht stond te kijken en jullie vochten.”" }
+      - { spreker: aldert, tekst: "“Luister. Zonder het Fireheart houden de muren het tot zonsopgang. Dat zeggen de boeken. Daarna niet meer.”" }
+      - { spreker: aldert, tekst: "“Ik heb niemand anders. Willen jullie het terughalen?”" }
+    antwoorden:
+      - { tekst: "“Wie kon bij de kooi komen?”", naar: kooi }
+      - { tekst: "“Wat gebeurt er precies bij zonsopgang?”", naar: zonsopgang }
+      - { tekst: "“Wat levert het ons op?”", naar: beloning }
+      - { tekst: "“Gerda, de Hearth is jouw vuur. Zeg iets.”", voorwaarde: { aanvoerder: gerda }, naar: gerda_spreekt }
+      - { tekst: "“We gaan. Waar beginnen we?”", naar: joost }
+  kooi:
+    regels:
+      - { spreker: aldert, tekst: "“Niemand! Er is één sleutel en die hangt om mijn nek. Kijk. Hier.”" }
+      - { spreker: aldert, tekst: "“De kooi is niet geforceerd. Iemand had een tweede sleutel. Maar er IS geen tweede sleutel.”" }
+    telefoon:
+      mus: "Er is een tweede sleutel. Jij hebt hem gemaakt. Je voelt het zweet in je nek. Niemand kijkt naar jou. Nog niet."
+    antwoorden:
+      - { tekst: "“Wat gebeurt er bij zonsopgang?”", naar: zonsopgang }
+      - { tekst: "“Wat levert het ons op?”", naar: beloning }
+      - { tekst: "“We gaan. Waar beginnen we?”", naar: joost }
+  zonsopgang:
+    regels:
+      - { spreker: aldert, tekst: "“De Hearth houdt een wacht om de stad. Een ring van warmte die de doden niet over durven. Zonder hart dooft die ring langzaam uit.”" }
+      - { spreker: aldert, tekst: "“Bij de eerste zon is hij weg. Dan komen ze. Allemaal. Tweehonderd jaar aan doden.”" }
+      - { spreker: verteller, tekst: "Op de rand van de tafel kruipt de maan een fractie verder. De klok loopt." }
+    antwoorden:
+      - { tekst: "“Wie kon bij de kooi komen?”", naar: kooi }
+      - { tekst: "“Wat levert het ons op?”", naar: beloning }
+      - { tekst: "“We gaan. Waar beginnen we?”", naar: joost }
+  beloning:
+    regels:
+      - { spreker: aldert, tekst: "“Opleveren? De stad staat op het spel en jullie... Goed. Goed! Vijfhonderd goud. Uit mijn eigen kist.”" }
+      - { spreker: aldert, tekst: "“En een plek aan mijn tafel. Een naam in de kroniek. Wat jullie maar willen.”" }
+    gevolgen: [{ vlag: beloning_beloofd }]
+    telefoon:
+      bram: "Een naam in de kroniek. Je eigen naam heeft daar al een plek. Niet de goede."
+    antwoorden:
+      - { tekst: "“Wie kon bij de kooi komen?”", naar: kooi }
+      - { tekst: "“We gaan. Waar beginnen we?”", naar: joost }
+  gerda_spreekt:
+    regels:
+      - { spreker: gerda, tekst: "“De Hearth doofde niet zomaar. Het vuur boog naar beneden, onder de stad. Het hart is niet ver.”" }
+      - { spreker: aldert, tekst: "“Onder de stad? Daar is niets. Alleen de oude Sintelgrot, en die is al honderd jaar dicht. De sleutel ligt bij het smidsgilde.”" }
+    gevolgen: [{ vlag: weet_van_sintelgrot }]
+    antwoorden:
+      - { tekst: "“We gaan. Waar beginnen we?”", naar: joost }
+  joost:
+    regels:
+      - { spreker: joost, tekst: "“Burgemeester! Burgemeester, wacht!”", toon: roep }
+      - { spreker: verteller, tekst: "Een brede man met een schort vol bier baant zich een weg door de menigte. Joost Kroes, waard van The Cracked Tankard." }
+      - { spreker: joost, tekst: "“The Fox. Reinout Valk. Hij zat vanmiddag aan mijn toog op te scheppen. Dat hij een klus had gedaan voor 'iemand met was onder de nagels'. Dat hij vannacht rijk zou zijn.”" }
+      - { spreker: joost, tekst: "“Hij zit nu in mijn taverne. Als ie nog leeft.”" }
+    telefoon:
+      mus: "The Fox. Natuurlijk. Hij weet dat jij de sleutel maakte. Als hij praat, praat hij over jou."
+    naar: einde

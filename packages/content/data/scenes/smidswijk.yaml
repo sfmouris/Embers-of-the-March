@@ -1,0 +1,77 @@
+id: smidswijk
+naam: Gildehuis in de Smidswijk
+kaart:
+  beeld: /kaarten/smidswijk-gildehuis.jpg
+  kolommen: 30
+  rijen: 17
+  terrein: |
+    ##############################
+    ##############################
+    ##......AAA..AAAA...AAA.....##
+    ##......AAAbbAAAAbb.AAA.....##
+    ##.AA...AAAbbAAAAbb.AAA...AA##
+    ##.AA.....................AA##
+    ##.AA.AAA.....PP..........AA##
+    ##....AAA.A..PPPP..A......AA##
+    ##...........PPPP.........AA##
+    ##...........PPPP.........AA##
+    ##...........PPPP.........AA##
+    ##....AAA.A........A......AA##
+    ##....AAA.................AA##
+    ##........................AA##
+    ##...AAAAAAA......AAAA......##
+    ##..........................##
+    #############DDDD#############
+  legenda:
+    "#": { naam: muur, begaanbaar: false, zicht: true }
+    ".": { naam: vloer, begaanbaar: true }
+    "A": { naam: aambeeld en werkbank, begaanbaar: false, dekking: true }
+    "P": { naam: smeltput, begaanbaar: false, schade: 3d6, schadeType: vuur }
+    "b": { naam: blaasbalg, begaanbaar: false, dekking: true }
+    "Z": { naam: pilaar, begaanbaar: false, dekking: true, zicht: true }
+    "D": { naam: poort, begaanbaar: false }
+  lichten:
+    - { cel: [14, 7], straal: 7, kleur: "#ff8a3c", flakker: 0.25 }
+    - { cel: [3, 2], straal: 2.5, kleur: "#ffd27a" }
+    - { cel: [25, 2], straal: 2.5, kleur: "#ffd27a" }
+intro:
+  - tekst: Langs de muur bewegen de lege harnassen. Helmen draaien. In de vizieren brandt een bleek vuur.
+helden:
+  bram: [14, 14]
+  mus: [13, 14]
+  gerda: [15, 14]
+  aelwen: [16, 14]
+vijanden:
+  - { monster: roet, cel: [15, 5], id: roet }
+  - { monster: bezield_harnas, cel: [6, 13], id: harnas_1 }
+  - { monster: bezield_harnas, cel: [23, 13], id: harnas_2, vanafHelden: 3 }
+bondgenoten:
+  - id: grete
+    naam: Grete Hamerslag
+    cel: [12, 5]
+    kleur: "#c9772e"
+    letter: G
+    als: [grete_bevrijd]
+    doelwit: bezield_harnas
+    aanval: { naam: "Smith's Hammer", bonus: 5, schade: 1d8+2, type: slag, vfx: slag }
+voordeelRonde1: [voordeel_smidswijk]
+gebeurtenissen:
+  - ronde: 1
+    als: [grete_bevrijd]
+    tekst: { spreker: Grete Hamerslag, tekst: "“Die harnassen zijn van mij! Ik heb ze zelf gesmeed! Sla ze op de naden!”" }
+  - ronde: 2
+    tekst: { spreker: Henrik Soot, tekst: "“Weet je nog, Haverford? Linkerflank. Altijd de linkerflank.”" }
+doelen:
+  - { id: versla, tekst: Versla Soot en de Animated Armors }
+  - { id: roet_leeft, tekst: "Laat Soot leven. Op 26 HP geeft hij zich over." }
+kreten:
+  roet: ["“Je bent langzaam geworden.”", "“Nog steeds die schildhand te laag.”", "“Ik had je moeten ontslaan toen het kon.”"]
+afloop:
+  gewonnen:
+    - als: []
+      tekst:
+        - tekst: Het laatste harnas klettert op de stenen. Het is stil in de hal, op het pruttelen van de smeltput na.
+  verloren:
+    - tekst: Jullie worden wakker op de stoep van het gildehuis. Iemand heeft jullie eruit gesleept. Grete Hamerslag zit op een ton en stopt een pijp.
+    - spreker: Grete Hamerslag
+      tekst: "“Ze zijn weg. Naar beneden, denk ik. Hier. De sleutel. Hij hing nog aan de muur. Dom van ze.”"

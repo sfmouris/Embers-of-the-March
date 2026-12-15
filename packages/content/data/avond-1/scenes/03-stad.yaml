@@ -1,0 +1,59 @@
+# De stadskaart. Knooppunt tussen de wijken. Elke keer als de groep hier terugkomt:
+# maan een stap verder, mist een stap dichter, en een nieuwe stemming.
+id: stad
+titel: Kolvenmark bij nacht
+akte: Akte 2
+kaart: stad
+minuten: 3
+aanvoerder: rouleer
+sfeer: [vfx.sfeer.maan_rand, vfx.sfeer.mist_muur, vfx.sfeer.lantaarns_stad]
+stappen:
+  - vfx: vfx.stad.mist_stap
+  # Teksten per bezoek. De eerste keer uitleg, daarna de klok.
+  - als: { niet_vlag: stad_gezien }
+    dan:
+      - vertel:
+          - { spreker: verteller, tekst: "Kolvenmark ligt onder jullie als een kaart. Drie plekken gloeien op. Drie plekken waar Ysolde iets heeft achtergelaten, of iets heeft weggehaald." }
+          - { spreker: verteller, tekst: "De Smidswijk, waar Soot de wacht houdt en de sleutel van de grot ligt. Het Knekelhof, waar de graven leeg zijn. De Sterrentoren, waar een dode magiër zijn geheimen bewaarde." }
+          - { spreker: verteller, tekst: "Elke wijk kost een uur. De zon wacht niet. Kies goed." }
+      - gevolgen: [{ vlag: stad_gezien }]
+    anders:
+      - als: { klok_na: "03:00" }
+        dan:
+          - vertel:
+              - { spreker: verteller, tekst: "De mist ligt nu in de straten zelf. Op de markt staat de gedoofde Hearth als een zwarte tand. De maan zakt al." }
+        anders:
+          - vertel:
+              - { spreker: verteller, tekst: "Jullie staan weer op het plein. De mist is over de eerste daken gekropen. Waarheen nu?" }
+  - als: { klok_na: "04:30" }
+    dan:
+      - vertel:
+          - { spreker: verteller, tekst: "De klok slaat half vijf. Er is geen tijd meer voor omwegen. Gerda kent de weg naar de kapel. Vandaar is het nog maar een trap naar beneden." }
+      - gevolgen: [{ naar: kapel }]
+  - keuze:
+      id: stad_waarheen
+      vraag: "Waar gaan jullie heen?"
+      vorm: stemming
+      seconden: 60
+      opties:
+        - id: smidswijk
+          tekst: De Smidswijk
+          uitleg: "Henrik Soot en zijn huurlingen. De sleutel van de Sintelgrot. Zwaar gevecht."
+          voorwaarde: { niet_vlag: bezocht_smidswijk }
+          gevolgen: [{ vlag: bezocht_smidswijk }, { tijd: 60 }, { mist: 1 }, { naar: smidswijk }]
+        - id: knekelhof
+          tekst: Het Knekelhof
+          uitleg: "Lege graven en ondoden. Het Zegel van Rust. Gerda's leermeester ligt hier."
+          voorwaarde: { niet_vlag: bezocht_knekelhof }
+          gevolgen: [{ vlag: bezocht_knekelhof }, { tijd: 60 }, { mist: 1 }, { naar: knekelhof }]
+        - id: sterrentoren
+          tekst: De Sterrentoren
+          uitleg: "Een raadsel en de formule van de Hearth. Weinig vechten, wel gevaar. Aelwens leermeester woonde hier."
+          voorwaarde: { niet_vlag: bezocht_sterrentoren }
+          gevolgen: [{ vlag: bezocht_sterrentoren }, { tijd: 60 }, { mist: 1 }, { naar: sterrentoren }]
+        - id: naar_kapel
+          tekst: Naar de kapel, dan de grot
+          uitleg: "Geen tijd meer verliezen. Wat jullie nog missen, maakt de finale zwaarder."
+          voorwaarde: { of: [{ vlag: bezocht_smidswijk }, { vlag: bezocht_knekelhof }, { vlag: bezocht_sterrentoren }] }
+          gevolgen: [{ naar: kapel }]
+  # De motor laat de groep na drie wijken automatisch naar de kapel gaan (alle opties weg behalve naar_kapel).

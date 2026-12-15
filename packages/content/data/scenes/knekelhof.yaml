@@ -1,0 +1,72 @@
+id: knekelhof
+naam: Het Knekelhof
+kaart:
+  beeld: /kaarten/knekelhof-kerkhof.jpg
+  kolommen: 30
+  rijen: 17
+  terrein: |
+    ##############################
+    ##############################
+    ##############################
+    #............................#
+    #..gggg.gg.gg......ggg.g.g...#
+    #..gggg......................#
+    #....................WWWWWWW.#
+    #.........gg.........WcccccW.#
+    #.........gg..oo.....ccccccW.#
+    #.............oo.....WcccccW.#
+    #.....ooo............WWWWWWW.#
+    #.....ooogg.g................#
+    #............................#
+    #................oo..........#
+    #....gg....gg....oog.g.gg.g..#
+    ##############################
+    ##############################
+  legenda:
+    "#": { naam: muur, begaanbaar: false, zicht: true }
+    ".": { naam: gras en mist, begaanbaar: true }
+    "g": { naam: grafsteen, begaanbaar: false, dekking: true }
+    "o": { naam: open graf, begaanbaar: true, moeilijk: true }
+    "W": { naam: kapelmuur, begaanbaar: false, zicht: true }
+    "c": { naam: gewijde kapelvloer, begaanbaar: true, gewijd: true }
+    "D": { naam: poort, begaanbaar: false }
+  lichten:
+    - { cel: [24, 8], straal: 4, kleur: "#fff1c9", flakker: 0.05 }
+    - { cel: [10, 15], straal: 2.5, kleur: "#ffd27a" }
+intro:
+  - tekst: Uit de open graven klimmen ze. Botten, grijs van ouderdom, met roestige zwaarden in hun hand.
+helden:
+  bram: [14, 14]
+  mus: [13, 14]
+  gerda: [15, 14]
+  aelwen: [16, 14]
+vijanden:
+  - { monster: skelet, cel: [5, 10], id: skelet_1 }
+  - { monster: skelet_schutter, cel: [24, 4], id: schutter_1 }
+  - { monster: skelet, cel: [19, 10], id: skelet_2, vanafHelden: 3 }
+  - { monster: skelet_schutter, cel: [7, 4], id: schutter_2, vanafHelden: 4 }
+gebeurtenissen:
+  - ronde: 2
+    tekst: { tekst: "Achter de kapel scheurt de aarde open. Iets met lange armen en een open mond trekt zich omhoog." }
+    versterking:
+      - { monster: ghoul, cel: [14, 3], id: ghoul_1 }
+  - ronde: 3
+    als: [knekelhof_laat]
+    tekst: { tekst: "Jullie zijn laat. De mist heeft iets meegebracht." }
+    versterking:
+      - { monster: schaduw, cel: [14, 3], id: schaduw_1 }
+doelen:
+  - { id: versla, tekst: Versla de ondoden }
+  - { id: kapel_vrij, tekst: Houd de kapel vrij van ondoden }
+kreten:
+  skelet: ["(klepperend gerammel)", "(een roestig hoornsignaal, van heel ver weg)"]
+  ghoul: ["“Warm... jullie zijn zo warm...”", "“Honger. Honger.”"]
+afloop:
+  gewonnen:
+    - als: []
+      tekst:
+        - tekst: De botten liggen weer stil. Wouter komt uit zijn schuurtje en begint te tellen.
+  verloren:
+    - tekst: Jullie worden wakker in de kapel. Wouter heeft jullie naar binnen gesleept, één voor één. De ondoden staan buiten. Ze komen niet binnen.
+    - spreker: Wouter Schop
+      tekst: "“Achttien, negentien. Het licht. Ze haten het licht. Wacht hier maar tot het rustiger wordt.”"

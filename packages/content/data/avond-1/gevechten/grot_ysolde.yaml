@@ -1,0 +1,70 @@
+id: grot_ysolde
+kaart: sintelgrot
+doel: "Versla Ysolde. Of houd het ritueel op het altaar drie rondes vol."
+nevendoel: "Ritueel: twee helden op het altaar geven elke beurt hun actie. Bij voorkeur Gerda en Aelwen. Na 3 rondes (2 met splinter of met de band tussen Gerda en Aelwen) is het ritueel voltooid. Vereist Zegel en formule."
+vijanden:
+  - monster: ysolde
+    aantal: 1
+    waar: "Naast het altaar."
+    gedrag:
+      - "Fase 1: blijf bij het altaar. Kaarsvlam op wie het verst weg staat, Kaarsmes op wie naast haar staat."
+      - "Om de beurt: roep 2 Ash Husks uit de wand."
+      - "Fase 2: ga achter wie op het altaar staat. Gebruik Trek aan de splinter op Aelwen als die het ritueel doet."
+  - monster: asflard
+    aantal: 0
+    waar: "Komen in fase 1 om de beurt met twee uit de wand. Maximaal 6 tegelijk."
+    gedrag: ["Loop naar het altaar. Val wie erop staat aan."]
+terrein:
+  - { id: richels, naam: Richels, regel: "Val in de lava: vijanden weg, helden 4d6 vuur.", vfx: vfx.terrein.lava_spat }
+  - { id: altaar, naam: Altaar, regel: "Twee vakken. Wie erop staat en Zegel of formule heeft, kan het ritueel doen (actie). Telefoon toont een kaart 'Ritueel'.", vfx: vfx.terrein.altaar_gloed }
+  - { id: pilaren, naam: Pilaren, regel: "Omduwen (Atletiek 14): lijn van 4,5 m, Behendigheid 13 of 3d6 stomp." }
+  - { id: lavarand, naam: Stijgende lava, regel: "Fase 2: einde van elke ronde wordt de buitenste rij vakken lava. Na 3 rondes breekt de brug af.", vfx: vfx.terrein.lava_stijgt }
+gebeurtenissen:
+  - wanneer: "start"
+    voorwaarde: { vlag: mus_bekende }
+    regels:
+      - { spreker: verteller, tekst: "Sparrow wijst. “Ze laat altijd haar linkerkant open. Ik heb haar zien oefenen.”" }
+    wat: "Alle helden Advantage in de eerste ronde."
+  - wanneer: "Ysolde op 44 leven of minder (fase 2)"
+    regels:
+      - { spreker: ysolde, tekst: "“Nee. Nee! Niet nu! Ik ben zo dichtbij!”", toon: roep }
+      - { spreker: verteller, tekst: "De grot schreeuwt. Scheuren lopen door het plafond. De lava begint te stijgen.", vfx: vfx.groot.ysolde_fase_2 }
+    wat: "Fase 2. Schermschud. Ysolde twee aanvallen per beurt. Lava stijgt."
+  - wanneer: "fase 2, eerste beurt van Ysolde"
+    voorwaarde: { vlag: aelwen_splinter }
+    regels:
+      - { spreker: ysolde, tekst: "“Jij draagt een stukje van ze, elf. Geef het terug.”" }
+    wat: "Trek aan de splinter op Aelwen."
+  - wanneer: "eerste ritueelbeurt"
+    voorwaarde: { of: [{ vlag: aelwen_gerda_band }, { vlag: aelwen_splinter }] }
+    regels:
+      - { spreker: verteller, tekst: "Gerda en Aelwen kijken elkaar aan. Ze hoeven niets te zeggen. Het ritueel gaat sneller." }
+    wat: "Het ritueel duurt 2 rondes in plaats van 3."
+  - wanneer: "ritueel ronde 1 gedaan"
+    regels:
+      - { spreker: verteller, tekst: "Het hart klopt langzamer. Uit de wanden stijgen bleke lichtjes op.", vfx: vfx.groot.zielen_stroom }
+    wat: "Telefoon van Gerda: 'Ze horen je. Houd vol.'"
+  - wanneer: "ritueel ronde 2 gedaan"
+    regels:
+      - { spreker: anselm, tekst: "“Gerda. Ik ben er. Ik ben hier.”", toon: fluister }
+    wat: "Ziel van Anselm verschijnt boven het altaar."
+  - wanneer: "ritueel voltooid"
+    regels:
+      - { spreker: verteller, tekst: "Het hart houdt op met kloppen. Het licht niet meer rood op. Het licht wit. En het is stil.", vfx: vfx.groot.ritueel_klaar }
+    wat: "Gevecht stopt. Ysolde valt op haar knieën."
+    gevolgen: [{ vlag: ritueel_voltooid }]
+  - wanneer: "Ysolde op 0 leven"
+    regels:
+      - { spreker: ysolde, tekst: "“Goed. Goed dan. Ik heb het geprobeerd, grootmoeder.”" }
+    wat: "Gevecht voorbij."
+    gevolgen: [{ vlag: ysolde_verslagen }]
+blaf:
+  ysolde: ["“Hoor je ze niet?”", "“Ze hebben het KOUD!”", "“Ik wil alleen dat ze naar huis gaan.”", "“Jullie zijn geen helden. Jullie zijn stokers.”"]
+  asflard: ["(een stem van een kind) “Mama?”", "(een soldaat) “Houd de linie!”"]
+winst:
+  - vertel: [{ spreker: verteller, tekst: "Ysolde zit op haar knieën naast het altaar. Haar kaars is uit. Het Fireheart klopt, langzaam, alsof het wacht wat jullie gaan doen." }]
+verlies:
+  - vertel:
+      - { spreker: verteller, tekst: "Jullie vallen. Een voor een. Het laatste wat jullie zien, is Ysolde die haar hand op het hart legt." }
+      - { spreker: ysolde, tekst: "“Het spijt me. Echt.”" }
+  - gevolgen: [{ einde: einde_breek }]

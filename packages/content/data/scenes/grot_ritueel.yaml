@@ -1,0 +1,85 @@
+id: grot_ritueel
+naam: Het ritueel
+kaart:
+  beeld: /kaarten/sintelgrot-hart.jpg
+  kolommen: 30
+  rijen: 17
+  terrein: |
+    ##############################
+    ##############################
+    ####llllll.I...............###
+    ####llllll.I........I......###
+    ####l..lll.................###
+    ####......llllll...........###
+    #......II.llllll...ll......###
+    #.........ll......lllII....###
+    #.........bbaFFFFalllII....###
+    #.........llaFFFFalll......###
+    #......I..llaFFFFalll......###
+    ####......ll......lll......###
+    ####lllllllllllllllll......###
+    ####llllllllllllll........l###
+    ####lllllllllllllllllllllll###
+    ##############################
+    ##############################
+  legenda:
+    "#": { naam: rots, begaanbaar: false, zicht: true }
+    ".": { naam: grotvloer, begaanbaar: true }
+    "l": { naam: lava, begaanbaar: false, schade: 4d6, schadeType: vuur }
+    "I": { naam: pilaar, begaanbaar: false, dekking: true, zicht: true }
+    "b": { naam: brug van zwart glas, begaanbaar: true }
+    "a": { naam: altaar, begaanbaar: true, ritueel: true }
+    "F": { naam: Fireheart, begaanbaar: false, dekking: true }
+  lichten:
+    - { cel: [14, 9], straal: 7, kleur: "#ff5a2a", flakker: 0.3 }
+    - { cel: [9, 3], straal: 4, kleur: "#ff7a2a", flakker: 0.2 }
+    - { cel: [20, 12], straal: 4, kleur: "#ff7a2a", flakker: 0.2 }
+intro:
+  - tekst: Houd de doden van het altaar weg. Drie rondes.
+helden:
+  bram: [13, 7]
+  mus: [14, 7]
+  gerda: [15, 7]
+  aelwen: [16, 7]
+npc:
+  - { id: ysolde, naam: Ysolde Chandler, leven: 88, pantser: 14, cel: [16, 11], kleur: "#3f7d4a", letter: Y }
+vijanden:
+  - { monster: asflard, cel: [14, 3], id: asflard_1, gedrag: altaar }
+  - { monster: asflard, cel: [24, 4], id: asflard_2, gedrag: altaar, vanafHelden: 2 }
+  - { monster: asflard, cel: [6, 9], id: asflard_3, gedrag: altaar, vanafHelden: 3 }
+  - { monster: asflard, cel: [24, 10], id: asflard_4, gedrag: altaar, vanafHelden: 4 }
+gebeurtenissen:
+  - ronde: 2
+    tekst: { spreker: Ysolde Chandler, tekst: "“Grootmoeder? Grootmoeder, ik ben het!”" }
+    versterking:
+      - { monster: asflard, cel: [18, 3], id: asflard_5, gedrag: altaar }
+      - { monster: asflard, cel: [24, 5], id: asflard_6, gedrag: altaar, vanafHelden: 2 }
+      - { monster: asflard, cel: [15, 11], id: asflard_7, gedrag: altaar, vanafHelden: 3 }
+      - { monster: asflard, cel: [24, 10], id: asflard_8, gedrag: altaar, vanafHelden: 4 }
+      - { monster: schaduw, cel: [18, 5], id: schaduw_1 }
+      - { monster: schaduw, cel: [16, 11], id: schaduw_2, vanafHelden: 3 }
+  - ronde: 3
+    versterking:
+      - { monster: asflard, cel: [16, 5], id: asflard_9, gedrag: altaar }
+      - { monster: asflard, cel: [26, 6], id: asflard_10, gedrag: altaar, vanafHelden: 2 }
+      - { monster: asflard, cel: [12, 11], id: asflard_11, gedrag: altaar, vanafHelden: 3 }
+      - { monster: asflard, cel: [26, 9], id: asflard_12, gedrag: altaar, vanafHelden: 4 }
+maxRondes: 3
+ritueel:
+  helden: 2
+  rondes: 3
+  vereist: []
+  vlag: ritueel_voltooid
+doelen:
+  - { id: ritueel, tekst: Houd het ritueel drie rondes vol. Ysolde houdt het hart stil. }
+kreten:
+  asflard: ["(een vrouw) “Waar is mijn huis?”", "(een soldaat) “Houd de linie!”", "(een kind) “Mag ik nu slapen?”"]
+afloop:
+  gewonnen:
+    - als: []
+      tekst:
+        - spreker: Father Anselm
+          tekst: "“Gerda. Dank je. Het is niet meer warm.”"
+        - tekst: Alle Ash Husks blijven staan. Ze kijken omhoog. En dan, één voor één, lossen ze op in licht.
+  verloren:
+    - tekst: Het ritueel breekt. Het hart klopt weer rood. Ysolde schreeuwt.

@@ -1,0 +1,159 @@
+# Vijanden avond 1. SRD 5.2.1 (CC-BY-4.0). Namen en aanpassingen zijn van ons.
+- id: asflard
+  naam: Ash Husk
+  srd: Zombie
+  leven: 4
+  pantser: 8
+  snelheid: 6
+  redding: { kra: 1, beh: -2, gez: 0, int: -4, wij: -2, cha: -3 }
+  aanvallen:
+    - { naam: Ash Grasp, bonus: 3, schade: 1d4+1, type: necrotisch, vfx: slag }
+  gedrag: dichtstbij
+  kleur: "#8f8f8f"
+  letter: A
+  ondood: true
+  immuun: [gif]
+- id: kaarsdrager
+  naam: Wax Cultist
+  srd: Cultist
+  leven: 9
+  pantser: 12
+  snelheid: 9
+  redding: { kra: 0, beh: 1, gez: 0, int: 0, wij: 1, cha: 0 }
+  aanvallen:
+    - { naam: Ritual Sickle, bonus: 3, schade: 1d4+2, type: snij, vfx: slag }
+  gedrag: dichtstbij
+  kleur: "#a86f1f"
+  letter: C
+- id: roet
+  naam: Henrik Soot
+  srd: Warrior Veteran
+  leven: 52
+  pantser: 17
+  snelheid: 9
+  redding: { kra: 3, beh: 1, gez: 2, int: 0, wij: 0, cha: 0 }
+  aanvallen:
+    - { naam: Greatsword, bonus: 5, schade: 2d6+1, type: snij, vfx: slag }
+    - { naam: Heavy Crossbow, bonus: 3, schade: 1d10+1, type: steek, bereik: 30, vfx: pijl }
+  meervoudig: 2
+  gedrag: dichtstbij
+  kleur: "#4d5a66"
+  letter: R
+  aartsvijand: bram
+  geeftOp:
+    bijLeven: 26
+    vlag: roet_gaf_op
+    tekst:
+      - { spreker: Henrik Soot, tekst: "“Genoeg. Genoeg! Ik ben te oud om te sterven voor een kaarsenmaakster.”" }
+- id: bezield_harnas
+  naam: Animated Armor
+  srd: Animated Armor
+  leven: 33
+  pantser: 18
+  snelheid: 7.5
+  redding: { kra: 2, beh: 0, gez: 1, int: -5, wij: -4, cha: -5 }
+  aanvallen:
+    - { naam: Slam, bonus: 4, schade: 1d6+2, type: slag, vfx: slag }
+  meervoudig: 2
+  gedrag: dichtstbij
+  kleur: "#6f7b85"
+  letter: H
+  immuun: [gif, psychisch]
+- id: skelet
+  naam: March Skeleton
+  srd: Skeleton
+  leven: 13
+  pantser: 14
+  snelheid: 9
+  redding: { kra: 0, beh: 3, gez: 2, int: -2, wij: -1, cha: -3 }
+  aanvallen:
+    - { naam: Shortsword, bonus: 5, schade: 1d6+3, type: steek, vfx: slag }
+  gedrag: dichtstbij
+  kleur: "#d8d2c0"
+  letter: S
+  ondood: true
+  kwetsbaar: [slag]
+  immuun: [gif]
+- id: skelet_schutter
+  naam: March Skeleton Archer
+  srd: Skeleton
+  leven: 13
+  pantser: 14
+  snelheid: 9
+  redding: { kra: 0, beh: 3, gez: 2, int: -2, wij: -1, cha: -3 }
+  aanvallen:
+    - { naam: Shortsword, bonus: 5, schade: 1d6+3, type: steek, vfx: slag }
+    - { naam: Shortbow, bonus: 5, schade: 1d6+3, type: steek, bereik: 24, vfx: pijl }
+  gedrag: afstand
+  kleur: "#d8d2c0"
+  letter: SA
+  ondood: true
+  kwetsbaar: [slag]
+  immuun: [gif]
+- id: ghoul
+  naam: Grave Ghoul
+  srd: Ghoul
+  leven: 22
+  pantser: 12
+  snelheid: 9
+  redding: { kra: 1, beh: 2, gez: 0, int: -2, wij: 0, cha: -2 }
+  aanvallen:
+    - { naam: Bite, bonus: 4, schade: 2d6+2, type: steek, vfx: slag }
+    - { naam: Claw, bonus: 4, schade: 1d4+2, type: snij, vfx: slag }
+  meervoudig: 2
+  gedrag: zwakste
+  kleur: "#5d6b4a"
+  letter: G
+  ondood: true
+  immuun: [gif]
+- id: schaduw
+  naam: Ashen Shadow
+  srd: Shadow
+  leven: 27
+  pantser: 12
+  snelheid: 12
+  redding: { kra: -2, beh: 2, gez: 1, int: -2, wij: 0, cha: -1 }
+  aanvallen:
+    - { naam: Draining Swipe, bonus: 4, schade: 1d6+2, type: necrotisch, vfx: slag }
+  gedrag: zwakste
+  kleur: "#3a3a44"
+  letter: Sh
+  ondood: true
+  kwetsbaar: [stralend]
+  weerstand: [zuur, kou, vuur, bliksem, donder]
+  immuun: [necrotisch, gif]
+- id: magma_mefiet
+  naam: Magma Mephit
+  srd: Magma Mephit
+  leven: 18
+  pantser: 11
+  snelheid: 9
+  redding: { kra: -1, beh: 1, gez: 1, int: -2, wij: 0, cha: 0 }
+  aanvallen:
+    - { naam: Claw, bonus: 3, schade: 2d4+2, type: vuur, vfx: slag }
+  gedrag: dichtstbij
+  kleur: "#d9541e"
+  letter: M
+  kwetsbaar: [kou]
+  immuun: [vuur, gif]
+- id: ysolde
+  naam: Ysolde Chandler
+  srd: Cultist Fanatic
+  leven: 88
+  pantser: 14
+  snelheid: 9
+  redding: { kra: 0, beh: 2, gez: 1, int: 0, wij: 2, cha: 1 }
+  aanvallen:
+    - { naam: Candle Knife, bonus: 5, schade: 3d6+3, type: vuur, vfx: slag }
+    - { naam: Candle Flame, bonus: 5, schade: 2d8, type: vuur, bereik: 18, vfx: pijl }
+  meervoudig: 1
+  gedrag: afstand
+  kleur: "#3f7d4a"
+  letter: Y
+  weerstand: [vuur]
+  fase2:
+    bijLeven: 44
+    meervoudig: 2
+    tekst:
+      - { spreker: Ysolde Chandler, tekst: "“Nee. Nee! Niet nu! Ik ben zo dichtbij!”" }
+      - { tekst: "De grot schreeuwt. Scheuren lopen door het plafond. De lava begint te stijgen." }

@@ -36,7 +36,32 @@ import {
   type Unit,
   type Scherm,
   type RegieActie,
+  type VerhaalActie,
 } from './types';
+
+/** Het verhaal hangt zich hier in (alleen op de server, zie verhaal.ts). */
+export interface VerhaalHook {
+  start(ctx: Ctx): void;
+  command(ctx: Ctx, heroId: string, actie: VerhaalActie, host: boolean): void;
+  overslaan(ctx: Ctx): void;
+}
+let verhaalHook: VerhaalHook | null = null;
+export function setVerhaalHook(h: VerhaalHook | null) {
+  verhaalHook = h;
+}
+
+/** Vlag uit het verhaal of uit het gevecht. "!naam" = niet gezet. */
+export function vlagKlopt(s: GameState, f: string): boolean {
+  const neg = f.startsWith('!');
+  const naam = neg ? f.slice(1) : f;
+  const aan = !!(s.flags[naam] || s.verhaal?.vlaggen[naam]);
+  return neg ? !aan : aan;
+}
+const allesKlopt = (s: GameState, als: string[] | undefined) => (als ?? []).every(f => vlagKlopt(s, f));
+function zetVlag(s: GameState, f: string) {
+  s.flags[f] = true;
+  if (s.verhaal) s.verhaal.vlaggen[f] = true;
+}
 
 export const HERO_CORNERS: Record<string, Corner> = {
   bram: 'linksonder',
@@ -218,7 +243,14 @@ function handle(ctx: Ctx, cmd: Command) {
     case 'start': {
       if (!isHost(s, cmd.token)) throw new GameError('Alleen de gastheer kan starten.');
       if (s.phase !== 'lobby') throw new GameError('Het avontuur loopt al.');
-      startScene(ctx);
+      if (s.players.length === 0) throw new GameError('Er doet nog niemand mee.');
+      if (verhaalHook) verhaalHook.start(ctx);
+      else startScene(ctx);
+      return;
+    }
+    case 'verhaal': {
+      if (!verhaalHook || !s.verhaal) throw new GameError('Er loopt geen verhaal.');
+      verhaalHook.command(ctx, heroOf(s, cmd.token), cmd.actie, isHost(s, cmd.token));
       return;
     }
     case 'regie': {
@@ -241,7 +273,7 @@ function freshTurn(u: Unit) {
   u.turn = { move: u.speed, action: 1, bonus: 1, done: false, sneak: false };
 }
 
-function makeHero(id: string, c: [number, number]): Unit {
+function makeHero(id: string, c: [number, number], hp?: number): Unit {
   const h = getHeld(id);
   const u: Unit = {
     id,
@@ -251,7 +283,7 @@ function makeHero(id: string, c: [number, number]): Unit {
     short: h.roepnaam,
     x: c[0],
     y: c[1],
-    hp: h.leven,
+    hp: Math.max(1, Math.min(h.leven, hp ?? h.leven)),
     maxHp: h.leven,
     ac: h.pantser,
     speed: h.snelheid,
@@ -300,20 +332,29 @@ export function makeMonster(monsterId: string, id: string, c: [number, number]):
   };
 }
 
+/** Start een gevecht vanuit het verhaal. Leven van de helden komt uit het verhaal. */
+export function startGevecht(ctx: Ctx, sceneId: string) {
+  getScene(sceneId);
+  ctx.s.sceneId = sceneId;
+  startScene(ctx);
+}
+
 function startScene(ctx: Ctx) {
   const { s } = ctx;
   if (s.players.length === 0) throw new GameError('Er doet nog niemand mee.');
   const scene = getScene(s.sceneId);
   const n = s.players.length;
   s.units = [];
-  for (const p of s.players) s.units.push(makeHero(p.heroId, scene.helden[p.heroId] ?? [1, 1]));
+  for (const p of s.players) s.units.push(makeHero(p.heroId, scene.helden[p.heroId] ?? [1, 1], s.verhaal?.hp[p.heroId]));
   // Vaste volgorde van de helden, zoals in de content.
   const order = content.helden.map(h => h.id);
   s.units.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   let i = 0;
   for (const v of scene.vijanden) {
-    if (v.vanafHelden > n) continue;
-    s.units.push(makeMonster(v.monster, v.id ?? `${v.monster}_${++i}`, v.cel));
+    if (v.vanafHelden > n || !allesKlopt(s, v.als)) continue;
+    const u = makeMonster(v.monster, v.id ?? `${v.monster}_${++i}`, v.cel);
+    if (v.gedrag) u.gedrag = v.gedrag;
+    s.units.push(u);
   }
   for (const npc of scene.npc) {
     s.units.push({
@@ -324,7 +365,8 @@ function startScene(ctx: Ctx) {
     });
   }
   s.fire = (scene.vuur?.start ?? []).map(c => key({ x: c[0], y: c[1] }));
-  s.flags = { devos_leeft: true, brand_geblust: false };
+  s.flags = { devos_leeft: true, brand_geblust: false, ...(scene.voordeelRonde1.some(f => vlagKlopt(s, f)) ? { voordeel_r1: true } : {}) };
+  s.ritueel = 0;
   s.phase = 'gevecht';
   s.afloop = undefined;
   s.activeHeroId = null;
@@ -350,13 +392,38 @@ function startRound(ctx: Ctx) {
     }
   }
   const scene = getScene(s.sceneId);
-  for (const g of scene.gebeurtenissen.filter(g => g.ronde === s.round)) {
+  // Ritueel: genoeg helden op het altaar aan het begin van een ronde telt als een ritueelronde.
+  if (scene.ritueel && s.round > 1 && allesKlopt(s, scene.ritueel.vereist)) {
+    const t = terrainOf(s.sceneId);
+    const rows = scene.kaart.terrein.replace(/\n$/, '').split('\n');
+    const opAltaar = s.units.filter(u => u.side === 'held' && !u.down && scene.kaart.legenda[rows[u.y]?.[u.x]]?.ritueel).length;
+    void t;
+    if (opAltaar >= Math.min(scene.ritueel.helden, s.players.length)) {
+      s.ritueel = (s.ritueel ?? 0) + 1;
+      const snel = scene.ritueel.snelAls.some(f => vlagKlopt(s, f));
+      const nodig = snel && scene.ritueel.rondesSnel ? scene.ritueel.rondesSnel : scene.ritueel.rondes;
+      const tekst = s.ritueel >= nodig ? scene.ritueel.tekst[scene.ritueel.tekst.length - 1] : scene.ritueel.tekst.find(x => x.ronde === s.ritueel);
+      if (tekst) emit(ctx, { t: 'narrate', spreker: tekst.tekst.spreker, tekst: tekst.tekst.tekst });
+      if (s.ritueel >= nodig) {
+        zetVlag(s, scene.ritueel.vlag);
+        return winNu(ctx);
+      }
+      emit(ctx, { t: 'toast', tekst: `Ritueel: ronde ${s.ritueel} van ${nodig}. Blijf op het altaar.` });
+    }
+  }
+  if (scene.maxRondes && s.round > scene.maxRondes) {
+    if (scene.ritueel && allesKlopt(s, scene.ritueel.vereist) && scene.ritueel.vereist.length === 0) zetVlag(s, scene.ritueel.vlag);
+    return winNu(ctx);
+  }
+  for (const g of scene.gebeurtenissen.filter(g => g.ronde === s.round && allesKlopt(s, g.als))) {
     if (g.tekst) emit(ctx, { t: 'narrate', spreker: g.tekst.spreker, tekst: g.tekst.tekst });
     let i = 0;
     for (const v of g.versterking) {
+      if (v.vanafHelden > s.players.length) continue;
       const cel = freeCellNear(s, { x: v.cel[0], y: v.cel[1] });
       if (!cel) continue;
       const u = makeMonster(v.monster, v.id ?? `${v.monster}_r${s.round}_${++i}`, [cel.x, cel.y]);
+      if (v.gedrag) u.gedrag = v.gedrag;
       s.units.push(u);
       emit(ctx, { t: 'spawn', unitId: u.id });
     }
@@ -378,8 +445,23 @@ function freeCellNear(s: GameState, c: Cell): Cell | null {
   return null;
 }
 
+/** Gevecht meteen gewonnen (inkortknop, ritueel, laatste ronde). */
+function winNu(ctx: Ctx) {
+  for (const u of ctx.s.units) if (u.side === 'vijand' && !u.dead) {
+    u.hp = 0;
+    u.dead = true;
+    emit(ctx, { t: 'death', unitId: u.id });
+  }
+  checkEnd(ctx);
+}
+
 function regie(ctx: Ctx, actie: RegieActie) {
   const { s } = ctx;
+  if (actie === 'overslaan') {
+    if (!verhaalHook || !s.verhaal) throw new GameError('Er is niets om over te slaan.');
+    verhaalHook.overslaan(ctx);
+    return;
+  }
   if (actie === 'opslaan') {
     s.bewaard = true;
     s.gestopt = true;
@@ -414,6 +496,7 @@ function regie(ctx: Ctx, actie: RegieActie) {
     return;
   }
   if (actie === 'herstart') {
+    if (s.phase === 'verhaal') throw new GameError('Er loopt geen gevecht om opnieuw te starten.');
     startScene(ctx);
     return;
   }
@@ -425,12 +508,7 @@ function regie(ctx: Ctx, actie: RegieActie) {
     return;
   }
   // winnen: inkortknop
-  for (const u of s.units) if (u.side === 'vijand' && !u.dead) {
-    u.hp = 0;
-    u.dead = true;
-    emit(ctx, { t: 'death', unitId: u.id });
-  }
-  checkEnd(ctx);
+  winNu(ctx);
 }
 
 // ---------------------------------------------------------------- beurten van helden
@@ -597,7 +675,7 @@ function heroAttack(ctx: Ctx, u: Unit, target: Unit, v: Vaardigheid, thr?: Throw
   const t = terrainOf(s.sceneId);
   const ranged = v.bereik > 1.5;
   const foeAdjacent = living(s).some(x => x.side === 'vijand' && adjacent(x, u));
-  const adv = target.marked;
+  const adv = target.marked || (s.round === 1 && !!s.flags.voordeel_r1);
   const dis = ranged && foeAdjacent;
   const edge = combineEdge(adv, dis);
   if (target.marked) target.marked = false;
@@ -684,9 +762,29 @@ function heal(ctx: Ctx, u: Unit, target: Unit, v: Vaardigheid, thr?: Throw) {
 export function damage(ctx: Ctx, target: Unit, amount: number, type: string, crit: boolean) {
   const { s } = ctx;
   if (target.dead || target.down) return;
+  const m = target.side === 'vijand' ? getMonster(target.defId) : null;
+  if (m) {
+    if (m.immuun.includes(type)) amount = 0;
+    else if (m.kwetsbaar.includes(type)) amount *= 2;
+    else if (m.weerstand.includes(type)) amount = Math.floor(amount / 2);
+  }
+  const voor = target.hp;
   target.hp = Math.max(0, target.hp - amount);
   emit(ctx, { t: 'damage', unitId: target.id, amount, type, hp: target.hp, crit });
+  if (m?.fase2 && voor > m.fase2.bijLeven && target.hp <= m.fase2.bijLeven && target.hp > 0) {
+    target.meervoudig = m.fase2.meervoudig;
+    for (const l of m.fase2.tekst) emit(ctx, { t: 'narrate', spreker: l.spreker, tekst: l.tekst });
+  }
+  if (m?.geeftOp && target.hp > 0 && target.hp <= m.geeftOp.bijLeven) {
+    // Geeft zich over: telt als verslagen, maar leeft.
+    target.dead = true;
+    if (m.geeftOp.vlag) zetVlag(s, m.geeftOp.vlag);
+    for (const l of m.geeftOp.tekst) emit(ctx, { t: 'narrate', spreker: l.spreker, tekst: l.tekst });
+    emit(ctx, { t: 'death', unitId: target.id });
+    return;
+  }
   if (target.hp > 0) return;
+  if (target.defId === 'ysolde') zetVlag(s, 'ysolde_verslagen');
   if (target.side === 'held') {
     target.down = true;
     target.turn.done = true;
@@ -772,7 +870,7 @@ export function checkEnd(ctx: Ctx) {
   s.phase = 'afloop';
   s.activeHeroId = null;
   if (won) {
-    const variant = scene.afloop.gewonnen.find(g => g.als.every(f => s.flags[f])) ?? scene.afloop.gewonnen[scene.afloop.gewonnen.length - 1];
+    const variant = scene.afloop.gewonnen.find(g => g.als.every(f => vlagKlopt(s, f))) ?? scene.afloop.gewonnen[scene.afloop.gewonnen.length - 1];
     s.afloop = { result: 'gewonnen', tekst: variant.tekst };
   } else {
     s.afloop = { result: 'verloren', tekst: scene.afloop.verloren };

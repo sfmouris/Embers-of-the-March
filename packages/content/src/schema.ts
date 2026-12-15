@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import * as V from './verhaal-schema';
 
 /** Dobbelsteen-uitdrukking zoals "2d6+3". De bouwstap controleert of hij leesbaar is. */
 const Dice = z.string().regex(/^(\d*d(4|6|8|10|12|20))?([+-]\d+)?$/, 'Gebruik iets als 2d6+3');
@@ -77,8 +78,21 @@ export const Held = z.object({
   achtergrond: z.string(),
   geheim: z.string(),
   band: z.string(),
+  intro: z.array(z.string()).default([]),
+  uiterlijk: z.string().optional(),
+  /** Geheim doel en beloning: alleen op de server, net als geheim en band */
+  doel: z.string().optional(),
+  beloning: z.string().optional(),
+  citaten: z.array(z.string()).default([]),
+  /** Bonus per proef-id: atletiek, vingervlugheid, sluipen, religie, arcana, overtuigen, intimideren, misleiden */
+  proeven: z.record(Id, z.number().int()).default({}),
 });
 export type Held = z.infer<typeof Held>;
+
+export const Tekst = z.object({ spreker: z.string().optional(), tekst: z.string() });
+/** Vlagnamen. "!naam" betekent: niet gezet. Alles moet kloppen. Leeg = altijd. */
+const Als = z.array(z.string()).default([]);
+export const Gedrag = z.enum(['dichtstbij', 'zwakste', 'devos', 'afstand', 'altaar']);
 
 export const MonsterAanval = z.object({
   naam: z.string(),
@@ -101,9 +115,21 @@ export const Monster = z.object({
   aanvallen: z.array(MonsterAanval).min(1),
   /** Aantal aanvallen per beurt */
   meervoudig: z.number().int().positive().default(1),
-  gedrag: z.enum(['dichtstbij', 'zwakste', 'devos', 'afstand']).default('dichtstbij'),
+  gedrag: Gedrag.default('dichtstbij'),
   kleur: z.string().default('#8a2a22'),
   letter: z.string().max(2),
+  ondood: z.boolean().default(false),
+  /** Dubbele schade van dit type */
+  kwetsbaar: z.array(z.string()).default([]),
+  /** Halve schade */
+  weerstand: z.array(z.string()).default([]),
+  immuun: z.array(z.string()).default([]),
+  /** Valt deze held aan zolang die binnen 9 m staat */
+  aartsvijand: Id.optional(),
+  /** Op dit leven of minder stopt hij met vechten en blijft hij staan */
+  geeftOp: z.object({ bijLeven: z.number().int().positive(), vlag: Id.optional(), tekst: z.array(Tekst).default([]) }).optional(),
+  /** Tweede fase op dit leven of minder */
+  fase2: z.object({ bijLeven: z.number().int().positive(), meervoudig: z.number().int().positive(), tekst: z.array(Tekst).default([]) }).optional(),
 });
 export type Monster = z.infer<typeof Monster>;
 
@@ -121,14 +147,24 @@ export const Terreinsoort = z.object({
   moeilijk: z.boolean().default(false),
   /** Kan vlam vatten */
   brandbaar: z.boolean().default(false),
+  /** Schade bij betreden en aan het begin van elke beurt erin */
+  schade: Dice.optional(),
+  schadeType: z.string().optional(),
+  /** Ondoden hebben hier Disadvantage */
+  gewijd: z.boolean().default(false),
+  /** Altaarvak: hier kan een held zijn Action aan het ritueel geven */
+  ritueel: z.boolean().default(false),
 });
-
-export const Tekst = z.object({ spreker: z.string().optional(), tekst: z.string() });
 
 export const Gebeurtenis = z.object({
   ronde: z.number().int().positive(),
   tekst: Tekst.optional(),
-  versterking: z.array(z.object({ monster: Id, cel: Cel, id: Id.optional() })).default([]),
+  als: Als,
+  versterking: z.array(z.object({
+    monster: Id, cel: Cel, id: Id.optional(),
+    vanafHelden: z.number().int().default(1),
+    gedrag: Gedrag.optional(),
+  })).default([]),
 });
 
 export const Scene = z.object({
@@ -146,7 +182,7 @@ export const Scene = z.object({
   }),
   intro: z.array(Tekst),
   helden: z.record(Id, Cel),
-  vijanden: z.array(z.object({ monster: Id, cel: Cel, id: Id.optional(), vanafHelden: z.number().int().default(1) })),
+  vijanden: z.array(z.object({ monster: Id, cel: Cel, id: Id.optional(), vanafHelden: z.number().int().default(1), als: Als, gedrag: Gedrag.optional() })),
   npc: z.array(z.object({ id: Id, naam: z.string(), leven: z.number().int(), pantser: z.number().int(), cel: Cel, kleur: z.string(), letter: z.string() })).default([]),
   vuur: z.object({
     start: z.array(Cel),
@@ -157,17 +193,54 @@ export const Scene = z.object({
   }).optional(),
   gebeurtenissen: z.array(Gebeurtenis).default([]),
   doelen: z.array(z.object({ id: Id, tekst: z.string() })).default([]),
+  /** gewonnen[].als mag naast doel-id's ook verhaalvlaggen bevatten */
   afloop: z.object({
     gewonnen: z.array(z.object({ als: z.array(z.string()).default([]), tekst: z.array(Tekst) })),
     verloren: z.array(Tekst),
   }),
+  bondgenoten: z.array(z.object({
+    id: Id, naam: z.string(), cel: Cel, kleur: z.string(), letter: z.string(),
+    als: Als,
+    aanval: MonsterAanval,
+    /** Alleen vijanden van dit monster-id */
+    doelwit: Id.optional(),
+    /** Stapt na zoveel rondes uit het gevecht */
+    rondes: z.number().int().positive().optional(),
+    /** Wie zegt wat hij doet (Roet volgt Bram) */
+    volgt: Id.optional(),
+  })).default([]),
+  /** Is een van deze vlaggen gezet, dan hebben alle helden Advantage in ronde 1 */
+  voordeelRonde1: z.array(Id).default([]),
+  /** Na zoveel rondes eindigt het gevecht als gewonnen */
+  maxRondes: z.number().int().positive().optional(),
+  ritueel: z.object({
+    helden: z.number().int().positive().default(2),
+    rondes: z.number().int().positive(),
+    rondesSnel: z.number().int().positive().optional(),
+    /** Een van deze vlaggen is genoeg */
+    snelAls: z.array(Id).default([]),
+    vereist: Als,
+    vlag: Id,
+    tekst: z.array(z.object({ ronde: z.number().int().positive(), tekst: Tekst })).default([]),
+  }).optional(),
+  /** Korte kreten per monster-id tijdens het gevecht */
+  kreten: z.record(Id, z.array(z.string())).default({}),
 });
 export type Scene = z.infer<typeof Scene>;
+
+/** Verhaalstappen in het formaat van verhaal-schema.ts (data/avond-1). */
+export const Verhaal = z.object({
+  scenes: z.array(V.Scene), gesprekken: z.array(V.Gesprek), gevechten: z.array(V.Gevechtopzet),
+  uitleg: z.array(V.Uitlegstap), eindes: z.array(V.Einde), personages: z.array(V.Personage),
+  vlaggen: z.array(V.Vlag),
+});
+export type Verhaal = z.infer<typeof Verhaal>;
 
 export const Content = z.object({
   helden: z.array(Held),
   monsters: z.array(Monster),
   vaardigheden: z.array(Vaardigheid),
   scenes: z.array(Scene),
+  verhaal: Verhaal,
 });
 export type Content = z.infer<typeof Content>;

@@ -1,0 +1,74 @@
+# Verhaal bij het tavernegevecht. Kaart, vakken en startplekken staan in data/scenes/taverne.yaml (bouwthread).
+id: taverne
+kaart: taverne
+doel: "Houd The Fox in leven en versla de huurlingen."
+nevendoel: "Blus de brand voor de taverne afbrandt. Emmers water staan bij de pomp achter de toog. Een emmer gooien is een actie en dooft 1 brandvak."
+vijanden:
+  - monster: tough
+    aantal: 2
+    naam: Zware huurling
+    waar: "Bij het raam, voor de tafel van de huurlingen."
+    gedrag: ["Ronde 1: loop naar The Fox.", "Val The Fox aan als die binnen bereik is, anders de dichtstbijzijnde held.", "Sta graag naast een andere huurling (Roedeltactiek)."]
+  - monster: bandit
+    aantal: 4
+    naam: Messentrekker
+    waar: "Twee bij het raam, één bij de voordeur, één op de galerij met een kruisboog."
+    gedrag: ["Val de held aan met het laagste pantser binnen bereik.", "Onder 4 leven: vlucht door de voordeur."]
+  - monster: cultist
+    aantal: 1
+    naam: Kaarsdrager
+    waar: "Komt in ronde 3 door de achterdeur. Niet als de groep via de achterdeur binnenkwam."
+    gedrag: ["Loopt naar de olievaten en steekt er nog een aan.", "Daarna: val The Fox aan."]
+terrein:
+  - { id: tafels, naam: Omgegooide tafels, regel: "Halve dekking (+2 pantser). Een tafel omgooien is een bonus." }
+  - { id: toog, naam: De toog, regel: "Driekwart dekking (+5 pantser). Wie erachter staat, kan bij de waterpomp." }
+  - { id: galerij, naam: Trap en galerij, regel: "Hoogte: voordeel op afstandsaanvallen naar beneden." }
+  - { id: kroonluchter, naam: Kroonluchter, regel: "Een held naast het touw kan het doorhakken (actie). Cirkel van 3 m: Behendigheid 12 of 2d6 stomp. Eén keer.", vfx: vfx.terrein.kroonluchter_valt }
+  - { id: olievaten, naam: Brandende olie, regel: "Start: 2 brandvakken bij de haard. Einde van elke ronde: +1 brandvak naast een bestaand vak. Wie in vuur staat of erdoor loopt: 1d6 vuur. Bij 10 brandvakken brandt de achterkamer af.", vfx: vfx.terrein.olie_brandt }
+  - { id: pomp, naam: Waterpomp, regel: "Achter de toog. Emmer pakken is gratis, gooien is een actie (dooft 1 brandvak binnen 4,5 m)." }
+gebeurtenissen:
+  - wanneer: "start"
+    voorwaarde: { vlag: via_achterdeur }
+    wat: "Helden beginnen bij de achterdeur. Alle helden voordeel in ronde 1."
+    regels:
+      - { spreker: verteller, tekst: "Jullie vallen ze in de rug aan. Ze hadden jullie aan de voorkant verwacht." }
+  - wanneer: "ronde 1, start"
+    regels:
+      - { spreker: joost, tekst: "“Water! Er staan emmers bij de pomp! Iemand moet blussen!”", toon: roep }
+    wat: "Telefoon van iedereen: 'Nevendoel: blus de brand. Emmers staan bij de pomp achter de toog.'"
+  - wanneer: "ronde 2, einde"
+    regels:
+      - { spreker: verteller, tekst: "De kroonluchter kraakt. Een van de kettingen is half doorgebrand.", vfx: vfx.terrein.kroonluchter_wankelt }
+    wat: "Telefoon van de held die het dichtst bij het touw staat: 'Het touw van de kroonluchter is bijna door. Eén klap en hij valt.'"
+  - wanneer: "ronde 3, start"
+    voorwaarde: { niet_vlag: via_achterdeur }
+    regels:
+      - { spreker: verteller, tekst: "De achterdeur zwaait open. Een man in een groen kleed, met een brandende kaars in zijn hand." }
+    wat: "Kaarsdrager verschijnt."
+  - wanneer: "The Fox op 0 leven"
+    regels:
+      - { spreker: vos, tekst: "“Nee, nee, wacht, ik kan betalen...”", toon: roep }
+    wat: "The Fox valt. Een held kan hem nog redden met genezing in dezelfde ronde. Anders: vlag vos_dood."
+    gevolgen: [{ vlag: vos_dood }]
+  - wanneer: "4 of minder brandvakken aan het einde van het gevecht"
+    wat: "Brand onder controle."
+    gevolgen: [{ vlag: taverne_brand_geblust }]
+  - wanneer: "Joost gered (geen vijand naast hem in ronde 2)"
+    regels:
+      - { spreker: joost, tekst: "“Dit is voor mijn tafels!”", toon: roep }
+    wat: "Joost gooit een bierkroes naar de dichtstbijzijnde vijand: 1d4 stomp, en die vijand heeft nadeel op zijn volgende aanval."
+  - wanneer: "de laatste messentrekker valt of vlucht"
+    regels:
+      - { spreker: huurling, tekst: "“Zeg tegen Ysolde dat het niet aan ons lag!”", toon: roep }
+    wat: "Gevecht voorbij."
+blaf:
+  tough: ["“Hou die Fox vast!”", "“Kleine moeite, jongens.”", "“Ysolde betaalt dubbel voor stilte.”"]
+  bandit: ["“Hier, kleintje!”", "“Wie heeft die priester uitgenodigd?”", "“Mijn oog! Mijn OOG!”"]
+  cultist: ["“Het vuur gaat naar huis!”", "“Branden zal het.”"]
+winst:
+  - vertel: [{ spreker: verteller, tekst: "De laatste huurling struikelt door de voordeur de nacht in. Binnen hangt rook. En stilte." }]
+verlies:
+  - vertel:
+      - { spreker: verteller, tekst: "Alles wordt zwart. Dan ruik je bier. Joost giet een emmer over je hoofd." }
+      - { spreker: joost, tekst: "“Ze zijn weg. Met The Fox. Jullie leven nog. Dat is iets.”" }
+  - gevolgen: [{ vlag: vos_dood }, { vlag: weet_kaarsengilde }, { tijd: 20 }, { leven: { wie: allen, hoeveel: "+1d8" } }]

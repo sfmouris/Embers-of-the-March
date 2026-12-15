@@ -1,0 +1,105 @@
+# AKTE 2a. Smidswijk. Subverhaal Bram. Zwaarste gevecht van de wijken.
+id: smidswijk
+titel: De Smidswijk
+akte: Akte 2a
+kaart: smidswijk
+minuten: 35
+aanvoerder: bram
+sfeer: [vfx.sfeer.ovengloed, vfx.sfeer.vonken, vfx.sfeer.rook_plafond]
+stappen:
+  - vertel:
+      - { spreker: verteller, tekst: "De Smidswijk ruikt naar ijzer en kolen. Vannacht branden de ovens van het gildehuis nog, terwijl de rest van de stad donker is." }
+      - { spreker: verteller, tekst: "Door de open poort zien jullie het. Een hal vol aambeelden, een smeltput die oranje gloeit, kettingen aan het plafond. En tussen de werkbanken lopen mannen met kruisbogen." }
+      - { spreker: verteller, tekst: "Achterin, aan een pilaar, zit een vrouw vastgebonden. Brede schouders, verschroeide schort. Grete Hamerslag, meester van het gilde." }
+  - telefoon:
+      bram: "Bij de smeltput staat een man met zijn rug naar jullie toe. Je zou die rug overal herkennen. Twaalf jaar heb je erachter gemarcheerd. Henrik Soot."
+      mus: "Aan Soots riem hangt een sleutelbos. Eén sleutel is zwaarder dan de rest. Hij gloeit zacht. Dat is de jouwe."
+      gerda: "Twee harnassen staan langs de muur. Leeg. Maar je voelt iets in ze. Hetzelfde gefluister als in de Hearth."
+      aelwen: "De harnassen langs de muur zijn bezield. Slordig werk, maar sterk. Donder en vuur doen het goed tegen ijzer."
+  - keuze:
+      id: smids_aanpak
+      vraag: "Hoe gaan jullie naar binnen?"
+      vorm: stemming
+      seconden: 45
+      opties:
+        - id: sluipen
+          tekst: Sluipen, en Grete eerst losmaken
+          uitleg: "Group Check Stealth. Lukt het, dan staat Grete aan jullie kant en begint het gevecht met Advantage."
+          dan:
+            - proef:
+                id: smids_sluipen
+                vaardigheid: sluipen
+                dc: 12
+                vorm: groep
+                vraag: "Iedereen gooit voor Stealth. De helft moet slagen."
+                gelukt:
+                  - vertel:
+                      - { spreker: verteller, tekst: "Langs de achtermuur, onder de kettingen door. Een mes door het touw. Grete wrijft haar polsen." }
+                      - { spreker: grete, tekst: "“Eindelijk. Geef me een hamer. Nee, die grote.”" }
+                  - gevolgen: [{ vlag: grete_bevrijd }, { vlag: voordeel_smidswijk }]
+                mislukt:
+                  - vertel:
+                      - { spreker: verteller, tekst: "Een ketting rinkelt. Een kruisboog draait. Soot draait zich om, langzaam, en glimlacht." }
+        - id: voordeur
+          tekst: Door de voordeur. Bram roept hem.
+          uitleg: "Geen verrassing. Wel een gesprek voor het gevecht, en Bram mag het eerste woord."
+          gevolgen: [{ vlag: bram_riep_roet }]
+  - gesprek: g_roet_voor
+  - gevecht: smidswijk
+  # Na verlies is Soot weg en gaf Grete de sleutel al (smidswijk_verloren).
+  - als: { niet_vlag: smidswijk_verloren }
+    dan:
+      - gesprek: g_roet_na
+      # Sparrow en de sleutel, als die nog niet terug is
+      - als: { niet_vlag: mus_heeft_sleutel }
+        dan:
+          - telefoon:
+              mus: "Soot ligt op de grond of staat met zijn handen omhoog. De sleutelbos hangt nog aan zijn riem. Iedereen kijkt naar zijn gezicht. Niemand naar zijn riem."
+          - keuze:
+              id: mus_pakt_sleutel
+              vraag: "Pak je de gloeiende sleutel van Soots riem?"
+              vorm: eigen
+              wie: mus
+              seconden: 20
+              opties:
+                - id: stil
+                  tekst: Stil pakken
+                  uitleg: "Sleight of Hand tegen DC 13. Mislukt het, dan ziet iemand het."
+                  dan:
+                    - proef:
+                        id: mus_sleutel_stil
+                        vaardigheid: vingervlugheid
+                        dc: 13
+                        vorm: mus
+                        vraag: "Gooi voor Sleight of Hand. Niemand mag het zien."
+                        helpen: false
+                        gelukt:
+                          - gevolgen: [{ vlag: mus_heeft_sleutel }, { voorwerp: haardsleutel_kopie, aan: mus }]
+                          - telefoon: { mus: "Hij zit in je mouw. Warm tegen je pols. Niemand heeft iets gezien." }
+                        mislukt:
+                          - gevolgen: [{ vlag: mus_heeft_sleutel }, { voorwerp: haardsleutel_kopie, aan: mus }, { vlag: mus_betrapt_sleutel }]
+                          - telefoon:
+                              mus: "Je hebt hem. Maar iemand zag je."
+                              bram: "Je ziet Sparrow iets van Soots riem trekken en in haar mouw steken. Een sleutel. Gloeiend."
+                - id: laten
+                  tekst: Laten hangen
+                  gevolgen: [{ vlag: sleutelkopie_bij_groep }]
+                  dan:
+                    - vertel:
+                        - { spreker: verteller, tekst: "Aan Soots riem gloeit een sleutel. Zwaar en warm. Hij past op geen enkel slot in dit gebouw." }
+                    - als: { vlag: roet_overgehaald }
+                      dan:
+                        - vertel:
+                            - { spreker: roet, tekst: "“Die? Die kreeg ik van Ysolde. Gemaakt door een halfling uit de haven. Shortlane. Sparrow, noemen ze haar.”" }
+                        - gevolgen: [{ vlag: mus_ontmaskerd }]
+      # Beloning: de sleutel van de grot
+      - als: { of: [{ vlag: grete_bevrijd }, { vlag: roet_overgehaald }, { vlag: roet_gespaard }, { vlag: roet_dood }] }
+        dan:
+          - vertel:
+              - { spreker: grete, tekst: "“Jullie willen de Sintelgrot in. Dat zie ik aan jullie. Niemand kijkt zo naar mijn smeltput tenzij ze naar beneden willen.”" }
+              - { spreker: grete, tekst: "“Hier. De sleutel van de grote poort. Honderd jaar niet gebruikt. Hij is zwaar. Dat hoort zo.”" }
+              - { spreker: grete, tekst: "“En als je die kaarsenvrouw ziet: zeg haar dat Grete Hamerslag haar huurlingen terugstuurt. In stukjes.”" }
+          - gevolgen: [{ voorwerp: grotsleutel }, { vlag: grotsleutel }]
+  - vertel:
+      - { spreker: verteller, tekst: "Buiten slaat de klok. Weer een uur. De mist ligt nu op de daken van de Smidswijk." }
+  - gevolgen: [{ naar: stad }]

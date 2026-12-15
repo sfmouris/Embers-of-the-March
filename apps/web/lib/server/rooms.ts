@@ -1,4 +1,8 @@
 import { applyCommand, createGame, GameError, hervat, type Command, type Scherm } from '@embers/engine';
+import { installeerVerhaal } from '@embers/engine/verhaal';
+
+// Het draaiboek van avond 1 draait alleen op de server.
+installeerVerhaal();
 import { getStore, toPublic } from './store';
 import type { StateMsg } from '../shared/net';
 

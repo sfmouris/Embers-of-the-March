@@ -1,0 +1,58 @@
+id: aelwen
+naam: Aelwen Thornvale
+kort: Elfse tovenaar. Raakt groepen met vuur en donder, maar valt snel om.
+uiterlijk: Lange elf met as-blond haar, inktvlekken op haar vingers en een boek dat ze nooit dichtdoet.
+speelstijl: Plannen en mikken. Je hebt de meeste spreuken en ziet de vorm ervan op tafel. Blijf achteraan, want je kunt weinig hebben.
+intro:
+  - Jij bent Aelwen Thornvale. Elf jaar lang was je de leerling van Meester Corvin, hofmagiër van Kolvenmark.
+  - Een maand geleden vond men Corvin dood in zijn toren. Een ongeluk met een experiment, zei de burgemeester. De toren werd verzegeld. Zijn boeken ook.
+  - Jij weet waar hij aan werkte. Hij wilde een nieuw Fireheart maken. Een tweede Hearth, sterker dan de eerste. Hij was dichtbij. Je zag het in zijn ogen in de laatste week.
+  - Je hebt al eens ingebroken in de toren. Je vond niets. De echte aantekeningen moeten ergens anders liggen.
+band:
+  met: gerda
+  tekst: Je vindt Gerda's geloof kinderachtig. Een vuur is een vuur. Maar voor de formule van de Hearth heb je een priester nodig, en zij is de enige die je vertrouwt.
+geheim:
+  tekst: In zijn laatste brief aan jou schreef Corvin één zin die je niet begreep. “Het oude hart heeft een splinter. Wie die draagt, hoort wat het vuur weet.”
+  doel: Haal de splinter van het oude Fireheart uit de Sterrentoren.
+  beloning: Draag je de splinter, dan doen je vuurspreuken 1d6 extra. Maar het vuur kent jou dan ook.
+kaarten:
+  - id: vuurschicht
+    naam: Vuurschicht
+    soort: actie
+    uitleg: Vuur tot 36 meter. +5 om te raken, 1d10 schade. Mis je, dan doet hij toch de helft (Opwekker). Geen mana nodig.
+  - id: brandende_handen
+    naam: Brandende Handen
+    soort: actie
+    uitleg: Kost 1 mana. Kegel van 4,5 meter. Iedereen erin rolt Behendigheid tegen 13, anders 3d6 vuur. Pas op voor vrienden.
+  - id: donderslag
+    naam: Donderslag
+    soort: actie
+    uitleg: Kost 1 mana. Blok van 4,5 meter vanaf jou. Gestel tegen 13, anders 2d8 en 3 meter weggeduwd. Duw ze in het vuur.
+  - id: verbrijzelen
+    naam: Verbrijzelen
+    soort: actie
+    uitleg: Kost 2 mana. Bol van 3 meter tot 18 meter ver. Gestel tegen 13, anders 3d8 donder. Harnassen haten dit.
+  - id: gloeiende_stralen
+    naam: Gloeiende Stralen
+    soort: actie
+    uitleg: Kost 2 mana. Drie stralen tot 36 meter, elk +5 om te raken en 2d6 vuur. Verdeel ze zoals je wilt.
+  - id: schild
+    naam: Schild
+    soort: reactie
+    uitleg: Kost 1 mana. Als je geraakt wordt, krijg je 5 pantser tot je volgende beurt. Vaak mis je hem daardoor alsnog.
+  - id: mistige_stap
+    naam: Mistige Stap
+    soort: bonus
+    uitleg: Kost 2 mana. Verdwijn en verschijn tot 9 meter verder. Weg uit de klem.
+  - id: magisch_pantser
+    naam: Magisch Pantser
+    soort: actie
+    uitleg: Kost 1 mana. Je pantser wordt 15 voor de hele avond. Doe het voor het eerste gevecht.
+  - id: lopen
+    naam: Lopen
+    soort: beweging
+    uitleg: Tot 9 meter.
+citaten:
+  - "Iedereen weg bij die kant."
+  - "Dit is geen magie. Dit is werk."
+  - "Corvin had gelijk. Natuurlijk had hij gelijk."

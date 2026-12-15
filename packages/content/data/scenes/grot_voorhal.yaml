@@ -1,0 +1,86 @@
+id: grot_voorhal
+naam: De Sintelgrot
+kaart:
+  beeld: /kaarten/sintelgrot-hart.jpg
+  kolommen: 30
+  rijen: 17
+  terrein: |
+    ##############################
+    ##############################
+    ####llllll.I...............###
+    ####llllll.I........I......###
+    ####l..lll.................###
+    ####......llllll...........###
+    #......II.llllll...ll......###
+    #.........ll......lllII....###
+    #.........bbaFFFFalllII....###
+    #.........llaFFFFalll......###
+    #......I..llaFFFFalll......###
+    ####......ll......lll......###
+    ####lllllllllllllllll......###
+    ####llllllllllllll........l###
+    ####lllllllllllllllllllllll###
+    ##############################
+    ##############################
+  legenda:
+    "#": { naam: rots, begaanbaar: false, zicht: true }
+    ".": { naam: grotvloer, begaanbaar: true }
+    "l": { naam: lava, begaanbaar: false, schade: 4d6, schadeType: vuur }
+    "I": { naam: pilaar, begaanbaar: false, dekking: true, zicht: true }
+    "b": { naam: brug van zwart glas, begaanbaar: true }
+    "a": { naam: altaar, begaanbaar: true, ritueel: true }
+    "F": { naam: Fireheart, begaanbaar: false, dekking: true }
+  lichten:
+    - { cel: [14, 9], straal: 7, kleur: "#ff5a2a", flakker: 0.3 }
+    - { cel: [9, 3], straal: 4, kleur: "#ff7a2a", flakker: 0.2 }
+    - { cel: [20, 12], straal: 4, kleur: "#ff7a2a", flakker: 0.2 }
+intro:
+  - tekst: Bij de brug staan mannen in groene kleden met sikkels. Achter hen bewegen schaduwen die geen schaduw zijn.
+helden:
+  bram: [2, 7]
+  mus: [1, 7]
+  gerda: [2, 9]
+  aelwen: [1, 9]
+vijanden:
+  - { monster: schaduw, cel: [9, 5], id: schaduw_1 }
+  - { monster: kaarsdrager, cel: [9, 7], id: kaarsdrager_1 }
+  - { monster: kaarsdrager, cel: [9, 9], id: kaarsdrager_2, vanafHelden: 2 }
+  - { monster: schaduw, cel: [6, 11], id: schaduw_2, vanafHelden: 3 }
+  - { monster: kaarsdrager, cel: [12, 7], id: kaarsdrager_3, als: [ysolde_gewaarschuwd] }
+bondgenoten:
+  - id: roet
+    naam: Henrik Soot
+    cel: [3, 8]
+    kleur: "#4d5a66"
+    letter: R
+    als: [roet_overgehaald]
+    rondes: 3
+    volgt: bram
+    aanval: { naam: Greatsword, bonus: 5, schade: 2d6+1, type: snij, vfx: slag }
+gebeurtenissen:
+  - ronde: 1
+    als: [roet_overgehaald]
+    tekst: { spreker: Henrik Soot, tekst: "“Linkerflank, Haverford. Ik neem rechts.”" }
+  - ronde: 1
+    als: [ysolde_gewaarschuwd]
+    tekst: { tekst: "Ze wisten dat jullie kwamen. Bij de brug staat een extra wachter klaar." }
+  - ronde: 2
+    als: [grot_laat]
+    tekst: { tekst: "Uit de wand stapt nog een schaduw. De mist is jullie gevolgd." }
+    versterking:
+      - { monster: schaduw, cel: [10, 3], id: schaduw_3 }
+  - ronde: 3
+    als: [roet_overgehaald]
+    tekst: { spreker: Henrik Soot, tekst: "“Mijn knieën. Ik zei het toch. Ga. Ik houd de ingang.”" }
+doelen:
+  - { id: versla, tekst: Kom langs de wachters en de schaduwen naar de brug }
+kreten:
+  kaarsdrager: ["“Ze is bijna klaar!”", "“Laat haar met rust!”"]
+  schaduw: ["(een zucht van heel ver weg)", "“Koud... zo koud...”"]
+afloop:
+  gewonnen:
+    - als: []
+      tekst:
+        - tekst: De brug van zwart glas ligt open. Aan de overkant wacht ze.
+  verloren:
+    - tekst: Jullie worden wakker naast de brug. De schaduwen zijn weg. Ysolde heeft ze teruggeroepen. Ze wil jullie zien.

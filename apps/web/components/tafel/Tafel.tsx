@@ -8,6 +8,7 @@ import { geluidBijEvent } from './geluidBijEvent';
 import { useRoom } from '@/lib/client/useRoom';
 import type { CursorMsg, PublicState } from '@/lib/shared/net';
 import type { Stage } from './pixi/stage';
+import { VerhaalBeeld } from './VerhaalBeeld';
 
 interface Narration {
   id: number;
@@ -106,6 +107,7 @@ export default function Tafel({ code }: { code: string }) {
   const track: Track | null = !state ? null
     : state.gestopt || state.phase === 'lobby' || state.players.some(p => p.vrij) ? 'lobby'
     : state.phase === 'afloop' && showEnd && state.afloop ? (state.afloop.result === 'gewonnen' ? 'overwinning' : 'verloren')
+    : state.phase === 'verhaal' && state.verhaal ? sceneMuziek(state.verhaal.scene).rust
     : gevechtLoopt || state.phase === 'afloop' ? sceneMuziek(state.sceneId).gevecht
     : sceneMuziek(state.sceneId).rust;
   useEffect(() => geluid.muziek(track), [track]);
@@ -215,7 +217,7 @@ export default function Tafel({ code }: { code: string }) {
   const beurtTekst = state.phase !== 'gevecht' ? '' : state.side === 'vijanden' ? 'Vijanden aan zet' : actief ? `${actief.short} aan zet` : 'Helden: wie begint?';
 
   return (
-    <div className={`tafel ${tv ? 'tv' : 'beamer'} ${state.phase !== 'lobby' ? 'met-stroken' : ''}`}>
+    <div className={`tafel ${tv ? 'tv' : 'beamer'} ${state.phase === 'gevecht' || state.phase === 'afloop' ? 'met-stroken' : ''}`}>
       <div ref={hostRef} className="tafel-canvas" />
       {!stageReady && <div className="tafel-laden">De taverne wordt opgebouwd...</div>}
 
@@ -267,7 +269,9 @@ export default function Tafel({ code }: { code: string }) {
         </div>
       )}
 
-      {state.phase !== 'lobby' && (
+      {state.phase === 'verhaal' && state.verhaal && !state.gestopt && !terug && <VerhaalBeeld state={state} />}
+
+      {(state.phase === 'gevecht' || state.phase === 'afloop') && (
         <>
           {(() => {
             const vak = (c: Corner) => {
@@ -331,7 +335,7 @@ export default function Tafel({ code }: { code: string }) {
           {state.afloop.tekst.map((t, i) => (
             <p key={i}>{t.spreker && <b>{t.spreker}: </b>}{t.tekst}</p>
           ))}
-          <p className="afloop-hint">Dit was de taverne. De rest van de nacht volgt in de volgende versie.</p>
+          <p className="afloop-hint">{state.verhaal ? 'De gastheer gaat verder op de telefoon.' : 'Dit was de taverne.'}</p>
         </div>
       )}
 

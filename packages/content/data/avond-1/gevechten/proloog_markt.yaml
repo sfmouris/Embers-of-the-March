@@ -1,0 +1,30 @@
+# Oefengevecht. Doel: iedereen speelt één kaart, gooit één d20, ziet één treffer. Kan niet verloren worden.
+id: proloog_markt
+kaart: markt
+doel: "Versla de Ash Husks die over de muur komen."
+vijanden:
+  - monster: asflard
+    aantal: 4
+    waar: "Eén Ash Husk op 3 vakken van elke held, tussen de held en de stadsmuur."
+    gedrag: ["Loop naar de dichtstbijzijnde held.", "Val aan.", "Raakt nooit twee keer achter elkaar dezelfde held."]
+terrein:
+  - { id: haard, naam: De gedoofde Hearth, regel: "Groot blok in het midden. Volledige dekking." }
+  - { id: kramen, naam: Kermiskramen, regel: "Halve dekking. Een kraam kan omvallen als iemand ertegenaan geduwd wordt (1d4 schade aan wie eronder ligt)." }
+gebeurtenissen:
+  - wanneer: "start"
+    regels:
+      - { spreker: verteller, tekst: "Vier Ash Husks. Eén voor elk van jullie. Zo lijkt het tenminste." }
+    wat: "Telefoon toont uitleg u_beurt en u_kaart. Helden kiezen zelf de volgorde."
+  - wanneer: "eerste treffer van een held"
+    regels:
+      - { spreker: verteller, tekst: "De Ash Husk spat uiteen in een wolk grijs stof. Het waait over de markt en is weg.", vfx: vfx.vijand.asflard_valt_uiteen }
+    wat: "Telefoon van die held: 'Zo! Raak is raak. Je gooide hoger dan zijn AC.'"
+  - wanneer: "ronde 3, of als een held onder de helft komt"
+    regels:
+      - { spreker: verteller, tekst: "Op de muur steken de wachters eindelijk fakkels aan. Pijlen zoeven over het plein. De laatste Ash Husks vallen." }
+    wat: "Alle overgebleven Ash Husks vallen. Het gevecht is altijd na 3 rondes voorbij."
+blaf: {}
+winst:
+  - telefoon: { allen: "Je eerste gevecht. Zo gaat het de hele avond, alleen worden de vijanden slimmer." }
+verlies:
+  - vertel: [{ spreker: verteller, tekst: "Kan niet. De wacht grijpt in." }]

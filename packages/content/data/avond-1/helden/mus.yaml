@@ -1,0 +1,54 @@
+id: mus
+naam: Sparrow Shortlane
+kort: Kleine dievegge uit de havenbuurt. Snel met sloten, sneller met haar mond.
+uiterlijk: Halfling met een te grote pet, sproeten en vingers die nooit stilstaan. Draagt drie zakken die je niet ziet.
+speelstijl: Veel keuzes per beurt. Je slaat hard als je slim staat. Zoek een vijand naast een vriend, of verstop je en kom terug.
+intro:
+  - Jij bent Sparrow. Je echte naam is Merel Shortlane, maar die gebruikt alleen je moeder, en die is dood.
+  - Je groeide op tussen de touwen en de natte kisten van de haven. Je kunt elk slot in Kolvenmark openen. De meeste heb je ook geopend.
+  - Je hebt een schuld bij The Fox, de heler van The Cracked Tankard. Veertig zilver. Twee dagen geleden kwam hij met een klus om die schuld te halveren. Een sleutel namaken, van een wasafdruk. Simpel werk.
+  - Het was een rare sleutel. Te zwaar voor zijn maat, en warm, alsof hij net uit een oven kwam. Je stelde geen vragen. Dat doe je nooit.
+band:
+  met: aelwen
+  tekst: Vorige week zag je Aelwen 's nachts de Sterrentoren in sluipen, met een sleutel die niet van haar was. Jij weet hoe dat eruitziet. Je hebt niets gezegd. Nog niet.
+geheim:
+  tekst: De sleutel die jij namaakte, opende de kooi van het Fireheart. Jij hebt het mogelijk gemaakt.
+  doel: Vind je nagemaakte sleutel terug voor de anderen weten wat je deed. Of vertel het zelf, op jouw moment.
+  beloning: Vind je hem stil terug, dan krijg je een gratis Sneak Attack in de grot. Beken je in de kapel, dan krijgt de groep Advantage in de eerste ronde tegen Ysolde.
+kaarten:
+  - id: aanval_kort_zwaard
+    naam: Kort zwaard
+    soort: actie
+    uitleg: Steek een vijand naast je. +5 om te raken, 1d6+3 schade.
+  - id: aanval_korte_boog
+    naam: Korte boog
+    soort: actie
+    uitleg: Schiet tot 24 meter. +5 om te raken, 1d6+3 schade.
+  - id: sluipaanval
+    naam: Sluipaanval
+    soort: reactie
+    uitleg: Eén keer per beurt 2d6 extra schade. Lukt als je voordeel hebt, of als een vriend naast je doel staat. De telefoon licht op als het kan.
+  - id: listige_actie
+    naam: Listige Actie
+    soort: bonus
+    uitleg: Kies er één, als bonus. Rennen (nog eens lopen), Wegglippen (niemand slaat je als je weggaat) of Verstoppen.
+  - id: rustig_mikken
+    naam: Rustig Mikken
+    soort: bonus
+    uitleg: Blijf staan en mik. Je volgende aanval deze beurt heeft voordeel. Je mag deze beurt niet lopen.
+  - id: vlugge_handen
+    naam: Fast Hands
+    soort: bonus
+    uitleg: Gebruik als bonus een voorwerp, open een slot of haal iets uit een zak. Ook van een ander.
+  - id: halfling_geluk
+    naam: Halflinggeluk
+    soort: reactie
+    uitleg: Gooi je een 1 op een d20, dan gooi je vanzelf opnieuw.
+  - id: lopen
+    naam: Lopen
+    soort: beweging
+    uitleg: Tot 9 meter. Je mag door de vakken van grotere wezens heen.
+citaten:
+  - "Ik had het al. Echt."
+  - "Wie heeft hier de sleutel? O. Ik."
+  - "Niet naar mij kijken."

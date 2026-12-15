@@ -1,0 +1,82 @@
+# De start: van QR-code tot eerste klap in minder dan 10 minuten.
+# Regel: wat je moet doen staat ALTIJD op de telefoon. De beamer toont het mee.
+# Na "hulp" seconden zonder actie toont de telefoon de hulptekst en gloeit het doel op tafel.
+
+- id: u_scan
+  titel: Instappen
+  actie: scan
+  beamer: 'Titelbeeld "Embers of the March". Sintels dwarrelen omhoog. In elke hoek van de tafel een QR-code in een gloeiende ring. Onderaan, klein: "Scan de code in jouw hoek".'
+  telefoon: Welkom bij de tafel. Je telefoon is vanavond je held. Hij vertelt wat jij weet, wat jij kunt en wat alleen jij ziet. Houd hem bij je.
+  gelukt: De ring in jouw hoek vlamt op. Je zit aan tafel.
+  hulp: Open de camera van je telefoon en richt hem op de code in jouw hoek van de tafel. Geen app nodig.
+
+- id: u_held
+  titel: Kies je held
+  actie: kies_held
+  beamer: Vier portretten branden zich in het perkament. Een gekozen portret schuift naar de hoek van wie hem koos.
+  telefoon: Kies wie jij vanavond bent. Veeg om de vier te zien. Tik op "Dit ben ik" om te kiezen. Niet zeker? Bram is de makkelijkste om te beginnen.
+  gelukt: Goede keuze. Je portret staat nu in jouw hoek.
+  hulp: Veeg naar links en rechts. Tik op "Dit ben ik" onder de held die je wilt.
+
+- id: u_kleur
+  titel: Kies je dobbelsteen
+  actie: kies_kleur
+  beamer: Bij elke hoek tolt een lege d20 van glas. Zodra een speler kiest, vult hij zich met kleur.
+  telefoon: Dit is jouw d20, de twintigzijdige steen. Kies een kleur. Iedereen ziet straks aan de kleur wie er gooit.
+  gelukt: Je steen gloeit in jouw kleur.
+
+- id: u_lees
+  titel: Wie ben jij?
+  actie: lees
+  beamer: 'Vier heldenvakken in de hoeken. Midden op tafel: "Lees je held. Alleen jij ziet dit."'
+  telefoon: Lees in stilte wie jij bent. Dit is van jou. Wat je ermee doet, mag je zelf weten. Hardop vertellen mag, zwijgen ook. Tik op "Klaar" als je het hebt gelezen.
+  gelukt: Klaar. We wachten op de rest.
+  hulp: Neem je tijd. Scroll naar beneden en tik op "Klaar".
+
+- id: u_beweeg
+  titel: Lopen
+  actie: beweeg
+  doel: Je token staat in de gloeiende cirkel bij jouw kraam.
+  beamer: Bij elke held gloeit een kraam op het marktplein. Van elk token loopt een dun lichtspoor naar de eigen kraam.
+  telefoon: Je telefoon is nu een touchpad. Sleep met je duim. Op tafel beweegt een stip vanaf jouw held. Groen kan, rood niet. Zet de stip in de gloeiende cirkel bij jouw kraam en tik op "Loop hierheen".
+  gelukt: Mooi. Zo loop je de hele avond. Max 9 meter per beurt, dat zijn 6 vakjes.
+  hulp: Leg je duim op het scherm en sleep langzaam. Kijk naar de tafel, niet naar je telefoon.
+
+- id: u_gooi
+  titel: Gooien
+  actie: gooi_d20
+  doel: Een worp bij het kermisspel van jouw kraam.
+  beamer: Elke kraam heeft een spel. De d20 van de speler die aan de beurt is, hangt boven diens hoek.
+  telefoon: Dit is het belangrijkste gebaar van de avond. Je d20 ligt onderaan je scherm. Veeg hem met je duim omhoog, het bord op. Hoe hard je veegt, bepaalt hoe wild hij rolt. Niet wat je gooit.
+  gelukt: Raak! Een worp van 10 of hoger lukt meestal. Een 20 is altijd goed. Een 1 altijd mis.
+  hulp: Druk op de steen en veeg hem snel naar boven, alsof je hem over de tafel gooit.
+
+- id: u_kaart
+  titel: Je kaarten
+  actie: speel_kaart
+  doel: Speel een aanvalskaart op een Ash Husk.
+  beamer: De Ash Husks staan in rood omlijnd. De held die aan de beurt is, gloeit.
+  telefoon: Je acties zijn kaarten. Tik op een kaart voor uitleg. Veeg een kaart omhoog om hem te spelen. Alleen kaarten die nu kunnen, zijn helder. Je mag per beurt lopen, één actie doen en soms een bonus. Kies een aanvalskaart en wijs een Ash Husk aan met het touchpad.
+  gelukt: Zo vecht je. De rest van je kaarten ontdek je onderweg.
+  hulp: Veeg omhoog op een heldere kaart, sleep de stip naar een rode vijand en tik op "Doe het".
+
+- id: u_beurt
+  titel: Wie is er aan de beurt?
+  actie: lees
+  beamer: 'Alle vier heldenvakken gloeien zacht. Bovenaan: "Ronde van de helden. Jullie kiezen de volgorde."'
+  telefoon: In een gevecht gaan eerst alle helden, dan alle vijanden. Jullie kiezen samen wie eerst gaat. Tik op "Ik ga" als je wilt beginnen. Je telefoon trilt als jij aan de beurt bent, en je vak op tafel licht op.
+  gelukt: Duidelijk.
+
+- id: u_stem
+  titel: Samen kiezen
+  actie: stem
+  beamer: Twee wegen gloeien op de stadskaart. Stemmen vliegen als vonkjes naar een keuze.
+  telefoon: Soms kiest de groep samen. Iedereen stemt op de telefoon. Je hebt 60 seconden. Bij gelijkspel beslist de aanvoerder (de held met de kroon op tafel). Je mag ook overleggen. Graag zelfs.
+  gelukt: Gestemd. Kijk naar de tafel.
+
+- id: u_klaar
+  titel: Klaar
+  actie: klaar
+  beamer: Het perkament brandt weg aan de randen. De taverne verschijnt.
+  telefoon: Meer hoef je niet te weten. Alles wat je nodig hebt, legt de telefoon uit op het moment zelf. Tik op een kaart als je twijfelt. Veel plezier.
+  gelukt: Op naar The Cracked Tankard.
