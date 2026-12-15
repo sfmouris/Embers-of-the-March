@@ -151,6 +151,14 @@ function handle(ctx: Ctx, cmd: Command) {
         corner: HERO_CORNERS[cmd.heroId] ?? 'linksonder',
       });
       if (s.owner && uid === s.owner) for (const p of s.players) p.host = p.uid === s.owner;
+      // Zonder accounts: de telefoon die de tafel maakte stuurt de gastheersleutel mee. Die wordt gastheer,
+      // ook als een ander al eerder instapte. Meerdere helden op die telefoon (solo) blijven allemaal gastheer.
+      if (!s.owner && s.secret.gastheer && cmd.gastheer === s.secret.gastheer) {
+        const vanGastheer = new Set(Object.entries(s.secret.tokens).filter(([t]) => s.secret.gastheerTokens?.includes(t)).map(([, h]) => h));
+        vanGastheer.add(cmd.heroId);
+        for (const p of s.players) p.host = vanGastheer.has(p.heroId);
+        s.secret.gastheerTokens = [...(s.secret.gastheerTokens ?? []), cmd.token];
+      }
       emit(ctx, { t: 'toast', tekst: `${getHeld(cmd.heroId).roepnaam} schuift aan.` });
       return;
     }

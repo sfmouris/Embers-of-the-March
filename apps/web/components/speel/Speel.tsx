@@ -208,7 +208,13 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
   const hostToken = hostHeld?.token ?? token;
   const kies = async (h: string, name: string) => {
     const t = uid ? `${uid}:${h}` : helden.nextToken;
-    if (await act({ t: 'join', heroId: h, name: uid ? naam : name, token: t })) {
+    let gastheer: string | undefined;
+    try {
+      gastheer = localStorage.getItem(`embers:gastheer:${code}`) ?? undefined;
+    } catch {
+      /* geen opslag */
+    }
+    if (await act({ t: 'join', heroId: h, name: uid ? naam : name, token: t, ...(gastheer ? { gastheer } : {}) })) {
       helden.add(h, t);
       setErbij(false);
     }
