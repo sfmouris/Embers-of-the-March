@@ -823,18 +823,18 @@ export class Stage {
     const parts = e.bonus ? `${sum} ${e.bonus > 0 ? '+' : '-'} ${Math.abs(e.bonus)} = ${e.total}` : `${e.total}`;
     switch (e.kind) {
       case 'aanval': {
-        const res = e.outcome === 'kritiek' ? 'CRITICAL HIT!' : e.outcome === 'raak' ? 'Hit!' : e.outcome === 'blunder' ? 'Critical miss...' : 'Miss';
+        const res = e.outcome === 'kritiek' ? 'VOLTREFFER!' : e.outcome === 'raak' ? 'Raak!' : e.outcome === 'blunder' ? 'Flater...' : 'Mis';
         const color = e.outcome === 'kritiek' ? 0xffd27a : e.outcome === 'raak' ? 0xbff59a : 0xff8a7a;
         return { text: `${parts} tegen AC ${e.vs}\n${res}`, color };
       }
       case 'redding':
-        return { text: `${parts} tegen DC ${e.vs}: ${e.outcome === 'gered' ? 'save' : 'failed save'}`, color: e.outcome === 'gered' ? 0xc9e4ff : 0xffb08a };
+        return { text: `${parts} tegen DC ${e.vs}: ${e.outcome === 'gered' ? 'gered' : 'niet gered'}`, color: e.outcome === 'gered' ? 0xc9e4ff : 0xffb08a };
       case 'genezing':
         return { text: `+${e.total} HP`, color: 0xbff59a };
       case 'initiatief':
         return { text: `Initiative ${parts}`, color: 0xffe6a0 };
       default:
-        return { text: `${e.total} damage`, color: 0xffd0a0 };
+        return { text: `${e.total} schade`, color: 0xffd0a0 };
     }
   }
 

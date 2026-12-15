@@ -168,7 +168,7 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
         const res = e.outcome ? ` ${outcomeNl(e.outcome)}` : '';
         lines.push(`${u?.short ?? ''}: ${e.label}. ${kept}${e.bonus ? ` ${e.bonus > 0 ? '+' : '-'} ${Math.abs(e.bonus)}` : ''} = ${e.total}${e.vs ? ` tegen ${e.vs}` : ''}.${res}`);
       }
-      if (e.t === 'damage' && e.unitId === me) lines.push(`Je krijgt ${e.amount} damage.`);
+      if (e.t === 'damage' && e.unitId === me) lines.push(`Je krijgt ${e.amount} schade.`);
       if (e.t === 'heal' && e.unitId === me) lines.push(`Je geneest ${e.amount} HP.`);
       if (e.t === 'narrate') lines.push(`${e.spreker ? `${e.spreker}: ` : ''}${e.tekst}`);
     }
@@ -359,7 +359,7 @@ function VerderBalk({ state, isHost, tafel, onVerder }: { state: PublicState; is
 }
 
 function outcomeNl(o: string) {
-  return o === 'kritiek' ? 'Critical hit!' : o === 'raak' ? 'Hit!' : o === 'mis' ? 'Miss.' : o === 'blunder' ? 'Critical miss.' : o === 'gered' ? 'Save geslaagd.' : o === 'mislukt' ? 'Save mislukt.' : '';
+  return o === 'kritiek' ? 'Voltreffer!' : o === 'raak' ? 'Raak!' : o === 'mis' ? 'Mis.' : o === 'blunder' ? 'Flater.' : o === 'gered' ? 'Saving throw gehaald.' : o === 'mislukt' ? 'Saving throw mislukt.' : '';
 }
 
 // ------------------------------------------------------------------ held kiezen

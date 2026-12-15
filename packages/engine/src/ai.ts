@@ -132,7 +132,7 @@ function enemyAttack(ctx: Ctx, e: Unit, target: Unit, a: { naam: string; bonus: 
   emit(ctx, { t: 'vfx', name: a.vfx, unitId: e.id, from: { x: e.x, y: e.y }, to: { x: target.x, y: target.y }, targetIds: [target.id], hit, crit });
   if (!hit) return;
   const d = rollDice(a.schade, rand, { crit });
-  emit(ctx, { t: 'roll', unitId: e.id, kind: 'schade', label: `${a.naam}: damage${crit ? ' (critical hit)' : ''}`, dice: d.dice, bonus: d.bonus, total: d.total, targetId: target.id });
+  emit(ctx, { t: 'roll', unitId: e.id, kind: 'schade', label: `${a.naam}: schade${crit ? ' (Critical hit)' : ''}`, dice: d.dice, bonus: d.bonus, total: d.total, targetId: target.id });
   damage(ctx, target, d.total, a.type, crit);
 }
 

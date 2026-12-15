@@ -145,7 +145,7 @@ export default function Tafel({ code }: { code: string }) {
         break;
       case 'phase':
         setGevechtLoopt(true);
-        setBanner({ id: e.seq, text: `Round ${e.round}`, sub: 'Volg de volgorde bovenaan.' });
+        setBanner({ id: e.seq, text: `Ronde ${e.round}`, sub: 'Volg de volgorde bovenaan.' });
         break;
       case 'damage':
       case 'heal':
@@ -304,7 +304,7 @@ export default function Tafel({ code }: { code: string }) {
             };
             const midden = (
               <div className="strook-midden">
-                <span className="strook-ronde">{state.phase === 'gevecht' && state.round > 0 ? `Round ${state.round}` : scene.naam}</span>
+                <span className="strook-ronde">{state.phase === 'gevecht' && state.round > 0 ? `Ronde ${state.round}` : scene.naam}</span>
                 <span className="strook-beurt">{beurtTekst}</span>
                 {quest?.doel && <span className="strook-quest">{quest.doel}</span>}
                 <span className="strook-doelen">

@@ -821,7 +821,7 @@
   {
    "id": "vuurschicht",
    "naam": "Fire Bolt",
-   "uitleg": "Werp een vlam tot 36 m. +5 om te raken, 1d10 fire damage. Mis je, dan doet hij toch de helft.",
+   "uitleg": "Werp een vlam tot 36 m. +5 om te raken, 1d10 vuurschade. Mis je, dan doet hij toch de helft.",
    "kosten": "actie",
    "doel": "vijand",
    "bereik": 36,
@@ -846,7 +846,7 @@
   {
    "id": "brandende_handen",
    "naam": "Burning Hands",
-   "uitleg": "Een waaier van vuur van 4,5 m. Wie erin staat, maakt een Dexterity saving throw (DC 13). Mislukt 3d6 fire damage, gelukt de helft. Pas op voor vrienden. Kost een level 1 spell slot.",
+   "uitleg": "Een waaier van vuur van 4,5 m. Wie erin staat, maakt een Dexterity saving throw (DC 13). Mislukt 3d6 vuurschade, gelukt de helft. Pas op voor vrienden. Kost een level 1 Spell Slot.",
    "kosten": "actie",
    "doel": "gebied",
    "bereik": 4.5,
@@ -877,7 +877,7 @@
   {
    "id": "verbrijzelen",
    "naam": "Shatter",
-   "uitleg": "Een knal van 3 m rond een plek tot 18 m ver. Constitution saving throw (DC 13). Mislukt 3d8 thunder damage, gelukt de helft. Kost een level 2 spell slot.",
+   "uitleg": "Een knal van 3 m rond een plek tot 18 m ver. Constitution saving throw (DC 13). Mislukt 3d8 donderschade, gelukt de helft. Kost een level 2 Spell Slot.",
    "kosten": "actie",
    "doel": "gebied",
    "bereik": 18,
@@ -908,7 +908,7 @@
   {
    "id": "mistige_stap",
    "naam": "Misty Step",
-   "uitleg": "Verdwijn in zilveren mist en verschijn tot 9 m verder, als Bonus Action. Kost een level 2 spell slot.",
+   "uitleg": "Verdwijn in zilveren mist en verschijn tot 9 m verder, als Bonus Action. Kost een level 2 Spell Slot.",
    "kosten": "bonus",
    "doel": "plek",
    "bereik": 9,
@@ -981,7 +981,7 @@
   {
    "id": "langzwaard",
    "naam": "Longsword",
-   "uitleg": "Hak op een vijand naast je. +5 to hit, 1d8+3 slashing damage. Critical hit vanaf 19.",
+   "uitleg": "Hak op een vijand naast je. +5 om te raken, 1d8+3 snijschade. Critical hit vanaf 19.",
    "kosten": "actie",
    "doel": "vijand",
    "bereik": 1.5,
@@ -1006,7 +1006,7 @@
   {
    "id": "handbijl",
    "naam": "Handaxe (thrown)",
-   "uitleg": "Gooi een bijl tot 6 m ver. +5 to hit, 1d6+3 slashing damage.",
+   "uitleg": "Gooi een bijl tot 6 m ver. +5 om te raken, 1d6+3 snijschade.",
    "kosten": "actie",
    "doel": "vijand",
    "bereik": 6,
@@ -1068,7 +1068,7 @@
   {
    "id": "strijdhamer",
    "naam": "Warhammer",
-   "uitleg": "Sla een vijand naast je. +4 to hit, 1d8+2 bludgeoning damage.",
+   "uitleg": "Sla een vijand naast je. +4 om te raken, 1d8+2 slagschade.",
    "kosten": "actie",
    "doel": "vijand",
    "bereik": 1.5,
@@ -1093,7 +1093,7 @@
   {
    "id": "heilige_vlam",
    "naam": "Sacred Flame",
-   "uitleg": "Een zuil van licht tot 18 m. Het doel moet een Dexterity saving throw (DC 13) halen, anders 1d8 radiant damage.",
+   "uitleg": "Een zuil van licht tot 18 m. Het doel moet een Dexterity saving throw (DC 13) halen, anders 1d8 stralingsschade.",
    "kosten": "actie",
    "doel": "vijand",
    "bereik": 18,
@@ -1119,7 +1119,7 @@
   {
    "id": "leidende_schicht",
    "naam": "Guiding Bolt",
-   "uitleg": "Een lichtflits tot 36 m. +5 to hit, 4d6 radiant damage. De volgende aanval op dit doel krijgt Advantage. Kost een level 1 spell slot.",
+   "uitleg": "Een lichtflits tot 36 m. +5 om te raken, 4d6 stralingsschade. De volgende aanval op dit doel krijgt Advantage. Kost een level 1 Spell Slot.",
    "kosten": "actie",
    "doel": "vijand",
    "bereik": 36,
@@ -1145,7 +1145,7 @@
   {
    "id": "helend_woord",
    "naam": "Healing Word",
-   "uitleg": "Genees een held of bondgenoot (zoals The Fox) tot 18 m met 2d4+6 HP, als Bonus Action. Ook een held die Unconscious is staat weer op. Kost een level 1 spell slot.",
+   "uitleg": "Genees een held of bondgenoot (zoals The Fox) tot 18 m met 2d4+6 HP, als Bonus Action. Ook een held die Unconscious is staat weer op. Kost een level 1 Spell Slot.",
    "kosten": "bonus",
    "doel": "bondgenoot",
    "bereik": 18,
@@ -1164,7 +1164,7 @@
   {
    "id": "zegen",
    "naam": "Bless",
-   "uitleg": "Drie helden tot 9 m tellen bij elke attack roll 1d4 op, de rest van het gevecht. Kost een level 1 spell slot.",
+   "uitleg": "Drie helden tot 9 m tellen bij elke aanvalsworp 1d4 op, de rest van het gevecht. Kost een level 1 Spell Slot.",
    "kosten": "actie",
    "doel": "bondgenoot",
    "bereik": 9,
@@ -1185,7 +1185,7 @@
   {
    "id": "kortzwaard",
    "naam": "Shortsword",
-   "uitleg": "Steek een vijand naast je. +5 to hit, 1d6+3 piercing damage. Sneak Attack (2d6 extra) als een bondgenoot naast het doel staat of als je Advantage hebt.",
+   "uitleg": "Steek een vijand naast je. +5 om te raken, 1d6+3 steekschade. Sneak Attack (2d6 extra) als een bondgenoot naast het doel staat of als je Advantage hebt.",
    "kosten": "actie",
    "doel": "vijand",
    "bereik": 1.5,
@@ -1210,7 +1210,7 @@
   {
    "id": "korte_boog",
    "naam": "Shortbow",
-   "uitleg": "Schiet tot 24 m ver. +5 to hit, 1d6+3 piercing damage. Sneak Attack telt ook hier. Tip: gebruik eerst Steady Aim.",
+   "uitleg": "Schiet tot 24 m ver. +5 om te raken, 1d6+3 steekschade. Sneak Attack telt ook hier. Tip: gebruik eerst Steady Aim.",
    "kosten": "actie",
    "doel": "vijand",
    "bereik": 24,

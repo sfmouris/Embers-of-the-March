@@ -1,6 +1,6 @@
 - id: langzwaard
   naam: Longsword
-  uitleg: Hak op een vijand naast je. +5 to hit, 1d8+3 slashing damage. Critical hit vanaf 19.
+  uitleg: Hak op een vijand naast je. +5 om te raken, 1d8+3 snijschade. Critical hit vanaf 19.
   kosten: actie
   doel: vijand
   bereik: 1.5
@@ -10,7 +10,7 @@
   icoon: "🗡️"
 - id: handbijl
   naam: Handaxe (thrown)
-  uitleg: Gooi een bijl tot 6 m ver. +5 to hit, 1d6+3 slashing damage.
+  uitleg: Gooi een bijl tot 6 m ver. +5 om te raken, 1d6+3 snijschade.
   kosten: actie
   doel: vijand
   bereik: 6

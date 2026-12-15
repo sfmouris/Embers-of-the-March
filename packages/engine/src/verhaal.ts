@@ -138,7 +138,7 @@ function pasLevenAan(ctx: Ctx, wie: string, hoeveel: string) {
     const nu = st.hp[h] ?? maxHp(h);
     st.hp[h] = Math.max(1, Math.min(maxHp(h), nu + (neg ? -worp : worp)));
   }
-  emit(ctx, { t: 'toast', tekst: neg ? `${worp} damage. Au.` : `${worp} HP terug.` });
+  emit(ctx, { t: 'toast', tekst: neg ? `${worp} schade. Au.` : `${worp} HP terug.` });
 }
 
 // ---------------------------------------------------------------- scènes en stappen

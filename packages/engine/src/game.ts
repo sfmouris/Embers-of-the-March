@@ -917,7 +917,7 @@ function heroAttack(ctx: Ctx, u: Unit, target: Unit, v: Vaardigheid, thr?: Throw
       if (extra.length) u.turn.sneak = true;
       const d = rollDice(v.schade.dobbel, rand, { crit, extra });
       let amount = d.total;
-      let label2 = `${v.naam}: damage${extra.length ? ' + Sneak Attack' : ''}${crit ? ' (critical hit)' : ''}`;
+      let label2 = `${v.naam}: schade${extra.length ? ' + Sneak Attack' : ''}${crit ? ' (Critical hit)' : ''}`;
       if (!hit) {
         amount = Math.floor(d.total / 2);
         label2 = `${v.naam}: miss, toch de helft`;
@@ -939,7 +939,7 @@ function heroSaveSpell(ctx: Ctx, u: Unit, targets: Unit[], v: Vaardigheid, thr: 
   }
   // Eén schadeworp voor iedereen, zoals in 5e. De speler gooit die.
   const d = rollDice(v.schade.dobbel, rand);
-  emit(ctx, { t: 'roll', unitId: u.id, kind: 'schade', label: `${v.naam}: damage`, dice: d.dice, bonus: d.bonus, total: d.total, throw: thr });
+  emit(ctx, { t: 'roll', unitId: u.id, kind: 'schade', label: `${v.naam}: schade`, dice: d.dice, bonus: d.bonus, total: d.total, throw: thr });
   u.lastRoll = { label: v.naam, natural: d.total, total: d.total };
   for (const target of targets) {
     const bonus = saveBonus(target, v.redding.stat);
