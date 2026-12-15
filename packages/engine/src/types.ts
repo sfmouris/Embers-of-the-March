@@ -13,6 +13,8 @@ export interface TurnState {
   done: boolean;
   /** Sluipaanval al gebruikt deze beurt */
   sneak: boolean;
+  /** Steady Aim actief: volgende aanval deze beurt met Advantage */
+  mikken?: boolean;
 }
 
 export interface Unit {

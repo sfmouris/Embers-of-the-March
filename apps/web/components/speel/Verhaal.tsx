@@ -7,10 +7,6 @@ import { Geheim } from './Geheim';
 import { QuestBalk } from '../Quest';
 import { portretSpreker } from '@/lib/client/tokens';
 
-const klok = (min: number) => {
-  const t = ((min % 1440) + 1440) % 1440;
-  return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
-};
 const roep = (h: string) => getHeld(h).roepnaam;
 const VAARDIGHEID: Record<string, string> = {
   atletiek: 'Athletics', vingervlugheid: 'Sleight of Hand', sluipen: 'Stealth', religie: 'Religion',
@@ -63,7 +59,6 @@ export function VerhaalTel(props: {
         <div className="kop2-tekst">
           <div className="kop2-rij">
             <b>{held.roepnaam}</b>
-            <span className="vt-klok">{st.titel} · {klok(st.klok)}</span>
           </div>
           <div className="kop2-hp" role="meter" aria-valuemin={0} aria-valuemax={held.leven} aria-valuenow={hp} aria-label="Hit Points"><i style={{ width: `${(100 * hp) / held.leven}%` }} /><span>{hp}/{held.leven} HP</span></div>
         </div>
@@ -108,6 +103,18 @@ export function VerhaalTel(props: {
   );
 }
 
+/** Wat je ziet als een ander aan zet is: wie het is, groot, en wat jij intussen kunt doen. */
+function AndereAanZet({ wie, tekst }: { wie: string[]; tekst: string }) {
+  return (
+    <div className="vt-ander">
+      <div className="vt-ander-portretten">
+        {wie.map(h => <img key={h} src={`/tokens/${h}-groot.webp`} alt="" style={{ ['--kleur' as string]: getHeld(h).kleur }} />)}
+      </div>
+      <p>{tekst}</p>
+    </div>
+  );
+}
+
 /** Een bericht. "Titel: tekst" krijgt een kop. */
 function Bericht({ tekst, nieuw, groot }: { tekst: string; nieuw?: boolean; groot?: boolean }) {
   const m = /^([^:“"]{2,40}?):\s+(.*)$/s.exec(tekst);
@@ -142,7 +149,7 @@ function WachtKaart({ w, st, heroId, isHost, bezig, doe }: { w: Wacht; st: Verha
               ))}
             </div>
           ) : (
-            <p className="vt-luister">{w.vorm === 'eigen' ? `${roep(w.wie)} denkt na...` : `${roep(w.wie)} kiest...`}</p>
+            <AndereAanZet wie={[w.wie]} tekst={w.vorm === 'eigen' ? `${roep(w.wie)} denkt na...` : `${roep(w.wie)} kiest. Denk mee en overleg hardop!`} />
           )}
           {isHost && w.vorm === 'stemming' && stemmen > 0 && <button className="link" onClick={() => doe({ soort: 'beslis' }, true)}>Niet iedereen stemt? Tel de stemmen nu.</button>}
         </div>
@@ -156,7 +163,7 @@ function WachtKaart({ w, st, heroId, isHost, bezig, doe }: { w: Wacht; st: Verha
           <h2>{w.vraag}</h2>
           <p className="vt-sub">{vaardigheidEn(w.vaardigheid)} check, DC {w.dc}. Jouw bonus: {bonusTekst(getHeld(heroId).proeven[w.vaardigheid] ?? 0)}.</p>
           {w.wie === 'iemand' && mag && <p className="vt-sub">Wie doet het? Wie het eerst gooit.</p>}
-          {w.wie !== 'iemand' && !w.wie.includes(heroId) && <p className="vt-luister">{w.wie.map(roep).join(' en ')} gooit.</p>}
+          {w.wie !== 'iemand' && !w.wie.includes(heroId) && <AndereAanZet wie={w.wie} tekst={`${w.wie.map(roep).join(' en ')} gooit. Kijk naar het grote scherm.`} />}
           {mag && <button className="groot vt-gooi" disabled={bezig} onClick={() => doe({ soort: 'gooi' })}><img src="/ui/d20.webp" alt="" /> Gooi d20</button>}
           {mijn && <p className={`vt-worp ${mijn.gelukt ? 'ok' : 'mis'}`}>{mijn.d20} → {mijn.totaal}. {mijn.gelukt ? 'Gelukt!' : 'Mislukt.'}</p>}
           {w.groep && <p className="vt-sub">{Object.keys(w.worpen).length} van {w.wie === 'iemand' ? 1 : w.wie.length} gegooid. De helft moet slagen.</p>}
@@ -177,7 +184,7 @@ function WachtKaart({ w, st, heroId, isHost, bezig, doe }: { w: Wacht; st: Verha
                 <button className="keuze-knop" disabled={bezig || !naam.trim()}>OK</button>
               </form>
             </>
-          ) : <p className="vt-luister">{roep(w.wie)} kiest een naam.</p>}
+          ) : <AndereAanZet wie={[w.wie]} tekst={`${roep(w.wie)} kiest een naam. Roep gerust ideeën!`} />}
         </div>
       );
     case 'raadsel': {

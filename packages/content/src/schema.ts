@@ -39,6 +39,8 @@ export const Vaardigheid = z.object({
   toestand: z.object({ naam: z.string(), rondes: z.number().int().positive().optional() }).optional(),
   extraBeweging: z.number().optional(),
   extraActie: z.boolean().default(false),
+  /** Steady Aim: alleen als je nog niet bewoog; Speed wordt 0, je volgende aanval deze beurt krijgt Advantage */
+  mikken: z.boolean().default(false),
   /** Volgende aanval op dit doel krijgt voordeel (Leidende Schicht) */
   markeer: z.boolean().default(false),
   /** Blussen: haalt vuur weg in deze straal (vakken) rond het gekozen vuurvak */

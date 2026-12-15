@@ -1,6 +1,6 @@
 - id: kortzwaard
   naam: Shortsword
-  uitleg: Steek een vijand naast je. +5 to hit, 1d6+3 piercing damage. Sneak Attack geeft 2d6 extra als een bondgenoot naast het doel staat.
+  uitleg: Steek een vijand naast je. +5 to hit, 1d6+3 piercing damage. Sneak Attack (2d6 extra) als een bondgenoot naast het doel staat of als je Advantage hebt.
   kosten: actie
   doel: vijand
   bereik: 1.5
@@ -10,7 +10,7 @@
   icoon: "🗡️"
 - id: korte_boog
   naam: Shortbow
-  uitleg: Schiet tot 24 m ver. +5 to hit, 1d6+3 piercing damage. Sneak Attack telt ook hier.
+  uitleg: "Schiet tot 24 m ver. +5 to hit, 1d6+3 piercing damage. Sneak Attack telt ook hier. Tip: gebruik eerst Steady Aim."
   kosten: actie
   doel: vijand
   bereik: 24
@@ -29,3 +29,14 @@
   gooien: false
   kleur: "#3a3a5a"
   icoon: "💨"
+- id: gericht_mikken
+  naam: Steady Aim
+  uitleg: Bonus Action, alleen als je deze beurt nog niet bewoog. Je blijft staan (Speed 0) en je volgende aanval deze beurt krijgt Advantage. Daarmee lukt Sneak Attack altijd, ook met de boog.
+  kosten: bonus
+  doel: zelf
+  bereik: 0
+  mikken: true
+  vfx: mikken
+  gooien: false
+  kleur: "#8a6a2a"
+  icoon: "🎯"

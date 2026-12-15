@@ -41,8 +41,12 @@ export default function Tafel({ code }: { code: string }) {
   /** Het gevecht zelf is begonnen (eerste ronde-banner gezien); daarvoor speelt de rustige scènemuziek */
   const [gevechtLoopt, setGevechtLoopt] = useState(false);
   const [geluidAan, setGeluidAan] = useState(false);
+  /** Initiative-worpen die nog over het scherm rollen: het getal pas tonen als de steen ligt */
+  const [initRolt, setInitRolt] = useState<string[]>([]);
 
   const onEvents = useCallback((events: GameEvent[], state: PublicState) => {
+    const rollen = events.filter(e => e.t === 'roll' && e.kind === 'initiatief').map(e => (e as Extract<GameEvent, { t: 'roll' }>).unitId);
+    if (rollen.length) setInitRolt(r => [...r, ...rollen]);
     if (stageRef.current) stageRef.current.play(events, state);
     else pendingRef.current.push({ events, state });
   }, []);
@@ -128,6 +132,12 @@ export default function Tafel({ code }: { code: string }) {
   const handleEvent = (e: GameEvent) => {
     geluidBijEvent(e, stateRef.current);
     switch (e.t) {
+      case 'roll':
+        if (e.kind === 'initiatief') {
+          const id = e.unitId;
+          setTimeout(() => setInitRolt(r => r.filter(x => x !== id)), Math.min(1600, eventMs(e) * 0.65));
+        }
+        break;
       case 'narrate':
         setNarr({ id: e.seq, spreker: e.spreker, wie: e.wie, nieuw: e.nieuw, tekst: e.tekst, shown: 0, ms: eventMs(e) });
         // Brabbelstem zolang de tekst uittypt (zelfde tempo als het uittypen hieronder).
@@ -316,7 +326,7 @@ export default function Tafel({ code }: { code: string }) {
         </>
       )}
 
-      {state.phase === 'gevecht' && !state.gestopt && !terug && (state.initWacht ? <InitWacht state={state} /> : <Volgorde state={state} />)}
+      {state.phase === 'gevecht' && !state.gestopt && !terug && (state.initWacht ? <InitWacht state={state} rolt={initRolt} /> : <Volgorde state={state} />)}
 
       {banner && (
         <div key={banner.id} className="banner">
@@ -350,12 +360,12 @@ export default function Tafel({ code }: { code: string }) {
       )}
 
       {!geluidAan && (muziekVol > 0 || effectVol > 0) && (
-        <button className="geluid-aan" onClick={() => geluid.ontgrendel()}>Klik hier voor muziek en geluid</button>
+        <button className="geluid-aan" onClick={() => geluid.ontgrendel()} title="Muziek en geluid aanzetten">🔇 <span>Tik voor geluid</span></button>
       )}
 
       {!room.connected && state && <div className="verbinding">Verbinding herstellen...</div>}
-      <button className="volledig" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())}>
-        Volledig scherm (F)
+      <button className="volledig" title="Volledig scherm (F)" aria-label="Volledig scherm" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())}>
+        ⛶
       </button>
     </div>
   );
@@ -383,7 +393,7 @@ function HeldenVak(props: { unit: Unit; hp: number; active: boolean; flash?: str
 }
 
 /** Begin van een gevecht: wie heeft Initiative al gegooid? */
-function InitWacht({ state }: { state: PublicState }) {
+function InitWacht({ state, rolt }: { state: PublicState; rolt: string[] }) {
   const helden = state.units.filter(u => u.side === 'held');
   return (
     <div className="init-bord">
@@ -391,10 +401,10 @@ function InitWacht({ state }: { state: PublicState }) {
       <p>Gooi de d20 op je telefoon. Hoog begint.</p>
       <ul>
         {helden.map(u => (
-          <li key={u.id} className={state.init?.[u.id] !== undefined ? 'klaar' : ''} style={{ ['--kleur' as string]: u.color }}>
+          <li key={u.id} className={state.init?.[u.id] !== undefined && !rolt.includes(u.id) ? 'klaar' : ''} style={{ ['--kleur' as string]: u.color }}>
             <img src={`/tokens/${u.id}-groot.webp`} alt="" />
             <b>{u.short}</b>
-            <em>{state.init?.[u.id] ?? '...'}</em>
+            <em>{rolt.includes(u.id) ? '🎲' : state.init?.[u.id] ?? '...'}</em>
           </li>
         ))}
       </ul>
@@ -418,7 +428,7 @@ function Volgorde({ state }: { state: PublicState }) {
           <li key={u.id} className={`${n === 0 ? 'nu' : ''} ${u.side} ${u.down ? 'neer' : ''} ${geweest ? 'geweest' : ''}`} style={{ ['--kleur' as string]: u.color }}>
             {portret ? <img src={portret} alt="" /> : <span className="vg-letter">{u.letter}</span>}
             {n === 0 && <b>{u.short}</b>}
-            <em>{state.init?.[u.id] ?? ''}</em>
+            {u.side === 'vijand' && <em>{u.letter}{/(\d+)$/.exec(u.short)?.[1] ?? ''}</em>}
           </li>
         );
       })}

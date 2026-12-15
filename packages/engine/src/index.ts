@@ -3,4 +3,4 @@ export * from './grid';
 export * from './timing';
 export { createGame, hervat, applyCommand, publicState, abilityBlock, fmtM, HERO_CORNERS, vlagKlopt, ongelezen } from './game';
 export { makeRand } from './rng';
-export { doelInfo, doelenVoor, type DoelInfo } from './target';
+export { doelInfo, doelenVoor, aanvalKant, sluipKans, type DoelInfo } from './target';

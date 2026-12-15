@@ -408,15 +408,16 @@ function Wachten({ state, heroId, token, isHost, onStart, onScherm, onLeave, onE
       <Geheim key={heroId} code={state.code} token={token} />
       <p className="spelers">Aan tafel: {state.players.map(p => `${p.name} (${getHeld(p.heroId).roepnaam})`).join(', ')}</p>
       {isHost ? (
-        <>
-          <SchermKeuze tv={tv} onScherm={onScherm} />
-          <button className="groot start" onClick={onStart}>Start het avontuur</button>
-        </>
+        <button className="groot start" onClick={onStart}>Start het avontuur</button>
       ) : (
         <p className="wacht-tekst">Wachten tot de gastheer start...</p>
       )}
-      {onErbij && <button className="keuze-knop" onClick={onErbij}>Nog een held spelen (solo)</button>}
-      <button className="link" onClick={onLeave}>Andere held kiezen</button>
+      <details className="wachten-meer">
+        <summary>{isHost ? 'Scherm en andere opties' : 'Andere opties'}</summary>
+        {isHost && <SchermKeuze tv={tv} onScherm={onScherm} />}
+        {onErbij && <button className="keuze-knop" onClick={onErbij}>Nog een held spelen (solo)</button>}
+        <button className="link" onClick={onLeave}>Andere held kiezen</button>
+      </details>
     </div>
   );
 }
@@ -438,8 +439,8 @@ function SchermKeuze({ tv, onScherm }: { tv: boolean; onScherm: () => void }) {
   return (
     <div className="scherm-keuze" role="radiogroup" aria-label="Groot scherm">
       <span>Groot scherm</span>
-      <button role="radio" aria-checked={!tv} className={`keuze-knop ${!tv ? 'gekozen' : ''}`} onClick={() => tv && onScherm()}>Beamer</button>
-      <button role="radio" aria-checked={tv} className={`keuze-knop ${tv ? 'gekozen' : ''}`} onClick={() => !tv && onScherm()}>Tv</button>
+      <button role="radio" aria-checked={!tv} className={`keuze-knop ${!tv ? 'gekozen' : ''}`} onClick={() => tv && onScherm()}>{!tv ? '✓ ' : ''}Beamer</button>
+      <button role="radio" aria-checked={tv} className={`keuze-knop ${tv ? 'gekozen' : ''}`} onClick={() => !tv && onScherm()}>{tv ? '✓ ' : ''}Tv</button>
     </div>
   );
 }
@@ -449,7 +450,7 @@ function TafelPlan({ state, heroId }: { state: PublicState; heroId: string }) {
   const hoeken = ['linksboven', 'rechtsboven', 'linksonder', 'rechtsonder'];
   return (
     <div className="tafelplan" role="img" aria-label={`Tafelplan. ${state.players.length} van 4 helden gekozen.`}>
-      <span className="tafelplan-blad">beamer</span>
+      <span className="tafelplan-blad">tafel</span>
       {hoeken.map(c => {
         const p = state.players.find(x => x.corner === c);
         const hid = p?.heroId ?? Object.entries(HERO_CORNERS).find(([, h]) => h === c)?.[0] ?? '';
@@ -618,6 +619,7 @@ function Gevecht(props: {
           <div className="kop2-rij">
             <b>{held.roepnaam}</b>
             <span className="kop2-pantser" aria-label={`Armor Class ${me.ac}`}>AC {me.ac}</span>
+            {Object.keys(me.maxSlots).length > 0 && <span className="slots-label">Spell slots</span>}
             {Object.entries(me.maxSlots).map(([lvl, max]) => (
               <span key={lvl} className="slots" aria-label={`Level ${lvl} spell slots: ${me.slots[lvl] ?? 0} van ${max}`}>{Array.from({ length: max }, (_, i) => <i key={i} className={`orb l${lvl} ${i < (me.slots[lvl] ?? 0) ? '' : 'uit'}`} />)}</span>
             ))}
@@ -814,10 +816,22 @@ const KOSTEN_NL = { actie: 'Action', bonus: 'Bonus Action', gratis: 'Gratis' };
 const ICOON: Record<string, string> = {
   handbijl: 'bijl',
   korte_boog: 'boog',
+  gericht_mikken: 'boog',
   strijdhamer: 'hamer',
   blussen: 'emmer',
   golf_van_actie: 'bliksem',
   sprinten: 'beweeg',
+};
+
+/** Spreuken delen één icoon: een eigen kleur maakt ze uit elkaar te houden. */
+const TINT: Record<string, string> = {
+  brandende_handen: 'rood',
+  verbrijzelen: 'paars',
+  mistige_stap: 'blauw',
+  heilige_vlam: 'goud',
+  leidende_schicht: 'wit',
+  zegen: 'goud',
+  gericht_mikken: 'goud',
 };
 
 function iconFor(v: Vaardigheid): string {
@@ -888,6 +902,7 @@ function Acties({ gs, me, mode, setMode, canAct, block: beurtBlock, flip, onCurs
       <Kaart
         naam="Move"
         icoon="beweeg"
+        badge="Move"
         kosten={`Nog ${fmtM(me.turn.move)}`}
         knop="Kies plek"
         block={moveBlock}
@@ -898,13 +913,15 @@ function Acties({ gs, me, mode, setMode, canAct, block: beurtBlock, flip, onCurs
       />
       {vs.map(v => {
         const block = beurtBlock ?? (!canAct ? 'Niet jouw beurt' : abilityBlock(gs, me, v) ?? geenDoel(gs, me, v));
-        const kosten = [KOSTEN_NL[v.kosten], v.plaats ? `level ${v.plaats} slot` : null, v.max ? `${v.max - (me.uses[v.id] ?? 0)}x over` : null, v.bereik > 1.5 ? fmtM(v.bereik) : null].filter(Boolean).join(' · ');
+        const kosten = [v.plaats ? `level ${v.plaats} slot` : null, v.max ? `${v.max - (me.uses[v.id] ?? 0)}x over` : null, v.bereik > 1.5 ? fmtM(v.bereik) : null].filter(Boolean).join(' · ');
         return (
           <Kaart
             key={v.id}
             naam={v.naam}
             icoon={iconFor(v)}
-            kosten={kosten}
+            tint={TINT[v.id]}
+            badge={v.kosten === 'bonus' ? 'Bonus' : v.kosten === 'actie' ? 'Action' : 'Gratis'}
+            kosten={kosten || KOSTEN_NL[v.kosten]}
             knop={knopVoor(v)}
             block={block}
             open={info !== null && info !== 'lopen' && info.id === v.id}
@@ -937,16 +954,17 @@ function geenDoel(gs: GameState, me: Unit, v: Vaardigheid): string | null {
   return doelenVoor(gs, me, v).some(d => !d.reden) ? null : `Geen vijand binnen ${fmtM(v.bereik)}`;
 }
 
-function Kaart(p: { naam: string; icoon: string; kosten: string; knop: string; block: string | null; open: boolean; uitleg: string; onOpen: () => void; onPlay: () => void }) {
+function Kaart(p: { naam: string; icoon: string; tint?: string; badge?: string; kosten: string; knop: string; block: string | null; open: boolean; uitleg: string; onOpen: () => void; onPlay: () => void }) {
   return (
     <div className={`rij ${p.block ? 'dicht' : ''} ${p.open ? 'open' : ''}`}>
       <button className="rij-kop" aria-expanded={p.open} onClick={p.onOpen}>
-        <img src={`/ui/icoon-${p.icoon}.webp`} alt="" />
+        <img src={`/ui/icoon-${p.icoon}.webp`} alt="" className={p.tint ? `tint-${p.tint}` : ''} />
         <span>
           <b>{p.naam}</b>
           <small>{p.block ? p.block : p.kosten}</small>
         </span>
-        <span className="rij-pijl" aria-hidden>{p.open ? '−' : '+'}</span>
+        {p.badge && <span className={`rij-badge ${p.badge.toLowerCase().replace(/\s.*/, '')}`}>{p.badge}</span>}
+        <span className="rij-pijl" aria-hidden>{p.open ? '▴' : '▾'}</span>
       </button>
       {p.open && (
         <div className="rij-meer">
@@ -1128,13 +1146,16 @@ function Doelen({ gs, me, v, start, onCursor, onBack, onPick }: { gs: GameState;
       <p className="modus-titel">{v.naam}: kies een doel</p>
       {leeg && <p className="modus-leeg">{leeg}</p>}
       <div className="doelen2" role="listbox" aria-label="Doelen">
-        {list.map(({ unit: u, afstand, reden, pantser, dekking }) => (
+        {list.map(({ unit: u, afstand, reden, pantser, dekking, kant, sluip }) => (
           <button key={u.id} role="option" aria-selected={sel === u.id} className={`doel2 ${sel === u.id ? 'gekozen' : ''}`} disabled={!!reden} onClick={() => setSel(u.id)}>
             <img className="doel-beeld" src={portret(u)} alt="" />
             <span className="doel-naam">
               <b>{u.side === 'vijand' ? `${tafelLetter(u)} · ${u.short}` : `${u.short}${u.id === me.id ? ' (jij)' : ''}`} · {fmtM(afstand)}</b>
               <small>
                 {reden ? REDEN_NL[reden] ?? reden : v.aanval ? (dekking ? `AC ${pantser} + ${dekking} cover = ${pantser + dekking}` : `AC ${pantser}`) : u.side === 'held' ? `${u.hp}/${u.maxHp} HP${u.down ? ' · Unconscious' : ''}` : `AC ${pantser}`}
+                {!reden && kant === 'voordeel' && <em className="doel-plus"> · Advantage</em>}
+                {!reden && kant === 'nadeel' && <em className="doel-min"> · Disadvantage</em>}
+                {!reden && sluip && <em className="doel-plus"> · + Sneak Attack</em>}
               </small>
             </span>
           </button>

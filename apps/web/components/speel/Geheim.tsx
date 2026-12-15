@@ -31,7 +31,10 @@ export function Geheim({ code, token }: { code: string; token: string }) {
   const zichtbaar = g && g.voor === voor ? g : null;
   return (
     <div className={`geheim ${open ? 'open' : ''}`}>
-      <button aria-expanded={open} onClick={() => { setOpen(!open); vibrate(30); }}>{open ? 'Verberg je geheim' : 'Tik voor je geheim en doel'}</button>
+      <button aria-expanded={open} onClick={() => { setOpen(!open); vibrate(30); }}>
+        <img src="/ui/lakzegel.webp" alt="" />
+        <span><b>{open ? 'Verberg je geheim' : 'Jouw geheim en doel'}</b>{!open && <small>Tik om te lezen. Laat niemand meekijken.</small>}</span>
+      </button>
       {open && (zichtbaar ? (
         <>
           {zichtbaar.doel && <p className="geheim-doel"><b>Je doel:</b> {zichtbaar.doel}</p>}

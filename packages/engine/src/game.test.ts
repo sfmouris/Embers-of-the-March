@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { applyCommand, createGame, GameError, hervat, ongelezen, publicState, reachable, type GameState, type Command } from './index';
+import { applyCommand, createGame, GameError, hervat, ongelezen, publicState, reachable, sluipKans, type GameState, type Command } from './index';
+import { getVaardigheid } from '@embers/content';
 
 const run = (s: GameState, cmd: Command) => applyCommand(s, cmd).state;
 
@@ -286,3 +287,33 @@ describe('opslaan en verder spelen', () => {
     expect(() => applyCommand(s, { t: 'regie', token: 'tok-mus', actie: 'muziek+' })).toThrow('gastheer');
   });
 });
+
+describe('Sparrow: Steady Aim', () => {
+  it('alleen zonder te bewegen; daarna Speed 0 en Advantage met Sneak Attack op de boog', () => {
+    let s = aanZet(vechtHeldenEerst(), 'mus');
+    const mus = () => s.units.find(u => u.id === 'mus')!;
+    const doel = s.units.find(u => u.side === 'vijand' && !u.dead)!;
+    // Niemand naast het doel en Sparrow ver weg: zonder mikken geen Sneak Attack.
+    s = structuredClone(s);
+    for (const u of s.units) if (u.side !== 'vijand' && u.id !== 'mus') { u.x = 0; u.y = 0; }
+    expect(sluipKans(s, mus(), getVaardigheid('korte_boog'), doel)).toBe(false);
+    s = run(s, { t: 'ability', token: 'tok-mus', abilityId: 'gericht_mikken' });
+    expect(mus().turn.move).toBe(0);
+    expect(mus().turn.mikken).toBe(true);
+    expect(sluipKans(s, mus(), getVaardigheid('korte_boog'), doel)).toBe(adjacentFoe(s) ? false : true);
+    expect(() => applyCommand(s, { t: 'ability', token: 'tok-mus', abilityId: 'gericht_mikken' })).toThrow();
+  });
+  it('na lopen kan mikken niet meer', () => {
+    let s = aanZet(vechtHeldenEerst(), 'mus');
+    const mus = s.units.find(u => u.id === 'mus')!;
+    const plek = [...reachable(s, mus, mus.turn.move).keys()].find(k => k !== `${mus.x},${mus.y}`)!;
+    const [x, y] = plek.split(',').map(Number);
+    s = run(s, { t: 'move', token: 'tok-mus', to: { x, y } });
+    expect(() => applyCommand(s, { t: 'ability', token: 'tok-mus', abilityId: 'gericht_mikken' })).toThrow('bewogen');
+  });
+});
+
+function adjacentFoe(s: GameState) {
+  const m = s.units.find(u => u.id === 'mus')!;
+  return s.units.some(u => u.side === 'vijand' && !u.dead && Math.max(Math.abs(u.x - m.x), Math.abs(u.y - m.y)) === 1);
+}

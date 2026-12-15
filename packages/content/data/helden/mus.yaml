@@ -13,9 +13,9 @@ redding: { kra: -1, beh: 5, gez: 1, int: 2, wij: 1, cha: 1 }
 initiatief: 3
 sluipaanval: 2d6
 geluk: true
-vaardigheden: [kortzwaard, korte_boog, listige_actie, drankje, sprinten, blussen]
+vaardigheden: [kortzwaard, korte_boog, gericht_mikken, listige_actie, drankje, sprinten, blussen]
 rol: Hard op één doel, verkenner
-speelstijl: "Slim lopen loont. Sta naast een vijand die al bezig is met een vriend."
+speelstijl: "Blijf staan en gebruik Steady Aim voor een zekere Sneak Attack met je boog. Of sluip naast een vijand die al met een vriend vecht."
 achtergrond: "Kleine dievegge uit de havenbuurt, snel met sloten en sneller met haar mond."
 geheim: "De sleutel die jij namaakte, opende de kooi van het Fireheart. Jij hebt het mogelijk gemaakt."
 band: "Vorige week zag je Aelwen 's nachts de Sterrentoren in sluipen, met een sleutel die niet van haar was. Jij weet hoe dat eruitziet. Je hebt niets gezegd. Nog niet."

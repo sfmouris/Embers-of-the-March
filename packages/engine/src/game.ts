@@ -1,6 +1,5 @@
 import {
   attackRoll,
-  combineEdge,
   rollDice,
   savingThrow,
   type DieResult,
@@ -24,6 +23,7 @@ import {
 } from './grid';
 import { eventMs } from './timing';
 import { runEnemyTurn } from './ai';
+import { aanvalKant, sluipKans } from './target';
 import {
   GameError,
   GELUID_STANDAARD,
@@ -736,6 +736,8 @@ export function abilityBlock(s: GameState, u: Unit, v: Vaardigheid): string | nu
   if (v.plaats && (u.slots[String(v.plaats)] ?? 0) <= 0) return `Geen level ${v.plaats} spell slot meer.`;
   if (v.max && (u.uses[v.id] ?? 0) >= v.max) return 'Al gebruikt dit gevecht.';
   if (v.genezing && v.doel === 'zelf' && u.hp >= u.maxHp) return 'Je bent nog helemaal fit.';
+  if (v.mikken && u.turn.mikken) return 'Je mikt al.';
+  if (v.mikken && u.turn.move < u.speed) return 'Alleen als je deze beurt nog niet bewogen hebt.';
   if (v.doel === 'vuur' && s.fire.length === 0) return 'Er brandt niets.';
   if (v.doel === 'vuur' && !s.fire.some(k => distM(u, unkey(k)) <= v.bereik)) return 'Er is geen vuur naast je.';
   return null;
@@ -817,6 +819,11 @@ function doAbility(ctx: Ctx, heroId: string, abilityId: string, targetId?: strin
         u.turn.action += 1;
         emit(ctx, { t: 'toast', heroId: u.id, tekst: 'Je krijgt een extra Action!' });
       }
+      if (v.mikken) {
+        u.turn.move = 0;
+        u.turn.mikken = true;
+        emit(ctx, { t: 'toast', heroId: u.id, tekst: 'Je mikt. Je volgende aanval krijgt Advantage.' });
+      }
       break;
     }
     case 'vuur': {
@@ -864,10 +871,9 @@ function heroAttack(ctx: Ctx, u: Unit, target: Unit, v: Vaardigheid, thr?: Throw
   const held = getHeld(u.id);
   const t = terrainOf(s.sceneId);
   const ranged = v.bereik > 1.5;
-  const foeAdjacent = living(s).some(x => x.side === 'vijand' && adjacent(x, u));
-  const adv = target.marked || (s.round === 1 && !!s.flags.voordeel_r1);
-  const dis = ranged && foeAdjacent;
-  const edge = combineEdge(adv, dis);
+  const edge = aanvalKant(s, u, v, target);
+  const sneakOk = sluipKans(s, u, v, target);
+  u.turn.mikken = false;
   if (target.marked) target.marked = false;
   const cover = ranged && hasCover(t, u, target) ? 2 : 0;
   const rays = v.aanval!.stralen;
@@ -889,9 +895,7 @@ function heroAttack(ctx: Ctx, u: Unit, target: Unit, v: Vaardigheid, thr?: Throw
     emit(ctx, { t: 'vfx', name: v.vfx, unitId: u.id, from: cell(u), to: cell(target), targetIds: [target.id], hit, crit });
     if (!v.schade) continue;
     if (hit || v.halfBijMis) {
-      const sneakOk = !!held.sluipaanval && !u.turn.sneak && edge !== 'nadeel' &&
-        (edge === 'voordeel' || living(s).some(x => x.id !== u.id && x.side !== 'vijand' && !x.down && adjacent(x, target)));
-      const extra = hit && sneakOk ? [held.sluipaanval!] : [];
+      const extra = hit && sneakOk && !u.turn.sneak ? [held.sluipaanval!] : [];
       if (extra.length) u.turn.sneak = true;
       const d = rollDice(v.schade.dobbel, rand, { crit, extra });
       let amount = d.total;

@@ -1085,3 +1085,105 @@ body:has(.verder-balk) .tel { padding-bottom: 240px; }
 .init-bord h2 { font-size: calc(var(--u) * 2.4); }
 .init-bord p { margin: calc(var(--u) * .3) 0 calc(var(--u) * .8); }
 .init-bord img { width: calc(var(--u) * 4.5); height: calc(var(--u) * 4.5); }
+
+/* ==== UI-ronde 2 (15 dec): leesbaar op afstand, rustiger, knoppen in de hoek ==== */
+/* Kleine knoppen aan de linkerrand, halverwege: nooit over logo, volgorde of strook. */
+.tafel .geluid-aan, .tafel .volledig, .tafel.tv.met-stroken .volledig { position: absolute; z-index: 60; left: calc(var(--u) * .6); right: auto; bottom: auto; transform: none; border: 0; border-radius: 99px; cursor: pointer; background: #1b120bd9; box-shadow: 0 0 0 1.5px #c8944a88; color: var(--ink); }
+.tafel .geluid-aan { top: calc(50% - var(--u) * 2.6); display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px; font: 700 15px var(--sans); }
+.tafel .volledig { top: calc(50% + var(--u) * .4); width: 38px; height: 38px; padding: 0; font-size: 20px; line-height: 38px; opacity: .35; }
+.tafel .volledig:hover { opacity: 1; }
+
+/* 1. Verhaal op het grote scherm: alles anderhalf keer zo groot. */
+.vb-kop { font-size: calc(var(--u) * 2.1); }
+.vb-bord { width: calc(var(--u) * 40); padding: calc(var(--u) * 1.6) calc(var(--u) * 1.9); }
+.vb-bord h2 { font-size: calc(var(--u) * 2.3); }
+.vb-bord, .vb-bord p { font-size: calc(var(--u) * 1.45); line-height: 1.3; }
+.vb-sub { font-size: calc(var(--u) * 1.35); }
+.vb-opties li { padding: calc(var(--u) * .7) calc(var(--u) * 1); }
+.vb-opties li b { font-size: calc(var(--u) * 1.75); }
+.vb-opties li span { font-size: calc(var(--u) * 1.25); }
+.vb-opties li em { font-size: calc(var(--u) * 2); }
+.vb-held { padding: calc(var(--u) * .6) calc(var(--u) * 1.4) calc(var(--u) * .6) calc(var(--u) * .6); }
+.vb-held img { width: calc(var(--u) * 5.6); height: calc(var(--u) * 5.6); }
+.vb-held b { font-size: calc(var(--u) * 1.7); }
+.vb-held small { font-size: calc(var(--u) * 1.15); }
+.vb-held div { min-width: calc(var(--u) * 13); }
+.vb-hp { height: calc(var(--u) * 1.6); }
+.vb-hp em { font-size: calc(var(--u) * 1.15); line-height: calc(var(--u) * 1.6); }
+.quest-bord { max-width: calc(var(--u) * 34); }
+.quest-bord .quest-label { font-size: calc(var(--u) * 1.1); }
+.quest-hoofd { font-size: calc(var(--u) * 1.3); }
+.quest-stap { font-size: calc(var(--u) * 1.9); }
+.verteller { font-size: calc(var(--u) * 2.1); }
+.tafel:has(.verhaal-beeld) .verteller { width: min(56%, calc(var(--u) * 62)); }
+
+/* 2. Strook in gevecht: alleen ronde en stand. Wie aan zet is, staat al in de volgorde. */
+.tafel:not(.tv) .strook-beurt { display: none; }
+.strook-midden { gap: calc(var(--u) * 2); }
+.strook-ronde { font-size: calc(var(--u) * 2); }
+.strook-doelen { font-size: calc(var(--u) * 1.5); white-space: nowrap; }
+.sh-naam { font-size: calc(var(--u) * 1.8); }
+.sh-hp { height: calc(var(--u) * 1.9); }
+.sh-hp span { font-size: calc(var(--u) * 1.5); }
+
+/* 3. Volgorde: groter, vijanden met hun label van de kaart. */
+.volgorde img, .volgorde .vg-letter { width: calc(var(--u) * 3.8); height: calc(var(--u) * 3.8); }
+.volgorde li.nu img, .volgorde li.nu .vg-letter { width: calc(var(--u) * 5.2); height: calc(var(--u) * 5.2); }
+.volgorde li.nu b { font-size: calc(var(--u) * 1.9); }
+.volgorde li em { font-size: calc(var(--u) * 1.05); min-width: calc(var(--u) * 2.2); padding: calc(var(--u) * .1) calc(var(--u) * .3); background: #1b120b; color: var(--gold); box-shadow: 0 0 0 calc(var(--u) * .12) var(--gold); }
+.init-bord em { font-size: calc(var(--u) * 2.6); }
+
+/* 7. Lobby: één grote knop, de rest ingeklapt. */
+.wachten-held { margin-top: 14px; }
+.wachten-meer { width: 100%; text-align: center; }
+.wachten-meer summary { cursor: pointer; font: 700 14px var(--sans); color: var(--mute); padding: 8px; list-style: none; }
+.wachten-meer summary::-webkit-details-marker { display: none; }
+.wachten-meer summary::after { content: ' ▾'; }
+.wachten-meer[open] summary::after { content: ' ▴'; }
+.wachten-meer[open] { display: grid; justify-items: center; gap: 10px; padding-bottom: 8px; }
+.scherm-keuze .keuze-knop:not(.gekozen) { opacity: .6; filter: saturate(.5); }
+
+/* 8. Actiekaarten: compacter, kosten als label rechts, spreuken in eigen kleur. */
+.rij-kop { min-height: 54px; gap: 10px; padding: 5px 10px 5px 8px; }
+.rij-kop img { width: 38px; height: 38px; }
+.rij-kop b { font-size: 17px; }
+.rij-kop small { font-size: 13px; }
+.rij-badge { flex: none; font: 800 11px / 1 var(--sans); text-transform: uppercase; letter-spacing: .06em; padding: 5px 7px; border-radius: 6px; background: #3a2414; color: #f3d9a8; box-shadow: inset 0 0 0 1px #c8944a88; }
+.rij-badge.bonus { background: #1e3350; color: #bcd8ff; box-shadow: inset 0 0 0 1px #6a9ad888; }
+.rij-badge.move { background: #23401a; color: #c8f0a8; box-shadow: inset 0 0 0 1px #7ab85a88; }
+.rij-badge.gratis { background: #333; color: #ddd; }
+.rij.dicht .rij-badge { opacity: .5; }
+.rij-pijl { width: 18px; font-size: 14px; }
+img.tint-rood { filter: hue-rotate(-20deg) saturate(1.6) drop-shadow(0 2px 3px #000c); }
+img.tint-paars { filter: hue-rotate(250deg) saturate(1.3) drop-shadow(0 2px 3px #000c); }
+img.tint-blauw { filter: hue-rotate(180deg) saturate(1.2) drop-shadow(0 2px 3px #000c); }
+img.tint-goud { filter: hue-rotate(25deg) brightness(1.2) drop-shadow(0 2px 3px #000c); }
+img.tint-wit { filter: saturate(.2) brightness(1.4) drop-shadow(0 2px 3px #000c); }
+
+/* 10. Geheim: lakzegel op perkament in plaats van een paarse knop. */
+.geheim { background: linear-gradient(#f3e4c4, #e2cc9c); color: var(--inkt); box-shadow: 0 0 0 2px #6a4a2a, 0 4px 14px #000a; padding: 0; }
+.geheim button { display: flex; align-items: center; gap: 12px; color: var(--inkt); padding: 8px 12px; text-align: left; }
+.geheim button::before { content: none; }
+.geheim button img { width: 44px; height: 44px; flex: none; filter: drop-shadow(0 2px 2px #0006); }
+.geheim button span { display: grid; gap: 2px; }
+.geheim button b { font: 800 17px / 1.15 var(--serif); color: #5a1e0c; }
+.geheim button small { font: 600 13px / 1.25 var(--sans); color: #6a4a2a; }
+.geheim p { color: var(--inkt); }
+.heldinfo .geheim, .afloop-tel .geheim { color: var(--inkt); }
+.geheim p .link { color: #5a1e0c; }
+
+/* 9. Spell slots met naam. */
+.slots-label { margin-left: auto; font: 700 10px / 1 var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--mute); }
+.kop2-rij .slots-label ~ .slots { margin-left: 4px; }
+
+/* 11. Een ander is aan zet: toon wie, zodat je scherm niet leeg is. */
+.vt-ander { display: grid; justify-items: center; gap: 10px; padding: 14px 6px 6px; text-align: center; }
+.vt-ander-portretten { display: flex; gap: 10px; }
+.vt-ander img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; background: radial-gradient(#5a3a22, #2a1a0f); box-shadow: 0 0 0 3px var(--kleur, #c8944a), 0 0 18px #ffd27a55; animation: ander-adem 2.4s ease-in-out infinite; }
+.vt-ander p { margin: 0; font: 700 17px / 1.35 var(--serif); color: #fff1d0; }
+@keyframes ander-adem { 50% { transform: scale(1.05); box-shadow: 0 0 0 3px var(--kleur, #c8944a), 0 0 26px #ffd27a88; } }
+@media (prefers-reduced-motion: reduce) { .vt-ander img { animation: none; } }
+
+/* Sparrow: Advantage en Sneak Attack zichtbaar bij het kiezen van een doel */
+.doel2 small .doel-plus{font-style:normal;font-weight:700;color:#9fdc78}
+.doel2 small .doel-min{font-style:normal;font-weight:700;color:#ff9a7a}

@@ -88,9 +88,9 @@ export class Token extends Container {
     // The Fox krijgt een duidelijk F-teken: niet raken met vuur!
     const vos = unit.id === 'devos';
     if (nr || vos) {
-      const bw = vos ? 34 : 40;
-      const badge = new Graphics().roundRect(r * 0.78 - bw / 2, -r * 0.78 - 13, bw, 26, 13).fill({ color: vos ? 0xf3e4c4 : 0x1b120b }).stroke({ width: 2.5, color: vos ? 0x8a3214 : 0xffd27a });
-      const t = new Text({ text: vos ? 'F' : `${unit.letter}${nr}`, style: { fontFamily: 'Alegreya Sans, system-ui', fontWeight: '800', fontSize: vos ? 20 : 18, fill: vos ? 0x8a3214 : 0xffd27a } });
+      const bw = vos ? 40 : 52;
+      const badge = new Graphics().roundRect(r * 0.78 - bw / 2, -r * 0.78 - 16, bw, 32, 16).fill({ color: vos ? 0xf3e4c4 : 0x1b120b }).stroke({ width: 3, color: vos ? 0x8a3214 : 0xffd27a });
+      const t = new Text({ text: vos ? 'F' : `${unit.letter}${nr}`, style: { fontFamily: 'Alegreya Sans, system-ui', fontWeight: '800', fontSize: vos ? 24 : 23, fill: vos ? 0x8a3214 : 0xffd27a } });
       t.anchor.set(0.5);
       t.x = r * 0.78;
       t.y = -r * 0.78;
@@ -104,10 +104,10 @@ export class Token extends Container {
     const u = this.unit;
     this.hpBar.clear();
     if (u.side === 'held' || u.dead) return;
-    const w = 54;
+    const w = 64;
     const y = 30;
-    this.hpBar.roundRect(-w / 2, y, w, 7, 3).fill({ color: 0x000000, alpha: 0.7 });
-    this.hpBar.roundRect(-w / 2, y, (w * Math.max(0, u.hp)) / u.maxHp, 7, 3).fill({ color: u.side === 'npc' ? 0xe8c56a : 0xe0523a });
+    this.hpBar.roundRect(-w / 2 - 2, y - 2, w + 4, 15, 6).fill({ color: 0x1b0d05, alpha: 0.9 });
+    this.hpBar.roundRect(-w / 2, y, (w * Math.max(0, u.hp)) / u.maxHp, 11, 4).fill({ color: u.side === 'npc' ? 0xe8c56a : 0xe0523a });
   }
   faceTo(angle: number) {
     // Tokens kijken naar boven (rotatie 0 = noord).
