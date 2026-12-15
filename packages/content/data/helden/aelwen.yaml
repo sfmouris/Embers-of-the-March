@@ -10,7 +10,7 @@ kleur: "#4f8fd6"
 letter: A
 redding: { kra: -1, beh: 2, gez: 2, int: 5, wij: 3, cha: 0 }
 spreukplaatsen: { "1": 4, "2": 2 }
-vaardigheden: [vuurschicht, brandende_handen, verbrijzelen, mistige_stap, sprinten, blussen]
+vaardigheden: [vuurschicht, brandende_handen, verbrijzelen, mistige_stap, drankje, sprinten, blussen]
 rol: Groepen raken, terrein beheersen
 speelstijl: "Sterk op afstand, kwetsbaar van dichtbij. Kies je plek goed."
 achtergrond: "Elfse leerling van de overleden hofmagiër Corvin. Corvin stierf vorige maand bij een 'ongeluk' in zijn toren."

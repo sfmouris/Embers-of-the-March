@@ -31,6 +31,7 @@
     "brandende_handen",
     "verbrijzelen",
     "mistige_stap",
+    "drankje",
     "sprinten",
     "blussen"
    ],
@@ -88,6 +89,7 @@
     "handbijl",
     "tweede_adem",
     "golf_van_actie",
+    "drankje",
     "sprinten",
     "blussen"
    ],
@@ -149,6 +151,7 @@
     "leidende_schicht",
     "helend_woord",
     "zegen",
+    "drankje",
     "sprinten",
     "blussen"
    ],
@@ -207,6 +210,7 @@
     "kortzwaard",
     "korte_boog",
     "listige_actie",
+    "drankje",
     "sprinten",
     "blussen"
    ],
@@ -947,6 +951,24 @@
    "gooien": false,
    "kleur": "#3f6a3a",
    "icoon": "🏃"
+  },
+  {
+   "id": "drankje",
+   "naam": "Potion of Healing",
+   "uitleg": "Drink het zelf of geef het aan iemand naast je, ook aan The Fox of een andere bondgenoot. Geneest 2d4+2 HP, als Bonus Action. Twee per gevecht.",
+   "kosten": "bonus",
+   "doel": "bondgenoot",
+   "bereik": 1.5,
+   "max": 2,
+   "halfBijMis": false,
+   "genezing": "2d4+2",
+   "doelen": 1,
+   "extraActie": false,
+   "markeer": false,
+   "vfx": "helend_woord",
+   "gooien": true,
+   "kleur": "#a8302a",
+   "icoon": "🧪"
   },
   {
    "id": "langzwaard",

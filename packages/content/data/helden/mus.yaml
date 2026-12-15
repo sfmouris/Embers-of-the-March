@@ -13,7 +13,7 @@ redding: { kra: -1, beh: 5, gez: 1, int: 2, wij: 1, cha: 1 }
 initiatief: 3
 sluipaanval: 2d6
 geluk: true
-vaardigheden: [kortzwaard, korte_boog, listige_actie, sprinten, blussen]
+vaardigheden: [kortzwaard, korte_boog, listige_actie, drankje, sprinten, blussen]
 rol: Hard op één doel, verkenner
 speelstijl: "Slim lopen loont. Sta naast een vijand die al bezig is met een vriend."
 achtergrond: "Kleine dievegge uit de havenbuurt, snel met sloten en sneller met haar mond."

@@ -179,6 +179,16 @@ describe('gevecht', () => {
     s = run(s, { t: 'regie', token: 'tok-bram', actie: 'vijandbeurt' });
     expect(s.activeHeroId).not.toBe(wie);
   });
+  it('Potion of Healing: ook voor The Fox, als Bonus Action, twee per gevecht', () => {
+    let s = aanZet(vechtHeldenEerst(), 'bram');
+    const fox = s.units.find(u => u.id === 'devos')!;
+    const b = s.units.find(u => u.id === 'bram')!;
+    b.x = fox.x; b.y = fox.y + 1;
+    fox.hp = 1;
+    s = run(s, { t: 'ability', token: 'tok-bram', abilityId: 'drankje', targetId: 'devos' });
+    expect(s.units.find(u => u.id === 'devos')!.hp).toBeGreaterThan(1);
+    expect(s.units.find(u => u.id === 'bram')!.turn.bonus).toBe(0);
+  });
   it('blussen haalt vuur weg', () => {
     let s = aanZet(vechtHeldenEerst(), 'bram');
     const b = s.units.find(u => u.id === 'bram')!;

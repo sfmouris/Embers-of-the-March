@@ -796,7 +796,8 @@ function doAbility(ctx: Ctx, heroId: string, abilityId: string, targetId?: strin
         break;
       }
       const target = targetId ? unit(s, targetId) : undefined;
-      if (!target || target.side !== 'held') throw new GameError('Kies een held.');
+      // Genezen mag ook op een bondgenoot die geen held is, zoals The Fox.
+      if (!target || target.dead || !(target.side === 'held' || (target.side === 'npc' && v.genezing))) throw new GameError('Kies een held of bondgenoot.');
       if (distM(u, target) > v.bereik) throw new GameError(`Te ver weg. Bereik is ${fmtM(v.bereik)}.`);
       if (v.genezing && target.hp >= target.maxHp) throw new GameError(`${target.short} is nog helemaal fit.`);
       spend(u, v);
@@ -941,8 +942,7 @@ function heal(ctx: Ctx, u: Unit, target: Unit, v: Vaardigheid, thr?: Throw) {
   target.hp = Math.min(target.maxHp, target.hp + d.total);
   if (wasDown) {
     target.down = false;
-    // Wie opstaat, mag deze ronde nog meedoen.
-    if (ctx.s.side === 'helden') target.turn = { move: target.speed, action: 1, bonus: 1, done: false, sneak: false };
+    // Wie opstaat, speelt zijn volgende plek in de volgorde gewoon mee.
     emit(ctx, { t: 'revive', unitId: target.id });
   }
   emit(ctx, { t: 'heal', unitId: target.id, amount: target.hp - before, hp: target.hp });
