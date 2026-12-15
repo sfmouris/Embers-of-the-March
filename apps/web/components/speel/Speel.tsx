@@ -5,6 +5,7 @@ import {
   abilityBlock,
   areaFor,
   distM,
+  eventMs,
   doelenVoor,
   HERO_CORNERS,
   fmtM,
@@ -24,7 +25,7 @@ import {
   type Throw,
   type Unit,
 } from '@embers/engine';
-import { useRoom } from '@/lib/client/useRoom';
+import { useRoom, type RoomHandle } from '@/lib/client/useRoom';
 import { authHeader, useAccount } from '@/lib/client/auth';
 import { Inloggen, KiesNaam } from '@/components/account/Inloggen';
 import type { PublicState } from '@/lib/shared/net';
@@ -266,11 +267,11 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
             <button className="keuze-knop" onClick={() => setErbij(true)}>Speel er een bij</button>
           </div>
         )}
-        <VerderBalk state={state} isHost={isHost} onVerder={alles => act({ t: 'gelezen', token: hostToken, alles })} />
+        <VerderBalk state={state} isHost={isHost} tafel={room.tafel} onVerder={alles => act({ t: 'gelezen', token: hostToken, alles })} />
         {state.phase === 'verhaal' && state.verhaal ? (
           <VerhaalTel state={state} heroId={me.heroId} token={token} hostToken={hostToken} isHost={isHost} act={act} onRegie={() => setRegieOpen(true)} />
         ) : (
-          <Gevecht state={state} heroId={me.heroId} token={token} hostToken={hostToken} act={act} busyUntil={room.busyUntil} sendCursor={room.sendCursor} feed={feed} isHost={isHost} />
+          <Gevecht state={state} heroId={me.heroId} token={token} hostToken={hostToken} act={act} busyUntil={room.busyUntil} tafel={room.tafel} sendCursor={room.sendCursor} feed={feed} isHost={isHost} />
         )}
         {regieOpen && (
           <Regie onClose={() => setRegieOpen(false)}>
@@ -296,13 +297,23 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
 /**
  * Verteltekst wacht op de gastheer. Die krijgt een grote knop Verder; de anderen lezen mee op het grote scherm.
  */
-function VerderBalk({ state, isHost, onVerder }: { state: PublicState; isHost: boolean; onVerder: (alles: boolean) => Promise<boolean> }) {
+function VerderBalk({ state, isHost, tafel, onVerder }: { state: PublicState; isHost: boolean; tafel: RoomHandle['tafel']; onVerder: (alles: boolean) => Promise<boolean> }) {
   const wacht = ongelezen(state);
   const [bezig, setBezig] = useState(false);
-  if (!wacht.length || state.phase === 'lobby') return null;
   const nu = wacht[0];
+  // Wanneer zag deze telefoon de regel voor het eerst (voor als de tafel niets laat horen).
+  const [eerst, setEerst] = useState<{ seq: number; op: number } | null>(null);
+  useEffect(() => {
+    if (nu && eerst?.seq !== nu.seq) setEerst({ seq: nu.seq, op: performance.now() });
+  }, [nu, eerst?.seq]);
+  const klok = useNow(!!nu);
+  if (!nu || state.phase === 'lobby') return null;
+  // Verder pas als de tv de regel helemaal toont. Hoort de telefoon niets van de tafel, dan na een ruime wachttijd.
+  const tafelLeeft = !!tafel && klok - tafel.op < 5000;
+  const reserve = eerst?.seq === nu.seq ? klok - eerst.op > Math.max(6000, eventMs(nu) + 4000) : false;
+  const klaar = tafelLeeft ? tafel!.getoond >= nu.seq : reserve;
   const klik = async (alles: boolean) => {
-    if (bezig) return;
+    if (bezig || !klaar) return;
     setBezig(true);
     try {
       await onVerder(alles);
@@ -312,14 +323,14 @@ function VerderBalk({ state, isHost, onVerder }: { state: PublicState; isHost: b
   };
   return (
     <div className="verder-balk" role="status">
-      <p className="vb-regel">{nu.spreker && <b>{nu.spreker}: </b>}{nu.tekst}</p>
+      <p className="vb-regel">{nu.spreker ? <><b>{nu.spreker}</b> spreekt.</> : 'De verteller spreekt.'} Lees mee op het grote scherm.</p>
       {isHost ? (
         <div className="vb-knoppen">
-          <button className="groot verder-knop" onClick={() => void klik(false)} disabled={bezig}>Verder ▶</button>
-          {wacht.length > 2 && <button className="link" onClick={() => void klik(true)} disabled={bezig}>Sla alle {wacht.length} over</button>}
+          <button className="groot verder-knop" onClick={() => void klik(false)} disabled={bezig || !klaar}>{klaar ? 'Verder ▶' : 'Even lezen...'}</button>
+          {wacht.length > 2 && klaar && <button className="link" onClick={() => void klik(true)} disabled={bezig}>Sla alle {wacht.length} over</button>}
         </div>
       ) : (
-        <p className="vb-wacht">Lees mee op het grote scherm. {state.players.find(p => p.host)?.name ?? 'De gastheer'} klikt verder.</p>
+        <p className="vb-wacht">{state.players.find(p => p.host)?.name ?? 'De gastheer'} klikt verder.</p>
       )}
     </div>
   );
@@ -468,6 +479,11 @@ function TafelPlan({ state, heroId }: { state: PublicState; heroId: string }) {
 
 // ------------------------------------------------------------------ gevecht
 
+/** Het grote scherm meldt dat het nog animeert (seintje niet ouder dan 5 seconden). */
+function tafelSpeelt(t: RoomHandle['tafel'], now = performance.now()) {
+  return !!t && now - t.op < 5000 && t.bezig;
+}
+
 function useNow(active: boolean) {
   const [now, setNow] = useState(() => performance.now());
   useEffect(() => {
@@ -485,6 +501,7 @@ function Gevecht(props: {
   hostToken: string;
   act: (cmd: Parameters<ReturnType<typeof useRoom>['send']>[0]) => Promise<boolean>;
   busyUntil: number;
+  tafel: RoomHandle['tafel'];
   sendCursor: ReturnType<typeof useRoom>['sendCursor'];
   feed: string[];
   isHost: boolean;
@@ -498,9 +515,16 @@ function Gevecht(props: {
   const [splash, setSplash] = useState(0);
   const [eindVraag, setEindVraag] = useState(false);
   const [bezig, setBezig] = useState(false);
-  const busy = props.busyUntil > performance.now();
+  const tafelBezig = tafelSpeelt(props.tafel);
+  const busy = props.busyUntil > performance.now() || tafelBezig;
   const now = useNow(busy);
-  const waiting = props.busyUntil > now || ongelezen(state).length > 0;
+  // Nooit voor op de tv: wacht op de geschatte animatietijd én op het seintje van de tafel zelf.
+  const waiting = props.busyUntil > now || tafelSpeelt(props.tafel, now) || ongelezen(state).length > 0;
+  // Eigen HP pas aanpassen als de tafel de klap heeft laten zien.
+  const hpNu = me?.hp ?? 0;
+  const hpGezien = useRef(hpNu);
+  if (!waiting) hpGezien.current = hpNu;
+  const toonHp = waiting ? hpGezien.current : hpNu;
   const beurt = beurtStatus(state, heroId, waiting);
   const kanNu = beurt.kan;
 
@@ -585,7 +609,7 @@ function Gevecht(props: {
   }
 
   const myTurnPossible = kanNu;
-  const pct = Math.max(0, (100 * me.hp) / me.maxHp);
+  const pct = Math.max(0, (100 * toonHp) / me.maxHp);
   /** Eén opdracht tegelijk: een tweede tik doet niets tot de eerste terug is. */
   const verstuur = async (cmd: Parameters<typeof act>[0]) => {
     if (bezig) return false;
@@ -624,7 +648,7 @@ function Gevecht(props: {
               <span key={lvl} className="slots" aria-label={`Level ${lvl} spell slots: ${me.slots[lvl] ?? 0} van ${max}`}>{Array.from({ length: max }, (_, i) => <i key={i} className={`orb l${lvl} ${i < (me.slots[lvl] ?? 0) ? '' : 'uit'}`} />)}</span>
             ))}
           </div>
-          <div className="kop2-hp" role="meter" aria-valuemin={0} aria-valuemax={me.maxHp} aria-valuenow={me.hp} aria-label="Hit Points"><i style={{ width: `${pct}%` }} /><span>{me.hp}/{me.maxHp} HP</span></div>
+          <div className="kop2-hp" role="meter" aria-valuemin={0} aria-valuemax={me.maxHp} aria-valuenow={toonHp} aria-label="Hit Points"><i style={{ width: `${pct}%` }} /><span>{toonHp}/{me.maxHp} HP</span></div>
         </div>
         {props.isHost && <button className="regie-knop" onClick={() => setRegie(true)} aria-label="Regie" aria-haspopup="dialog">⚙</button>}
       </header>

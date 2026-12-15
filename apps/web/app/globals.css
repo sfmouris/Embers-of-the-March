@@ -1187,3 +1187,9 @@ img.tint-wit { filter: saturate(.2) brightness(1.4) drop-shadow(0 2px 3px #000c)
 /* Sparrow: Advantage en Sneak Attack zichtbaar bij het kiezen van een doel */
 .doel2 small .doel-plus{font-style:normal;font-weight:700;color:#9fdc78}
 .doel2 small .doel-min{font-style:normal;font-weight:700;color:#ff9a7a}
+
+/* ================================================================ ronde 2 (15 dec avond) */
+/* -- telefoon: naam valt nooit meer weg; vakjes schuiven zo nodig naar een tweede regel */
+.kop2-rij { flex-wrap: wrap; row-gap: 3px; }
+.kop2-rij b { flex: 0 1 auto; min-width: min(100%, 6.5em); }
+@media (max-width: 420px) { .kop2-rij .slots-label { display: none; } }

@@ -47,6 +47,15 @@ export default function Tafel({ code }: { code: string }) {
   const onEvents = useCallback((events: GameEvent[], state: PublicState) => {
     const rollen = events.filter(e => e.t === 'roll' && e.kind === 'initiatief').map(e => (e as Extract<GameEvent, { t: 'roll' }>).unitId);
     if (rollen.length) setInitRolt(r => [...r, ...rollen]);
+    // HP-balken houden de oude waarde tot de treffer echt te zien is (damage/heal-event), daarna volgt de stand.
+    const oud = stateRef.current;
+    if (oud && events.some(e => e.t === 'damage' || e.t === 'heal')) {
+      setHpOverride(o => {
+        const n = { ...o };
+        for (const u of oud.units) if (n[u.id] === undefined) n[u.id] = u.hp;
+        return n;
+      });
+    }
     if (stageRef.current) stageRef.current.play(events, state);
     else pendingRef.current.push({ events, state });
   }, []);
@@ -184,6 +193,28 @@ export default function Tafel({ code }: { code: string }) {
     if (!eersteOngelezen || stageRef.current?.busy) return;
     setNarr(n => (n && n.id >= eersteOngelezen.seq ? n : { id: eersteOngelezen.seq, spreker: eersteOngelezen.spreker, wie: eersteOngelezen.wie, nieuw: eersteOngelezen.nieuw, tekst: eersteOngelezen.tekst, shown: eersteOngelezen.tekst.length, ms: 0 }));
   }, [eersteOngelezen]);
+
+  // Seintje aan de telefoons: welke verteltekst staat helemaal in beeld en speelt de tafel nog.
+  // Verder op de telefoon van de gastheer werkt pas als de tv zover is.
+  const getoondRef = useRef(0);
+  if (narr && narr.shown >= narr.tekst.length) getoondRef.current = Math.max(getoondRef.current, narr.id);
+  const sendSein = room.sendCursor;
+  useEffect(() => {
+    let vorige = '';
+    let laatst = 0;
+    const t = setInterval(() => {
+      const bezig = !!stageRef.current?.busy || !stageRef.current;
+      const msg = { heroId: '@tafel' as const, mode: 'tafel' as const, getoond: getoondRef.current, bezig };
+      const sleutel = `${msg.getoond}:${msg.bezig}`;
+      const nu = performance.now();
+      if (sleutel !== vorige || nu - laatst > 2000) {
+        vorige = sleutel;
+        laatst = nu;
+        sendSein(msg);
+      }
+    }, 200);
+    return () => clearInterval(t);
+  }, [sendSein]);
 
   // Verteltekst verdwijnt pas als de gastheer verder klikt (of als er nieuwe tekst komt).
   const gelezen = state?.gelezen;

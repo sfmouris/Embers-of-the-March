@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createClient, type RealtimeChannel } from '@supabase/supabase-js';
 import type { Command, GameEvent } from '@embers/engine';
-import type { CursorMsg, InfoMsg, PublicState, StateMsg } from '../shared/net';
+import { isTafelMsg, type CursorMsg, type InfoMsg, type KanaalMsg, type PublicState, type StateMsg, type TafelMsg } from '../shared/net';
 import { authHeader } from './auth';
 
 let infoPromise: Promise<InfoMsg> | null = null;
@@ -18,8 +18,10 @@ export interface RoomHandle {
   info: InfoMsg | null;
   /** Lokale klok (performance.now) tot wanneer de beamer nog animeert */
   busyUntil: number;
+  /** Laatste seintje van het grote scherm, met ontvangsttijd (performance.now) */
+  tafel: (TafelMsg & { op: number }) | null;
   send: (cmd: Command) => Promise<{ ok: boolean; error?: string }>;
-  sendCursor: (msg: CursorMsg) => void;
+  sendCursor: (msg: KanaalMsg) => void;
 }
 
 /**
@@ -35,11 +37,16 @@ export function useRoom(
   const [connected, setConnected] = useState(false);
   const [info, setInfo] = useState<InfoMsg | null>(null);
   const [busyUntil, setBusyUntil] = useState(0);
+  const [tafel, setTafel] = useState<(TafelMsg & { op: number }) | null>(null);
   const versionRef = useRef(-1);
   const seqRef = useRef(0);
   const optsRef = useRef(opts);
   optsRef.current = opts;
-  const cursorRef = useRef<(m: CursorMsg) => void>(() => {});
+  const cursorRef = useRef<(m: KanaalMsg) => void>(() => {});
+  const kanaal = useCallback((m: KanaalMsg) => {
+    if (isTafelMsg(m)) setTafel({ ...m, op: performance.now() });
+    else optsRef.current.onCursor?.(m);
+  }, []);
 
   const accept = useCallback((msg: StateMsg, initial = false) => {
     if (msg.version <= versionRef.current) return;
@@ -74,7 +81,7 @@ export function useRoom(
     let channel: RealtimeChannel | null = null;
     let poll: ReturnType<typeof setInterval> | null = null;
     let cursorTimer: ReturnType<typeof setTimeout> | null = null;
-    let pendingCursor: CursorMsg | null = null;
+    let pendingCursor: KanaalMsg | null = null;
 
     (async () => {
       const inf = await getInfo();
@@ -86,7 +93,7 @@ export function useRoom(
         channel = sb
           .channel(`room:${code}`, { config: { broadcast: { self: false } } })
           .on('broadcast', { event: 'state' }, ({ payload }) => accept(payload as StateMsg))
-          .on('broadcast', { event: 'cursor' }, ({ payload }) => optsRef.current.onCursor?.(payload as CursorMsg))
+          .on('broadcast', { event: 'cursor' }, ({ payload }) => kanaal(payload as KanaalMsg))
           .subscribe(status => {
             setConnected(status === 'SUBSCRIBED');
             if (status === 'SUBSCRIBED') refresh();
@@ -100,7 +107,7 @@ export function useRoom(
             refresh();
           });
           es.addEventListener('state', ev => accept(JSON.parse((ev as MessageEvent).data)));
-          es.addEventListener('cursor', ev => optsRef.current.onCursor?.(JSON.parse((ev as MessageEvent).data)));
+          es.addEventListener('cursor', ev => kanaal(JSON.parse((ev as MessageEvent).data)));
           es.addEventListener('error', () => setConnected(false));
         };
         open();
@@ -129,7 +136,7 @@ export function useRoom(
       if (poll) clearInterval(poll);
       document.removeEventListener('visibilitychange', onVis);
     };
-  }, [code, refresh, accept]);
+  }, [code, refresh, accept, kanaal]);
 
   const send = useCallback(async (cmd: Command) => {
     try {
@@ -143,7 +150,7 @@ export function useRoom(
     }
   }, [code, accept]);
 
-  const sendCursor = useCallback((m: CursorMsg) => cursorRef.current(m), []);
+  const sendCursor = useCallback((m: KanaalMsg) => cursorRef.current(m), []);
 
-  return { state, error, connected, info, busyUntil, send, sendCursor };
+  return { state, error, connected, info, busyUntil, tafel, send, sendCursor };
 }
