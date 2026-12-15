@@ -26,6 +26,7 @@ import {
   type Unit,
 } from '@embers/engine';
 import { useRoom, type RoomHandle } from '@/lib/client/useRoom';
+import { opslag } from '@/lib/client/opslag';
 import { authHeader, useAccount } from '@/lib/client/auth';
 import { Inloggen, KiesNaam } from '@/components/account/Inloggen';
 import type { PublicState } from '@/lib/shared/net';
@@ -56,6 +57,15 @@ const nieuwToken = () => crypto.randomUUID?.() ?? `${Date.now()}-${Math.random()
  * Helden op deze telefoon. Normaal één, solo meerdere: elke held heeft een eigen token,
  * dus de server ziet gewoon losse spelers.
  */
+/** ?proef=1&held=bram&naam=Speler 1: telefoon in de proefstand */
+function proefKeuze(): { held: string; naam: string } | null {
+  if (typeof location === 'undefined') return null;
+  const q = new URLSearchParams(location.search);
+  const held = q.get('held');
+  if (!q.get('proef') || !held || !content.helden.some(h => h.id === held)) return null;
+  return { held, naam: q.get('naam') ?? getHeld(held).roepnaam };
+}
+
 function useHelden(code: string) {
   const k = `embers:${code}:helden`;
   const [mijn, setMijn] = useState<Mijn[]>([]);
@@ -64,19 +74,19 @@ function useHelden(code: string) {
   useEffect(() => {
     let lijst: Mijn[] = [];
     try {
-      lijst = JSON.parse(localStorage.getItem(k) ?? '[]');
+      lijst = JSON.parse(opslag.get(k) ?? '[]');
     } catch {
       lijst = [];
     }
     // Oude opslag (één held per telefoon)
-    const oudT = localStorage.getItem(`embers:${code}:token`), oudH = localStorage.getItem(`embers:${code}:held`);
+    const oudT = opslag.get(`embers:${code}:token`), oudH = opslag.get(`embers:${code}:held`);
     if (!lijst.length && oudT && oudH) lijst = [{ heroId: oudH, token: oudT }];
     setMijn(lijst);
     setHeroId(lijst[0]?.heroId ?? null);
     setNextToken(nieuwToken());
   }, [code, k]);
   const save = (l: Mijn[]) => {
-    localStorage.setItem(k, JSON.stringify(l));
+    opslag.set(k, JSON.stringify(l));
     setMijn(l);
   };
   const add = (h: string, token: string) => {
@@ -136,6 +146,7 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
   const [erbij, setErbij] = useState(false);
   const [regieOpen, setRegieOpen] = useState(false);
   const [toast, setToast] = useState<{ id: number; text: string; bad?: boolean } | null>(null);
+  const proefBezig = useRef(false);
   const heroRef = useRef<string | null>(null);
   heroRef.current = heroId;
   const mijnRef = useRef<string[]>([]);
@@ -218,7 +229,7 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
     // Wie de tafel maakte of hervatte heeft een gastheersleutel op deze telefoon.
     let gastheer: string | undefined;
     try {
-      gastheer = localStorage.getItem(`embers:gastheer:${code}`) ?? undefined;
+      gastheer = opslag.get(`embers:gastheer:${code}`) ?? undefined;
     } catch {
       /* geen opslag */
     }
@@ -227,6 +238,13 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
       setErbij(false);
     }
   };
+
+  // Proefstand (/proef): deze telefoon kiest zelf de held uit de url.
+  const proefHeld = proefKeuze();
+  if (proefHeld && !me && state.phase === 'lobby' && !state.players.some(p => p.heroId === proefHeld.held) && !proefBezig.current) {
+    proefBezig.current = true;
+    void kies(proefHeld.held, proefHeld.naam).finally(() => { proefBezig.current = false; });
+  }
 
   return (
     <div className="tel">
@@ -345,7 +363,7 @@ function outcomeNl(o: string) {
 function Kiezen({ state, onPick, terug: terugKnop, naamVast }: { state: PublicState; onPick: (heroId: string, name: string) => void; terug?: () => void; naamVast?: string }) {
   const [name, setName] = useState('');
   const [open, setOpen] = useState<string | null>(null);
-  useEffect(() => setName(localStorage.getItem('embers:naam') ?? ''), []);
+  useEffect(() => setName(opslag.get('embers:naam') ?? ''), []);
   // Na hervatten midden in het avontuur: alleen de wachtende helden zijn te kiezen.
   const terug = state.phase !== 'lobby' && state.players.some(p => p.vrij);
   if (state.phase !== 'lobby' && !terug) {
@@ -359,7 +377,7 @@ function Kiezen({ state, onPick, terug: terugKnop, naamVast }: { state: PublicSt
       {naamVast ? <p className="sub">Je speelt als <b>{naamVast}</b>.</p> : (
       <label className="naam">
         Jouw naam
-        <input value={name} maxLength={20} onChange={e => { setName(e.target.value); localStorage.setItem('embers:naam', e.target.value); }} placeholder="Bijvoorbeeld Scott" />
+        <input value={name} maxLength={20} onChange={e => { setName(e.target.value); opslag.set('embers:naam', e.target.value); }} placeholder="Bijvoorbeeld Scott" />
       </label>
       )}
       {content.helden.filter(h => !terug || state.players.some(p => p.heroId === h.id && p.vrij)).map(h => {

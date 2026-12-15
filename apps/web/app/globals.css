@@ -1202,3 +1202,22 @@ img.tint-wit { filter: saturate(.2) brightness(1.4) drop-shadow(0 2px 3px #000c)
 .volgorde li.nu b { font-size: calc(var(--u) * 1.3); }
 .volgorde li em { font-size: calc(var(--u) * .8); min-width: calc(var(--u) * 1.4); box-shadow: none; background: #1b120bcc; }
 .volgorde li.geweest { opacity: .3; }
+
+/* -- proefstand op de desktop (/proef) */
+.proef-start { max-width: 420px; margin: 8vh auto; display: grid; gap: 14px; padding: 24px; color: var(--ink, #f3e4c4); }
+.proef-start h1 { font: 800 34px var(--serif); color: var(--gold); margin: 0; }
+.proef-start label { display: grid; gap: 4px; font-weight: 700; }
+.proef-start input, .proef-start select { font-size: 17px; padding: 8px 10px; border-radius: 8px; border: 1px solid #c8944a; background: #1b120b; color: inherit; }
+.proef-start .fout { color: #ff9a7a; }
+.proef { height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); gap: 8px; padding: 8px; box-sizing: border-box; background: #0b0705; color: #f3e4c4; }
+.proef-kop { grid-column: 1 / -1; display: flex; gap: 18px; align-items: center; font-size: 14px; }
+.proef-kop b { color: var(--gold); font: 800 18px var(--serif); }
+.proef-kop a { color: #e8b45a; }
+.proef-scherm { min-width: 0; display: grid; place-items: center; }
+.proef-scherm iframe { width: 100%; aspect-ratio: 16 / 9; max-height: 100%; border: 0; border-radius: 6px; background: #000; }
+.proef-telefoons { display: grid; grid-template-columns: repeat(2, auto); gap: 8px; align-content: start; overflow: auto; }
+.proef-telefoon { display: grid; justify-items: start; gap: 2px; font-size: 12px; color: #c8b89a; }
+/* Telefoon op ware grootte (390 x 844) en verkleind, zodat er vier naast het scherm passen. */
+.proef-telefoon { width: calc(390px * var(--proef-schaal, .5)); height: calc(844px * var(--proef-schaal, .5) + 16px); overflow: hidden; }
+.proef-telefoon iframe { width: 390px; height: 844px; border: 0; border-radius: 18px; background: #000; transform: scale(var(--proef-schaal, .5)); transform-origin: top left; margin: 0 calc(390px * (var(--proef-schaal, .5) - 1)) calc(844px * (var(--proef-schaal, .5) - 1)) 0; }
+@media (min-height: 1000px) { .proef { --proef-schaal: .55; } }
