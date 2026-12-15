@@ -54,7 +54,8 @@ export function supabaseStore(env: { url: string; service: string }): RoomStore 
       let q = db
         .from('rooms')
         .select('code, updated_at, sceneId:state->>sceneId, phase:state->>phase, round:state->round, players:state->players, gestopt:state->gestopt')
-        .eq('state->>bewaard', 'true');
+        .eq('state->>bewaard', 'true')
+        .eq('state->>gestopt', 'true');
       if (owner) q = q.eq('state->>owner', owner);
       const { data, error } = await q.order('updated_at', { ascending: false }).limit(MAX_BEWAARD);
       if (error) throw new Error(`Supabase: ${error.message}`);
