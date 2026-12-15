@@ -62,7 +62,10 @@ export async function resumeRoom(code: string, opts: { scherm?: Scherm; koppel?:
   for (let attempt = 0; attempt < 6; attempt++) {
     const s = await store.load(normCode(code));
     if (!s || !s.bewaard) return { ok: false, error: 'Deze avond is niet (meer) bewaard.', status: 404 };
-    if (opts.owner !== undefined && s.owner && s.owner !== opts.owner) return { ok: false, error: 'Dit is niet jouw avond.', status: 403 };
+    // Een tafel die nu gespeeld wordt niet overnemen: dan moet iedereen zijn held opnieuw kiezen.
+    if (!s.gestopt) return { ok: false, error: 'Deze avond wordt nu gespeeld. Sla hem eerst op met de regieknop.', status: 409 };
+    // Met accounts: alleen je eigen avond, ook geen avond zonder eigenaar (uit de beta).
+    if (opts.owner !== undefined && s.owner !== opts.owner) return { ok: false, error: 'Dit is niet jouw avond.', status: 403 };
     const gastheer = nieuweSleutel();
     const nieuw = hervat(s, { scherm: opts.scherm, koppel: opts.koppel, gastheer });
     if (!(await store.save(nieuw, s.version))) continue;

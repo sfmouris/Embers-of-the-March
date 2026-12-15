@@ -56,7 +56,7 @@ export function memoryStore(): RoomStore {
     },
     async listBewaard(owner) {
       return [...m.rooms.values()]
-        .filter(s => s.bewaard && (!owner || s.owner === owner))
+        .filter(s => s.bewaard && s.gestopt && (!owner || s.owner === owner))
         .map(s => samenvatting(s, m.tijd.get(s.code) ?? ''))
         .sort((a, b) => b.op.localeCompare(a.op))
         .slice(0, MAX_BEWAARD);
