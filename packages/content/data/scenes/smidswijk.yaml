@@ -47,7 +47,7 @@ vijanden:
   - { monster: bezield_harnas, cel: [23, 13], id: harnas_2, vanafHelden: 3 }
 bondgenoten:
   - id: grete
-    naam: Grete Hamerslag
+    naam: Greta Hammerstrike
     cel: [12, 5]
     kleur: "#c9772e"
     letter: G
@@ -58,7 +58,7 @@ voordeelRonde1: [voordeel_smidswijk]
 gebeurtenissen:
   - ronde: 1
     als: [grete_bevrijd]
-    tekst: { spreker: Grete Hamerslag, tekst: "“Die harnassen zijn van mij! Ik heb ze zelf gesmeed! Sla ze op de naden!”" }
+    tekst: { spreker: Greta Hammerstrike, tekst: "“Die harnassen zijn van mij! Ik heb ze zelf gesmeed! Sla ze op de naden!”" }
   - ronde: 2
     tekst: { spreker: Henrik Soot, tekst: "“Weet je nog, Haverford? Linkerflank. Altijd de linkerflank.”" }
 doelen:
@@ -72,6 +72,6 @@ afloop:
       tekst:
         - tekst: Het laatste harnas klettert op de stenen. Het is stil in de hal, op het pruttelen van de smeltput na.
   verloren:
-    - tekst: Jullie worden wakker op de stoep van het gildehuis. Iemand heeft jullie eruit gesleept. Grete Hamerslag zit op een ton en stopt een pijp.
-    - spreker: Grete Hamerslag
+    - tekst: Jullie worden wakker op de stoep van het gildehuis. Iemand heeft jullie eruit gesleept. Greta Hammerstrike zit op een ton en stopt een pijp.
+    - spreker: Greta Hammerstrike
       tekst: "“Ze zijn weg. Naar beneden, denk ik. Hier. De sleutel. Hij hing nog aan de muur. Dom van ze.”"

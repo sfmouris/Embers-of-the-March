@@ -502,7 +502,7 @@
       },
       {
        "spreker": "verteller",
-       "tekst": "Burgemeester Vrijbloed komt naar jullie toe. Zijn ambtsketen hangt scheef. Zijn handen trillen."
+       "tekst": "Burgemeester Freeblood komt naar jullie toe. Zijn ambtsketen hangt scheef. Zijn handen trillen."
       }
      ]
     },
@@ -541,7 +541,7 @@
     {
      "keuze": {
       "id": "proloog_route",
-      "vraag": "Joost de waard zei dat The Fox iets weet. Hoe gaan jullie naar The Cracked Tankard?",
+      "vraag": "Joss de waard zei dat The Fox iets weet. Hoe gaan jullie naar The Cracked Tankard?",
       "vorm": "stemming",
       "seconden": 60,
       "opties": [
@@ -653,7 +653,7 @@
     {
      "benoem": {
       "id": "hond",
-      "vraag": "Joost heeft zijn hond nooit een naam gegeven. “Hij luistert toch niet.” Hoe heet hij vanaf nu?",
+      "vraag": "Joss heeft zijn hond nooit een naam gegeven. “Hij luistert toch niet.” Hoe heet hij vanaf nu?",
       "wie": "aanvoerder",
       "voorstellen": [
        "Bokkepoot",
@@ -810,7 +810,7 @@
        "vertel": [
         {
          "spreker": "verteller",
-         "tekst": "Het vuur heeft de achterkamer genomen. Rook vult de gelagkamer. Iedereen moet naar buiten. Joost staat in de straat en kijkt naar zijn taverne. Hij zegt niets."
+         "tekst": "Het vuur heeft de achterkamer genomen. Rook vult de gelagkamer. Iedereen moet naar buiten. Joss staat in de straat en kijkt naar zijn taverne. Hij zegt niets."
         },
         {
          "spreker": "joost",
@@ -1136,7 +1136,7 @@
     "vfx.sfeer.rook_plafond"
    ],
    "quest": {
-    "stap": "Bevrijd Grete en vind de sleutel van de grot."
+    "stap": "Bevrijd Greta en vind de sleutel van de grot."
    },
    "stappen": [
     {
@@ -1151,7 +1151,7 @@
       },
       {
        "spreker": "verteller",
-       "tekst": "Achterin, aan een pilaar, zit een vrouw vastgebonden. Brede schouders, verschroeide schort. Grete Hamerslag, meester van het gilde."
+       "tekst": "Achterin, aan een pilaar, zit een vrouw vastgebonden. Brede schouders, verschroeide schort. Greta Hammerstrike, meester van het gilde."
       }
      ]
     },
@@ -1172,8 +1172,8 @@
       "opties": [
        {
         "id": "sluipen",
-        "tekst": "Sluipen, en Grete eerst losmaken",
-        "uitleg": "Group Check Stealth. Lukt het, dan staat Grete aan jullie kant en begint het gevecht met Advantage.",
+        "tekst": "Sluipen, en Greta eerst losmaken",
+        "uitleg": "Group Check Stealth. Lukt het, dan staat Greta aan jullie kant en begint het gevecht met Advantage.",
         "dan": [
          {
           "proef": {
@@ -1188,7 +1188,7 @@
              "vertel": [
               {
                "spreker": "verteller",
-               "tekst": "Langs de achtermuur, onder de kettingen door. Een mes door het touw. Grete wrijft haar polsen."
+               "tekst": "Langs de achtermuur, onder de kettingen door. Een mes door het touw. Greta wrijft haar polsen."
               },
               {
                "spreker": "grete",
@@ -1399,7 +1399,7 @@
           },
           {
            "spreker": "grete",
-           "tekst": "“En als je die kaarsenvrouw ziet: zeg haar dat Grete Hamerslag haar huurlingen terugstuurt. In stukjes.”"
+           "tekst": "“En als je die kaarsenvrouw ziet: zeg haar dat Greta Hammerstrike haar huurlingen terugstuurt. In stukjes.”"
           }
          ]
         },
@@ -1700,7 +1700,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "In de lantaarn van Wouter buigt de vlam opzij. Er klinkt een stem. Zacht, ver weg, alsof iemand door een schoorsteen praat."
+       "tekst": "In de lantaarn van Walter buigt de vlam opzij. Er klinkt een stem. Zacht, ver weg, alsof iemand door een schoorsteen praat."
       },
       {
        "spreker": "anselm",
@@ -2371,7 +2371,7 @@
        "vertel": [
         {
          "spreker": "verteller",
-         "tekst": "Onderaan de trap is een poort van zwart ijzer. De sleutel van Grete past. Hij draait zwaar, en dan open. Een warme wind waait jullie tegemoet."
+         "tekst": "Onderaan de trap is een poort van zwart ijzer. De sleutel van Greta past. Hij draait zwaar, en dan open. Een warme wind waait jullie tegemoet."
         }
        ]
       },
@@ -3134,7 +3134,7 @@
       },
       {
        "spreker": "verteller",
-       "tekst": "Een brede man met een schort vol bier baant zich een weg door de menigte. Joost Kroes, waard van The Cracked Tankard."
+       "tekst": "Een brede man met een schort vol bier baant zich een weg door de menigte. Joss Kroft, waard van The Cracked Tankard."
       },
       {
        "spreker": "joost",
@@ -3225,7 +3225,7 @@
      "regels": [
       {
        "spreker": "joost",
-       "tekst": "“Het smidsgilde heeft al een week huurlingen in huis. Oud-soldaten. Grete Hamerslag, de meester, laat zich niet meer zien. Dat is niets voor Grete.”"
+       "tekst": "“Het smidsgilde heeft al een week huurlingen in huis. Oud-soldaten. Greta Hammerstrike, de meester, laat zich niet meer zien. Dat is niets voor Greta.”"
       },
       {
        "spreker": "joost",
@@ -3259,11 +3259,11 @@
      "regels": [
       {
        "spreker": "joost",
-       "tekst": "“Wouter de doodgraver zweert dat er graven leeg zijn. Leeg van binnenuit, zegt hij. Ik zeg: Wouter drinkt.”"
+       "tekst": "“Walter de doodgraver zweert dat er graven leeg zijn. Leeg van binnenuit, zegt hij. Ik zeg: Walter drinkt.”"
       },
       {
        "spreker": "joost",
-       "tekst": "“Maar Wouter drinkt al veertig jaar en dit zegt hij pas sinds een maand.”"
+       "tekst": "“Maar Walter drinkt al veertig jaar en dit zegt hij pas sinds een maand.”"
       }
      ],
      "telefoon": {
@@ -3288,7 +3288,7 @@
      "regels": [
       {
        "spreker": "joost",
-       "tekst": "“De toren van die magiër? Dicht sinds hij dood is. Maar 's nachts brandt er licht. Blauw licht. Ik heb het zelf gezien, en ik drink niet zoveel als Wouter.”"
+       "tekst": "“De toren van die magiër? Dicht sinds hij dood is. Maar 's nachts brandt er licht. Blauw licht. Ik heb het zelf gezien, en ik drink niet zoveel als Walter.”"
       }
      ],
      "telefoon": {
@@ -3766,7 +3766,7 @@
        "naar": "praat"
       },
       {
-       "tekst": "“Joost, mag je hond even bij hem zitten?”",
+       "tekst": "“Joss, mag je hond even bij hem zitten?”",
        "naar": "hond"
       }
      ]
@@ -3999,7 +3999,7 @@
        "naar": "gilde"
       },
       {
-       "tekst": "“Blijf binnen, Wouter. Wij doen dit.”",
+       "tekst": "“Blijf binnen, Walter. Wij doen dit.”",
        "naar": "einde"
       }
      ]
@@ -4024,7 +4024,7 @@
        "naar": "gilde"
       },
       {
-       "tekst": "“Blijf binnen, Wouter. Wij doen dit.”",
+       "tekst": "“Blijf binnen, Walter. Wij doen dit.”",
        "naar": "einde"
       }
      ]
@@ -4054,7 +4054,7 @@
        "naar": "graven"
       },
       {
-       "tekst": "“Blijf binnen, Wouter. Wij doen dit.”",
+       "tekst": "“Blijf binnen, Walter. Wij doen dit.”",
        "naar": "einde"
       }
      ]
@@ -4121,7 +4121,7 @@
       },
       {
        "spreker": "ysolde",
-       "tekst": "“Vrijbloed weet het, kinderen. Alle burgemeesters weten het. Het staat in de ambtsketen gegraveerd. Aan de binnenkant.”"
+       "tekst": "“Freeblood weet het, kinderen. Alle burgemeesters weten het. Het staat in de ambtsketen gegraveerd. Aan de binnenkant.”"
       }
      ],
      "telefoon": {
@@ -5065,7 +5065,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "De botten liggen weer stil. Wouter komt uit zijn schuurtje en begint te tellen."
+       "tekst": "De botten liggen weer stil. Walter komt uit zijn schuurtje en begint te tellen."
       }
      ]
     }
@@ -5075,7 +5075,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Jullie worden wakker in de kapel. Wouter heeft jullie naar binnen gesleept, één voor één. De ondoden staan buiten. Ze komen niet binnen."
+       "tekst": "Jullie worden wakker in de kapel. Walter heeft jullie naar binnen gesleept, één voor één. De ondoden staan buiten. Ze komen niet binnen."
       },
       {
        "spreker": "wouter",
@@ -5347,7 +5347,7 @@
        "toon": "roep"
       }
      ],
-     "wat": "Grete vecht mee als bondgenoot: elke ronde 1d8+2 stomp op een harnas naast haar. Ze kan niet neergaan.",
+     "wat": "Greta vecht mee als bondgenoot: elke ronde 1d8+2 stomp op een harnas naast haar. Ze kan niet neergaan.",
      "voorwaarde": {
       "vlag": "grete_bevrijd"
      },
@@ -5414,7 +5414,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Jullie worden wakker op de stoep van het gildehuis. Iemand heeft jullie eruit gesleept. Grete Hamerslag zit op een ton en stopt een pijp."
+       "tekst": "Jullie worden wakker op de stoep van het gildehuis. Iemand heeft jullie eruit gesleept. Greta Hammerstrike zit op een ton en stopt een pijp."
       },
       {
        "spreker": "grete",
@@ -5697,7 +5697,7 @@
      ]
     },
     {
-     "wanneer": "Joost gered (geen vijand naast hem in ronde 2)",
+     "wanneer": "Joss gered (geen vijand naast hem in ronde 2)",
      "regels": [
       {
        "spreker": "joost",
@@ -5705,7 +5705,7 @@
        "toon": "roep"
       }
      ],
-     "wat": "Joost gooit een bierkroes naar de dichtstbijzijnde vijand: 1d4 stomp, en die vijand heeft nadeel op zijn volgende aanval.",
+     "wat": "Joss gooit een bierkroes naar de dichtstbijzijnde vijand: 1d4 stomp, en die vijand heeft nadeel op zijn volgende aanval.",
      "gevolgen": []
     },
     {
@@ -5752,7 +5752,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Alles wordt zwart. Dan ruik je bier. Joost giet een emmer over je hoofd."
+       "tekst": "Alles wordt zwart. Dan ruik je bier. Joss giet een emmer over je hoofd."
       },
       {
        "spreker": "joost",
@@ -6192,14 +6192,14 @@
   },
   {
    "id": "aldert",
-   "naam": "Burgemeester Aldert Vrijbloed",
+   "naam": "Mayor Aldric Freeblood",
    "rol": "Burgemeester van Kolvenmark. Geeft de opdracht.",
    "stem": "Zestiger, deftig maar bang. Praat te snel als hij zenuwachtig is.",
    "portret": "burgemeester"
   },
   {
    "id": "joost",
-   "naam": "Joost Kroes",
+   "naam": "Joss Kroft",
    "rol": "Waard van The Cracked Tankard.",
    "stem": "Brede borst, hees van het roepen. Grapt als hij bang is.",
    "portret": "waard"
@@ -6213,7 +6213,7 @@
   },
   {
    "id": "grete",
-   "naam": "Grete Hamerslag",
+   "naam": "Greta Hammerstrike",
    "rol": "Smidsmeester, gevangen in haar eigen gildehuis.",
    "stem": "Kort, grof, geen woord te veel. Lacht zelden, maar dan hard."
   },
@@ -6226,7 +6226,7 @@
   },
   {
    "id": "wouter",
-   "naam": "Wouter Schop",
+   "naam": "Walter Spade",
    "rol": "Doodgraver van het Knekelhof.",
    "stem": "Oude man, zacht, droog. Telt hardop als hij zenuwachtig is."
   },
@@ -6239,7 +6239,7 @@
   },
   {
    "id": "corvijn",
-   "naam": "Meester Corvin",
+   "naam": "Master Corvin",
    "rol": "Overleden hofmagiër, leermeester van Aelwen. Spreekt via een opgenomen echo.",
    "stem": "Scherp, snel, vol van zichzelf. Hoest tussen de zinnen."
   },
@@ -6252,7 +6252,7 @@
   },
   {
    "id": "menigte",
-   "naam": "De menigte",
+   "naam": "The Crowd",
    "rol": "Burgers van Kolvenmark op het marktplein.",
    "stem": "Koor van stemmen, gejuich, geroezemoes."
   },
@@ -6318,7 +6318,7 @@
   },
   {
    "id": "joost_vriend",
-   "betekenis": "Joost is de groep dankbaar en helpt later. Bewaren voor avond 2."
+   "betekenis": "Joss is de groep dankbaar en helpt later. Bewaren voor avond 2."
   },
   {
    "id": "sleutel_bij_roet",
@@ -6330,7 +6330,7 @@
   },
   {
    "id": "hoorde_van_roet",
-   "betekenis": "Joost noemde Soot. Logboek."
+   "betekenis": "Joss noemde Soot. Logboek."
   },
   {
    "id": "stad_gezien",
@@ -6350,7 +6350,7 @@
   },
   {
    "id": "grete_bevrijd",
-   "betekenis": "Grete werd voor het gevecht bevrijd en vecht mee."
+   "betekenis": "Greta werd voor het gevecht bevrijd en vecht mee."
   },
   {
    "id": "bram_riep_roet",
@@ -6422,7 +6422,7 @@
   },
   {
    "id": "ysolde_huilde",
-   "betekenis": "Wouter vertelde dat Ysolde huilde bij het graf. Maakt overtuigen makkelijker."
+   "betekenis": "Walter vertelde dat Ysolde huilde bij het graf. Maakt overtuigen makkelijker."
   },
   {
    "id": "aelwen_ontmaskerd",
@@ -6510,11 +6510,11 @@
   },
   {
    "id": "smidswijk_verloren",
-   "betekenis": "Gevecht in de Smidswijk verloren. Soot is weg, Grete gaf de sleutel."
+   "betekenis": "Gevecht in de Smidswijk verloren. Soot is weg, Greta gaf de sleutel."
   },
   {
    "id": "knekelhof_verloren",
-   "betekenis": "Gevecht op het Knekelhof verloren. Wouter sleepte de groep de kapel in."
+   "betekenis": "Gevecht op het Knekelhof verloren. Walter sleepte de groep de kapel in."
   },
   {
    "id": "knekelhof_laat",

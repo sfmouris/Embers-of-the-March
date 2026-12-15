@@ -9,12 +9,14 @@ import { useRoom } from '@/lib/client/useRoom';
 import type { CursorMsg, PublicState } from '@/lib/shared/net';
 import type { Stage } from './pixi/stage';
 import { VerhaalBeeld } from './VerhaalBeeld';
-import { portretVoor } from '@/lib/client/tokens';
+import { portretSpreker, portretVoor } from '@/lib/client/tokens';
 import { questVan } from '../Quest';
 
 interface Narration {
   id: number;
   spreker?: string;
+  wie?: string;
+  nieuw?: { rol: string };
   tekst: string;
   shown: number;
   /** Hoe lang deze tekst in beeld blijft (gelijk aan de tijd die de server rekent) */
@@ -127,7 +129,7 @@ export default function Tafel({ code }: { code: string }) {
     geluidBijEvent(e, stateRef.current);
     switch (e.t) {
       case 'narrate':
-        setNarr({ id: e.seq, spreker: e.spreker, tekst: e.tekst, shown: 0, ms: eventMs(e) });
+        setNarr({ id: e.seq, spreker: e.spreker, wie: e.wie, nieuw: e.nieuw, tekst: e.tekst, shown: 0, ms: eventMs(e) });
         break;
       case 'phase':
         setGevechtLoopt(true);
@@ -165,7 +167,7 @@ export default function Tafel({ code }: { code: string }) {
   const eersteOngelezen = state ? ongelezen(state)[0] : undefined;
   useEffect(() => {
     if (!eersteOngelezen || stageRef.current?.busy) return;
-    setNarr(n => (n && n.id >= eersteOngelezen.seq ? n : { id: eersteOngelezen.seq, spreker: eersteOngelezen.spreker, tekst: eersteOngelezen.tekst, shown: eersteOngelezen.tekst.length, ms: 0 }));
+    setNarr(n => (n && n.id >= eersteOngelezen.seq ? n : { id: eersteOngelezen.seq, spreker: eersteOngelezen.spreker, wie: eersteOngelezen.wie, nieuw: eersteOngelezen.nieuw, tekst: eersteOngelezen.tekst, shown: eersteOngelezen.tekst.length, ms: 0 }));
   }, [eersteOngelezen]);
 
   // Verteltekst verdwijnt pas als de gastheer verder klikt (of als er nieuwe tekst komt).
@@ -319,7 +321,13 @@ export default function Tafel({ code }: { code: string }) {
       )}
 
       {narr && (
-        <div key={narr.id} className="verteller">
+        <div key={narr.id} className={`verteller ${narr.nieuw ? 'onthul' : ''} ${portretSpreker(narr.wie, narr.spreker) ? 'met-portret' : ''}`}>
+          {portretSpreker(narr.wie, narr.spreker) && (
+            <div className="vt-portret">
+              <img src={portretSpreker(narr.wie, narr.spreker)!} alt="" />
+              {narr.nieuw && <div className="vt-onthul"><b>{narr.spreker}</b><span>{narr.nieuw.rol}</span></div>}
+            </div>
+          )}
           {narr.spreker && <div className="spreker">{narr.spreker}</div>}
           <div className="verteller-tekst">{narr.tekst.slice(0, narr.shown)}<span className="rest">{narr.tekst.slice(narr.shown)}</span></div>
           {narr.shown >= narr.tekst.length && (state.gelezen ?? Infinity) < narr.id && <div className="verteller-verder" aria-hidden>▼</div>}

@@ -100,7 +100,21 @@ function bericht(s: GameState, aan: string, t: string) {
 }
 
 function vertel(ctx: Ctx, regels: Any[]) {
-  for (const r of regels ?? []) emit(ctx, { t: 'narrate', spreker: naamVan(ctx.s, r.spreker), tekst: tekst(ctx.s, r.tekst) });
+  for (const r of regels ?? []) {
+    const wie: string | undefined = r.spreker && r.spreker !== 'verteller' ? r.spreker : undefined;
+    const p = wie ? data.personages.find(x => x.id === wie) : undefined;
+    // Eerste keer dat een personage spreekt: onthulling met wie het is.
+    let nieuw: { rol: string } | undefined;
+    if (p) {
+      const st = v(ctx.s);
+      const ontmoet = (st.ontmoet ??= []);
+      if (!ontmoet.some(o => o.id === p.id)) {
+        ontmoet.push({ id: p.id, naam: p.naam, rol: p.rol });
+        nieuw = { rol: p.rol };
+      }
+    }
+    emit(ctx, { t: 'narrate', spreker: naamVan(ctx.s, r.spreker), wie, nieuw, tekst: tekst(ctx.s, r.tekst) });
+  }
 }
 
 function maxHp(h: string) {
@@ -398,7 +412,8 @@ function antwoord(ctx: Ctx, w: Extract<Wacht, { t: 'gesprek' }>, i: number) {
   const spreker = getHeld(w.wie).naam;
   const t = tekst(s, a.tekst);
   // Wat een held zegt staat al tussen aanhalingstekens; regie tussen haakjes niet.
-  emit(ctx, { t: 'narrate', spreker: /[“]/.test(t) ? spreker : undefined, tekst: t });
+  const zegt = /[“]/.test(t);
+  emit(ctx, { t: 'narrate', spreker: zegt ? spreker : undefined, wie: zegt ? w.wie : undefined, tekst: t });
   const sp = gevolgen(ctx, a.gevolgen);
   if (sp.naar || sp.einde) return void spring(ctx, sp);
   if (sp.gevecht) return void begin(ctx, sp.gevecht);

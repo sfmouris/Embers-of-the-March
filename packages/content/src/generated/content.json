@@ -39,7 +39,7 @@
    "speelstijl": "Sterk op afstand, kwetsbaar van dichtbij. Kies je plek goed.",
    "achtergrond": "Elfse leerling van de overleden hofmagiër Corvin. Corvin stierf vorige maand bij een 'ongeluk' in zijn toren.",
    "intro": [
-    "Jij bent Aelwen Thornvale. Elf jaar lang was je de leerling van Meester Corvin, hofmagiër van Kolvenmark.",
+    "Jij bent Aelwen Thornvale. Elf jaar lang was je de leerling van Master Corvin, hofmagiër van Kolvenmark.",
     "Een maand geleden vond men Corvin dood in zijn toren. Een ongeluk met een experiment, zei de burgemeester. De toren werd verzegeld. Zijn boeken ook.",
     "Jij weet waar hij aan werkte. Hij wilde een nieuw Fireheart maken. Een tweede Hearth, sterker dan de eerste. Hij was dichtbij. Je zag het in zijn ogen in de laatste week.",
     "Je hebt al eens ingebroken in de toren. Je vond niets. De echte aantekeningen moeten ergens anders liggen."
@@ -2452,17 +2452,17 @@
       "als": [],
       "tekst": [
        {
-        "tekst": "De botten liggen weer stil. Wouter komt uit zijn schuurtje en begint te tellen."
+        "tekst": "De botten liggen weer stil. Walter komt uit zijn schuurtje en begint te tellen."
        }
       ]
      }
     ],
     "verloren": [
      {
-      "tekst": "Jullie worden wakker in de kapel. Wouter heeft jullie naar binnen gesleept, één voor één. De ondoden staan buiten. Ze komen niet binnen."
+      "tekst": "Jullie worden wakker in de kapel. Walter heeft jullie naar binnen gesleept, één voor één. De ondoden staan buiten. Ze komen niet binnen."
      },
      {
-      "spreker": "Wouter Schop",
+      "spreker": "Walter Spade",
       "tekst": "“Achttien, negentien. Het licht. Ze haten het licht. Wacht hier maar tot het rustiger wordt.”"
      }
     ]
@@ -3021,7 +3021,7 @@
     {
      "ronde": 1,
      "tekst": {
-      "spreker": "Grete Hamerslag",
+      "spreker": "Greta Hammerstrike",
       "tekst": "“Die harnassen zijn van mij! Ik heb ze zelf gesmeed! Sla ze op de naden!”"
      },
      "als": [
@@ -3062,10 +3062,10 @@
     ],
     "verloren": [
      {
-      "tekst": "Jullie worden wakker op de stoep van het gildehuis. Iemand heeft jullie eruit gesleept. Grete Hamerslag zit op een ton en stopt een pijp."
+      "tekst": "Jullie worden wakker op de stoep van het gildehuis. Iemand heeft jullie eruit gesleept. Greta Hammerstrike zit op een ton en stopt een pijp."
      },
      {
-      "spreker": "Grete Hamerslag",
+      "spreker": "Greta Hammerstrike",
       "tekst": "“Ze zijn weg. Naar beneden, denk ik. Hier. De sleutel. Hij hing nog aan de muur. Dom van ze.”"
      }
     ]
@@ -3073,7 +3073,7 @@
    "bondgenoten": [
     {
      "id": "grete",
-     "naam": "Grete Hamerslag",
+     "naam": "Greta Hammerstrike",
      "cel": [
       12,
       5

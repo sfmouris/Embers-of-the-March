@@ -5,6 +5,7 @@ import { ongelezen, type Command, type VerhaalActie, type VerhaalStand, type Wac
 import type { PublicState } from '@/lib/shared/net';
 import { Geheim } from './Geheim';
 import { QuestBalk } from '../Quest';
+import { portretSpreker } from '@/lib/client/tokens';
 
 const klok = (min: number) => {
   const t = ((min % 1440) + 1440) % 1440;
@@ -88,6 +89,21 @@ export function VerhaalTel(props: {
         )}
       </section>
 
+      {(st.ontmoet?.length ?? 0) > 0 && (
+        <section className="vt-personages" aria-label="Personages">
+          <details>
+            <summary>Personages ({st.ontmoet!.length})</summary>
+            <ul>
+              {[...st.ontmoet!].reverse().map(p => (
+                <li key={p.id}>
+                  {portretSpreker(p.id) ? <img src={portretSpreker(p.id)!} alt="" /> : <span className="vt-p-leeg">{p.naam[0]}</span>}
+                  <div><b>{p.naam}</b><span>{p.rol}</span></div>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </section>
+      )}
     </div>
   );
 }

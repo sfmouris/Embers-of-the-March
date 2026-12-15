@@ -27,7 +27,7 @@ stappen:
       - { spreker: verteller, tekst: "Onder de toog snuffelt een enorme, slordige hond. Hij legt zijn kop op de voet van een van jullie en zucht diep." }
   - benoem:
       id: hond
-      vraag: "Joost heeft zijn hond nooit een naam gegeven. “Hij luistert toch niet.” Hoe heet hij vanaf nu?"
+      vraag: "Joss heeft zijn hond nooit een naam gegeven. “Hij luistert toch niet.” Hoe heet hij vanaf nu?"
       wie: aanvoerder
       voorstellen: ["Bokkepoot", "Tankard", "Meneer Worst", "Sintel"]
   - vertel:
@@ -88,7 +88,7 @@ stappen:
       - gevolgen: [{ vlag: joost_vriend }]
     anders:
       - vertel:
-          - { spreker: verteller, tekst: "Het vuur heeft de achterkamer genomen. Rook vult de gelagkamer. Iedereen moet naar buiten. Joost staat in de straat en kijkt naar zijn taverne. Hij zegt niets." }
+          - { spreker: verteller, tekst: "Het vuur heeft de achterkamer genomen. Rook vult de gelagkamer. Iedereen moet naar buiten. Joss staat in de straat en kijkt naar zijn taverne. Hij zegt niets." }
           - { spreker: joost, tekst: "“Gaat wel. Het was toch een krot. Het was mijn krot.”" }
       - gevolgen: [{ tijd: 10 }]
   - als: { vlag: vos_dood }

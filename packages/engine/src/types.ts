@@ -71,7 +71,8 @@ export interface Throw {
 export type RollKind = 'aanval' | 'redding' | 'schade' | 'genezing' | 'initiatief';
 
 export type GameEventBody =
-  | { t: 'narrate'; spreker?: string; tekst: string }
+  /** wie = id van held of personage (voor portret en stemgeluid); nieuw = eerste keer in beeld */
+  | { t: 'narrate'; spreker?: string; wie?: string; nieuw?: { rol: string }; tekst: string }
   | { t: 'phase'; side: 'helden' | 'vijanden'; round: number }
   | { t: 'turn'; unitId: string }
   | { t: 'volgorde'; order: string[] }
@@ -230,6 +231,8 @@ export interface VerhaalStand {
   klaar?: boolean;
   /** Opdracht in beeld: hoofdopdracht, stap van deze scène en het doel van het gevecht */
   quest?: Quest;
+  /** Personages die de groep al ontmoette, in volgorde van verschijnen */
+  ontmoet?: { id: string; naam: string; rol: string }[];
 }
 
 export interface Quest { hoofd?: string; stap?: string; doel?: string; neven?: string }

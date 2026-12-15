@@ -148,7 +148,7 @@ stappen:
   # --- Na het oefengevecht ---
   - vertel:
       - { spreker: verteller, tekst: "De laatste Ash Husk valt uiteen in een wolk stof. Op de muren hebben de wachters het overgenomen. Voor nu." }
-      - { spreker: verteller, tekst: "Burgemeester Vrijbloed komt naar jullie toe. Zijn ambtsketen hangt scheef. Zijn handen trillen." }
+      - { spreker: verteller, tekst: "Burgemeester Freeblood komt naar jullie toe. Zijn ambtsketen hangt scheef. Zijn handen trillen." }
   - gesprek: g_aldert
   - benoem:
       id: groepsnaam
@@ -161,7 +161,7 @@ stappen:
   - uitleg: u_stem
   - keuze:
       id: proloog_route
-      vraag: "Joost de waard zei dat The Fox iets weet. Hoe gaan jullie naar The Cracked Tankard?"
+      vraag: "Joss de waard zei dat The Fox iets weet. Hoe gaan jullie naar The Cracked Tankard?"
       vorm: stemming
       seconden: 60
       opties:

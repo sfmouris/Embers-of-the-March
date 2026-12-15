@@ -18,7 +18,7 @@ geheim: "In zijn laatste brief aan jou schreef Corvin één zin die je niet begr
 band: "Je vindt Gerda's geloof kinderachtig. Een vuur is een vuur. Maar voor de formule van de Hearth heb je een priester nodig, en zij is de enige die je vertrouwt."
 # Uit het draaiboek (data/avond-1/helden). doel en beloning zijn geheim, net als geheim en band.
 intro:
-  - "Jij bent Aelwen Thornvale. Elf jaar lang was je de leerling van Meester Corvin, hofmagiër van Kolvenmark."
+  - "Jij bent Aelwen Thornvale. Elf jaar lang was je de leerling van Master Corvin, hofmagiër van Kolvenmark."
   - "Een maand geleden vond men Corvin dood in zijn toren. Een ongeluk met een experiment, zei de burgemeester. De toren werd verzegeld. Zijn boeken ook."
   - "Jij weet waar hij aan werkte. Hij wilde een nieuw Fireheart maken. Een tweede Hearth, sterker dan de eerste. Hij was dichtbij. Je zag het in zijn ogen in de laatste week."
   - "Je hebt al eens ingebroken in de toren. Je vond niets. De echte aantekeningen moeten ergens anders liggen."

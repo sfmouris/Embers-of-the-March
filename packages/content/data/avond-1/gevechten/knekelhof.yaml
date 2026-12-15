@@ -39,9 +39,9 @@ blaf:
   skelet: ["(klepperend gerammel)", "(een roestig hoornsignaal, van heel ver weg)"]
   ghoul: ["“Warm... jullie zijn zo warm...”", "“Honger. Honger.”"]
 winst:
-  - vertel: [{ spreker: verteller, tekst: "De botten liggen weer stil. Wouter komt uit zijn schuurtje en begint te tellen." }]
+  - vertel: [{ spreker: verteller, tekst: "De botten liggen weer stil. Walter komt uit zijn schuurtje en begint te tellen." }]
 verlies:
   - vertel:
-      - { spreker: verteller, tekst: "Jullie worden wakker in de kapel. Wouter heeft jullie naar binnen gesleept, één voor één. De ondoden staan buiten. Ze komen niet binnen." }
+      - { spreker: verteller, tekst: "Jullie worden wakker in de kapel. Walter heeft jullie naar binnen gesleept, één voor één. De ondoden staan buiten. Ze komen niet binnen." }
       - { spreker: wouter, tekst: "“Achttien, negentien. Het licht. Ze haten het licht. Wacht hier maar tot het rustiger wordt.”" }
   - gevolgen: [{ tijd: 30 }, { leven: { wie: allen, hoeveel: "+1d8" } }, { vlag: knekelhof_verloren }]

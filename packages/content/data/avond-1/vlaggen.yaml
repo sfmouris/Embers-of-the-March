@@ -13,15 +13,15 @@
 - { id: mus_briefje_weg, betekenis: "Sparrow moffelde het briefje met haar naam weg. Logboek." }
 - { id: briefje_gevonden, betekenis: "Het briefje met Sparrow's naam bleef zichtbaar; Bram zag het. Logboek." }
 - { id: taverne_brand_geblust, betekenis: "De brand in de taverne is op tijd geblust." }
-- { id: joost_vriend, betekenis: "Joost is de groep dankbaar en helpt later. Bewaren voor avond 2." }
+- { id: joost_vriend, betekenis: "Joss is de groep dankbaar en helpt later. Bewaren voor avond 2." }
 - { id: sleutel_bij_roet, betekenis: "Groep weet dat Soot de nagemaakte sleutel heeft. Logboek." }
 - { id: hint_zielen, betekenis: "Groep kreeg een hint dat de Hearth op zielen brandt. Logboek." }
-- { id: hoorde_van_roet, betekenis: "Joost noemde Soot. Logboek." }
+- { id: hoorde_van_roet, betekenis: "Joss noemde Soot. Logboek." }
 - { id: stad_gezien, betekenis: "De stadskaart is één keer uitgelegd." }
 - { id: bezocht_smidswijk, betekenis: "Smidswijk is bezocht." }
 - { id: bezocht_knekelhof, betekenis: "Knekelhof is bezocht." }
 - { id: bezocht_sterrentoren, betekenis: "Sterrentoren is bezocht." }
-- { id: grete_bevrijd, betekenis: "Grete werd voor het gevecht bevrijd en vecht mee." }
+- { id: grete_bevrijd, betekenis: "Greta werd voor het gevecht bevrijd en vecht mee." }
 - { id: bram_riep_roet, betekenis: "Bram riep Soot bij de voordeur. Logboek." }
 - { id: roet_brug_genoemd, betekenis: "Soot gaf bijna toe wat er op de brug gebeurde. Logboek." }
 - { id: roet_gaf_op, betekenis: "Soot legde in het gevecht zijn zwaard neer. Voor de regelmotor." }
@@ -39,7 +39,7 @@
 - { id: zielen_waarheid_bekend, betekenis: "Gerda las het dagboek van Anselm voor. Iedereen weet dat de Hearth op zielen brandt." }
 - { id: gerda_deelde_dagboek, betekenis: "Gerda deelde het dagboek. Logboek." }
 - { id: gerda_zwijgt_dagboek, betekenis: "Gerda hield het dagboek voor zich." }
-- { id: ysolde_huilde, betekenis: "Wouter vertelde dat Ysolde huilde bij het graf. Maakt overtuigen makkelijker." }
+- { id: ysolde_huilde, betekenis: "Walter vertelde dat Ysolde huilde bij het graf. Maakt overtuigen makkelijker." }
 - { id: aelwen_ontmaskerd, betekenis: "Sparrow vertelde dat Aelwen in de toren inbrak. Logboek." }
 - { id: mus_heeft_iets_op_aelwen, betekenis: "Sparrow hield voor zich wat ze over Aelwen weet. Avond 2." }
 - { id: formule_gevonden, betekenis: "Groep heeft de formule van de Hearth uit de Sterrentoren." }
@@ -61,8 +61,8 @@
 - { id: ritueel_voltooid, betekenis: "Het ritueel is gelukt. Einde 3 kan gekozen worden." }
 - { id: gerda_doel_gehaald, betekenis: "Anselm rust. Avond 2: Gerda één extra Spell Slot van level 1." }
 - { id: aelwen_gebonden, betekenis: "Aelwen bond het hart met de splinter. Ze is nu deel van de Hearth. Avond 2." }
-- { id: smidswijk_verloren, betekenis: "Gevecht in de Smidswijk verloren. Soot is weg, Grete gaf de sleutel." }
-- { id: knekelhof_verloren, betekenis: "Gevecht op het Knekelhof verloren. Wouter sleepte de groep de kapel in." }
+- { id: smidswijk_verloren, betekenis: "Gevecht in de Smidswijk verloren. Soot is weg, Greta gaf de sleutel." }
+- { id: knekelhof_verloren, betekenis: "Gevecht op het Knekelhof verloren. Walter sleepte de groep de kapel in." }
 - { id: knekelhof_laat, betekenis: "Groep kwam na 03:00 op het Knekelhof. Extra schaduw. Voor de regelmotor." }
 - { id: voordeel_smidswijk, betekenis: "Advantage in ronde 1 in de Smidswijk. Voor de regelmotor." }
 - { id: voordeel_riool, betekenis: "Advantage in ronde 1 in het riool. Voor de regelmotor." }
