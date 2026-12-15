@@ -2,7 +2,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import QRCode from 'qrcode';
 import { content, getHeld, getScene } from '@embers/content';
-import { eventMs, HERO_CORNERS, type Corner, type GameEvent, type Unit } from '@embers/engine';
+import { eventMs, GELUID_STANDAARD, HERO_CORNERS, type Corner, type GameEvent, type Unit } from '@embers/engine';
+import { geluid, sceneMuziek, type Track } from '@/lib/client/geluid';
+import { geluidBijEvent } from './geluidBijEvent';
 import { useRoom } from '@/lib/client/useRoom';
 import type { CursorMsg, PublicState } from '@/lib/shared/net';
 import type { Stage } from './pixi/stage';
@@ -31,6 +33,9 @@ export default function Tafel({ code }: { code: string }) {
   const pendingRef = useRef<{ events: GameEvent[]; state: PublicState }[]>([]);
   const stateRef = useRef<PublicState | null>(null);
   const [showEnd, setShowEnd] = useState(false);
+  /** Het gevecht zelf is begonnen (eerste ronde-banner gezien); daarvoor speelt de rustige scènemuziek */
+  const [gevechtLoopt, setGevechtLoopt] = useState(false);
+  const [geluidAan, setGeluidAan] = useState(false);
 
   const onEvents = useCallback((events: GameEvent[], state: PublicState) => {
     if (stageRef.current) stageRef.current.play(events, state);
@@ -74,7 +79,36 @@ export default function Tafel({ code }: { code: string }) {
     if (state && stageRef.current && !stageRef.current.busy) stageRef.current.sync(state);
     if (state?.phase !== 'afloop') setShowEnd(false);
     else if (stageRef.current && !stageRef.current.busy) setShowEnd(true);
+    if (state?.phase !== 'gevecht') setGevechtLoopt(false);
+    // Pagina herladen midden in een gevecht: geen intro meer, dus meteen gevechtsmuziek.
+    else if (state.round > 0 && stageRef.current && !stageRef.current.busy) setGevechtLoopt(true);
   }, [state]);
+
+  // Geluid: browsers willen eerst een klik of toets. Daarna houdt de geluidsmodule het bij.
+  useEffect(() => {
+    const go = () => geluid.ontgrendel();
+    go();
+    const off = geluid.onChange(() => setGeluidAan(geluid.aan));
+    window.addEventListener('pointerdown', go);
+    window.addEventListener('keydown', go);
+    window.addEventListener('touchstart', go);
+    return () => {
+      off();
+      window.removeEventListener('pointerdown', go);
+      window.removeEventListener('keydown', go);
+      window.removeEventListener('touchstart', go);
+      geluid.muziek(null);
+    };
+  }, []);
+  const muziekVol = state?.settings.muziek ?? GELUID_STANDAARD.muziek;
+  const effectVol = state?.settings.effecten ?? GELUID_STANDAARD.effecten;
+  useEffect(() => geluid.volume(muziekVol, effectVol), [muziekVol, effectVol]);
+  const track: Track | null = !state ? null
+    : state.gestopt || state.phase === 'lobby' || state.players.some(p => p.vrij) ? 'lobby'
+    : state.phase === 'afloop' && showEnd && state.afloop ? (state.afloop.result === 'gewonnen' ? 'overwinning' : 'verloren')
+    : gevechtLoopt || state.phase === 'afloop' ? sceneMuziek(state.sceneId).gevecht
+    : sceneMuziek(state.sceneId).rust;
+  useEffect(() => geluid.muziek(track), [track]);
 
   // QR-code naar de telefoonpagina
   useEffect(() => {
@@ -91,17 +125,26 @@ export default function Tafel({ code }: { code: string }) {
     if (voices.length) u.voice = voices[spreker ? Math.min(1, voices.length - 1) : 0];
     u.rate = 1.02;
     u.pitch = spreker ? 0.85 : 1;
+    // Muziek zakt onder de stem en komt daarna rustig terug.
+    const terug = setTimeout(() => geluid.duik(false), Math.min(15000, 2500 + text.length * 90));
+    u.onstart = () => geluid.duik(true);
+    u.onend = u.onerror = () => {
+      clearTimeout(terug);
+      geluid.duik(false);
+    };
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
   }, []);
 
   const handleEvent = (e: GameEvent) => {
+    geluidBijEvent(e, stateRef.current);
     switch (e.t) {
       case 'narrate':
         setNarr({ id: e.seq, spreker: e.spreker, tekst: e.tekst, shown: 0, ms: eventMs(e) });
         speak(e.tekst, e.spreker);
         break;
       case 'phase':
+        setGevechtLoopt(true);
         setBanner({ id: e.seq, text: e.side === 'helden' ? `Ronde ${e.round}` : 'De vijanden', sub: e.side === 'helden' ? 'De helden zijn aan zet. Kies zelf wie begint.' : 'Houd je vast.' });
         break;
       case 'damage':
@@ -290,6 +333,10 @@ export default function Tafel({ code }: { code: string }) {
           ))}
           <p className="afloop-hint">Dit was de taverne. De rest van de nacht volgt in de volgende versie.</p>
         </div>
+      )}
+
+      {!geluidAan && (muziekVol > 0 || effectVol > 0) && (
+        <button className="geluid-aan" onClick={() => geluid.ontgrendel()}>Klik hier voor muziek en geluid</button>
       )}
 
       {!room.connected && state && <div className="verbinding">Verbinding herstellen...</div>}

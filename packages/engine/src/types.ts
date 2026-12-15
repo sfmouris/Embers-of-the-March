@@ -121,7 +121,13 @@ export interface GameState {
   seq: number;
   afloop?: { result: 'gewonnen' | 'verloren'; tekst: { spreker?: string; tekst: string }[] };
   /** scherm: 'tafel' = beamer plat boven tafel (spelers rondom), 'tv' = scherm rechtop voor de bank. Ontbreekt in oude standen = 'tafel'. */
-  settings: { stem: boolean; scherm?: Scherm };
+  settings: {
+    stem: boolean;
+    scherm?: Scherm;
+    /** Volume muziek en effecten op het grote scherm, 0 (uit) tot 100. Ontbreekt in oude standen: zie GELUID_STANDAARD. */
+    muziek?: number;
+    effecten?: number;
+  };
   /** Hoe lang de beamer nog bezig is met de laatste reeks (ms), gezet door de server */
   busyMs: number;
   /** Geheimen die nooit naar een scherm gaan */
@@ -151,6 +157,9 @@ export type Command =
   | { t: 'endTurn'; token: string }
   | { t: 'regie'; token: string; actie: RegieActie };
 
-export type RegieActie = 'herstart' | 'winnen' | 'stem' | 'scherm' | 'lobby' | 'vijandbeurt' | 'opslaan';
+export type RegieActie = 'herstart' | 'winnen' | 'stem' | 'scherm' | 'lobby' | 'vijandbeurt' | 'opslaan' | 'muziek+' | 'muziek-' | 'effecten+' | 'effecten-';
+
+/** Volume als een oude stand nog geen waarde heeft */
+export const GELUID_STANDAARD = { muziek: 40, effecten: 80 } as const;
 
 export class GameError extends Error {}
