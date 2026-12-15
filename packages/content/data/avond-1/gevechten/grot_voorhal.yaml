@@ -37,16 +37,16 @@ gebeurtenissen:
   - wanneer: "start"
     voorwaarde: { vlag: roet_overgehaald }
     regels:
-      - { spreker: roet, tekst: "Linkerflank, Haverkamp. Ik neem rechts." }
+      - { spreker: roet, tekst: "“Linkerflank, Haverford. Ik neem rechts.”" }
     wat: "Roet vecht mee als bondgenoot, 3 rondes. Hij doet wat Bram op de telefoon kiest: aanvallen of een held dekken (aanvallen op die held nadeel)."
   - wanneer: "ronde 3, einde"
     voorwaarde: { vlag: roet_overgehaald }
     regels:
-      - { spreker: roet, tekst: "Mijn knieën. Ik zei het toch. Ga. Ik houd de ingang." }
+      - { spreker: roet, tekst: "“Mijn knieën. Ik zei het toch. Ga. Ik houd de ingang.”" }
     wat: "Roet stapt uit het gevecht en blijft bij de ingang."
 blaf:
-  cultist: ["Ze is bijna klaar!", "Laat haar met rust!"]
-  schaduw: ["(een zucht van heel ver weg)", "Koud... zo koud..."]
+  cultist: ["“Ze is bijna klaar!”", "“Laat haar met rust!”"]
+  schaduw: ["(een zucht van heel ver weg)", "“Koud... zo koud...”"]
 winst:
   - vertel: [{ spreker: verteller, tekst: "De brug van zwart glas ligt open. Aan de overkant wacht ze." }]
 verlies:

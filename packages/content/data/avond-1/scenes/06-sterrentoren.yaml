@@ -14,8 +14,8 @@ stappen:
   - telefoon:
       aelwen: "Je bent hier honderden keren geweest. Maar nooit kreeg je deze vloer te zien. Corvijn hield deze kamer op slot. Je hart bonkt."
       mus: "Dit is de toren waar je Aelwen zag binnensluipen. Ze doet alsof ze hier nooit is geweest. Ze liegt slecht."
-      gerda: "Op de muur staan namen gekrast. Tientallen. Je herkent er een paar uit het register van de Haard. Mensen die stierven en verbrand werden."
-      bram: "Op de vensterbank ligt een kruisboogbout met groene veren. Kaarsengilde. Ze zijn hier geweest. Ze vonden niet wat ze zochten, of wel."
+      gerda: "Op de muur staan namen gekrast. Tientallen. Je herkent er een paar uit het register van de Hearth. Mensen die stierven en verbrand werden."
+      bram: "Op de vensterbank ligt een kruisboogbout met groene veren. Chandlers' Guild. Ze zijn hier geweest. Ze vonden niet wat ze zochten, of wel."
   - als: { vlag: mus_ontmaskerd }
     dan: []
     anders:
@@ -31,13 +31,13 @@ stappen:
               uitleg: "Zeg het in je eigen woorden aan tafel."
               gevolgen: [{ vlag: aelwen_ontmaskerd }]
               dan:
-                - telefoon: { aelwen: "Mus heeft je gezien. Iedereen kijkt naar jou. Wat zeg je?" }
+                - telefoon: { aelwen: "Sparrow heeft je gezien. Iedereen kijkt naar jou. Wat zeg je?" }
             - id: zwijgen
               tekst: Nee. Je weet het, dat is genoeg.
               gevolgen: [{ vlag: mus_heeft_iets_op_aelwen }]
   - vertel:
       - { spreker: verteller, tekst: "Op een lessenaar ligt een briefje, in een haastig handschrift." }
-      - { spreker: corvijn, tekst: "Voor wie dit leest. Vier draaien, vier weten. Niemand weet alles. Zo hoort het bij vuur." }
+      - { spreker: corvijn, tekst: "“Voor wie dit leest. Vier draaien, vier weten. Niemand weet alles. Zo hoort het bij vuur.”" }
   - raadsel:
       id: sterrenvloer
       uitleg: "Elke speler draait één ring op de eigen telefoon. Elk krijgt een andere hint. Praat met elkaar! Als iedereen op 'Vast' tikt, controleert de vloer de stand."
@@ -56,7 +56,7 @@ stappen:
           naam: De Priester
           standen: [noord, oost, zuid, west]
           juist: zuid
-          hint: "Jouw ring is De Priester. Op de rand staat gekrast: 'De Priester kijkt naar het vuur.' En je weet: de Haard staat ten zuiden van deze toren."
+          hint: "Jouw ring is De Priester. Op de rand staat gekrast: 'De Priester kijkt naar het vuur.' En je weet: de Hearth staat ten zuiden van deze toren."
         - held: aelwen
           naam: De Geleerde
           standen: [noord, oost, zuid, west]
@@ -74,7 +74,7 @@ stappen:
             - { spreker: verteller, tekst: "De blauwe lampen knallen een voor een uit hun glas. Uit elke lamp springt iets. Klein, gloeiend, met armen van druipende steen." }
             - { spreker: verteller, tekst: "Corvijns huisdieren. Hij hield nooit van bezoek.", vfx: vfx.vijand.mefieten_springen }
         - telefoon:
-            allen: "Mefieten! Versla ze. Wie aan de beurt is en niet vecht, mag een ring draaien. Het raadsel loopt door."
+            allen: "Mephits! Versla ze. Wie aan de beurt is en niet vecht, mag een ring draaien. Het raadsel loopt door."
         - gevecht: sterrentoren
       gelukt:
         - vfx: vfx.terrein.sterrenkaart_klikt
@@ -84,19 +84,19 @@ stappen:
       - { spreker: verteller, tekst: "Onder de plaat ligt een spiegel. Als Aelwen erin kijkt, kijkt er iemand anders terug. Mager, scherp, met een hoest die hij probeert in te houden." }
   - vfx: vfx.groot.spiegel_corvijn
   - vertel:
-      - { spreker: corvijn, tekst: "Aelwen. Natuurlijk ben jij het. Wie anders." }
-      - { spreker: corvijn, tekst: "Luister goed, ik neem dit maar één keer op. De Haard is geen vuur. Het is een kooi. Elke ziel die in Kolvenmark sterft, wordt erin getrokken en brandt er. Zo houdt hij de doden buiten. Met de doden." }
-      - { spreker: corvijn, tekst: "Ik dacht dat ik een beter hart kon bouwen. Ik had een splinter van het oude. Ik heb geluisterd naar wat erin zat." }
-      - { spreker: corvijn, tekst: "Ze schreeuwen, Aelwen. Ze schreeuwen al tweehonderd jaar." }
-      - { spreker: corvijn, tekst: "Hier is de formule. Met de formule bind je het hart weer aan de stad. Met de formule en het Zegel van Anselm kun je ze laten gaan, één voor één, zonder dat de muren vallen. Maar het ritueel vraagt twee mensen en een lange adem." }
-      - { spreker: corvijn, tekst: "De splinter ligt in het kistje. Neem hem niet. Of neem hem wel. Jij was altijd de nieuwsgierigste. Dat was het mooiste aan je.", toon: fluister }
+      - { spreker: corvijn, tekst: "“Aelwen. Natuurlijk ben jij het. Wie anders.”" }
+      - { spreker: corvijn, tekst: "“Luister goed, ik neem dit maar één keer op. De Hearth is geen vuur. Het is een kooi. Elke ziel die in Kolvenmark sterft, wordt erin getrokken en brandt er. Zo houdt hij de doden buiten. Met de doden.”" }
+      - { spreker: corvijn, tekst: "“Ik dacht dat ik een beter hart kon bouwen. Ik had een splinter van het oude. Ik heb geluisterd naar wat erin zat.”" }
+      - { spreker: corvijn, tekst: "“Ze schreeuwen, Aelwen. Ze schreeuwen al tweehonderd jaar.”" }
+      - { spreker: corvijn, tekst: "“Hier is de formule. Met de formule bind je het hart weer aan de stad. Met de formule en het Zegel van Anselm kun je ze laten gaan, één voor één, zonder dat de muren vallen. Maar het ritueel vraagt twee mensen en een lange adem.”" }
+      - { spreker: corvijn, tekst: "“De splinter ligt in het kistje. Neem hem niet. Of neem hem wel. Jij was altijd de nieuwsgierigste. Dat was het mooiste aan je.”", toon: fluister }
   - gevolgen: [{ voorwerp: formule_haard }, { vlag: formule_gevonden }]
   - telefoon:
       aelwen: "In het kistje naast de spiegel ligt een splinter van rode steen, zo groot als een vingerkootje. Hij gloeit. Als je dichterbij komt, hoor je iets. Geen woorden. Een koor. Dit is je geheime doel."
       gerda: "Twee mensen en een lange adem. Corvijn en Anselm werkten aan hetzelfde. Als jullie de zielen willen bevrijden, heb jij een rol."
   - keuze:
       id: aelwen_splinter
-      vraag: "Neem je de splinter van het oude Vuurhart?"
+      vraag: "Neem je de splinter van het oude Fireheart?"
       vorm: eigen
       wie: aelwen
       seconden: 45

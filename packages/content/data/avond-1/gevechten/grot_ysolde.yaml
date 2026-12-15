@@ -8,7 +8,7 @@ vijanden:
     waar: "Naast het altaar."
     gedrag:
       - "Fase 1: blijf bij het altaar. Kaarsvlam op wie het verst weg staat, Kaarsmes op wie naast haar staat."
-      - "Om de beurt: roep 2 asflarden uit de wand."
+      - "Om de beurt: roep 2 Ash Husks uit de wand."
       - "Fase 2: ga achter wie op het altaar staat. Gebruik Trek aan de splinter op Aelwen als die het ritueel doet."
   - monster: asflard
     aantal: 0
@@ -23,17 +23,17 @@ gebeurtenissen:
   - wanneer: "start"
     voorwaarde: { vlag: mus_bekende }
     regels:
-      - { spreker: verteller, tekst: "Mus wijst. 'Ze laat altijd haar linkerkant open. Ik heb haar zien oefenen.'" }
-    wat: "Alle helden voordeel in de eerste ronde."
+      - { spreker: verteller, tekst: "Sparrow wijst. “Ze laat altijd haar linkerkant open. Ik heb haar zien oefenen.”" }
+    wat: "Alle helden Advantage in de eerste ronde."
   - wanneer: "Ysolde op 44 leven of minder (fase 2)"
     regels:
-      - { spreker: ysolde, tekst: "Nee. Nee! Niet nu! Ik ben zo dichtbij!", toon: roep }
+      - { spreker: ysolde, tekst: "“Nee. Nee! Niet nu! Ik ben zo dichtbij!”", toon: roep }
       - { spreker: verteller, tekst: "De grot schreeuwt. Scheuren lopen door het plafond. De lava begint te stijgen.", vfx: vfx.groot.ysolde_fase_2 }
     wat: "Fase 2. Schermschud. Ysolde twee aanvallen per beurt. Lava stijgt."
   - wanneer: "fase 2, eerste beurt van Ysolde"
     voorwaarde: { vlag: aelwen_splinter }
     regels:
-      - { spreker: ysolde, tekst: "Jij draagt een stukje van ze, elf. Geef het terug." }
+      - { spreker: ysolde, tekst: "“Jij draagt een stukje van ze, elf. Geef het terug.”" }
     wat: "Trek aan de splinter op Aelwen."
   - wanneer: "eerste ritueelbeurt"
     voorwaarde: { of: [{ vlag: aelwen_gerda_band }, { vlag: aelwen_splinter }] }
@@ -46,7 +46,7 @@ gebeurtenissen:
     wat: "Telefoon van Gerda: 'Ze horen je. Houd vol.'"
   - wanneer: "ritueel ronde 2 gedaan"
     regels:
-      - { spreker: anselm, tekst: "Gerda. Ik ben er. Ik ben hier.", toon: fluister }
+      - { spreker: anselm, tekst: "“Gerda. Ik ben er. Ik ben hier.”", toon: fluister }
     wat: "Ziel van Anselm verschijnt boven het altaar."
   - wanneer: "ritueel voltooid"
     regels:
@@ -55,16 +55,16 @@ gebeurtenissen:
     gevolgen: [{ vlag: ritueel_voltooid }]
   - wanneer: "Ysolde op 0 leven"
     regels:
-      - { spreker: ysolde, tekst: "Goed. Goed dan. Ik heb het geprobeerd, grootmoeder." }
+      - { spreker: ysolde, tekst: "“Goed. Goed dan. Ik heb het geprobeerd, grootmoeder.”" }
     wat: "Gevecht voorbij."
     gevolgen: [{ vlag: ysolde_verslagen }]
 blaf:
-  ysolde: ["Hoor je ze niet?", "Ze hebben het KOUD!", "Ik wil alleen dat ze naar huis gaan.", "Jullie zijn geen helden. Jullie zijn stokers."]
-  asflard: ["(een stem van een kind) Mama?", "(een soldaat) Houd de linie!"]
+  ysolde: ["“Hoor je ze niet?”", "“Ze hebben het KOUD!”", "“Ik wil alleen dat ze naar huis gaan.”", "“Jullie zijn geen helden. Jullie zijn stokers.”"]
+  asflard: ["(een stem van een kind) “Mama?”", "(een soldaat) “Houd de linie!”"]
 winst:
-  - vertel: [{ spreker: verteller, tekst: "Ysolde zit op haar knieën naast het altaar. Haar kaars is uit. Het Vuurhart klopt, langzaam, alsof het wacht wat jullie gaan doen." }]
+  - vertel: [{ spreker: verteller, tekst: "Ysolde zit op haar knieën naast het altaar. Haar kaars is uit. Het Fireheart klopt, langzaam, alsof het wacht wat jullie gaan doen." }]
 verlies:
   - vertel:
       - { spreker: verteller, tekst: "Jullie vallen. Een voor een. Het laatste wat jullie zien, is Ysolde die haar hand op het hart legt." }
-      - { spreker: ysolde, tekst: "Het spijt me. Echt." }
+      - { spreker: ysolde, tekst: "“Het spijt me. Echt.”" }
   - gevolgen: [{ einde: einde_breek }]

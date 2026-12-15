@@ -1,0 +1,6495 @@
+{
+ "scenes": [
+  {
+   "id": "lobby",
+   "titel": "Aan tafel",
+   "akte": "Start",
+   "kaart": "titel",
+   "minuten": 4,
+   "aanvoerder": "rouleer",
+   "sfeer": [
+    "vfx.sfeer.sintels_omhoog",
+    "vfx.sfeer.perkament_gloed"
+   ],
+   "stappen": [
+    {
+     "uitleg": "u_scan"
+    },
+    {
+     "uitleg": "u_held"
+    },
+    {
+     "uitleg": "u_kleur"
+    },
+    {
+     "uitleg": "u_lees"
+    },
+    {
+     "telefoon": {
+      "bram": "Jouw band met een ander: Drie jaar geleden betrapte je Sparrow bij een inbraak in het tolhuis. Je liet haar lopen. Ze weet niet waarom.",
+      "mus": "Jouw band met een ander: Vorige week zag je Aelwen 's nachts de Sterrentoren in sluipen, met een sleutel die niet van haar was.",
+      "gerda": "Jouw band met een ander: Na Grauwbrug verzorgde jij de gewonden die Bram binnenbracht. Jij gelooft zijn verhaal. Je bent de enige.",
+      "aelwen": "Jouw band met een ander: Je vindt Gerda's geloof kinderachtig. Maar voor wat jij wilt, heb je een priester nodig."
+     }
+    },
+    {
+     "wacht": 2
+    },
+    {
+     "gevolgen": [
+      {
+       "naar": "proloog"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "proloog",
+   "titel": "Fire Night",
+   "akte": "Proloog",
+   "kaart": "markt",
+   "minuten": 15,
+   "klok": "23:40",
+   "aanvoerder": "gerda",
+   "sfeer": [
+    "vfx.sfeer.haard_groot",
+    "vfx.sfeer.lantaarns",
+    "vfx.sfeer.maan_rand"
+   ],
+   "stappen": [
+    {
+     "vfx": "vfx.groot.zwart_met_sintel"
+    },
+    {
+     "wacht": 2
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Luister.",
+       "toon": "fluister"
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Tweehonderd jaar geleden vochten twee koningen om een vlakte waar niets groeide. Ze noemden het de Mark."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Ze vochten tot er geen soldaten meer waren om te sterven. En toen stonden de doden op, en vochten verder.",
+       "vfx": "vfx.groot.asgrauwen_silhouetten"
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Grijs als as. Stil als sneeuw. Ze vergaten voor wie ze streden. Ze vergaten alleen niet hoe."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Op de plek waar de laatste koning viel, bouwden de overlevenden een stad. Kolvenmark. En in het hart van de stad staken ze een vuur aan.",
+       "vfx": "vfx.groot.haard_ontsteekt"
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Zolang de Hearth brandt, blijven de doden buiten de muren. Tweehonderd jaar lang heeft hij niet één nacht gedoofd."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Vannacht wel.",
+       "toon": "fluister"
+      }
+     ]
+    },
+    {
+     "wacht": 1
+    },
+    {
+     "vfx": "vfx.groot.titelkaart"
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Embers of the March. Deel één. De Nacht van de Doofpot."
+      }
+     ]
+    },
+    {
+     "vfx": "vfx.overgang.perkament_brandt_weg"
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Het is Fire Night in Kolvenmark. De nacht waarin de stad haar Hearth opnieuw wijdt."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Overal lantaarns. Brood met honing. Kinderen met vlaggetjes van rood papier. Op de muren lopen de wachters hun rondes, maar zelfs zij kijken vaker naar binnen dan naar buiten."
+      },
+      {
+       "spreker": "menigte",
+       "tekst": "“Vuur dat waakt, vuur dat blijft! Vuur dat waakt, vuur dat blijft!”",
+       "toon": "zang"
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Tussen al die mensen staan er vier die vannacht niet zullen slapen. Ze weten het alleen nog niet."
+      }
+     ]
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Een oud-soldaat met een gedeukt schild. Ze noemen hem de man die wegliep bij Grauwbrug. Hij laat ze praten.",
+       "vfx": "vfx.held.lichtbundel_bram"
+      }
+     ]
+    },
+    {
+     "telefoon": {
+      "bram": "Dat ben jij. Een paar mensen kijken weg als je langsloopt. Je bent het gewend."
+     }
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Een halfling met een te grote pet. Drie beurzen lichter dan een uur geleden. Niet de hare.",
+       "vfx": "vfx.held.lichtbundel_mus"
+      }
+     ]
+    },
+    {
+     "telefoon": {
+      "mus": "Dat ben jij. In je zak rammelen andermans munten. En iets wat je liever niet zou voelen: de warmte van die rare sleutel, nog steeds in je vingers."
+     }
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Een dwergpriesteres met roet op haar wangen. Vannacht wijdt zij de Hearth. Voor het eerst alleen.",
+       "vfx": "vfx.held.lichtbundel_gerda"
+      }
+     ]
+    },
+    {
+     "telefoon": {
+      "gerda": "Dat ben jij. Het vuur fluistert vanavond harder dan ooit. Je doet alsof je het niet hoort."
+     }
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Een elf met inkt op haar vingers. Ze kijkt niet naar het vuur. Ze kijkt naar de verzegelde toren erachter.",
+       "vfx": "vfx.held.lichtbundel_aelwen"
+      }
+     ]
+    },
+    {
+     "telefoon": {
+      "aelwen": "Dat ben jij. Het zegel op de toren van Corvijn is vanavond anders. Iemand heeft eraan gezeten."
+     }
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Tot middernacht is er kermis. Elke kraam heeft een spel, elk spel een prijs. Laat maar zien wat je kunt."
+      }
+     ]
+    },
+    {
+     "uitleg": "u_beweeg"
+    },
+    {
+     "uitleg": "u_gooi"
+    },
+    {
+     "proef": {
+      "id": "kermis_bram",
+      "vaardigheid": "atletiek",
+      "dc": 12,
+      "vorm": "bram",
+      "vraag": "Kop van Jut. Sla met de hamer zo hard dat de bel gaat. Gooi je d20 omhoog.",
+      "helpen": false,
+      "gelukt": [
+       {
+        "vertel": [
+         {
+          "spreker": "verteller",
+          "tekst": "De bel galmt over het hele plein. Een paar mensen klappen. Een paar niet.",
+          "vfx": "vfx.kermis.bel"
+         }
+        ]
+       },
+       {
+        "telefoon": {
+         "bram": "Iemand bij de bierkraam knikt naar je. Een oude wachter. Hij heft zijn kroes. Niet iedereen gelooft het verhaal."
+        }
+       }
+      ],
+      "mislukt": [
+       {
+        "vertel": [
+         {
+          "spreker": "verteller",
+          "tekst": "Het blokje komt tot halverwege en zakt terug. “Weglopen kan hij wel,” roept iemand. Gelach."
+         }
+        ]
+       },
+       {
+        "telefoon": {
+         "bram": "Je kent die stem niet. Maar je onthoudt hem."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "proef": {
+      "id": "kermis_mus",
+      "vaardigheid": "vingervlugheid",
+      "dc": 12,
+      "vorm": "mus",
+      "vraag": "Kaarsenschieten. Doof drie kaarsjes met drie pijltjes. Gooi je d20 omhoog.",
+      "helpen": false,
+      "gelukt": [
+       {
+        "vertel": [
+         {
+          "spreker": "verteller",
+          "tekst": "Pff. Pff. Pff. Drie kaarsjes uit. De kraamhouder geeft met tegenzin een zakje gesuikerde noten.",
+          "vfx": "vfx.kermis.kaarsjes_uit"
+         }
+        ]
+       },
+       {
+        "telefoon": {
+         "mus": "Terwijl je de noten pakt, zie je iets. Een man in een groen gildekleed staat bij de Hearth. Hij kijkt niet naar het feest. Onder zijn nagels zit was. Hij ziet jou kijken en loopt weg."
+        }
+       },
+       {
+        "gevolgen": [
+         {
+          "vlag": "mus_zag_gildeman"
+         }
+        ]
+       }
+      ],
+      "mislukt": [
+       {
+        "vertel": [
+         {
+          "spreker": "verteller",
+          "tekst": "Twee kaarsjes uit. De derde flakkert en blijft branden. Dat is vreemd. Er staat geen wind."
+         }
+        ]
+       },
+       {
+        "telefoon": {
+         "mus": "Je kijkt om je heen. Bij de Hearth staat een man in een groen kleed. Hij kijkt naar het kaarsje dat bleef branden. Dan naar jou."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "proef": {
+      "id": "kermis_gerda",
+      "vaardigheid": "religie",
+      "dc": 10,
+      "vorm": "gerda",
+      "vraag": "Zegen het Fire Night-brood voor de kinderen. Gooi je d20 omhoog.",
+      "helpen": false,
+      "gelukt": [
+       {
+        "vertel": [
+         {
+          "spreker": "verteller",
+          "tekst": "Gerda zegent het brood. De korst gloeit even goudgeel op. De kinderen gillen van plezier.",
+          "vfx": "vfx.spreuk.gouden_vonkjes"
+         }
+        ]
+       },
+       {
+        "telefoon": {
+         "gerda": "Terwijl je de zegen uitspreekt, wordt het gefluister ineens heel helder. Eén woord. “Gerda.” Het is zijn stem. Het is Anselm."
+        }
+       },
+       {
+        "gevolgen": [
+         {
+          "vlag": "gerda_hoorde_anselm"
+         }
+        ]
+       }
+      ],
+      "mislukt": [
+       {
+        "vertel": [
+         {
+          "spreker": "verteller",
+          "tekst": "Gerda zegent het brood. Er gebeurt niets bijzonders. Het brood smaakt naar brood. De kinderen vinden het prima."
+         }
+        ]
+       },
+       {
+        "telefoon": {
+         "gerda": "Je raakt de draad kwijt. Het gefluister uit de Hearth is te luid. Even dacht je je naam te horen."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "proef": {
+      "id": "kermis_aelwen",
+      "vaardigheid": "arcana",
+      "dc": 12,
+      "vorm": "aelwen",
+      "vraag": "De vuurkunstenaar laat vlammen dansen. Zie je hoe hij het doet? Gooi je d20 omhoog.",
+      "helpen": false,
+      "gelukt": [
+       {
+        "vertel": [
+         {
+          "spreker": "verteller",
+          "tekst": "Aelwen ziet het meteen. Een goedkoop trucje met poeder. Maar achter de vuurkunstenaar ziet ze iets wat geen truc is."
+         }
+        ]
+       },
+       {
+        "telefoon": {
+         "aelwen": "De vlammen van de Hearth zijn niet oranje. Ze zijn bleek, bijna wit, en ze buigen de verkeerde kant op. Naar beneden. Alsof iets eronder ze naar zich toe trekt."
+        }
+       },
+       {
+        "gevolgen": [
+         {
+          "vlag": "aelwen_zag_haard"
+         }
+        ]
+       }
+      ],
+      "mislukt": [
+       {
+        "vertel": [
+         {
+          "spreker": "verteller",
+          "tekst": "De vuurkunstenaar blaast een draak van vlammen. Aelwen applaudisseert tegen haar zin."
+         }
+        ]
+       },
+       {
+        "telefoon": {
+         "aelwen": "Het lukt je niet het trucje te zien. Erg is dat niet. Maar het zegel op de toren blijft je bezighouden."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Middernacht nadert. De klokken luiden. De menigte vormt een kring om de Hearth."
+      },
+      {
+       "spreker": "aldert",
+       "tekst": "“Burgers van Kolvenmark! Tweehonderd jaar! Tweehonderd jaar warmte, tweehonderd jaar veiligheid! Priesteres, als u zo vriendelijk wilt zijn.”"
+      }
+     ]
+    },
+    {
+     "telefoon": {
+      "gerda": "Jij wijdt de Hearth. Sta op en lees dit HARDOP voor aan tafel: “Vuur dat waakt, vuur dat blijft. Wie rust zoekt, vindt hier warmte. Wie kwaad wil, vindt hier licht.” Tik op 'Gelezen' als je klaar bent.",
+      "bram": "Gerda wijdt de Hearth. Kijk naar haar.",
+      "mus": "Gerda wijdt de Hearth. Je kijkt naar de kooi van zwart ijzer om het Fireheart. Het slot. Daar ken je de vorm van.",
+      "aelwen": "Gerda wijdt de Hearth. Je let op het vuur. Het buigt nog steeds naar beneden."
+     }
+    },
+    {
+     "wacht": 2
+    },
+    {
+     "vfx": "vfx.groot.haard_flakkert"
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "De vlammen buigen naar haar toe. Even lijkt het of het vuur luistert."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Dan zakt het in elkaar."
+      }
+     ]
+    },
+    {
+     "vfx": "vfx.groot.haard_dooft"
+    },
+    {
+     "wacht": 3
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Geen vuur. Geen licht. Alleen de maan, en een kring van duizend mensen die tegelijk hun adem inhouden.",
+       "toon": "fluister"
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "De kooi van zwart ijzer staat open. Het Fireheart is weg."
+      },
+      {
+       "spreker": "menigte",
+       "tekst": "“Het hart! Waar is het hart?”",
+       "toon": "roep"
+      }
+     ]
+    },
+    {
+     "telefoon": {
+      "mus": "De kooi staat open. Niet opengebroken. Open. Met een sleutel. Je maag draait om.",
+      "gerda": "Het gefluister is weg. Voor het eerst in je leven is het stil in je hoofd. Het is erger dan het lawaai.",
+      "aelwen": "Je voelt het. Een trek in de lucht, naar beneden, onder de stad. Wat het hart ook is, het is nog dichtbij.",
+      "bram": "Je hand ligt al op je zwaard. Twaalf jaar wacht doet dat met je. Kijk naar de muren."
+     }
+    },
+    {
+     "vfx": "vfx.groot.mist_over_muur"
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Op de muren roept een wachter. Dan nog een. Over de kantelen kruipt mist. Grijs als as."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "En uit de mist stappen vormen. Halfvergane soldaten, gemaakt van rook en oude woede. Ash Husks. De voorhoede van de doden."
+      },
+      {
+       "spreker": "aldert",
+       "tekst": "“Wacht! Waar is de wacht?! Jullie daar, jullie hebben wapens! Doe iets!”",
+       "toon": "roep"
+      }
+     ]
+    },
+    {
+     "uitleg": "u_beurt"
+    },
+    {
+     "uitleg": "u_kaart"
+    },
+    {
+     "gevecht": "proloog_markt"
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "De laatste Ash Husk valt uiteen in een wolk stof. Op de muren hebben de wachters het overgenomen. Voor nu."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Burgemeester Vrijbloed komt naar jullie toe. Zijn ambtsketen hangt scheef. Zijn handen trillen."
+      }
+     ]
+    },
+    {
+     "gesprek": "g_aldert"
+    },
+    {
+     "benoem": {
+      "id": "groepsnaam",
+      "vraag": "De burgemeester roept het al over het plein. Hoe noemt de stad jullie vanaf nu? De aanvoerder kiest, de anderen mogen voorstellen sturen.",
+      "wie": "aanvoerder",
+      "voorstellen": [
+       "De Laatste Vonk",
+       "De Nachtwacht",
+       "Het Doofpotgezelschap",
+       "De Vier van Fire Night"
+      ]
+     }
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "aldert",
+       "tekst": "“{naam:groepsnaam}! Dat is wat jullie zijn. Vind dat hart. Voor de zon opkomt.”"
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Boven de muur hangt de maan op het hoogste punt. Middernacht. Nog zes uur tot zonsopgang.",
+       "vfx": "vfx.sfeer.maan_middernacht"
+      }
+     ]
+    },
+    {
+     "uitleg": "u_stem"
+    },
+    {
+     "keuze": {
+      "id": "proloog_route",
+      "vraag": "Joost de waard zei dat The Fox iets weet. Hoe gaan jullie naar The Cracked Tankard?",
+      "vorm": "stemming",
+      "seconden": 60,
+      "opties": [
+       {
+        "id": "rechtstreeks",
+        "tekst": "Rechtstreeks door de voordeur",
+        "uitleg": "Snel. Jullie zijn er binnen een kwartier.",
+        "gevolgen": [
+         {
+          "tijd": 15
+         },
+         {
+          "naar": "taverne_aankomst"
+         }
+        ]
+       },
+       {
+        "id": "wasspoor",
+        "tekst": "Het spoor van gesmolten was volgen",
+        "uitleg": "Er loopt een spoor van druppels was vanaf de Hearth de steeg in. Kost tijd, maar jullie weten niet waar het heen gaat.",
+        "gevolgen": [
+         {
+          "tijd": 30
+         },
+         {
+          "vlag": "via_achterdeur"
+         },
+         {
+          "naar": "taverne_aankomst"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "uitleg": "u_klaar"
+    }
+   ]
+  },
+  {
+   "id": "taverne_aankomst",
+   "titel": "The Cracked Tankard",
+   "akte": "Akte 1",
+   "kaart": "taverne",
+   "minuten": 15,
+   "aanvoerder": "mus",
+   "sfeer": [
+    "vfx.sfeer.haardvuur_taverne",
+    "vfx.sfeer.rook_plafond",
+    "vfx.sfeer.kaarslicht"
+   ],
+   "stappen": [
+    {
+     "als": {
+      "vlag": "via_achterdeur"
+     },
+     "dan": [
+      {
+       "vertel": [
+        {
+         "spreker": "verteller",
+         "tekst": "Het wasspoor leidt door drie stegen, over een schutting en eindigt bij een deur die jullie kennen. De achterdeur van The Cracked Tankard."
+        },
+        {
+         "spreker": "verteller",
+         "tekst": "Door een kier zien jullie de gelagkamer. Zes mannen aan de tafel bij het raam. Te stil voor Fire Night. Te veel messen onder de jassen."
+        }
+       ]
+      },
+      {
+       "telefoon": {
+        "allen": "Jullie zijn binnen zonder dat iemand het zag. Als het misgaat, hebben jullie de eerste ronde Advantage.",
+        "mus": "Het wasspoor eindigt hier. Wie het Fireheart ook heeft, kwam door deze deur. Of iemand die voor diegene werkt."
+       }
+      }
+     ],
+     "anders": [
+      {
+       "vertel": [
+        {
+         "spreker": "verteller",
+         "tekst": "The Cracked Tankard is de oudste taverne van de stad. Het dak hangt scheef, de vloer plakt en de waard heeft een hart van goud. Vannacht is het er stiller dan anders."
+        },
+        {
+         "spreker": "verteller",
+         "tekst": "Bij het raam zitten zes mannen. Ze drinken niet. Ze kijken naar de deur. Naar jullie."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "joost",
+       "tekst": "“Daar zijn jullie! Ga zitten, ga zitten. Op het huis. Niemand betaalt vannacht, het is toch het einde van de wereld.”"
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Onder de toog snuffelt een enorme, slordige hond. Hij legt zijn kop op de voet van een van jullie en zucht diep."
+      }
+     ]
+    },
+    {
+     "benoem": {
+      "id": "hond",
+      "vraag": "Joost heeft zijn hond nooit een naam gegeven. “Hij luistert toch niet.” Hoe heet hij vanaf nu?",
+      "wie": "aanvoerder",
+      "voorstellen": [
+       "Bokkepoot",
+       "Tankard",
+       "Meneer Worst",
+       "Sintel"
+      ]
+     }
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "joost",
+       "tekst": "“{naam:hond}? Hm. Ja. Hij kijkt alsof hij het goed vindt.”"
+      },
+      {
+       "spreker": "joost",
+       "tekst": "“The Fox zit achterin. In het hokje bij de trap. Hij is al een uur niet naar buiten gekomen. Ik denk dat hij bang is voor die heren bij het raam.”"
+      }
+     ]
+    },
+    {
+     "gesprek": "g_joost"
+    },
+    {
+     "als": {
+      "niet_vlag": "via_achterdeur"
+     },
+     "dan": [
+      {
+       "telefoon": {
+        "mus": "Voor de anderen bij The Fox zijn, kun je hem alleen spreken. Jij kent hem. Wil je dat?"
+       }
+      },
+      {
+       "keuze": {
+        "id": "mus_eerst_alleen",
+        "vraag": "Ga je eerst alleen naar The Fox?",
+        "vorm": "eigen",
+        "wie": "mus",
+        "seconden": 30,
+        "opties": [
+         {
+          "id": "ja",
+          "tekst": "Ja, even alleen",
+          "uitleg": "Je spreekt hem fluisterend. De anderen zien alleen dat je bij hem zit.",
+          "gevolgen": [
+           {
+            "vlag": "mus_sprak_vos_alleen"
+           }
+          ],
+          "dan": [
+           {
+            "telefoon": {
+             "mus": "The Fox grijpt je pols. “Merel. Ze weten het. Die heren bij het raam zijn van het Chandlers' Guild. Ze komen voor mij, en dan voor jou. Die sleutel, Merel. Ik dacht dat het een kluis was.” Dan kijkt hij langs je heen. Naar het raam. De stoelen schuiven.",
+             "bram": "Sparrow loopt in haar eentje naar het hokje van The Fox. Ze fluisteren. Ze kennen elkaar.",
+             "gerda": "Sparrow zit bij The Fox in het hokje. Haar gezicht wordt wit.",
+             "aelwen": "Sparrow fluistert met de heler. Interessant."
+            }
+           }
+          ]
+         },
+         {
+          "id": "nee",
+          "tekst": "Nee, samen",
+          "uitleg": "Je gaat met de groep. The Fox zal voorzichtiger praten."
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Bij het raam schuift een stoel naar achteren. Dan nog een. Zes mannen staan op."
+      },
+      {
+       "spreker": "huurling",
+       "tekst": "“The Fox. Je had je mond moeten houden vanmiddag. Ysolde houdt niet van kletsers.”"
+      },
+      {
+       "spreker": "huurling",
+       "tekst": "“En jullie. Jullie hadden thuis moeten blijven.”"
+      },
+      {
+       "spreker": "joost",
+       "tekst": "“Niet in mijn taverne! NIET IN MIJN...”",
+       "toon": "roep"
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Een van de mannen schopt tegen een olievat. Het rolt naar de haard. Glas breekt. Er klinkt een zachte plof.",
+       "vfx": "vfx.terrein.olie_vlamt_op"
+      }
+     ]
+    },
+    {
+     "gevecht": "taverne"
+    },
+    {
+     "gevolgen": [
+      {
+       "naar": "taverne_na"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "taverne_na",
+   "titel": "Na de vechtpartij",
+   "akte": "Akte 1",
+   "kaart": "taverne",
+   "minuten": 10,
+   "aanvoerder": "mus",
+   "sfeer": [
+    "vfx.sfeer.rook_plafond",
+    "vfx.sfeer.kaarslicht"
+   ],
+   "stappen": [
+    {
+     "als": {
+      "vlag": "taverne_brand_geblust"
+     },
+     "dan": [
+      {
+       "vertel": [
+        {
+         "spreker": "verteller",
+         "tekst": "Waar de olie brandde, sist natte as. The Cracked Tankard staat nog. Iets schever dan eerst."
+        },
+        {
+         "spreker": "joost",
+         "tekst": "“Mijn taverne. Mijn prachtige, lelijke taverne. Ze staat nog. Jullie drinken hier de rest van je leven gratis.”"
+        }
+       ]
+      },
+      {
+       "gevolgen": [
+        {
+         "vlag": "joost_vriend"
+        }
+       ]
+      }
+     ],
+     "anders": [
+      {
+       "vertel": [
+        {
+         "spreker": "verteller",
+         "tekst": "Het vuur heeft de achterkamer genomen. Rook vult de gelagkamer. Iedereen moet naar buiten. Joost staat in de straat en kijkt naar zijn taverne. Hij zegt niets."
+        },
+        {
+         "spreker": "joost",
+         "tekst": "“Gaat wel. Het was toch een krot. Het was mijn krot.”"
+        }
+       ]
+      },
+      {
+       "gevolgen": [
+        {
+         "tijd": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "als": {
+      "vlag": "vos_dood"
+     },
+     "dan": [
+      {
+       "vertel": [
+        {
+         "spreker": "verteller",
+         "tekst": "The Fox ligt naast de trap. Zijn ogen staan open. In zijn hand een stukje groen gildekleed, en een wasafdruk van een sleutel."
+        }
+       ]
+      },
+      {
+       "telefoon": {
+        "mus": "The Fox is dood. Wat hij wist over jou, neemt hij mee. Bijna. In zijn binnenzak zit een briefje met jouw naam en 'sleutel, 20 zilver korting'. Pak je het snel weg?"
+       }
+      },
+      {
+       "keuze": {
+        "id": "mus_briefje",
+        "vraag": "Pak je het briefje met je naam weg voor iemand het ziet?",
+        "vorm": "eigen",
+        "wie": "mus",
+        "seconden": 20,
+        "opties": [
+         {
+          "id": "pakken",
+          "tekst": "Ja, wegmoffelen",
+          "gevolgen": [
+           {
+            "vlag": "mus_briefje_weg"
+           }
+          ],
+          "dan": [
+           {
+            "telefoon": {
+             "mus": "Weg. Het zit in je laars. Niemand zag het."
+            }
+           }
+          ]
+         },
+         {
+          "id": "laten",
+          "tekst": "Nee, laten zitten",
+          "gevolgen": [
+           {
+            "vlag": "briefje_gevonden"
+           }
+          ],
+          "dan": [
+           {
+            "telefoon": {
+             "mus": "Je laat het zitten. Als iemand het vindt, vindt iemand het.",
+             "bram": "In de binnenzak van The Fox zit een briefje: 'Merel S. Sleutel. 20 zilver korting.' Merel. Dat is Sparrow."
+            }
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "gevolgen": [
+        {
+         "voorwerp": "wasafdruk",
+         "aan": "groep"
+        },
+        {
+         "vlag": "weet_kaarsengilde"
+        }
+       ]
+      }
+     ],
+     "anders": [
+      {
+       "gesprek": "g_vos"
+      }
+     ]
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Buiten slaat de klok één keer. De mist ligt nu op de muren als een deken. Jullie hebben een naam: Ysolde Chandler. En jullie hebben een stad vol plekken waar het antwoord kan liggen."
+      }
+     ]
+    },
+    {
+     "gevolgen": [
+      {
+       "naar": "stad"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stad",
+   "titel": "Kolvenmark bij nacht",
+   "akte": "Akte 2",
+   "kaart": "stad",
+   "minuten": 3,
+   "aanvoerder": "rouleer",
+   "sfeer": [
+    "vfx.sfeer.maan_rand",
+    "vfx.sfeer.mist_muur",
+    "vfx.sfeer.lantaarns_stad"
+   ],
+   "stappen": [
+    {
+     "vfx": "vfx.stad.mist_stap"
+    },
+    {
+     "als": {
+      "niet_vlag": "stad_gezien"
+     },
+     "dan": [
+      {
+       "vertel": [
+        {
+         "spreker": "verteller",
+         "tekst": "Kolvenmark ligt onder jullie als een kaart. Drie plekken gloeien op. Drie plekken waar Ysolde iets heeft achtergelaten, of iets heeft weggehaald."
+        },
+        {
+         "spreker": "verteller",
+         "tekst": "De Smidswijk, waar Roet de wacht houdt en de sleutel van de grot ligt. Het Knekelhof, waar de graven leeg zijn. De Sterrentoren, waar een dode magiër zijn geheimen bewaarde."
+        },
+        {
+         "spreker": "verteller",
+         "tekst": "Elke wijk kost een uur. De zon wacht niet. Kies goed."
+        }
+       ]
+      },
+      {
+       "gevolgen": [
+        {
+         "vlag": "stad_gezien"
+        }
+       ]
+      }
+     ],
+     "anders": [
+      {
+       "als": {
+        "klok_na": "03:00"
+       },
+       "dan": [
+        {
+         "vertel": [
+          {
+           "spreker": "verteller",
+           "tekst": "De mist ligt nu in de straten zelf. Op de markt staat de gedoofde Hearth als een zwarte tand. De maan zakt al."
+          }
+         ]
+        }
+       ],
+       "anders": [
+        {
+         "vertel": [
+          {
+           "spreker": "verteller",
+           "tekst": "Jullie staan weer op het plein. De mist is over de eerste daken gekropen. Waarheen nu?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "als": {
+      "klok_na": "04:30"
+     },
+     "dan": [
+      {
+       "vertel": [
+        {
+         "spreker": "verteller",
+         "tekst": "De klok slaat half vijf. Er is geen tijd meer voor omwegen. Gerda kent de weg naar de kapel. Vandaar is het nog maar een trap naar beneden."
+        }
+       ]
+      },
+      {
+       "gevolgen": [
+        {
+         "naar": "kapel"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "keuze": {
+      "id": "stad_waarheen",
+      "vraag": "Waar gaan jullie heen?",
+      "vorm": "stemming",
+      "seconden": 60,
+      "opties": [
+       {
+        "id": "smidswijk",
+        "tekst": "De Smidswijk",
+        "uitleg": "Hendrik Roet en zijn huurlingen. De sleutel van de Sintelgrot. Zwaar gevecht.",
+        "voorwaarde": {
+         "niet_vlag": "bezocht_smidswijk"
+        },
+        "gevolgen": [
+         {
+          "vlag": "bezocht_smidswijk"
+         },
+         {
+          "tijd": 60
+         },
+         {
+          "mist": 1
+         },
+         {
+          "naar": "smidswijk"
+         }
+        ]
+       },
+       {
+        "id": "knekelhof",
+        "tekst": "Het Knekelhof",
+        "uitleg": "Lege graven en ondoden. Het Zegel van Rust. Gerda's leermeester ligt hier.",
+        "voorwaarde": {
+         "niet_vlag": "bezocht_knekelhof"
+        },
+        "gevolgen": [
+         {
+          "vlag": "bezocht_knekelhof"
+         },
+         {
+          "tijd": 60
+         },
+         {
+          "mist": 1
+         },
+         {
+          "naar": "knekelhof"
+         }
+        ]
+       },
+       {
+        "id": "sterrentoren",
+        "tekst": "De Sterrentoren",
+        "uitleg": "Een raadsel en de formule van de Hearth. Weinig vechten, wel gevaar. Aelwens leermeester woonde hier.",
+        "voorwaarde": {
+         "niet_vlag": "bezocht_sterrentoren"
+        },
+        "gevolgen": [
+         {
+          "vlag": "bezocht_sterrentoren"
+         },
+         {
+          "tijd": 60
+         },
+         {
+          "mist": 1
+         },
+         {
+          "naar": "sterrentoren"
+         }
+        ]
+       },
+       {
+        "id": "naar_kapel",
+        "tekst": "Naar de kapel, dan de grot",
+        "uitleg": "Geen tijd meer verliezen. Wat jullie nog missen, maakt de finale zwaarder.",
+        "voorwaarde": {
+         "of": [
+          {
+           "vlag": "bezocht_smidswijk"
+          },
+          {
+           "vlag": "bezocht_knekelhof"
+          },
+          {
+           "vlag": "bezocht_sterrentoren"
+          }
+         ]
+        },
+        "gevolgen": [
+         {
+          "naar": "kapel"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "smidswijk",
+   "titel": "De Smidswijk",
+   "akte": "Akte 2a",
+   "kaart": "smidswijk",
+   "minuten": 35,
+   "aanvoerder": "bram",
+   "sfeer": [
+    "vfx.sfeer.ovengloed",
+    "vfx.sfeer.vonken",
+    "vfx.sfeer.rook_plafond"
+   ],
+   "stappen": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "De Smidswijk ruikt naar ijzer en kolen. Vannacht branden de ovens van het gildehuis nog, terwijl de rest van de stad donker is."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Door de open poort zien jullie het. Een hal vol aambeelden, een smeltput die oranje gloeit, kettingen aan het plafond. En tussen de werkbanken lopen mannen met kruisbogen."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Achterin, aan een pilaar, zit een vrouw vastgebonden. Brede schouders, verschroeide schort. Grete Hamerslag, meester van het gilde."
+      }
+     ]
+    },
+    {
+     "telefoon": {
+      "bram": "Bij de smeltput staat een man met zijn rug naar jullie toe. Je zou die rug overal herkennen. Twaalf jaar heb je erachter gemarcheerd. Hendrik Roet.",
+      "mus": "Aan Roets riem hangt een sleutelbos. Eén sleutel is zwaarder dan de rest. Hij gloeit zacht. Dat is de jouwe.",
+      "gerda": "Twee harnassen staan langs de muur. Leeg. Maar je voelt iets in ze. Hetzelfde gefluister als in de Hearth.",
+      "aelwen": "De harnassen langs de muur zijn bezield. Slordig werk, maar sterk. Donder en vuur doen het goed tegen ijzer."
+     }
+    },
+    {
+     "keuze": {
+      "id": "smids_aanpak",
+      "vraag": "Hoe gaan jullie naar binnen?",
+      "vorm": "stemming",
+      "seconden": 45,
+      "opties": [
+       {
+        "id": "sluipen",
+        "tekst": "Sluipen, en Grete eerst losmaken",
+        "uitleg": "Group Check Stealth. Lukt het, dan staat Grete aan jullie kant en begint het gevecht met Advantage.",
+        "dan": [
+         {
+          "proef": {
+           "id": "smids_sluipen",
+           "vaardigheid": "sluipen",
+           "dc": 12,
+           "vorm": "groep",
+           "vraag": "Iedereen gooit voor Stealth. De helft moet slagen.",
+           "helpen": true,
+           "gelukt": [
+            {
+             "vertel": [
+              {
+               "spreker": "verteller",
+               "tekst": "Langs de achtermuur, onder de kettingen door. Een mes door het touw. Grete wrijft haar polsen."
+              },
+              {
+               "spreker": "grete",
+               "tekst": "“Eindelijk. Geef me een hamer. Nee, die grote.”"
+              }
+             ]
+            },
+            {
+             "gevolgen": [
+              {
+               "vlag": "grete_bevrijd"
+              },
+              {
+               "vlag": "voordeel_smidswijk"
+              }
+             ]
+            }
+           ],
+           "mislukt": [
+            {
+             "vertel": [
+              {
+               "spreker": "verteller",
+               "tekst": "Een ketting rinkelt. Een kruisboog draait. Roet draait zich om, langzaam, en glimlacht."
+              }
+             ]
+            }
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "id": "voordeur",
+        "tekst": "Door de voordeur. Bram roept hem.",
+        "uitleg": "Geen verrassing. Wel een gesprek voor het gevecht, en Bram mag het eerste woord.",
+        "gevolgen": [
+         {
+          "vlag": "bram_riep_roet"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "gesprek": "g_roet_voor"
+    },
+    {
+     "gevecht": "smidswijk"
+    },
+    {
+     "als": {
+      "niet_vlag": "smidswijk_verloren"
+     },
+     "dan": [
+      {
+       "gesprek": "g_roet_na"
+      },
+      {
+       "als": {
+        "niet_vlag": "mus_heeft_sleutel"
+       },
+       "dan": [
+        {
+         "telefoon": {
+          "mus": "Roet ligt op de grond of staat met zijn handen omhoog. De sleutelbos hangt nog aan zijn riem. Iedereen kijkt naar zijn gezicht. Niemand naar zijn riem."
+         }
+        },
+        {
+         "keuze": {
+          "id": "mus_pakt_sleutel",
+          "vraag": "Pak je de gloeiende sleutel van Roets riem?",
+          "vorm": "eigen",
+          "wie": "mus",
+          "seconden": 20,
+          "opties": [
+           {
+            "id": "stil",
+            "tekst": "Stil pakken",
+            "uitleg": "Sleight of Hand tegen DC 13. Mislukt het, dan ziet iemand het.",
+            "dan": [
+             {
+              "proef": {
+               "id": "mus_sleutel_stil",
+               "vaardigheid": "vingervlugheid",
+               "dc": 13,
+               "vorm": "mus",
+               "vraag": "Gooi voor Sleight of Hand. Niemand mag het zien.",
+               "helpen": false,
+               "gelukt": [
+                {
+                 "gevolgen": [
+                  {
+                   "vlag": "mus_heeft_sleutel"
+                  },
+                  {
+                   "voorwerp": "haardsleutel_kopie",
+                   "aan": "mus"
+                  }
+                 ]
+                },
+                {
+                 "telefoon": {
+                  "mus": "Hij zit in je mouw. Warm tegen je pols. Niemand heeft iets gezien."
+                 }
+                }
+               ],
+               "mislukt": [
+                {
+                 "gevolgen": [
+                  {
+                   "vlag": "mus_heeft_sleutel"
+                  },
+                  {
+                   "voorwerp": "haardsleutel_kopie",
+                   "aan": "mus"
+                  },
+                  {
+                   "vlag": "mus_betrapt_sleutel"
+                  }
+                 ]
+                },
+                {
+                 "telefoon": {
+                  "mus": "Je hebt hem. Maar iemand zag je.",
+                  "bram": "Je ziet Sparrow iets van Roets riem trekken en in haar mouw steken. Een sleutel. Gloeiend."
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           },
+           {
+            "id": "laten",
+            "tekst": "Laten hangen",
+            "gevolgen": [
+             {
+              "vlag": "sleutelkopie_bij_groep"
+             }
+            ],
+            "dan": [
+             {
+              "vertel": [
+               {
+                "spreker": "verteller",
+                "tekst": "Aan Roets riem gloeit een sleutel. Zwaar en warm. Hij past op geen enkel slot in dit gebouw."
+               }
+              ]
+             },
+             {
+              "als": {
+               "vlag": "roet_overgehaald"
+              },
+              "dan": [
+               {
+                "vertel": [
+                 {
+                  "spreker": "roet",
+                  "tekst": "“Die? Die kreeg ik van Ysolde. Gemaakt door een halfling uit de haven. Shortlane. Sparrow, noemen ze haar.”"
+                 }
+                ]
+               },
+               {
+                "gevolgen": [
+                 {
+                  "vlag": "mus_ontmaskerd"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "als": {
+        "of": [
+         {
+          "vlag": "grete_bevrijd"
+         },
+         {
+          "vlag": "roet_overgehaald"
+         },
+         {
+          "vlag": "roet_gespaard"
+         },
+         {
+          "vlag": "roet_dood"
+         }
+        ]
+       },
+       "dan": [
+        {
+         "vertel": [
+          {
+           "spreker": "grete",
+           "tekst": "“Jullie willen de Sintelgrot in. Dat zie ik aan jullie. Niemand kijkt zo naar mijn smeltput tenzij ze naar beneden willen.”"
+          },
+          {
+           "spreker": "grete",
+           "tekst": "“Hier. De sleutel van de grote poort. Honderd jaar niet gebruikt. Hij is zwaar. Dat hoort zo.”"
+          },
+          {
+           "spreker": "grete",
+           "tekst": "“En als je die kaarsenvrouw ziet: zeg haar dat Grete Hamerslag haar huurlingen terugstuurt. In stukjes.”"
+          }
+         ]
+        },
+        {
+         "gevolgen": [
+          {
+           "voorwerp": "grotsleutel",
+           "aan": "groep"
+          },
+          {
+           "vlag": "grotsleutel"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Buiten slaat de klok. Weer een uur. De mist ligt nu op de daken van de Smidswijk."
+      }
+     ]
+    },
+    {
+     "gevolgen": [
+      {
+       "naar": "stad"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "knekelhof",
+   "titel": "Het Knekelhof",
+   "akte": "Akte 2b",
+   "kaart": "knekelhof",
+   "minuten": 35,
+   "aanvoerder": "gerda",
+   "sfeer": [
+    "vfx.sfeer.mist_laag",
+    "vfx.sfeer.maan_rand",
+    "vfx.sfeer.kapel_licht"
+   ],
+   "stappen": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Het Knekelhof ligt tegen de stadsmuur, en de muur lekt. De mist van de Asgrauwen stroomt over de rand en blijft tussen de graven hangen, kniehoog, als melk."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Overal staan graven open. Geen schop te zien. De aarde is van binnenuit opzij geduwd."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Midden op het hof staat een kleine kapel. Het enige gebouw waar de mist niet in komt."
+      }
+     ]
+    },
+    {
+     "telefoon": {
+      "gerda": "Rechts achter de kapel ligt het graf van Vader Anselm. Je weet de weg blind. Je hebt hier elke week bloemen gebracht.",
+      "bram": "Bij de muur staat een rij grijze stenen. Grenswacht. Een van de namen ken je. Jorrit Klaver. Jij droeg hem van de brug. Hij stierf een jaar later aan koorts.",
+      "aelwen": "In de kapel brandt licht. Geen kaars. Gewijde grond geeft zelf licht als er ondoden in de buurt zijn. Corvijn schreef daar een verhandeling over.",
+      "mus": "Bij de poort ligt een gildekaars, half opgebrand. Groen. Iemand van het Chandlers' Guild was hier, en niet lang geleden."
+     }
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Uit een schuurtje bij de poort klinkt geschuifel. Een oude man met een lantaarn en een schop kijkt om het hoekje. Hij telt hardop."
+      }
+     ]
+    },
+    {
+     "gesprek": "g_wouter"
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Dan beweegt de mist. Overal tegelijk."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Uit de open graven klimmen ze. Botten, grijs van ouderdom, met roestige zwaarden in hun hand. Ze draaien hun schedels naar jullie toe. Allemaal tegelijk.",
+       "vfx": "vfx.vijand.skeletten_rijzen"
+      }
+     ]
+    },
+    {
+     "telefoon": {
+      "gerda": "Ondoden. Dit is waar je voor bent opgeleid. Je kaart Turn Undead is vannacht je sterkste kaart. Ga in de kapel staan: daar hebben ondoden Disadvantage."
+     }
+    },
+    {
+     "als": {
+      "klok_na": "03:00"
+     },
+     "dan": [
+      {
+       "gevolgen": [
+        {
+         "vlag": "knekelhof_laat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "gevecht": "knekelhof"
+    },
+    {
+     "als": {
+      "vlag": "knekelhof_verloren"
+     },
+     "dan": [
+      {
+       "vertel": [
+        {
+         "spreker": "verteller",
+         "tekst": "Als de mist optrekt, liggen de botten stil. De doden zijn terug in hun graven. Voor nu."
+        }
+       ]
+      }
+     ],
+     "anders": [
+      {
+       "vertel": [
+        {
+         "spreker": "verteller",
+         "tekst": "Het laatste skelet zakt in elkaar. De mist trekt zich een paar meter terug, alsof hij nadenkt."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Achter de kapel ligt het graf van Vader Anselm. De steen is opzij geschoven. Het graf is leeg. Geen kist, geen lijk. Alleen een dun laagje grijze as."
+      }
+     ]
+    },
+    {
+     "telefoon": {
+      "gerda": "Leeg. Je knielt neer. Je raakt de as aan. Ze is warm. Als iets wat net uit een vuur komt."
+     }
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "In de kapel staat een kist van eikenhout op het altaar. Op het deksel een slot in de vorm van een vlam. Het past alleen op de hand van een priester van de Hearth."
+      }
+     ]
+    },
+    {
+     "proef": {
+      "id": "crypte_slot",
+      "vaardigheid": "religie",
+      "dc": 10,
+      "vorm": "gerda",
+      "vraag": "Leg je hand op het slot en spreek de wijding. Gooi voor Religion.",
+      "helpen": true,
+      "gelukt": [
+       {
+        "vertel": [
+         {
+          "spreker": "verteller",
+          "tekst": "Het slot gloeit en klikt open.",
+          "vfx": "vfx.spreuk.gouden_vonkjes"
+         }
+        ]
+       }
+      ],
+      "mislukt": [
+       {
+        "vertel": [
+         {
+          "spreker": "verteller",
+          "tekst": "Het slot gloeit, sist en brandt in Gerda's hand. Dan klikt het toch open. Langzaam. Alsof het twijfelde."
+         }
+        ]
+       },
+       {
+        "gevolgen": [
+         {
+          "leven": {
+           "wie": "gerda",
+           "hoeveel": "-1d6"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "In de kist liggen twee dingen. Een zegel van wit zilver met een gesloten oog erop. En een dagboek met een gebarsten leren kaft."
+      }
+     ]
+    },
+    {
+     "gevolgen": [
+      {
+       "voorwerp": "zegel_van_rust",
+       "aan": "groep"
+      },
+      {
+       "vlag": "zegel_gevonden"
+      },
+      {
+       "voorwerp": "dagboek_anselm",
+       "aan": "gerda"
+      }
+     ]
+    },
+    {
+     "telefoon": {
+      "gerda": "Het dagboek van Anselm. Zijn handschrift. Je slaat het open bij de laatste bladzijde. Je mag dit voorlezen aan de anderen. Of niet.",
+      "allen": "Gerda heeft een dagboek gevonden. Alleen zij kan het lezen."
+     }
+    },
+    {
+     "telefoon": {
+      "gerda": "“Gerda, als je dit leest, ben ik in het vuur. Ik heb het geweten. Ik heb het veertig jaar geweten. De Hearth brandt niet op hout. Hij brandt op wie er sterft in Kolvenmark. Op mij, nu. Op de soldaten van de Mark. De Asgrauwen zijn geen vijanden. Het zijn de zielen die het vuur niet kan vasthouden. Ik heb het Zegel gemaakt om ze ooit vrij te laten zonder de stad te verliezen. Ik was te bang om het te gebruiken. Wees jij niet bang.”"
+     }
+    },
+    {
+     "keuze": {
+      "id": "gerda_dagboek",
+      "vraag": "Lees je de laatste bladzijde voor aan de groep?",
+      "vorm": "eigen",
+      "wie": "gerda",
+      "seconden": 45,
+      "opties": [
+       {
+        "id": "voorlezen",
+        "tekst": "Ja, hardop voorlezen",
+        "uitleg": "Lees de tekst van je telefoon hardop voor aan tafel. Iedereen weet dan wat jij weet.",
+        "gevolgen": [
+         {
+          "vlag": "zielen_waarheid_bekend"
+         },
+         {
+          "vlag": "gerda_deelde_dagboek"
+         }
+        ],
+        "dan": [
+         {
+          "vertel": [
+           {
+            "spreker": "verteller",
+            "tekst": "Niemand zegt iets. Boven de kapel buigt de mist. Even lijkt het of de vormen erin luisteren."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "zwijgen",
+        "tekst": "Nee, nog niet",
+        "uitleg": "Je houdt het voor jezelf. Voor nu.",
+        "gevolgen": [
+         {
+          "vlag": "gerda_zwijgt_dagboek"
+         }
+        ],
+        "dan": [
+         {
+          "telefoon": {
+           "gerda": "Je klapt het boek dicht. “Gebeden,” zeg je. “Oude gebeden.” Niemand vraagt door."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "vfx": "vfx.groot.ziel_anselm_klein"
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "In de lantaarn van Wouter buigt de vlam opzij. Er klinkt een stem. Zacht, ver weg, alsof iemand door een schoorsteen praat."
+      },
+      {
+       "spreker": "anselm",
+       "tekst": "“Gerda. Mijn meisje. Het is zo warm, Gerda. Het is zo warm en het houdt niet op.”",
+       "toon": "fluister"
+      },
+      {
+       "spreker": "anselm",
+       "tekst": "“Ze neemt het hart naar beneden. Laat haar niet alles kapot maken. Maar laat ons hier ook niet. Alsjeblieft.”",
+       "toon": "fluister"
+      }
+     ]
+    },
+    {
+     "telefoon": {
+      "gerda": "Dat was hij. Echt hij. Je geheime doel is nu ook een belofte."
+     }
+    },
+    {
+     "als": {
+      "vlag": "bezocht_sterrentoren"
+     },
+     "dan": [
+      {
+       "telefoon": {
+        "aelwen": "In het dagboek, als Gerda het opent, zie je een tekening die je kent. Corvijns handschrift in de kantlijn. Ze werkten samen. De formule en het Zegel horen bij elkaar."
+       }
+      }
+     ]
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "wouter",
+       "tekst": "“Zeventien, achttien, negentien. Jullie zijn er nog. Goed. Goed. Ga maar. Ik zet de stenen terug. Iemand moet het doen.”"
+      }
+     ]
+    },
+    {
+     "gevolgen": [
+      {
+       "naar": "stad"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sterrentoren",
+   "titel": "De Sterrentoren",
+   "akte": "Akte 2c",
+   "kaart": "sterrentoren",
+   "minuten": 35,
+   "aanvoerder": "aelwen",
+   "sfeer": [
+    "vfx.sfeer.blauwe_lampen",
+    "vfx.sfeer.stofdeeltjes",
+    "vfx.sfeer.sterren_draaien"
+   ],
+   "stappen": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "De Sterrentoren staat scheef tegen de nacht, zoals een oude man tegen een muur. Op de deur hangt het zegel van de burgemeester. Het is gebroken."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Binnen branden blauwe lampen die niemand heeft aangestoken. Een wenteltrap. Boeken op elke tree. En helemaal bovenin een ronde kamer met een vloer van koper en glas."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "In de vloer zitten vier ringen, in elkaar, als de jaarringen van een boom. Op elke ring een sterrenbeeld. Ze staan allemaal scheef."
+      }
+     ]
+    },
+    {
+     "telefoon": {
+      "aelwen": "Je bent hier honderden keren geweest. Maar nooit kreeg je deze vloer te zien. Corvijn hield deze kamer op slot. Je hart bonkt.",
+      "mus": "Dit is de toren waar je Aelwen zag binnensluipen. Ze doet alsof ze hier nooit is geweest. Ze liegt slecht.",
+      "gerda": "Op de muur staan namen gekrast. Tientallen. Je herkent er een paar uit het register van de Hearth. Mensen die stierven en verbrand werden.",
+      "bram": "Op de vensterbank ligt een kruisboogbout met groene veren. Chandlers' Guild. Ze zijn hier geweest. Ze vonden niet wat ze zochten, of wel."
+     }
+    },
+    {
+     "als": {
+      "vlag": "mus_ontmaskerd"
+     },
+     "dan": [],
+     "anders": [
+      {
+       "keuze": {
+        "id": "mus_noemt_aelwen",
+        "vraag": "Zeg je hardop dat je Aelwen hier vorige week zag inbreken?",
+        "vorm": "eigen",
+        "wie": "mus",
+        "seconden": 20,
+        "opties": [
+         {
+          "id": "zeggen",
+          "tekst": "Ja, zeg het",
+          "uitleg": "Zeg het in je eigen woorden aan tafel.",
+          "gevolgen": [
+           {
+            "vlag": "aelwen_ontmaskerd"
+           }
+          ],
+          "dan": [
+           {
+            "telefoon": {
+             "aelwen": "Sparrow heeft je gezien. Iedereen kijkt naar jou. Wat zeg je?"
+            }
+           }
+          ]
+         },
+         {
+          "id": "zwijgen",
+          "tekst": "Nee. Je weet het, dat is genoeg.",
+          "gevolgen": [
+           {
+            "vlag": "mus_heeft_iets_op_aelwen"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Op een lessenaar ligt een briefje, in een haastig handschrift."
+      },
+      {
+       "spreker": "corvijn",
+       "tekst": "“Voor wie dit leest. Vier draaien, vier weten. Niemand weet alles. Zo hoort het bij vuur.”"
+      }
+     ]
+    },
+    {
+     "raadsel": {
+      "id": "sterrenvloer",
+      "uitleg": "Elke speler draait één ring op de eigen telefoon. Elk krijgt een andere hint. Praat met elkaar! Als iedereen op 'Vast' tikt, controleert de vloer de stand.",
+      "ringen": [
+       {
+        "held": "bram",
+        "naam": "De Smid",
+        "standen": [
+         "noord",
+         "oost",
+         "zuid",
+         "west"
+        ],
+        "juist": "oost",
+        "hint": "Jouw ring is De Smid. Op de rand staat gekrast: 'De Smid begint zijn werk waar de zon opkomt.'"
+       },
+       {
+        "held": "mus",
+        "naam": "De Dief",
+        "standen": [
+         "noord",
+         "oost",
+         "zuid",
+         "west"
+        ],
+        "juist": "west",
+        "hint": "Jouw ring is De Dief. Op de rand staat gekrast: 'De Dief staat altijd met zijn rug naar de Smid.'"
+       },
+       {
+        "held": "gerda",
+        "naam": "De Priester",
+        "standen": [
+         "noord",
+         "oost",
+         "zuid",
+         "west"
+        ],
+        "juist": "zuid",
+        "hint": "Jouw ring is De Priester. Op de rand staat gekrast: 'De Priester kijkt naar het vuur.' En je weet: de Hearth staat ten zuiden van deze toren."
+       },
+       {
+        "held": "aelwen",
+        "naam": "De Geleerde",
+        "standen": [
+         "noord",
+         "oost",
+         "zuid",
+         "west"
+        ],
+        "juist": "noord",
+        "hint": "Jouw ring is De Geleerde. Op de rand staat gekrast: 'De Geleerde neemt wat de anderen laten liggen.'"
+       }
+      ],
+      "fout": [
+       {
+        "vfx": "vfx.terrein.rune_ontsteekt"
+       },
+       {
+        "vertel": [
+         {
+          "spreker": "verteller",
+          "tekst": "Een rune in de vloer ontsteekt. Een steekvlam schiet omhoog."
+         }
+        ]
+       },
+       {
+        "gevolgen": [
+         {
+          "leven": {
+           "wie": "allen",
+           "hoeveel": "-1d4"
+          }
+         }
+        ]
+       }
+      ],
+      "max_fouten": 2,
+      "seconden": 240,
+      "te_laat": [
+       {
+        "vertel": [
+         {
+          "spreker": "verteller",
+          "tekst": "De blauwe lampen knallen een voor een uit hun glas. Uit elke lamp springt iets. Klein, gloeiend, met armen van druipende steen."
+         },
+         {
+          "spreker": "verteller",
+          "tekst": "Corvijns huisdieren. Hij hield nooit van bezoek.",
+          "vfx": "vfx.vijand.mefieten_springen"
+         }
+        ]
+       },
+       {
+        "telefoon": {
+         "allen": "Mephits! Versla ze. Wie aan de beurt is en niet vecht, mag een ring draaien. Het raadsel loopt door."
+        }
+       },
+       {
+        "gevecht": "sterrentoren"
+       }
+      ],
+      "gelukt": [
+       {
+        "vfx": "vfx.terrein.sterrenkaart_klikt"
+       },
+       {
+        "vertel": [
+         {
+          "spreker": "verteller",
+          "tekst": "De vier ringen klikken vast. Het glas in de vloer gaat aan, sterren draaien. In het midden schuift een koperen plaat open."
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Onder de plaat ligt een spiegel. Als Aelwen erin kijkt, kijkt er iemand anders terug. Mager, scherp, met een hoest die hij probeert in te houden."
+      }
+     ]
+    },
+    {
+     "vfx": "vfx.groot.spiegel_corvijn"
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "corvijn",
+       "tekst": "“Aelwen. Natuurlijk ben jij het. Wie anders.”"
+      },
+      {
+       "spreker": "corvijn",
+       "tekst": "“Luister goed, ik neem dit maar één keer op. De Hearth is geen vuur. Het is een kooi. Elke ziel die in Kolvenmark sterft, wordt erin getrokken en brandt er. Zo houdt hij de doden buiten. Met de doden.”"
+      },
+      {
+       "spreker": "corvijn",
+       "tekst": "“Ik dacht dat ik een beter hart kon bouwen. Ik had een splinter van het oude. Ik heb geluisterd naar wat erin zat.”"
+      },
+      {
+       "spreker": "corvijn",
+       "tekst": "“Ze schreeuwen, Aelwen. Ze schreeuwen al tweehonderd jaar.”"
+      },
+      {
+       "spreker": "corvijn",
+       "tekst": "“Hier is de formule. Met de formule bind je het hart weer aan de stad. Met de formule en het Zegel van Anselm kun je ze laten gaan, één voor één, zonder dat de muren vallen. Maar het ritueel vraagt twee mensen en een lange adem.”"
+      },
+      {
+       "spreker": "corvijn",
+       "tekst": "“De splinter ligt in het kistje. Neem hem niet. Of neem hem wel. Jij was altijd de nieuwsgierigste. Dat was het mooiste aan je.”",
+       "toon": "fluister"
+      }
+     ]
+    },
+    {
+     "gevolgen": [
+      {
+       "voorwerp": "formule_haard",
+       "aan": "groep"
+      },
+      {
+       "vlag": "formule_gevonden"
+      }
+     ]
+    },
+    {
+     "telefoon": {
+      "aelwen": "In het kistje naast de spiegel ligt een splinter van rode steen, zo groot als een vingerkootje. Hij gloeit. Als je dichterbij komt, hoor je iets. Geen woorden. Een koor. Dit is je geheime doel.",
+      "gerda": "Twee mensen en een lange adem. Corvijn en Anselm werkten aan hetzelfde. Als jullie de zielen willen bevrijden, heb jij een rol."
+     }
+    },
+    {
+     "keuze": {
+      "id": "aelwen_splinter",
+      "vraag": "Neem je de splinter van het oude Fireheart?",
+      "vorm": "eigen",
+      "wie": "aelwen",
+      "seconden": 45,
+      "opties": [
+       {
+        "id": "nemen",
+        "tekst": "Nemen",
+        "uitleg": "Je vuurspreuken doen 1d6 extra. Het ritueel in de grot wordt makkelijker. Maar Ysolde kan aan de splinter trekken, en het vuur kent jou dan.",
+        "gevolgen": [
+         {
+          "vlag": "aelwen_splinter"
+         },
+         {
+          "voorwerp": "splinter",
+          "aan": "aelwen"
+         },
+         {
+          "vlag": "aelwen_doel_gehaald"
+         },
+         {
+          "vfx": "vfx.held.splinter_opgenomen"
+         }
+        ],
+        "dan": [
+         {
+          "telefoon": {
+           "aelwen": "De splinter is warm in je hand. Dan in je hand. Dan onder je huid, als een gloeiende ader. Het koor wordt zachter. Het is er nog. Je bent nu een beetje vuur.",
+           "allen": "Iets aan Aelwen is veranderd. Haar ogen gloeien even op, rood, en dan niet meer."
+          }
+         }
+        ]
+       },
+       {
+        "id": "laten",
+        "tekst": "Laten liggen",
+        "uitleg": "Je blijft wie je bent. Het ritueel wordt zwaarder, maar het vuur heeft geen grip op je.",
+        "gevolgen": [
+         {
+          "vlag": "aelwen_liet_splinter"
+         }
+        ],
+        "dan": [
+         {
+          "telefoon": {
+           "aelwen": "Je klapt het kistje dicht. Corvijn zou je dom vinden. Misschien is dat goed."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Beneden in de stad slaat de klok. Door het raam van de toren zien jullie de mist. Hij ligt nu in de straten."
+      }
+     ]
+    },
+    {
+     "gevolgen": [
+      {
+       "naar": "stad"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kapel",
+   "titel": "De kapel bij de Hearth",
+   "akte": "Rust",
+   "kaart": "stad",
+   "minuten": 12,
+   "aanvoerder": "gerda",
+   "sfeer": [
+    "vfx.sfeer.kaarslicht",
+    "vfx.sfeer.mist_muur"
+   ],
+   "stappen": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Naast de gedoofde Hearth staat een kleine kapel. Gerda heeft de sleutel. Binnen is het koud en stil. Het ruikt naar was en oude rook."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Achter het altaar loopt een trap naar beneden. Naar de oude gangen onder de markt, en verder, naar de Sintelgrot."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Jullie hebben een half uur. Neem het. Wat beneden wacht, wacht wel even."
+      }
+     ]
+    },
+    {
+     "gevolgen": [
+      {
+       "tijd": 30
+      },
+      {
+       "rust": "kort"
+      }
+     ]
+    },
+    {
+     "telefoon": {
+      "allen": "Short Rest. Iedereen tegelijk, op je eigen telefoon. Gooi je Hit Dice om te genezen. Bram krijgt Second Wind en Action Surge terug. Aelwen krijgt Spell Slots terug met Arcane Recovery."
+     }
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Het is het soort stilte waarin mensen dingen zeggen die ze anders nooit zouden zeggen."
+      }
+     ]
+    },
+    {
+     "als": {
+      "niet_vlag": "mus_ontmaskerd"
+     },
+     "dan": [
+      {
+       "keuze": {
+        "id": "kapel_mus",
+        "vraag": "Vertel je de anderen dat jij de sleutel hebt gemaakt?",
+        "vorm": "eigen",
+        "wie": "mus",
+        "seconden": 60,
+        "opties": [
+         {
+          "id": "bekennen",
+          "tekst": "Bekennen",
+          "uitleg": "Zeg het hardop, in je eigen woorden. De groep krijgt Advantage in de eerste ronde tegen Ysolde, want jij weet hoe haar mensen denken.",
+          "gevolgen": [
+           {
+            "vlag": "mus_bekende"
+           },
+           {
+            "vlag": "voordeel_ysolde"
+           }
+          ]
+         },
+         {
+          "id": "zwijgen",
+          "tekst": "Zwijgen",
+          "uitleg": "Ysolde weet het wel. Zij kan het zeggen, op het slechtste moment.",
+          "gevolgen": [
+           {
+            "vlag": "mus_zwijgt"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "anders": [
+      {
+       "keuze": {
+        "id": "kapel_mus_sorry",
+        "vraag": "Iedereen weet wat je deed. Zeg je er iets over?",
+        "vorm": "eigen",
+        "wie": "mus",
+        "seconden": 60,
+        "opties": [
+         {
+          "id": "sorry",
+          "tekst": "Sorry zeggen, en het menen",
+          "uitleg": "Hardop, in je eigen woorden. De groep krijgt Advantage in de eerste ronde tegen Ysolde.",
+          "gevolgen": [
+           {
+            "vlag": "mus_bekende"
+           },
+           {
+            "vlag": "voordeel_ysolde"
+           }
+          ]
+         },
+         {
+          "id": "schouders",
+          "tekst": "Schouders ophalen",
+          "uitleg": "Het is gebeurd. Je had geen keus. Toch?"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "als": {
+      "niet_vlag": "roet_bekende"
+     },
+     "dan": [
+      {
+       "keuze": {
+        "id": "kapel_bram",
+        "vraag": "Vertel je wat er echt gebeurde op de brug van Grauwbrug?",
+        "vorm": "eigen",
+        "wie": "bram",
+        "seconden": 60,
+        "opties": [
+         {
+          "id": "vertellen",
+          "tekst": "Vertellen",
+          "uitleg": "Zeg het hardop. Het is niet je geheime doel, dat moest Roet zeggen. Maar het is wel de waarheid.",
+          "gevolgen": [
+           {
+            "vlag": "bram_vertelde"
+           }
+          ]
+         },
+         {
+          "id": "zwijgen",
+          "tekst": "Zwijgen",
+          "uitleg": "Twaalf jaar ging het ook."
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "als": {
+      "vlag": "gerda_zwijgt_dagboek"
+     },
+     "dan": [
+      {
+       "keuze": {
+        "id": "kapel_gerda",
+        "vraag": "Lees je het dagboek van Anselm nu wel voor?",
+        "vorm": "eigen",
+        "wie": "gerda",
+        "seconden": 60,
+        "opties": [
+         {
+          "id": "voorlezen",
+          "tekst": "Voorlezen",
+          "uitleg": "Lees de laatste bladzijde hardop. Zonder deze waarheid is het derde einde moeilijk te vinden.",
+          "gevolgen": [
+           {
+            "vlag": "zielen_waarheid_bekend"
+           },
+           {
+            "vlag": "gerda_deelde_dagboek"
+           }
+          ]
+         },
+         {
+          "id": "zwijgen",
+          "tekst": "Nog steeds niet"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "als": {
+      "vlag": "aelwen_splinter"
+     },
+     "dan": [
+      {
+       "telefoon": {
+        "aelwen": "De splinter onder je huid klopt. In de stilte van de kapel hoor je het koor weer. Eén stem valt op. Een oude man. Hij zegt een naam. “Gerda.”"
+       }
+      },
+      {
+       "keuze": {
+        "id": "kapel_aelwen",
+        "vraag": "Zeg je tegen Gerda wat je hoort?",
+        "vorm": "eigen",
+        "wie": "aelwen",
+        "seconden": 60,
+        "opties": [
+         {
+          "id": "zeggen",
+          "tekst": "Zeggen",
+          "uitleg": "Vertel het haar, hardop. Het ritueel in de grot wordt makkelijker als jullie elkaar vertrouwen.",
+          "gevolgen": [
+           {
+            "vlag": "aelwen_gerda_band"
+           }
+          ]
+         },
+         {
+          "id": "zwijgen",
+          "tekst": "Zwijgen",
+          "uitleg": "Het is jouw splinter. Jouw stemmen."
+         }
+        ]
+       }
+      }
+     ],
+     "anders": [
+      {
+       "keuze": {
+        "id": "kapel_aelwen_corvijn",
+        "vraag": "Vertel je dat je Corvijns aantekeningen wilde hebben voor jezelf?",
+        "vorm": "eigen",
+        "wie": "aelwen",
+        "seconden": 60,
+        "opties": [
+         {
+          "id": "zeggen",
+          "tekst": "Zeggen",
+          "uitleg": "Hardop. Het ritueel in de grot wordt makkelijker als jullie elkaar vertrouwen.",
+          "gevolgen": [
+           {
+            "vlag": "aelwen_gerda_band"
+           }
+          ]
+         },
+         {
+          "id": "zwijgen",
+          "tekst": "Zwijgen"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "wacht": 3
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "De kaarsen in de kapel buigen allemaal tegelijk naar de trap. Iets beneden trekt aan het licht."
+      }
+     ]
+    },
+    {
+     "als": {
+      "vlag": "grotsleutel"
+     },
+     "dan": [
+      {
+       "vertel": [
+        {
+         "spreker": "verteller",
+         "tekst": "Onderaan de trap is een poort van zwart ijzer. De sleutel van Grete past. Hij draait zwaar, en dan open. Een warme wind waait jullie tegemoet."
+        }
+       ]
+      },
+      {
+       "gevolgen": [
+        {
+         "naar": "grot_voorhal"
+        }
+       ]
+      }
+     ],
+     "anders": [
+      {
+       "vertel": [
+        {
+         "spreker": "verteller",
+         "tekst": "Onderaan de trap is een poort van zwart ijzer. Dicht. Zonder sleutel blijft er één weg over. Een rooster in de vloer, en daaronder het riool."
+        }
+       ]
+      },
+      {
+       "gevolgen": [
+        {
+         "tijd": 20
+        },
+        {
+         "naar": "riool"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "riool",
+   "titel": "Het riool",
+   "akte": "Akte 3",
+   "kaart": "riool",
+   "minuten": 15,
+   "aanvoerder": "mus",
+   "sfeer": [
+    "vfx.sfeer.druppels",
+    "vfx.sfeer.mist_laag"
+   ],
+   "stappen": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Het riool van Kolvenmark stinkt precies zo erg als jullie hoopten dat het niet zou stinken."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Verderop brandt een kaars op een richel. Groen. En achter de kaars staan vier mannen met sikkels."
+      }
+     ]
+    },
+    {
+     "telefoon": {
+      "mus": "Je kent dit riool. Je bent hier als kind vaker geweest dan je lief is. Links is een zijgang. Je kunt de anderen erdoor leiden en ze in de rug vallen."
+     }
+    },
+    {
+     "keuze": {
+      "id": "riool_zijgang",
+      "vraag": "Sparrow kent een zijgang. Nemen jullie die?",
+      "vorm": "aanvoerder",
+      "seconden": 30,
+      "opties": [
+       {
+        "id": "zijgang",
+        "tekst": "Door de zijgang",
+        "gevolgen": [
+         {
+          "vlag": "voordeel_riool"
+         }
+        ]
+       },
+       {
+        "id": "recht",
+        "tekst": "Recht op ze af"
+       }
+      ]
+     }
+    },
+    {
+     "gevecht": "riool"
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Achter de laatste cultist zit een ijzeren luik. Erachter: warme lucht, rood licht, en het geluid van iets wat ademt. De Sintelgrot."
+      }
+     ]
+    },
+    {
+     "gevolgen": [
+      {
+       "naar": "grot_voorhal"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grot_voorhal",
+   "titel": "De Sintelgrot",
+   "akte": "Akte 3",
+   "kaart": "sintelgrot",
+   "minuten": 20,
+   "aanvoerder": "rouleer",
+   "sfeer": [
+    "vfx.sfeer.lava_gloed",
+    "vfx.sfeer.sintelregen",
+    "vfx.sfeer.hitte_trilling"
+   ],
+   "stappen": [
+    {
+     "vfx": "vfx.overgang.perkament_brandt_weg"
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "De Sintelgrot. Honderd jaar heeft hier niemand gestaan. Het is er heet als in een oven."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Door de wanden lopen aderen van gloeiende steen. Smalle richels hangen boven een meer van lava. En in het midden, op een eiland van zwart glas, staat een altaar."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Op het altaar ligt het Fireheart. Het klopt. Langzaam. Als een hart."
+      }
+     ]
+    },
+    {
+     "telefoon": {
+      "gerda": "Het gefluister is terug. Honderd keer harder. Het zijn er duizenden. En één ervan roept jou.",
+      "aelwen": "Het hart trekt aan alles: aan het licht, aan de hitte, aan jou. Corvijn had gelijk. Het is geen vuur. Het is een kooi.",
+      "bram": "Bij de ingang van de grot staan twee mannen in groene kleden met sikkels. Achter hen bewegen schaduwen die geen schaduw zijn. Je trekt je zwaard.",
+      "mus": "Bij het altaar staat een vrouw in een groene mantel. Ze heeft jullie al gezien. Ze zwaait. Naar jou."
+     }
+    },
+    {
+     "als": {
+      "klok_na": "05:00"
+     },
+     "dan": [
+      {
+       "vertel": [
+        {
+         "spreker": "verteller",
+         "tekst": "Jullie zijn laat. De mist van de Asgrauwen is jullie de grot in gevolgd. Er zijn meer schaduwen dan er hadden moeten zijn."
+        }
+       ]
+      },
+      {
+       "gevolgen": [
+        {
+         "vlag": "grot_laat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "als": {
+      "vlag": "roet_overgehaald"
+     },
+     "dan": [
+      {
+       "vertel": [
+        {
+         "spreker": "roet",
+         "tekst": "“Haverford. Voorhoede. Zoals vroeger. Alleen nu blijf ik staan.”"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "gevecht": "grot_voorhal"
+    },
+    {
+     "gevolgen": [
+      {
+       "naar": "grot_ysolde"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grot_ysolde",
+   "titel": "Ysolde Chandler",
+   "akte": "Akte 3",
+   "kaart": "sintelgrot",
+   "minuten": 40,
+   "aanvoerder": "rouleer",
+   "sfeer": [
+    "vfx.sfeer.lava_gloed",
+    "vfx.sfeer.sintelregen",
+    "vfx.sfeer.hitte_trilling",
+    "vfx.sfeer.hart_klopt"
+   ],
+   "stappen": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "De laatste schaduw verwaait. Over een smalle brug van zwart glas lopen jullie naar het eiland. Ysolde Chandler wacht. Ze heeft geen wapen in haar handen. Alleen een kaars."
+      }
+     ]
+    },
+    {
+     "gesprek": "g_ysolde"
+    },
+    {
+     "als": {
+      "vlag": "mus_zwijgt",
+      "niet_vlag": "mus_ontmaskerd"
+     },
+     "dan": [
+      {
+       "gesprek": "g_ysolde_mus"
+      }
+     ]
+    },
+    {
+     "gesprek": "g_ysolde_slot"
+    },
+    {
+     "als": {
+      "vlag": "ysolde_helpt"
+     },
+     "dan": [
+      {
+       "gevolgen": [
+        {
+         "naar": "grot_ritueel"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "gevecht": "grot_ysolde"
+    },
+    {
+     "gevolgen": [
+      {
+       "naar": "eindstemming"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grot_ritueel",
+   "titel": "Het ritueel",
+   "akte": "Akte 3",
+   "kaart": "sintelgrot",
+   "minuten": 25,
+   "aanvoerder": "gerda",
+   "sfeer": [
+    "vfx.sfeer.lava_gloed",
+    "vfx.sfeer.hart_klopt",
+    "vfx.sfeer.zielen_stroom"
+   ],
+   "stappen": [
+    {
+     "vertel": [
+      {
+       "spreker": "ysolde",
+       "tekst": "“Twee aan het altaar. Ik houd het hart stil. Jullie anderen: houd ze weg. Ze weten niet dat we ze willen helpen. Ze weten alleen honger.”"
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Uit de wanden stappen ze. Asgrauwen. Soldaten van tweehonderd jaar geleden, en daartussen nieuwere gezichten. Burgers. Een bakker. Een kind."
+      }
+     ]
+    },
+    {
+     "telefoon": {
+      "gerda": "Jij en Aelwen moeten op het altaar staan en elke beurt je actie aan het ritueel geven. De anderen beschermen jullie.",
+      "aelwen": "Jij en Gerda moeten op het altaar staan en elke beurt je actie aan het ritueel geven. De anderen beschermen jullie.",
+      "bram": "Houd de doden van het altaar weg. Gebruik Dodge. Je bent de muur.",
+      "mus": "Houd de doden van het altaar weg. Of zorg dat ze jou willen in plaats van hen."
+     }
+    },
+    {
+     "gevecht": "grot_ritueel"
+    },
+    {
+     "gevolgen": [
+      {
+       "vlag": "ritueel_voltooid"
+      },
+      {
+       "naar": "eindstemming"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eindstemming",
+   "titel": "De keuze",
+   "akte": "Akte 3",
+   "kaart": "sintelgrot",
+   "minuten": 8,
+   "aanvoerder": "rouleer",
+   "sfeer": [
+    "vfx.sfeer.hart_klopt",
+    "vfx.sfeer.lava_gloed"
+   ],
+   "stappen": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Het is stil in de grot. Alleen het hart klopt nog. Langzamer nu. Het wacht."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Boven jullie hoofd, ver weg, door honderd meter steen, begint de nacht dunner te worden. Nog een half uur. Misschien minder."
+      }
+     ]
+    },
+    {
+     "als": {
+      "vlag": "ysolde_verslagen"
+     },
+     "dan": [
+      {
+       "vertel": [
+        {
+         "spreker": "ysolde",
+         "tekst": "“Doe wat je moet doen. Maar kijk ze aan als je het doet. Kijk naar hun gezichten.”"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "als": {
+      "vlag": "zielen_waarheid_bekend"
+     },
+     "dan": [
+      {
+       "vertel": [
+        {
+         "spreker": "verteller",
+         "tekst": "Jullie weten wat erin zit. Anselm. Ysoldes familie. Tweehonderd jaar aan Kolvenmarkers. Het is geen steen meer. Het is een stad onder de stad."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "telefoon": {
+      "allen": "Dit is de laatste keuze van de nacht. Bespreek het eerst. Dan stemt iedereen. Bij gelijkspel kiest de aanvoerder.",
+      "gerda": "Anselm is ergens in dat hart. Wat jij stemt, kiest ook voor hem.",
+      "aelwen": "Wat je ook kiest: dit is de grootste kracht die je ooit zult aanraken.",
+      "bram": "Een stad vol levenden. Een vuur vol doden. Jij hebt beide gediend.",
+      "mus": "Ysolde bood jou een uitweg. Iedereen bood jou altijd een uitweg. Dit keer kies je zelf."
+     }
+    },
+    {
+     "keuze": {
+      "id": "eindkeuze",
+      "vraag": "Wat doen jullie met het Fireheart?",
+      "vorm": "stemming",
+      "seconden": 90,
+      "opties": [
+       {
+        "id": "herstel",
+        "tekst": "Herstel de Hearth",
+        "uitleg": "Breng het hart terug. De stad is veilig. De zielen blijven gevangen.",
+        "voorwaarde": {
+         "of": [
+          {
+           "voorwerp": "formule_haard"
+          },
+          {
+           "vlag": "aelwen_splinter"
+          }
+         ]
+        },
+        "gevolgen": [
+         {
+          "einde": "einde_herstel"
+         }
+        ]
+       },
+       {
+        "id": "breek",
+        "tekst": "Breek het hart",
+        "uitleg": "Laat alle zielen tegelijk vrij. De wacht om de stad valt. Kolvenmark moet zichzelf verdedigen.",
+        "gevolgen": [
+         {
+          "einde": "einde_breek"
+         }
+        ]
+       },
+       {
+        "id": "rust",
+        "tekst": "Geef de zielen rust",
+        "uitleg": "Laat de zielen gaan, één voor één, zonder dat de muren vallen. Alleen mogelijk na het ritueel.",
+        "voorwaarde": {
+         "vlag": "ritueel_voltooid"
+        },
+        "gevolgen": [
+         {
+          "einde": "einde_rust"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "afsluiting",
+   "titel": "Zonsopgang",
+   "akte": "Slot",
+   "kaart": "stad",
+   "minuten": 6,
+   "aanvoerder": "rouleer",
+   "sfeer": [
+    "vfx.sfeer.zonsopgang"
+   ],
+   "stappen": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "De zon komt op boven de Mark. Voor het eerst in lange tijd kijkt iemand in Kolvenmark ernaar zonder bang te zijn. Of juist wel. Dat hangt af van wat jullie deden."
+      }
+     ]
+    },
+    {
+     "telefoon": {
+      "allen": "Nu mag alles op tafel. Je geheime doel staat hieronder. Lees het hardop voor, en zeg of het lukte."
+     }
+    },
+    {
+     "als": {
+      "vlag": "bram_doel_gehaald"
+     },
+     "dan": [
+      {
+       "telefoon": {
+        "bram": "Geheim doel gehaald: Roet bekende, waar iedereen bij was. Titel voor avond 2: Brugdrager."
+       }
+      }
+     ],
+     "anders": [
+      {
+       "telefoon": {
+        "bram": "Geheim doel niet gehaald: Roet heeft nooit bekend. Het verhaal van de brug is nog steeds het zijne. Avond 2 geeft misschien een nieuwe kans."
+       }
+      }
+     ]
+    },
+    {
+     "als": {
+      "vlag": "mus_heeft_sleutel",
+      "niet_vlag": "mus_ontmaskerd"
+     },
+     "dan": [
+      {
+       "telefoon": {
+        "mus": "Geheim doel gehaald: je pakte de sleutel terug en niemand wist het. Tot nu. Vertel het ze maar. Of niet."
+       }
+      }
+     ],
+     "anders": [
+      {
+       "als": {
+        "vlag": "mus_bekende"
+       },
+       "dan": [
+        {
+         "telefoon": {
+          "mus": "Geheim doel anders gehaald: je vertelde het zelf. Dat telt. Titel voor avond 2: Eerlijke Dief."
+         }
+        }
+       ],
+       "anders": [
+        {
+         "telefoon": {
+          "mus": "Geheim doel niet gehaald: ze weten het, en niet van jou. Je schuld staat nog open. Bij The Fox, en bij de groep."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "als": {
+      "vlag": "ritueel_voltooid"
+     },
+     "dan": [
+      {
+       "gevolgen": [
+        {
+         "vlag": "gerda_doel_gehaald"
+        }
+       ]
+      },
+      {
+       "telefoon": {
+        "gerda": "Geheim doel gehaald: Anselm rust. Hij zegende je bij het weggaan. Avond 2: één extra Spell Slot van level 1."
+       }
+      }
+     ],
+     "anders": [
+      {
+       "telefoon": {
+        "gerda": "Geheim doel niet gehaald: Anselm is nog in het vuur, of zonder afscheid verdwenen. Je weet nu wel wat het gefluister is."
+       }
+      }
+     ]
+    },
+    {
+     "als": {
+      "vlag": "aelwen_splinter"
+     },
+     "dan": [
+      {
+       "telefoon": {
+        "aelwen": "Geheim doel gehaald: je draagt de splinter van het oude hart. Avond 2: je vuurspreuken doen 1d6 extra. En het vuur kent je."
+       }
+      }
+     ],
+     "anders": [
+      {
+       "telefoon": {
+        "aelwen": "Geheim doel niet gehaald: de splinter ligt nog in de toren. Of niet meer. Wie zou hem hebben gepakt?"
+       }
+      }
+     ]
+    },
+    {
+     "wacht": 20
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Ver buiten de stad, op de vlakte van de Mark, staat een ruiter op een heuvel. Ze kijkt naar Kolvenmark. Ze kijkt naar de rook, of naar het licht."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Dan draait ze haar paard en rijdt naar het oosten. Daar liggen nog meer steden met een vuur in hun hart."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Embers of the March. Wordt vervolgd."
+      }
+     ]
+    },
+    {
+     "vfx": "vfx.groot.titelkaart"
+    },
+    {
+     "telefoon": {
+      "allen": "Bedankt voor het spelen. Je held en je keuzes zijn bewaard voor avond 2. Regels: System Reference Document 5.2.1 van Wizards of the Coast, CC-BY-4.0."
+     }
+    }
+   ]
+  }
+ ],
+ "gesprekken": [
+  {
+   "id": "g_aldert",
+   "met": "aldert",
+   "aanvoerder": "gerda",
+   "start": "begin",
+   "knopen": {
+    "begin": {
+     "regels": [
+      {
+       "spreker": "aldert",
+       "tekst": "“Jullie. Jullie vochten. Mijn wacht stond te kijken en jullie vochten.”"
+      },
+      {
+       "spreker": "aldert",
+       "tekst": "“Luister. Zonder het Fireheart houden de muren het tot zonsopgang. Dat zeggen de boeken. Daarna niet meer.”"
+      },
+      {
+       "spreker": "aldert",
+       "tekst": "“Ik heb niemand anders. Willen jullie het terughalen?”"
+      }
+     ],
+     "antwoorden": [
+      {
+       "tekst": "“Wie kon bij de kooi komen?”",
+       "naar": "kooi"
+      },
+      {
+       "tekst": "“Wat gebeurt er precies bij zonsopgang?”",
+       "naar": "zonsopgang"
+      },
+      {
+       "tekst": "“Wat levert het ons op?”",
+       "naar": "beloning"
+      },
+      {
+       "tekst": "“Gerda, de Hearth is jouw vuur. Zeg iets.”",
+       "voorwaarde": {
+        "aanvoerder": "gerda"
+       },
+       "naar": "gerda_spreekt"
+      },
+      {
+       "tekst": "“We gaan. Waar beginnen we?”",
+       "naar": "joost"
+      }
+     ]
+    },
+    "kooi": {
+     "regels": [
+      {
+       "spreker": "aldert",
+       "tekst": "“Niemand! Er is één sleutel en die hangt om mijn nek. Kijk. Hier.”"
+      },
+      {
+       "spreker": "aldert",
+       "tekst": "“De kooi is niet geforceerd. Iemand had een tweede sleutel. Maar er IS geen tweede sleutel.”"
+      }
+     ],
+     "telefoon": {
+      "mus": "Er is een tweede sleutel. Jij hebt hem gemaakt. Je voelt het zweet in je nek. Niemand kijkt naar jou. Nog niet."
+     },
+     "antwoorden": [
+      {
+       "tekst": "“Wat gebeurt er bij zonsopgang?”",
+       "naar": "zonsopgang"
+      },
+      {
+       "tekst": "“Wat levert het ons op?”",
+       "naar": "beloning"
+      },
+      {
+       "tekst": "“We gaan. Waar beginnen we?”",
+       "naar": "joost"
+      }
+     ]
+    },
+    "zonsopgang": {
+     "regels": [
+      {
+       "spreker": "aldert",
+       "tekst": "“De Hearth houdt een wacht om de stad. Een ring van warmte die de doden niet over durven. Zonder hart dooft die ring langzaam uit.”"
+      },
+      {
+       "spreker": "aldert",
+       "tekst": "“Bij de eerste zon is hij weg. Dan komen ze. Allemaal. Tweehonderd jaar aan doden.”"
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Op de rand van de tafel kruipt de maan een fractie verder. De klok loopt."
+      }
+     ],
+     "antwoorden": [
+      {
+       "tekst": "“Wie kon bij de kooi komen?”",
+       "naar": "kooi"
+      },
+      {
+       "tekst": "“Wat levert het ons op?”",
+       "naar": "beloning"
+      },
+      {
+       "tekst": "“We gaan. Waar beginnen we?”",
+       "naar": "joost"
+      }
+     ]
+    },
+    "beloning": {
+     "regels": [
+      {
+       "spreker": "aldert",
+       "tekst": "“Opleveren? De stad staat op het spel en jullie... Goed. Goed! Vijfhonderd goud. Uit mijn eigen kist.”"
+      },
+      {
+       "spreker": "aldert",
+       "tekst": "“En een plek aan mijn tafel. Een naam in de kroniek. Wat jullie maar willen.”"
+      }
+     ],
+     "telefoon": {
+      "bram": "Een naam in de kroniek. Je eigen naam heeft daar al een plek. Niet de goede."
+     },
+     "gevolgen": [
+      {
+       "vlag": "beloning_beloofd"
+      }
+     ],
+     "antwoorden": [
+      {
+       "tekst": "“Wie kon bij de kooi komen?”",
+       "naar": "kooi"
+      },
+      {
+       "tekst": "“We gaan. Waar beginnen we?”",
+       "naar": "joost"
+      }
+     ]
+    },
+    "gerda_spreekt": {
+     "regels": [
+      {
+       "spreker": "gerda",
+       "tekst": "“De Hearth doofde niet zomaar. Het vuur boog naar beneden, onder de stad. Het hart is niet ver.”"
+      },
+      {
+       "spreker": "aldert",
+       "tekst": "“Onder de stad? Daar is niets. Alleen de oude Sintelgrot, en die is al honderd jaar dicht. De sleutel ligt bij het smidsgilde.”"
+      }
+     ],
+     "gevolgen": [
+      {
+       "vlag": "weet_van_sintelgrot"
+      }
+     ],
+     "antwoorden": [
+      {
+       "tekst": "“We gaan. Waar beginnen we?”",
+       "naar": "joost"
+      }
+     ]
+    },
+    "joost": {
+     "regels": [
+      {
+       "spreker": "joost",
+       "tekst": "“Burgemeester! Burgemeester, wacht!”",
+       "toon": "roep"
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Een brede man met een schort vol bier baant zich een weg door de menigte. Joost Kroes, waard van The Cracked Tankard."
+      },
+      {
+       "spreker": "joost",
+       "tekst": "“The Fox. Reinout Valk. Hij zat vanmiddag aan mijn toog op te scheppen. Dat hij een klus had gedaan voor 'iemand met was onder de nagels'. Dat hij vannacht rijk zou zijn.”"
+      },
+      {
+       "spreker": "joost",
+       "tekst": "“Hij zit nu in mijn taverne. Als ie nog leeft.”"
+      }
+     ],
+     "telefoon": {
+      "mus": "The Fox. Natuurlijk. Hij weet dat jij de sleutel maakte. Als hij praat, praat hij over jou."
+     },
+     "naar": "einde"
+    }
+   }
+  },
+  {
+   "id": "g_joost",
+   "met": "joost",
+   "aanvoerder": "rouleer",
+   "start": "begin",
+   "knopen": {
+    "begin": {
+     "regels": [
+      {
+       "spreker": "joost",
+       "tekst": "“Vraag maar. Een waard hoort alles. Vooral wat hij niet wil horen.”"
+      }
+     ],
+     "antwoorden": [
+      {
+       "tekst": "“Wie zijn die mannen bij het raam?”",
+       "naar": "mannen"
+      },
+      {
+       "tekst": "“Wat hoor je over de Smidswijk?”",
+       "naar": "smidswijk"
+      },
+      {
+       "tekst": "“En het Knekelhof?”",
+       "naar": "knekelhof"
+      },
+      {
+       "tekst": "“Weet je iets van de Sterrentoren?”",
+       "naar": "toren"
+      },
+      {
+       "tekst": "“Genoeg gepraat. Naar The Fox.”",
+       "naar": "einde"
+      }
+     ]
+    },
+    "mannen": {
+     "regels": [
+      {
+       "spreker": "joost",
+       "tekst": "“Zeggen dat ze handelaren zijn. Handelaren in wat, vraag ik. Kaarsen, zeggen ze. Kaarsen! Met handen zo groot als bierkroezen.”"
+      },
+      {
+       "spreker": "joost",
+       "tekst": "“Ze kochten vanmiddag al mijn lampolie op. Zes vaten. Ze staan daar, achter de haard. Ik vind het niet fijn.”"
+      }
+     ],
+     "telefoon": {
+      "aelwen": "Zes vaten lampolie naast een open haard. Iemand wil dat deze taverne brandt, en het moet lijken op een ongeluk."
+     },
+     "antwoorden": [
+      {
+       "tekst": "“Wat hoor je over de Smidswijk?”",
+       "naar": "smidswijk"
+      },
+      {
+       "tekst": "“En het Knekelhof?”",
+       "naar": "knekelhof"
+      },
+      {
+       "tekst": "“Weet je iets van de Sterrentoren?”",
+       "naar": "toren"
+      },
+      {
+       "tekst": "“Genoeg gepraat. Naar The Fox.”",
+       "naar": "einde"
+      }
+     ]
+    },
+    "smidswijk": {
+     "regels": [
+      {
+       "spreker": "joost",
+       "tekst": "“Het smidsgilde heeft al een week huurlingen in huis. Oud-soldaten. Grete Hamerslag, de meester, laat zich niet meer zien. Dat is niets voor Grete.”"
+      },
+      {
+       "spreker": "joost",
+       "tekst": "“Hun aanvoerder dronk hier vorige week. Oude kapitein van de Grenswacht. Roet, heette hij.”"
+      }
+     ],
+     "telefoon": {
+      "bram": "Roet. Hij was hier. Aan deze toog. Je hand knijpt in je kroes tot je knokkels wit worden."
+     },
+     "gevolgen": [
+      {
+       "vlag": "hoorde_van_roet"
+      }
+     ],
+     "antwoorden": [
+      {
+       "tekst": "“En het Knekelhof?”",
+       "naar": "knekelhof"
+      },
+      {
+       "tekst": "“Weet je iets van de Sterrentoren?”",
+       "naar": "toren"
+      },
+      {
+       "tekst": "“Genoeg gepraat. Naar The Fox.”",
+       "naar": "einde"
+      }
+     ]
+    },
+    "knekelhof": {
+     "regels": [
+      {
+       "spreker": "joost",
+       "tekst": "“Wouter de doodgraver zweert dat er graven leeg zijn. Leeg van binnenuit, zegt hij. Ik zeg: Wouter drinkt.”"
+      },
+      {
+       "spreker": "joost",
+       "tekst": "“Maar Wouter drinkt al veertig jaar en dit zegt hij pas sinds een maand.”"
+      }
+     ],
+     "telefoon": {
+      "gerda": "Anselm ligt op het Knekelhof. Jij hebt hem daar zelf neergelegd."
+     },
+     "antwoorden": [
+      {
+       "tekst": "“Wat hoor je over de Smidswijk?”",
+       "naar": "smidswijk"
+      },
+      {
+       "tekst": "“Weet je iets van de Sterrentoren?”",
+       "naar": "toren"
+      },
+      {
+       "tekst": "“Genoeg gepraat. Naar The Fox.”",
+       "naar": "einde"
+      }
+     ]
+    },
+    "toren": {
+     "regels": [
+      {
+       "spreker": "joost",
+       "tekst": "“De toren van die magiër? Dicht sinds hij dood is. Maar 's nachts brandt er licht. Blauw licht. Ik heb het zelf gezien, en ik drink niet zoveel als Wouter.”"
+      }
+     ],
+     "telefoon": {
+      "aelwen": "Blauw licht. Corvijns lampen branden nog. Dat betekent dat zijn werkkamer nog werkt."
+     },
+     "antwoorden": [
+      {
+       "tekst": "“Wat hoor je over de Smidswijk?”",
+       "naar": "smidswijk"
+      },
+      {
+       "tekst": "“En het Knekelhof?”",
+       "naar": "knekelhof"
+      },
+      {
+       "tekst": "“Genoeg gepraat. Naar The Fox.”",
+       "naar": "einde"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "g_roet_voor",
+   "met": "roet",
+   "aanvoerder": "bram",
+   "start": "begin",
+   "knopen": {
+    "begin": {
+     "regels": [
+      {
+       "spreker": "roet",
+       "tekst": "“Kijk eens aan. Bram Haverford. De man die wegliep.”"
+      },
+      {
+       "spreker": "roet",
+       "tekst": "“Ik had gehoopt dat je verzopen was. Twaalf jaar, en je ziet er nog steeds uit als een slechte beslissing.”"
+      }
+     ],
+     "telefoon": {
+      "bram": "Iedereen hoort wat hij zegt. Antwoord hem. Je mag je antwoord ook hardop zeggen, in je eigen woorden."
+     },
+     "antwoorden": [
+      {
+       "tekst": "“Ik droeg zes man van die brug, Roet. Jij reed weg.”",
+       "naar": "brug"
+      },
+      {
+       "tekst": "“Waarom werk je voor haar?”",
+       "naar": "waarom"
+      },
+      {
+       "tekst": "“Geef je over. Nu kan het nog.”",
+       "naar": "overgeven"
+      }
+     ]
+    },
+    "brug": {
+     "regels": [
+      {
+       "spreker": "roet",
+       "tekst": "“Zes man. Zes man die toch doodgingen, Haverford. Ik bracht de paarden in veiligheid. De paarden waren iets waard.”"
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Er gaat iets over zijn gezicht. Heel kort. Dan is het weg."
+      }
+     ],
+     "telefoon": {
+      "bram": "Dat was bijna een bekentenis. Bijna. Als hij straks verliest, krijg je een tweede kans.",
+      "gerda": "Zes man. Jij hebt er vier van verzorgd. Drie leven nog. Je zou het kunnen zeggen."
+     },
+     "gevolgen": [
+      {
+       "vlag": "roet_brug_genoemd"
+      }
+     ],
+     "antwoorden": [
+      {
+       "tekst": "“Waarom werk je voor haar?”",
+       "naar": "waarom"
+      },
+      {
+       "tekst": "“Genoeg.”",
+       "naar": "gevecht"
+      }
+     ]
+    },
+    "waarom": {
+     "regels": [
+      {
+       "spreker": "roet",
+       "tekst": "“Geld, om te beginnen. Veel geld.”"
+      },
+      {
+       "spreker": "roet",
+       "tekst": "“En omdat ze gelijk heeft. Vraag het je priesteres eens. Vraag haar waar de doden van Kolvenmark heen gaan. Niet naar de hemel, Haverford. In de kachel.”"
+      }
+     ],
+     "telefoon": {
+      "gerda": "In de kachel. Het gefluister. Het gefluister was nooit de stem van een god."
+     },
+     "gevolgen": [
+      {
+       "vlag": "hint_zielen"
+      }
+     ],
+     "antwoorden": [
+      {
+       "tekst": "“Geef je over. Nu kan het nog.”",
+       "naar": "overgeven"
+      },
+      {
+       "tekst": "“Genoeg.”",
+       "naar": "gevecht"
+      }
+     ]
+    },
+    "overgeven": {
+     "regels": [
+      {
+       "spreker": "roet",
+       "tekst": "“Overgeven. Aan jou.”"
+      },
+      {
+       "spreker": "roet",
+       "tekst": "“Dat is grappig. Jij bent de enige hier die weet hoe dat moet.”"
+      }
+     ],
+     "naar": "gevecht"
+    },
+    "gevecht": {
+     "regels": [
+      {
+       "spreker": "roet",
+       "tekst": "“Jongens. Wakker worden.”",
+       "toon": "roep"
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Langs de muur bewegen de lege harnassen. Helmen draaien. In de vizieren brandt een bleek vuur.",
+       "vfx": "vfx.vijand.harnas_ontwaakt"
+      }
+     ],
+     "naar": "einde"
+    }
+   }
+  },
+  {
+   "id": "g_roet_na",
+   "met": "roet",
+   "aanvoerder": "bram",
+   "start": "begin",
+   "knopen": {
+    "begin": {
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "Roet zit op één knie. Zijn zwaard ligt naast hem. Hij ademt zwaar en lacht er tussendoor."
+      },
+      {
+       "spreker": "roet",
+       "tekst": "“Daar sta je dan, Haverford. Boven me. Doe wat je moet doen.”"
+      }
+     ],
+     "telefoon": {
+      "bram": "Dit is jouw moment. Wat je nu kiest, draagt Roet mee naar de grot. Of niet.",
+      "allen": "Bram is de aanvoerder. Stuur hem een voorstel als je iets wilt zeggen. Het licht op op zijn telefoon."
+     },
+     "antwoorden": [
+      {
+       "tekst": "“Vertel ze wat er op de brug gebeurde. Allemaal. Nu.”",
+       "voorwaarde": {
+        "niet_vlag": "roet_bekende"
+       },
+       "proef": {
+        "vaardigheid": "intimideren",
+        "dc": 13,
+        "wie": "bram",
+        "gelukt": "bekent",
+        "mislukt": "weigert"
+       }
+      },
+      {
+       "tekst": "“Ga met ons mee. Maak het goed. Help ons Ysolde stoppen.”",
+       "naar": "overhalen"
+      },
+      {
+       "tekst": "“Ga. Loop weg. Daar ben je goed in.”",
+       "gevolgen": [
+        {
+         "vlag": "roet_gespaard"
+        }
+       ],
+       "naar": "gespaard"
+      },
+      {
+       "tekst": "(Doden) “Dit is voor de zes op de brug.”",
+       "gevolgen": [
+        {
+         "vlag": "roet_dood"
+        }
+       ],
+       "naar": "dood"
+      }
+     ]
+    },
+    "bekent": {
+     "regels": [
+      {
+       "spreker": "roet",
+       "tekst": "“Goed. Goed dan.”"
+      },
+      {
+       "spreker": "roet",
+       "tekst": "“Ik gaf het bevel om terug te trekken. De gewonden lieten we liggen. Haverford weigerde. Hij ging terug, zes keer. Ik reed weg met de paarden.”"
+      },
+      {
+       "spreker": "roet",
+       "tekst": "“Toen ik in de stad kwam, vroeg de raad waar de rest was. Ik zei dat Haverford gevlucht was. Het was makkelijker dan de waarheid.”"
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Het is stil in het gildehuis. Alleen de smeltput pruttelt."
+      }
+     ],
+     "telefoon": {
+      "bram": "Daar is het. Twaalf jaar. Hardop, waar ze bij zijn. Je geheime doel is gehaald. Je krijgt Heroic Inspiration terug.",
+      "gerda": "Je wist het al. Nu weten ze het allemaal.",
+      "mus": "De man die wegliep, liep dus niet weg. Je kijkt anders naar Bram nu. Misschien liet hij jou daarom lopen."
+     },
+     "gevolgen": [
+      {
+       "vlag": "roet_bekende"
+      },
+      {
+       "vlag": "bram_doel_gehaald"
+      },
+      {
+       "vfx": "vfx.held.doel_gehaald"
+      }
+     ],
+     "antwoorden": [
+      {
+       "tekst": "“Ga met ons mee. Maak het goed.”",
+       "naar": "overhalen"
+      },
+      {
+       "tekst": "“Ga. En vertel het de raad. Morgen.”",
+       "gevolgen": [
+        {
+         "vlag": "roet_gespaard"
+        }
+       ],
+       "naar": "gespaard"
+      },
+      {
+       "tekst": "(Doden) “Nu weten ze het. Dat is genoeg.”",
+       "gevolgen": [
+        {
+         "vlag": "roet_dood"
+        }
+       ],
+       "naar": "dood"
+      }
+     ]
+    },
+    "weigert": {
+     "regels": [
+      {
+       "spreker": "roet",
+       "tekst": "“Er valt niets te vertellen. Er was een brug, er waren doden, ik leef nog. Einde verhaal.”"
+      }
+     ],
+     "antwoorden": [
+      {
+       "tekst": "“Ga met ons mee. Maak het goed.”",
+       "naar": "overhalen"
+      },
+      {
+       "tekst": "“Ga. Loop weg. Daar ben je goed in.”",
+       "gevolgen": [
+        {
+         "vlag": "roet_gespaard"
+        }
+       ],
+       "naar": "gespaard"
+      },
+      {
+       "tekst": "(Doden) “Dit is voor de zes op de brug.”",
+       "gevolgen": [
+        {
+         "vlag": "roet_dood"
+        }
+       ],
+       "naar": "dood"
+      }
+     ]
+    },
+    "overhalen": {
+     "regels": [
+      {
+       "spreker": "roet",
+       "tekst": "“Meegaan. Met jou. Naar beneden, naar haar.”"
+      }
+     ],
+     "antwoorden": [
+      {
+       "tekst": "“Je bent me iets schuldig. Je weet het.”",
+       "voorwaarde": {
+        "vlag": "roet_bekende"
+       },
+       "proef": {
+        "vaardigheid": "overtuigen",
+        "dc": 10,
+        "wie": "bram",
+        "gelukt": "mee",
+        "mislukt": "niet_mee"
+       }
+      },
+      {
+       "tekst": "“Je weet wat er gebeurt als de zon opkomt. Jij hebt ook mensen hier.”",
+       "voorwaarde": {
+        "niet_vlag": "roet_bekende"
+       },
+       "proef": {
+        "vaardigheid": "overtuigen",
+        "dc": 15,
+        "wie": "bram",
+        "gelukt": "mee",
+        "mislukt": "niet_mee"
+       }
+      }
+     ]
+    },
+    "mee": {
+     "regels": [
+      {
+       "spreker": "roet",
+       "tekst": "“Mijn zus woont aan de westmuur. Haar kinderen ook.”"
+      },
+      {
+       "spreker": "roet",
+       "tekst": "“Goed. Drie rondes. Langer houden mijn knieën het niet. Dan sta ik naast je, Haverford. Deze keer wel.”"
+      }
+     ],
+     "telefoon": {
+      "allen": "Roet vecht in de grot drie rondes met jullie mee. Hij doet wat Bram zegt."
+     },
+     "gevolgen": [
+      {
+       "vlag": "roet_overgehaald"
+      },
+      {
+       "vfx": "vfx.held.bondgenoot"
+      }
+     ],
+     "naar": "einde"
+    },
+    "niet_mee": {
+     "regels": [
+      {
+       "spreker": "roet",
+       "tekst": "“Nee. Ik heb genoeg gekozen voor één leven. Ik ga naar huis.”"
+      }
+     ],
+     "gevolgen": [
+      {
+       "vlag": "roet_gespaard"
+      }
+     ],
+     "naar": "einde"
+    },
+    "gespaard": {
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "Roet staat op. Hij pakt zijn zwaard niet. Hij kijkt Bram lang aan en loopt de nacht in."
+      }
+     ],
+     "naar": "einde"
+    },
+    "dood": {
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "Het is snel voorbij. Roet zegt niets meer. De smeltput pruttelt door alsof er niets gebeurd is."
+      }
+     ],
+     "telefoon": {
+      "bram": "Het voelt niet zoals je dacht. Het voelt als niets.",
+      "gerda": "Je zegt een gebed voor hem. Niet omdat hij het verdient. Omdat jij priesteres bent. En omdat je nu weet waar zijn ziel heen gaat."
+     },
+     "naar": "einde"
+    }
+   }
+  },
+  {
+   "id": "g_vos",
+   "met": "vos",
+   "aanvoerder": "mus",
+   "start": "begin",
+   "knopen": {
+    "begin": {
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "The Fox kruipt onder de trap vandaan. Zijn mooie jas zit onder het roet. Hij klopt het af, alsof dat nu het belangrijkste is."
+      },
+      {
+       "spreker": "vos",
+       "tekst": "“Mijn redders. Mijn helden. Ik heb altijd gezegd dat deze stad helden nodig had. Echt, vraag het iedereen.”"
+      },
+      {
+       "spreker": "vos",
+       "tekst": "“Jullie willen weten wat ik weet. Natuurlijk. Alles. Voor een kleine vergoeding.”"
+      }
+     ],
+     "antwoorden": [
+      {
+       "tekst": "“We hebben net je leven gered. Dat is de vergoeding.”",
+       "proef": {
+        "vaardigheid": "overtuigen",
+        "dc": 10,
+        "wie": "aanvoerder",
+        "gelukt": "praat",
+        "mislukt": "zeurt"
+       }
+      },
+      {
+       "tekst": "“Praat, of we laten je hier voor de volgende ploeg.”",
+       "proef": {
+        "vaardigheid": "intimideren",
+        "dc": 12,
+        "wie": "aanvoerder",
+        "gelukt": "praat_bang",
+        "mislukt": "zeurt"
+       }
+      },
+      {
+       "tekst": "“Hier. Tien zilver. Praat.”",
+       "gevolgen": [
+        {
+         "vlag": "vos_betaald"
+        }
+       ],
+       "naar": "praat"
+      }
+     ]
+    },
+    "zeurt": {
+     "regels": [
+      {
+       "spreker": "vos",
+       "tekst": "“Nee, nee, zo werkt het niet. Ik ben een zakenman. Ik heb onkosten. Mijn jas, bijvoorbeeld.”"
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Buiten roept iemand. De mist komt dichterbij. Er is geen tijd om te onderhandelen."
+      }
+     ],
+     "gevolgen": [
+      {
+       "tijd": 10
+      }
+     ],
+     "antwoorden": [
+      {
+       "tekst": "“Goed. Tien zilver.”",
+       "gevolgen": [
+        {
+         "vlag": "vos_betaald"
+        }
+       ],
+       "naar": "praat"
+      },
+      {
+       "tekst": "“Joost, mag je hond even bij hem zitten?”",
+       "naar": "hond"
+      }
+     ]
+    },
+    "hond": {
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "{naam:hond} gaat naast The Fox zitten. Heel dichtbij. Hij gromt niet. Hij kijkt alleen. Lang."
+      },
+      {
+       "spreker": "vos",
+       "tekst": "“Goed. Goed! Haal dat beest weg. Ik praat.”"
+      }
+     ],
+     "naar": "praat"
+    },
+    "praat_bang": {
+     "regels": [
+      {
+       "spreker": "vos",
+       "tekst": "“Rustig. Rustig! Ik praat. Ik ben een prater. Dat is het probleem.”"
+      }
+     ],
+     "naar": "praat"
+    },
+    "praat": {
+     "regels": [
+      {
+       "spreker": "vos",
+       "tekst": "“Twee dagen geleden kwam er een vrouw bij mij. Mooi kleed, groen. Handen die naar honing ruiken. Ze had een wasafdruk van een sleutel.”"
+      },
+      {
+       "spreker": "vos",
+       "tekst": "“Ik ken iemand die sloten doet. De beste van de stad. Ik heb de klus doorgegeven. De sleutel ging terug naar haar man. Een soldaat. Ik heb er een mooie korting voor gekregen.”"
+      },
+      {
+       "spreker": "vos",
+       "tekst": "“Die vrouw was Ysolde Chandler. Meesteres van het Chandlers' Guild. En haar soldaat was die oude kapitein die bij de smeden zit.”"
+      }
+     ],
+     "telefoon": {
+      "mus": "Hij heeft het over jou. “Iemand die sloten doet.” Hij kijkt je niet aan. Nog niet. De sleutel is bij Roet, in de Smidswijk. Als je hem daar terugpakt, weet niemand het ooit.",
+      "bram": "Een oude kapitein bij de smeden. Dat is Roet. Hij werkt voor haar."
+     },
+     "gevolgen": [
+      {
+       "vlag": "weet_kaarsengilde"
+      },
+      {
+       "vlag": "sleutel_bij_roet"
+      }
+     ],
+     "antwoorden": [
+      {
+       "tekst": "“Wie heeft de sleutel gemaakt?”",
+       "naar": "wie_sleutel"
+      },
+      {
+       "tekst": "“Waarom wil Ysolde het Fireheart?”",
+       "naar": "waarom"
+      },
+      {
+       "tekst": "“Waar is het hart nu?”",
+       "naar": "waar"
+      }
+     ]
+    },
+    "wie_sleutel": {
+     "regels": [
+      {
+       "spreker": "vos",
+       "tekst": "“Dat, mijn vrienden, is een beroepsgeheim. Een heler die zijn mensen noemt, is een dode heler.”"
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Hij kijkt even, heel kort, naar Sparrow. Dan weer weg."
+      }
+     ],
+     "telefoon": {
+      "mus": "Hij keek naar je. Zag iemand dat? Je kunt hem nu tegenhouden voor hij meer zegt. Of niet.",
+      "gerda": "The Fox keek even naar Sparrow. Heel even."
+     },
+     "antwoorden": [
+      {
+       "tekst": "(Sparrow) “Laat hem met rust. Hij weet niks. Toch, Fox?”",
+       "voorwaarde": {
+        "aanvoerder": "mus"
+       },
+       "proef": {
+        "vaardigheid": "misleiden",
+        "dc": 12,
+        "wie": "mus",
+        "gelukt": "mus_gered",
+        "mislukt": "mus_verraden"
+       }
+      },
+      {
+       "tekst": "“Laat maar. Waarom wil Ysolde het hart?”",
+       "naar": "waarom"
+      }
+     ]
+    },
+    "mus_gered": {
+     "regels": [
+      {
+       "spreker": "vos",
+       "tekst": "“Niks. Ik weet niks. Zij weet het.”"
+      }
+     ],
+     "telefoon": {
+      "mus": "Hij snapt de hint. Voor nu ben je veilig. Hij knipoogt. Je bent hem nu iets schuldig. Weer."
+     },
+     "antwoorden": [
+      {
+       "tekst": "“Waarom wil Ysolde het hart?”",
+       "naar": "waarom"
+      },
+      {
+       "tekst": "“Waar is het hart nu?”",
+       "naar": "waar"
+      }
+     ]
+    },
+    "mus_verraden": {
+     "regels": [
+      {
+       "spreker": "vos",
+       "tekst": "“Kom op, Merel. Ze vinden het toch wel uit. Jij hebt die sleutel gemaakt. Ik zeg het liever nu, dan word ik niet in de rivier gegooid.”"
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Het wordt stil aan tafel. Iedereen kijkt naar Sparrow."
+      }
+     ],
+     "telefoon": {
+      "mus": "Het is eruit. Wat zeg je nu? Hardop, aan tafel. Jouw woorden."
+     },
+     "gevolgen": [
+      {
+       "vlag": "mus_ontmaskerd"
+      }
+     ],
+     "antwoorden": [
+      {
+       "tekst": "“Waarom wil Ysolde het hart?”",
+       "naar": "waarom"
+      }
+     ]
+    },
+    "waarom": {
+     "regels": [
+      {
+       "spreker": "vos",
+       "tekst": "“Ik weet het niet precies. Ze zei één ding toen ze betaalde. Dat ze 'haar familie naar huis bracht'.”"
+      },
+      {
+       "spreker": "vos",
+       "tekst": "“En dat de Hearth 'niet op hout brandt'. Wat dat ook betekent. Alles brandt op hout.”"
+      }
+     ],
+     "telefoon": {
+      "gerda": "Niet op hout. Het gefluister. De namen. Je wilt er niet aan denken waar het vuur dan wel op brandt.",
+      "aelwen": "Corvijn zei ooit hetzelfde. “Een vuur dat tweehonderd jaar brandt, brandt niet op hout. Het brandt op iets wat niet opraakt.”"
+     },
+     "gevolgen": [
+      {
+       "vlag": "hint_zielen"
+      }
+     ],
+     "antwoorden": [
+      {
+       "tekst": "“Waar is het hart nu?”",
+       "naar": "waar"
+      }
+     ]
+    },
+    "waar": {
+     "regels": [
+      {
+       "spreker": "vos",
+       "tekst": "“Onder de stad. Waar anders? De oude Sintelgrot. Alleen de smeden hebben de sleutel van de grote poort.”"
+      },
+      {
+       "spreker": "vos",
+       "tekst": "“Wil je daar binnen zonder sleutel, dan moet je door het riool. En in het riool woont het Guild.”"
+      },
+      {
+       "spreker": "vos",
+       "tekst": "“Nog één ding, gratis. Ysolde heeft het niet alleen gedaan. Ze heeft iets meegenomen uit het Knekelhof. En uit de toren van die magiër. Als je haar wilt tegenhouden, zou ik daar ook kijken.”"
+      }
+     ],
+     "gevolgen": [
+      {
+       "vlag": "weet_van_sintelgrot"
+      },
+      {
+       "voorwerp": "wasafdruk",
+       "aan": "groep"
+      }
+     ],
+     "naar": "einde"
+    }
+   }
+  },
+  {
+   "id": "g_wouter",
+   "met": "wouter",
+   "aanvoerder": "gerda",
+   "start": "begin",
+   "knopen": {
+    "begin": {
+     "regels": [
+      {
+       "spreker": "wouter",
+       "tekst": "“Een, twee, drie, vier. Vier levenden. Goed. Dat is goed. De rest hier telt niet meer mee.”"
+      },
+      {
+       "spreker": "wouter",
+       "tekst": "“Priesteres Anvil. U bent het. Ik dacht al. Uw leermeester, priesteres. Het spijt me. Ik kon er niets aan doen.”"
+      }
+     ],
+     "antwoorden": [
+      {
+       "tekst": "“Wat is er met de graven gebeurd?”",
+       "naar": "graven"
+      },
+      {
+       "tekst": "“Was hier iemand van het Chandlers' Guild?”",
+       "naar": "gilde"
+      },
+      {
+       "tekst": "“Blijf binnen, Wouter. Wij doen dit.”",
+       "naar": "einde"
+      }
+     ]
+    },
+    "graven": {
+     "regels": [
+      {
+       "spreker": "wouter",
+       "tekst": "“Sinds een maand. Elke nacht een paar. Ik leg ze erin, en 's morgens zijn ze weg. Alleen as. Warme as.”"
+      },
+      {
+       "spreker": "wouter",
+       "tekst": "“En als de mist komt, klimmen de oude botten eruit. Die van de oorlog. Die zijn er altijd al geweest. Maar ze waren altijd stil.”"
+      }
+     ],
+     "telefoon": {
+      "gerda": "Warme as. Zoals je zou vinden in een haard. De doden van Kolvenmark gaan niet de grond in. Ze gaan het vuur in."
+     },
+     "antwoorden": [
+      {
+       "tekst": "“Was hier iemand van het Chandlers' Guild?”",
+       "naar": "gilde"
+      },
+      {
+       "tekst": "“Blijf binnen, Wouter. Wij doen dit.”",
+       "naar": "einde"
+      }
+     ]
+    },
+    "gilde": {
+     "regels": [
+      {
+       "spreker": "wouter",
+       "tekst": "“Een vrouw. Groene mantel. Vorige week. Ze wilde in de kapel, in de kist van Vader Anselm. Ze kon het slot niet open.”"
+      },
+      {
+       "spreker": "wouter",
+       "tekst": "“Ze huilde, priesteres. Ze stond daar bij het graf van haar familie en ze huilde. Toen ging ze weg.”"
+      }
+     ],
+     "telefoon": {
+      "mus": "Ze huilde? De vrouw die een hele stad in gevaar brengt? Daar klopt iets niet. Of juist wel."
+     },
+     "gevolgen": [
+      {
+       "vlag": "ysolde_huilde"
+      }
+     ],
+     "antwoorden": [
+      {
+       "tekst": "“Wat is er met de graven gebeurd?”",
+       "naar": "graven"
+      },
+      {
+       "tekst": "“Blijf binnen, Wouter. Wij doen dit.”",
+       "naar": "einde"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "g_ysolde",
+   "met": "ysolde",
+   "aanvoerder": "rouleer",
+   "start": "begin",
+   "knopen": {
+    "begin": {
+     "regels": [
+      {
+       "spreker": "ysolde",
+       "tekst": "“Jullie zijn gekomen. Goed. Ik wilde dat iemand het zag.”"
+      },
+      {
+       "spreker": "ysolde",
+       "tekst": "“Weten jullie wat dit is? Ze noemen het het Fireheart. Het is een graf. Het grootste graf van de Mark.”"
+      },
+      {
+       "spreker": "ysolde",
+       "tekst": "“Mijn grootmoeder zit erin. Mijn vader. Mijn broer, sinds vorig jaar. Ik hoor ze, als ik dichtbij genoeg kom. Ze hebben het koud. Is dat niet grappig? In een vuur. Ze hebben het koud.”"
+      }
+     ],
+     "telefoon": {
+      "gerda": "Ze heeft gelijk. Je weet dat ze gelijk heeft. Anselm zit er ook in."
+     },
+     "antwoorden": [
+      {
+       "tekst": "“Als je het hart breekt, sterft de stad.”",
+       "naar": "stad"
+      },
+      {
+       "tekst": "“Waarom heb je het niet gewoon gezegd? Aan de raad, aan iemand?”",
+       "naar": "raad"
+      },
+      {
+       "tekst": "“Je hebt huurlingen op ons afgestuurd. Een taverne in brand gestoken.”",
+       "naar": "huurlingen"
+      }
+     ]
+    },
+    "stad": {
+     "regels": [
+      {
+       "spreker": "ysolde",
+       "tekst": "“De stad. Ja. De stad die tweehonderd jaar warm bleef door haar eigen doden te verbranden. Die stad.”"
+      },
+      {
+       "spreker": "ysolde",
+       "tekst": "“Laat ze maar eens zelf op de muren staan. Zoals ieder ander dorp in de Mark. Zoals mensen.”"
+      }
+     ],
+     "naar": "keuzepunt"
+    },
+    "raad": {
+     "regels": [
+      {
+       "spreker": "ysolde",
+       "tekst": "“Dat heb ik gedaan. Drie keer. De burgemeester bedankte me voor mijn zorgen en liet me de trap af brengen.”"
+      },
+      {
+       "spreker": "ysolde",
+       "tekst": "“Vrijbloed weet het, kinderen. Alle burgemeesters weten het. Het staat in de ambtsketen gegraveerd. Aan de binnenkant.”"
+      }
+     ],
+     "telefoon": {
+      "bram": "De burgemeester. Zijn trillende handen. Je dacht dat het angst was. Misschien was het schuld."
+     },
+     "gevolgen": [
+      {
+       "vlag": "aldert_wist_het"
+      }
+     ],
+     "naar": "keuzepunt"
+    },
+    "huurlingen": {
+     "regels": [
+      {
+       "spreker": "ysolde",
+       "tekst": "“Ik heb mensen betaald om The Fox stil te houden. Niet om hem te doden. Het vuur was een ongeluk.”"
+      },
+      {
+       "spreker": "ysolde",
+       "tekst": "“Nee. Dat is gelogen. Ik wist dat het kon gebeuren. Ik vond het niet erg genoeg. Zo ver ben ik al.”"
+      }
+     ],
+     "naar": "keuzepunt"
+    },
+    "keuzepunt": {
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "Ysolde houdt haar kaars boven het hart. De vlam buigt naar beneden, naar de steen, alsof hij naar huis wil."
+      }
+     ],
+     "antwoorden": [
+      {
+       "tekst": "“Als je het hart breekt, sterft de stad.”",
+       "naar": "stad"
+      },
+      {
+       "tekst": "“Waarom heb je het niet gewoon gezegd? Aan de raad, aan iemand?”",
+       "naar": "raad"
+      },
+      {
+       "tekst": "“Je hebt huurlingen op ons afgestuurd. Een taverne in brand gestoken.”",
+       "naar": "huurlingen"
+      },
+      {
+       "tekst": "“Genoeg gepraat.”",
+       "naar": "einde"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "g_ysolde_mus",
+   "met": "ysolde",
+   "aanvoerder": "mus",
+   "start": "mus_moment",
+   "knopen": {
+    "mus_moment": {
+     "regels": [
+      {
+       "spreker": "ysolde",
+       "tekst": "“En jij. Kleine Sparrow. Ik heb je nooit bedankt. Zonder jouw sleutel was ik hier niet.”"
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Het wordt stil op het eiland. Iedereen kijkt naar Sparrow."
+      }
+     ],
+     "gevolgen": [
+      {
+       "vlag": "mus_ontmaskerd"
+      }
+     ],
+     "antwoorden": [
+      {
+       "tekst": "Luisteren naar wat ze nog meer zegt.",
+       "voorwaarde": {
+        "voorwerp": "zegel_van_rust"
+       },
+       "naar": "aanbod"
+      },
+      {
+       "tekst": "Ze kijken naar je. Zeg iets.",
+       "voorwaarde": {
+        "niet_vlag": "zegel_gevonden"
+       },
+       "naar": "mus_kiest"
+      }
+     ]
+    },
+    "aanbod": {
+     "regels": [
+      {
+       "spreker": "ysolde",
+       "tekst": "“Ik weet van je schuld bij The Fox. Ik betaal hem. Alles. Geef mij alleen dat zilveren Zegel uit de tas van jullie priesteres. Jij kunt dat. Niemand ziet het.”"
+      }
+     ],
+     "naar": "mus_kiest"
+    },
+    "mus_kiest": {
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "Sparrow moet kiezen. Op haar telefoon staat de vraag. Niemand anders ziet wat ze kiest."
+      }
+     ],
+     "telefoon": {
+      "mus": "Liegen: zeg dat Ysolde liegt (Deception DC 14). Bekennen: zeg de waarheid, hardop. Heeft de groep het Zegel, dan kun je ook verraden: pak het en geef het haar. Je schuld is dan weg."
+     },
+     "antwoorden": [
+      {
+       "tekst": "(Sparrow liegt) “Ik heb die vrouw nog nooit gezien.”",
+       "voorwaarde": {
+        "aanvoerder": "mus"
+       },
+       "proef": {
+        "vaardigheid": "misleiden",
+        "dc": 14,
+        "wie": "mus",
+        "gelukt": "leugen_lukt",
+        "mislukt": "leugen_faalt"
+       }
+      },
+      {
+       "tekst": "(Sparrow bekent) “Het was ik. Ik maakte de sleutel. Ik wist niet waarvoor.”",
+       "voorwaarde": {
+        "aanvoerder": "mus"
+       },
+       "gevolgen": [
+        {
+         "vlag": "mus_bekende"
+        },
+        {
+         "vlag": "voordeel_ysolde"
+        }
+       ],
+       "naar": "bekend"
+      },
+      {
+       "tekst": "(Sparrow verraadt) Pak het Zegel.",
+       "voorwaarde": {
+        "aanvoerder": "mus",
+        "voorwerp": "zegel_van_rust"
+       },
+       "gevolgen": [
+        {
+         "vlag": "mus_verraadde"
+        },
+        {
+         "neem_voorwerp": "zegel_van_rust"
+        },
+        {
+         "vlag": "zegel_bij_ysolde"
+        }
+       ],
+       "naar": "verraad"
+      }
+     ]
+    },
+    "leugen_lukt": {
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "Sparrow kijkt Ysolde recht aan en haalt haar schouders op. Zo overtuigend dat zelfs Ysolde twijfelt."
+      },
+      {
+       "spreker": "ysolde",
+       "tekst": "“Hm. Dan heb ik me vergist. Het is donker hier.”"
+      }
+     ],
+     "telefoon": {
+      "mus": "Je bent er weer mee weg. Je bent er altijd mee weg. Waarom voelt het dit keer niet zo?"
+     },
+     "gevolgen": [
+      {
+       "wis_vlag": "mus_ontmaskerd"
+      },
+      {
+       "vlag": "mus_loog"
+      }
+     ],
+     "naar": "keuzepunt_na_mus"
+    },
+    "leugen_faalt": {
+     "regels": [
+      {
+       "spreker": "ysolde",
+       "tekst": "“Ach, kind. Ik heb je gezien in de werkplaats van The Fox. Je had wasresten op je mouw. Net als ik.”"
+      }
+     ],
+     "naar": "keuzepunt_na_mus"
+    },
+    "bekend": {
+     "regels": [
+      {
+       "spreker": "ysolde",
+       "tekst": "“Eerlijk. Wat jammer. Eerlijke mensen zijn zo moeilijk om te kopen.”"
+      }
+     ],
+     "naar": "keuzepunt_na_mus"
+    },
+    "verraad": {
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "Sparrow is snel. Zo snel dat Gerda het pas merkt als het Zegel al in Ysoldes hand ligt."
+      },
+      {
+       "spreker": "ysolde",
+       "tekst": "“Dank je. Je schuld is betaald. Je bent nu net zo schuldig als ik. Welkom.”"
+      }
+     ],
+     "telefoon": {
+      "mus": "Het Zegel is weg. Je schuld ook. Je kunt het terughalen: sta naast Ysolde in het gevecht en speel Fast Hands.",
+      "gerda": "Je tas is lichter. Het Zegel. Sparrow."
+     },
+     "naar": "keuzepunt_na_mus"
+    },
+    "keuzepunt_na_mus": {
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "Ysolde draait zich weer naar het hart."
+      }
+     ],
+     "naar": "einde"
+    }
+   }
+  },
+  {
+   "id": "g_ysolde_slot",
+   "met": "ysolde",
+   "aanvoerder": "rouleer",
+   "start": "keuze",
+   "knopen": {
+    "keuze": {
+     "regels": [
+      {
+       "spreker": "ysolde",
+       "tekst": "“Nou? Ga je me tegenhouden? Of kijk je toe?”"
+      }
+     ],
+     "antwoorden": [
+      {
+       "tekst": "“Er is een derde weg. Het Zegel van Anselm en de formule van Corvijn. Help ons.”",
+       "voorwaarde": {
+        "vlag": [
+         "zegel_gevonden",
+         "formule_gevonden",
+         "ysolde_huilde"
+        ],
+        "niet_vlag": "zegel_bij_ysolde"
+       },
+       "proef": {
+        "vaardigheid": "overtuigen",
+        "dc": 12,
+        "wie": "aanvoerder",
+        "gelukt": "overtuigd",
+        "mislukt": "niet_overtuigd"
+       }
+      },
+      {
+       "tekst": "“Er is een derde weg. Het Zegel van Anselm en de formule van Corvijn. Help ons.”",
+       "voorwaarde": {
+        "vlag": [
+         "zegel_gevonden",
+         "formule_gevonden"
+        ],
+        "niet_vlag": [
+         "ysolde_huilde",
+         "zegel_bij_ysolde"
+        ]
+       },
+       "proef": {
+        "vaardigheid": "overtuigen",
+        "dc": 16,
+        "wie": "aanvoerder",
+        "gelukt": "overtuigd",
+        "mislukt": "niet_overtuigd"
+       }
+      },
+      {
+       "tekst": "“Stap weg van het hart, Ysolde. Laatste kans.”",
+       "naar": "gevecht"
+      }
+     ]
+    },
+    "overtuigd": {
+     "regels": [
+      {
+       "spreker": "ysolde",
+       "tekst": "“Eén voor één. Zonder dat de muren vallen.”"
+      },
+      {
+       "spreker": "ysolde",
+       "tekst": "“Daar heb ik tien jaar naar gezocht. En jullie vonden het in één nacht.”"
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Ze laat de kaars zakken. Ze huilt niet. Ze lacht, heel kort, alsof iemand haar een grap vertelde die ze al lang kende."
+      },
+      {
+       "spreker": "ysolde",
+       "tekst": "“Goed. Maar ze zullen niet blij zijn dat we komen. Ze weten niet meer wat helpen is.”"
+      }
+     ],
+     "gevolgen": [
+      {
+       "vlag": "ysolde_helpt"
+      },
+      {
+       "vfx": "vfx.groot.ysolde_kaars_zakt"
+      }
+     ],
+     "naar": "einde"
+    },
+    "niet_overtuigd": {
+     "regels": [
+      {
+       "spreker": "ysolde",
+       "tekst": "“Een zegel. Een formule. Mooie woorden van dode mannen die zelf nooit iets durfden.”"
+      },
+      {
+       "spreker": "ysolde",
+       "tekst": "“Nee. Ik heb lang genoeg gewacht op mannen met formules.”"
+      }
+     ],
+     "naar": "gevecht"
+    },
+    "gevecht": {
+     "regels": [
+      {
+       "spreker": "ysolde",
+       "tekst": "“Ik wilde dat het niet zo hoefde.”"
+      },
+      {
+       "spreker": "ysolde",
+       "tekst": "“Grootmoeder. Vader. Kom maar.”",
+       "toon": "roep"
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Ysolde blaast haar kaars uit. Elke vlam in de grot buigt naar haar toe.",
+       "vfx": "vfx.groot.ysolde_fase_1"
+      }
+     ],
+     "naar": "einde"
+    }
+   }
+  }
+ ],
+ "gevechten": [
+  {
+   "id": "grot_ritueel",
+   "kaart": "sintelgrot",
+   "doel": "Houd het ritueel 3 rondes vol. Ysolde houdt het hart stil.",
+   "vijanden": [
+    {
+     "monster": "asflard",
+     "aantal": 4,
+     "waar": "Ronde 1: vier uit de wanden. Elke ronde daarna vier nieuwe.",
+     "gedrag": [
+      "Loop naar het altaar."
+     ]
+    },
+    {
+     "monster": "schaduw",
+     "aantal": 2,
+     "waar": "Ronde 2: twee uit het plafond.",
+     "gedrag": [
+      "Val wie op het altaar staat aan."
+     ]
+    }
+   ],
+   "terrein": [
+    {
+     "id": "altaar",
+     "naam": "Altaar",
+     "regel": "Gerda en Aelwen (of wie hen vervangt) geven elke beurt hun actie aan het ritueel.",
+     "vfx": "vfx.terrein.altaar_gloed"
+    },
+    {
+     "id": "richels",
+     "naam": "Richels",
+     "regel": "Val in de lava: vijanden weg, helden 4d6 vuur."
+    }
+   ],
+   "gebeurtenissen": [
+    {
+     "wanneer": "ronde 2, start",
+     "regels": [
+      {
+       "spreker": "ysolde",
+       "tekst": "“Grootmoeder? Grootmoeder, ik ben het!”",
+       "toon": "roep"
+      }
+     ],
+     "wat": "Een van de Ash Husks blijft staan en kijkt naar Ysolde. Hij doet niet mee in deze ronde.",
+     "gevolgen": []
+    },
+    {
+     "wanneer": "ronde 3, einde",
+     "regels": [
+      {
+       "spreker": "anselm",
+       "tekst": "“Gerda. Dank je. Het is niet meer warm.”",
+       "toon": "fluister"
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Alle Ash Husks blijven staan. Ze kijken omhoog. En dan, één voor één, lossen ze op in licht.",
+       "vfx": "vfx.groot.ritueel_klaar"
+      }
+     ],
+     "wat": "Gevecht voorbij.",
+     "gevolgen": [
+      {
+       "vlag": "ritueel_voltooid"
+      }
+     ]
+    }
+   ],
+   "blaf": {
+    "asflard": [
+     "(een vrouw) “Waar is mijn huis?”",
+     "(een soldaat) “Houd de linie!”",
+     "(een kind) “Mag ik nu slapen?”"
+    ]
+   },
+   "winst": [],
+   "verlies": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Het ritueel breekt. Het hart klopt weer rood. Ysolde schreeuwt."
+      }
+     ]
+    },
+    {
+     "gevolgen": [
+      {
+       "wis_vlag": "ysolde_helpt"
+      },
+      {
+       "naar": "eindstemming"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grot_voorhal",
+   "kaart": "sintelgrot",
+   "doel": "Kom langs de wachters en de schaduwen naar de brug.",
+   "vijanden": [
+    {
+     "monster": "schaduw",
+     "aantal": 2,
+     "waar": "In de schaduw van de pilaren bij de ingang.",
+     "gedrag": [
+      "Glijd naar de held met de laagste Kracht.",
+      "Verstop je achter een pilaar na een aanval."
+     ]
+    },
+    {
+     "monster": "cultist",
+     "aantal": 2,
+     "naam": "Kaarsdrager",
+     "waar": "Bij het begin van de glazen brug.",
+     "gedrag": [
+      "Blijf bij de brug.",
+      "Val de dichtstbijzijnde held aan."
+     ]
+    },
+    {
+     "monster": "schaduw",
+     "aantal": 1,
+     "waar": "Alleen als het later dan 05:00 is (vlag grot_laat). Komt in ronde 2 uit de wand.",
+     "gedrag": [
+      "Glijd naar de held met de laagste Kracht."
+     ]
+    },
+    {
+     "monster": "cultist",
+     "aantal": 1,
+     "waar": "Alleen bij vlag ysolde_gewaarschuwd. Staat al klaar bij de brug.",
+     "gedrag": [
+      "Val de dichtstbijzijnde held aan."
+     ]
+    }
+   ],
+   "terrein": [
+    {
+     "id": "richels",
+     "naam": "Richels",
+     "regel": "Wie van een richel geduwd wordt, valt in de lava. Vijanden: weg. Helden: 4d6 vuur, en ze klimmen terug op het dichtstbijzijnde vak (kost hun hele beweging).",
+     "vfx": "vfx.terrein.lava_spat"
+    },
+    {
+     "id": "pilaren",
+     "naam": "Pilaren",
+     "regel": "Volledige dekking. Bram kan een gebarsten pilaar omduwen (Atletiek 14): lijn van 4,5 m, Behendigheid 13 of 3d6 stomp."
+    },
+    {
+     "id": "brug",
+     "naam": "Brug van zwart glas",
+     "regel": "Smal, één wezen breed. Wie erop geraakt wordt door een kritieke treffer, glijdt 1,5 m."
+    }
+   ],
+   "gebeurtenissen": [
+    {
+     "wanneer": "ronde 2, start",
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "Uit de wand stapt nog een schaduw. De mist is jullie gevolgd."
+      }
+     ],
+     "wat": "Extra schaduw verschijnt.",
+     "voorwaarde": {
+      "vlag": "grot_laat"
+     },
+     "gevolgen": []
+    },
+    {
+     "wanneer": "start",
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "Ze wisten dat jullie kwamen. Bij de brug staat een extra wachter klaar."
+      }
+     ],
+     "wat": "Extra kaarsdrager bij de brug.",
+     "voorwaarde": {
+      "vlag": "ysolde_gewaarschuwd"
+     },
+     "gevolgen": []
+    },
+    {
+     "wanneer": "start",
+     "regels": [
+      {
+       "spreker": "roet",
+       "tekst": "“Linkerflank, Haverford. Ik neem rechts.”"
+      }
+     ],
+     "wat": "Roet vecht mee als bondgenoot, 3 rondes. Hij doet wat Bram op de telefoon kiest: aanvallen of een held dekken (aanvallen op die held nadeel).",
+     "voorwaarde": {
+      "vlag": "roet_overgehaald"
+     },
+     "gevolgen": []
+    },
+    {
+     "wanneer": "ronde 3, einde",
+     "regels": [
+      {
+       "spreker": "roet",
+       "tekst": "“Mijn knieën. Ik zei het toch. Ga. Ik houd de ingang.”"
+      }
+     ],
+     "wat": "Roet stapt uit het gevecht en blijft bij de ingang.",
+     "voorwaarde": {
+      "vlag": "roet_overgehaald"
+     },
+     "gevolgen": []
+    }
+   ],
+   "blaf": {
+    "cultist": [
+     "“Ze is bijna klaar!”",
+     "“Laat haar met rust!”"
+    ],
+    "schaduw": [
+     "(een zucht van heel ver weg)",
+     "“Koud... zo koud...”"
+    ]
+   },
+   "winst": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "De brug van zwart glas ligt open. Aan de overkant wacht ze."
+      }
+     ]
+    }
+   ],
+   "verlies": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Jullie worden wakker naast de brug. De schaduwen zijn weg. Ysolde heeft ze teruggeroepen. Ze wil jullie zien."
+      }
+     ]
+    },
+    {
+     "gevolgen": [
+      {
+       "leven": {
+        "wie": "allen",
+        "hoeveel": "+1d8"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grot_ysolde",
+   "kaart": "sintelgrot",
+   "doel": "Versla Ysolde. Of houd het ritueel op het altaar drie rondes vol.",
+   "nevendoel": "Ritueel: twee helden op het altaar geven elke beurt hun actie. Bij voorkeur Gerda en Aelwen. Na 3 rondes (2 met splinter of met de band tussen Gerda en Aelwen) is het ritueel voltooid. Vereist Zegel en formule.",
+   "vijanden": [
+    {
+     "monster": "ysolde",
+     "aantal": 1,
+     "waar": "Naast het altaar.",
+     "gedrag": [
+      "Fase 1: blijf bij het altaar. Kaarsvlam op wie het verst weg staat, Kaarsmes op wie naast haar staat.",
+      "Om de beurt: roep 2 Ash Husks uit de wand.",
+      "Fase 2: ga achter wie op het altaar staat. Gebruik Trek aan de splinter op Aelwen als die het ritueel doet."
+     ]
+    },
+    {
+     "monster": "asflard",
+     "aantal": 0,
+     "waar": "Komen in fase 1 om de beurt met twee uit de wand. Maximaal 6 tegelijk.",
+     "gedrag": [
+      "Loop naar het altaar. Val wie erop staat aan."
+     ]
+    }
+   ],
+   "terrein": [
+    {
+     "id": "richels",
+     "naam": "Richels",
+     "regel": "Val in de lava: vijanden weg, helden 4d6 vuur.",
+     "vfx": "vfx.terrein.lava_spat"
+    },
+    {
+     "id": "altaar",
+     "naam": "Altaar",
+     "regel": "Twee vakken. Wie erop staat en Zegel of formule heeft, kan het ritueel doen (actie). Telefoon toont een kaart 'Ritueel'.",
+     "vfx": "vfx.terrein.altaar_gloed"
+    },
+    {
+     "id": "pilaren",
+     "naam": "Pilaren",
+     "regel": "Omduwen (Atletiek 14): lijn van 4,5 m, Behendigheid 13 of 3d6 stomp."
+    },
+    {
+     "id": "lavarand",
+     "naam": "Stijgende lava",
+     "regel": "Fase 2: einde van elke ronde wordt de buitenste rij vakken lava. Na 3 rondes breekt de brug af.",
+     "vfx": "vfx.terrein.lava_stijgt"
+    }
+   ],
+   "gebeurtenissen": [
+    {
+     "wanneer": "start",
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "Sparrow wijst. “Ze laat altijd haar linkerkant open. Ik heb haar zien oefenen.”"
+      }
+     ],
+     "wat": "Alle helden Advantage in de eerste ronde.",
+     "voorwaarde": {
+      "vlag": "mus_bekende"
+     },
+     "gevolgen": []
+    },
+    {
+     "wanneer": "Ysolde op 44 leven of minder (fase 2)",
+     "regels": [
+      {
+       "spreker": "ysolde",
+       "tekst": "“Nee. Nee! Niet nu! Ik ben zo dichtbij!”",
+       "toon": "roep"
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "De grot schreeuwt. Scheuren lopen door het plafond. De lava begint te stijgen.",
+       "vfx": "vfx.groot.ysolde_fase_2"
+      }
+     ],
+     "wat": "Fase 2. Schermschud. Ysolde twee aanvallen per beurt. Lava stijgt.",
+     "gevolgen": []
+    },
+    {
+     "wanneer": "fase 2, eerste beurt van Ysolde",
+     "regels": [
+      {
+       "spreker": "ysolde",
+       "tekst": "“Jij draagt een stukje van ze, elf. Geef het terug.”"
+      }
+     ],
+     "wat": "Trek aan de splinter op Aelwen.",
+     "voorwaarde": {
+      "vlag": "aelwen_splinter"
+     },
+     "gevolgen": []
+    },
+    {
+     "wanneer": "eerste ritueelbeurt",
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "Gerda en Aelwen kijken elkaar aan. Ze hoeven niets te zeggen. Het ritueel gaat sneller."
+      }
+     ],
+     "wat": "Het ritueel duurt 2 rondes in plaats van 3.",
+     "voorwaarde": {
+      "of": [
+       {
+        "vlag": "aelwen_gerda_band"
+       },
+       {
+        "vlag": "aelwen_splinter"
+       }
+      ]
+     },
+     "gevolgen": []
+    },
+    {
+     "wanneer": "ritueel ronde 1 gedaan",
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "Het hart klopt langzamer. Uit de wanden stijgen bleke lichtjes op.",
+       "vfx": "vfx.groot.zielen_stroom"
+      }
+     ],
+     "wat": "Telefoon van Gerda: 'Ze horen je. Houd vol.'",
+     "gevolgen": []
+    },
+    {
+     "wanneer": "ritueel ronde 2 gedaan",
+     "regels": [
+      {
+       "spreker": "anselm",
+       "tekst": "“Gerda. Ik ben er. Ik ben hier.”",
+       "toon": "fluister"
+      }
+     ],
+     "wat": "Ziel van Anselm verschijnt boven het altaar.",
+     "gevolgen": []
+    },
+    {
+     "wanneer": "ritueel voltooid",
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "Het hart houdt op met kloppen. Het licht niet meer rood op. Het licht wit. En het is stil.",
+       "vfx": "vfx.groot.ritueel_klaar"
+      }
+     ],
+     "wat": "Gevecht stopt. Ysolde valt op haar knieën.",
+     "gevolgen": [
+      {
+       "vlag": "ritueel_voltooid"
+      }
+     ]
+    },
+    {
+     "wanneer": "Ysolde op 0 leven",
+     "regels": [
+      {
+       "spreker": "ysolde",
+       "tekst": "“Goed. Goed dan. Ik heb het geprobeerd, grootmoeder.”"
+      }
+     ],
+     "wat": "Gevecht voorbij.",
+     "gevolgen": [
+      {
+       "vlag": "ysolde_verslagen"
+      }
+     ]
+    }
+   ],
+   "blaf": {
+    "ysolde": [
+     "“Hoor je ze niet?”",
+     "“Ze hebben het KOUD!”",
+     "“Ik wil alleen dat ze naar huis gaan.”",
+     "“Jullie zijn geen helden. Jullie zijn stokers.”"
+    ],
+    "asflard": [
+     "(een stem van een kind) “Mama?”",
+     "(een soldaat) “Houd de linie!”"
+    ]
+   },
+   "winst": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Ysolde zit op haar knieën naast het altaar. Haar kaars is uit. Het Fireheart klopt, langzaam, alsof het wacht wat jullie gaan doen."
+      }
+     ]
+    }
+   ],
+   "verlies": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Jullie vallen. Een voor een. Het laatste wat jullie zien, is Ysolde die haar hand op het hart legt."
+      },
+      {
+       "spreker": "ysolde",
+       "tekst": "“Het spijt me. Echt.”"
+      }
+     ]
+    },
+    {
+     "gevolgen": [
+      {
+       "einde": "einde_breek"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "knekelhof",
+   "kaart": "knekelhof",
+   "doel": "Versla de ondoden.",
+   "nevendoel": "Houd de kapel vrij. Zolang er geen ondode in de kapel staat, gloeit de vloer.",
+   "vijanden": [
+    {
+     "monster": "skelet",
+     "aantal": 4,
+     "waar": "Uit vier open graven verspreid over het hof.",
+     "gedrag": [
+      "Twee schieten met de boog van achter grafstenen.",
+      "Twee lopen naar de dichtstbijzijnde held.",
+      "Gaan nooit de kapel in tenzij er een held in staat."
+     ]
+    },
+    {
+     "monster": "ghoul",
+     "aantal": 1,
+     "naam": "Grafeter",
+     "waar": "Klimt in ronde 2 uit het graf van Anselm, achter de kapel.",
+     "gedrag": [
+      "Val de held met het minste leven aan.",
+      "Gebruikt Klauw tot iemand verlamd is, dan Beet op die held."
+     ]
+    },
+    {
+     "monster": "schaduw",
+     "aantal": 1,
+     "waar": "Alleen als het later dan 03:00 is. Komt in ronde 3 uit de mist over de muur.",
+     "gedrag": [
+      "Glijdt naar de held met het minste leven.",
+      "Vermijdt Gerda als die een heilig symbool omhoog houdt (na Turn Undead)."
+     ]
+    }
+   ],
+   "terrein": [
+    {
+     "id": "grafstenen",
+     "naam": "Grafstenen",
+     "regel": "Halve dekking."
+    },
+    {
+     "id": "kapel",
+     "naam": "Gewijde kapel",
+     "regel": "Ondoden binnen de kapel hebben nadeel op aanvallen en reddingsworpen. Helden binnen krijgen 1 tijdelijk leven per ronde.",
+     "vfx": "vfx.terrein.gewijde_vloer"
+    },
+    {
+     "id": "open_graf",
+     "naam": "Open graven",
+     "regel": "Wie erin valt of erin geduwd wordt: 1d6 stomp, ligt, en kost 3 m om eruit te klimmen."
+    },
+    {
+     "id": "mist",
+     "naam": "Mist van de Asgrauwen",
+     "regel": "Kniehoog. Wie erin staat en geraakt wordt door necrotische schade, krijgt 1 extra schade."
+    }
+   ],
+   "gebeurtenissen": [
+    {
+     "wanneer": "ronde 2, start",
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "Achter de kapel scheurt de aarde open. Iets met lange armen en een open mond trekt zich omhoog.",
+       "vfx": "vfx.vijand.graf_scheurt"
+      }
+     ],
+     "wat": "Grafeter verschijnt.",
+     "gevolgen": []
+    },
+    {
+     "wanneer": "ronde 3, start",
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "Jullie zijn laat. De mist heeft iets meegebracht."
+      }
+     ],
+     "wat": "Schaduw verschijnt op de muur.",
+     "voorwaarde": {
+      "klok_na": "03:00"
+     },
+     "gevolgen": []
+    },
+    {
+     "wanneer": "Gerda speelt Turn Undead",
+     "regels": [
+      {
+       "spreker": "gerda",
+       "tekst": "“Licht! Nu!”",
+       "toon": "roep",
+       "vfx": "vfx.spreuk.ondoden_verdrijven"
+      }
+     ],
+     "wat": "Telefoon van Gerda: 'Je voelt het. Ze willen niet weg. Ze willen naar huis. Dat is iets anders.'",
+     "gevolgen": []
+    }
+   ],
+   "blaf": {
+    "skelet": [
+     "(klepperend gerammel)",
+     "(een roestig hoornsignaal, van heel ver weg)"
+    ],
+    "ghoul": [
+     "“Warm... jullie zijn zo warm...”",
+     "“Honger. Honger.”"
+    ]
+   },
+   "winst": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "De botten liggen weer stil. Wouter komt uit zijn schuurtje en begint te tellen."
+      }
+     ]
+    }
+   ],
+   "verlies": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Jullie worden wakker in de kapel. Wouter heeft jullie naar binnen gesleept, één voor één. De ondoden staan buiten. Ze komen niet binnen."
+      },
+      {
+       "spreker": "wouter",
+       "tekst": "“Achttien, negentien. Het licht. Ze haten het licht. Wacht hier maar tot het rustiger wordt.”"
+      }
+     ]
+    },
+    {
+     "gevolgen": [
+      {
+       "tijd": 30
+      },
+      {
+       "leven": {
+        "wie": "allen",
+        "hoeveel": "+1d8"
+       }
+      },
+      {
+       "vlag": "knekelhof_verloren"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "proloog_markt",
+   "kaart": "markt",
+   "doel": "Versla de Ash Husks die over de muur komen.",
+   "vijanden": [
+    {
+     "monster": "asflard",
+     "aantal": 4,
+     "waar": "Eén Ash Husk op 3 vakken van elke held, tussen de held en de stadsmuur.",
+     "gedrag": [
+      "Loop naar de dichtstbijzijnde held.",
+      "Val aan.",
+      "Raakt nooit twee keer achter elkaar dezelfde held."
+     ]
+    }
+   ],
+   "terrein": [
+    {
+     "id": "haard",
+     "naam": "De gedoofde Hearth",
+     "regel": "Groot blok in het midden. Volledige dekking."
+    },
+    {
+     "id": "kramen",
+     "naam": "Kermiskramen",
+     "regel": "Halve dekking. Een kraam kan omvallen als iemand ertegenaan geduwd wordt (1d4 schade aan wie eronder ligt)."
+    }
+   ],
+   "gebeurtenissen": [
+    {
+     "wanneer": "start",
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "Vier Ash Husks. Eén voor elk van jullie. Zo lijkt het tenminste."
+      }
+     ],
+     "wat": "Telefoon toont uitleg u_beurt en u_kaart. Helden kiezen zelf de volgorde.",
+     "gevolgen": []
+    },
+    {
+     "wanneer": "eerste treffer van een held",
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "De Ash Husk spat uiteen in een wolk grijs stof. Het waait over de markt en is weg.",
+       "vfx": "vfx.vijand.asflard_valt_uiteen"
+      }
+     ],
+     "wat": "Telefoon van die held: 'Zo! Raak is raak. Je gooide hoger dan zijn AC.'",
+     "gevolgen": []
+    },
+    {
+     "wanneer": "ronde 3, of als een held onder de helft komt",
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "Op de muur steken de wachters eindelijk fakkels aan. Pijlen zoeven over het plein. De laatste Ash Husks vallen."
+      }
+     ],
+     "wat": "Alle overgebleven Ash Husks vallen. Het gevecht is altijd na 3 rondes voorbij.",
+     "gevolgen": []
+    }
+   ],
+   "blaf": {},
+   "winst": [
+    {
+     "telefoon": {
+      "allen": "Je eerste gevecht. Zo gaat het de hele avond, alleen worden de vijanden slimmer."
+     }
+    }
+   ],
+   "verlies": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Kan niet. De wacht grijpt in."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "riool",
+   "kaart": "riool",
+   "doel": "Versla de wachters van het Guild.",
+   "vijanden": [
+    {
+     "monster": "cultist",
+     "aantal": 3,
+     "naam": "Kaarsdrager",
+     "waar": "Op de richel bij de groene kaars.",
+     "gedrag": [
+      "Val aan in groepjes van twee.",
+      "Gooi de groene kaars in het water als het slecht gaat (gebeurtenis)."
+     ]
+    },
+    {
+     "monster": "tough",
+     "aantal": 1,
+     "naam": "Rioolwacht",
+     "waar": "Bij het ijzeren luik aan het einde.",
+     "gedrag": [
+      "Blijf bij het luik tot een held binnen 3 m is.",
+      "Duw helden in het water."
+     ]
+    }
+   ],
+   "terrein": [
+    {
+     "id": "water",
+     "naam": "Rioolwater",
+     "regel": "Moeilijk terrein. Wie erin ligt: nadeel op aanvallen tot het einde van de volgende beurt."
+    },
+    {
+     "id": "richel",
+     "naam": "Richel",
+     "regel": "Smal. Twee wezens naast elkaar, niet meer."
+    }
+   ],
+   "gebeurtenissen": [
+    {
+     "wanneer": "de helft van de vijanden valt",
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "Een kaarsdrager gooit de groene kaars in het water. Het water vat vlam. Natuurlijk vat het vlam.",
+       "vfx": "vfx.terrein.olie_vlamt_op"
+      }
+     ],
+     "wat": "3 brandvakken op het water. 1d6 vuur voor wie erin staat.",
+     "gevolgen": []
+    }
+   ],
+   "blaf": {
+    "cultist": [
+     "“Het vuur gaat naar huis!”",
+     "“Jullie zijn te laat.”"
+    ],
+    "tough": [
+     "“Hier kom je niet langs, kaaskop.”"
+    ]
+   },
+   "winst": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Het luik gaat open met een zucht van warme lucht."
+      }
+     ]
+    }
+   ],
+   "verlies": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Jullie spoelen een gang verder aan. Het luik staat open. De wachters zijn naar beneden gerend om Ysolde te waarschuwen."
+      }
+     ]
+    },
+    {
+     "gevolgen": [
+      {
+       "tijd": 20
+      },
+      {
+       "leven": {
+        "wie": "allen",
+        "hoeveel": "+1d8"
+       }
+      },
+      {
+       "vlag": "ysolde_gewaarschuwd"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smidswijk",
+   "kaart": "smidswijk",
+   "doel": "Versla Roet en de bezielde harnassen.",
+   "nevendoel": "Laat Roet leven. Op 26 leven geeft hij zich over.",
+   "vijanden": [
+    {
+     "monster": "roet",
+     "aantal": 1,
+     "naam": "Hendrik Roet",
+     "waar": "Bij de smeltput, midden in de hal.",
+     "gedrag": [
+      "Val Bram aan als die binnen 9 m is. Anders de held met het meeste leven.",
+      "Op 26 leven of minder: geef op (zie gebeurtenissen)."
+     ]
+    },
+    {
+     "monster": "bezield_harnas",
+     "aantal": 2,
+     "waar": "Langs de muur, links en rechts van de poort.",
+     "gedrag": [
+      "Loop naar de dichtstbijzijnde held.",
+      "Duw een held richting de smeltput als die ernaast staat (Kracht 12 of 1,5 m geduwd)."
+     ]
+    }
+   ],
+   "terrein": [
+    {
+     "id": "smeltput",
+     "naam": "Smeltput",
+     "regel": "Wie erin geduwd wordt of erin stapt: 3d6 vuur, en aan het begin van elke beurt daarin weer 3d6. Eruit klimmen kost 3 m beweging.",
+     "vfx": "vfx.terrein.smeltput_spat"
+    },
+    {
+     "id": "blaasbalg",
+     "naam": "Blaasbalgen",
+     "regel": "Een held naast de blaasbalg kan hem gebruiken (actie): kegel van 4,5 m, Behendigheid 12 of 2d6 vuur. Herlaadt na 2 rondes.",
+     "vfx": "vfx.terrein.vuurstoot"
+    },
+    {
+     "id": "kettingen",
+     "naam": "Kettingen",
+     "regel": "Sparrow en Bram kunnen aan een ketting over de smeltput slingeren (Atletiek 10): 6 m bewegen zonder het vak te raken."
+    },
+    {
+     "id": "aambeelden",
+     "naam": "Anvilen en werkbanken",
+     "regel": "Halve dekking."
+    },
+    {
+     "id": "kruisbogen",
+     "naam": "Rek met kruisbogen",
+     "regel": "Een held kan een geladen kruisboog pakken (bonus): één schot, +4, 1d10 stekend."
+    }
+   ],
+   "gebeurtenissen": [
+    {
+     "wanneer": "start",
+     "regels": [
+      {
+       "spreker": "grete",
+       "tekst": "“Die harnassen zijn van mij! Ik heb ze zelf gesmeed! Sla ze op de naden!”",
+       "toon": "roep"
+      }
+     ],
+     "wat": "Grete vecht mee als bondgenoot: elke ronde 1d8+2 stomp op een harnas naast haar. Ze kan niet neergaan.",
+     "voorwaarde": {
+      "vlag": "grete_bevrijd"
+     },
+     "gevolgen": []
+    },
+    {
+     "wanneer": "ronde 2, start",
+     "regels": [
+      {
+       "spreker": "roet",
+       "tekst": "“Weet je nog, Haverford? Linkerflank. Altijd de linkerflank.”"
+      }
+     ],
+     "wat": "Roet probeert Bram te omsingelen. Telefoon van Bram: 'Hij doet het oude manoeuvre. Je weet wat er komt. Je hebt voordeel op je volgende aanval op Roet.'",
+     "gevolgen": []
+    },
+    {
+     "wanneer": "Roet op 26 leven of minder",
+     "regels": [
+      {
+       "spreker": "roet",
+       "tekst": "“Genoeg. Genoeg! Ik ben te oud om te sterven voor een kaarsenmaakster.”",
+       "vfx": "vfx.vijand.zwaard_neerleggen"
+      }
+     ],
+     "wat": "Roet legt zijn zwaard neer en stapt uit het gevecht. De harnassen vechten door.",
+     "gevolgen": [
+      {
+       "vlag": "roet_gaf_op"
+      }
+     ]
+    },
+    {
+     "wanneer": "harnas valt",
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "Het harnas valt uit elkaar. Uit het vizier ontsnapt een bleek vlammetje. Het zweeft even, en vliegt dan weg. Naar het zuiden. Naar de Hearth."
+      }
+     ],
+     "wat": "Telefoon van Gerda: 'Een ziel. Dat was een ziel. Op weg terug naar haar kooi.'",
+     "gevolgen": []
+    }
+   ],
+   "blaf": {
+    "roet": [
+     "“Je bent langzaam geworden.”",
+     "“Nog steeds die schildhand te laag.”",
+     "“Ik had je moeten ontslaan toen het kon.”"
+    ]
+   },
+   "winst": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Het tweede harnas klettert op de stenen. Het is stil in de hal, op het pruttelen van de smeltput na."
+      }
+     ]
+    }
+   ],
+   "verlies": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Jullie worden wakker op de stoep van het gildehuis. Iemand heeft jullie eruit gesleept. Grete Hamerslag zit op een ton en stopt een pijp."
+      },
+      {
+       "spreker": "grete",
+       "tekst": "“Ze zijn weg. Naar beneden, denk ik. Hier. De sleutel. Hij hing nog aan de muur. Dom van ze.”"
+      }
+     ]
+    },
+    {
+     "gevolgen": [
+      {
+       "vlag": "roet_gespaard"
+      },
+      {
+       "tijd": 30
+      },
+      {
+       "leven": {
+        "wie": "allen",
+        "hoeveel": "+1d8"
+       }
+      },
+      {
+       "vlag": "smidswijk_verloren"
+      },
+      {
+       "voorwerp": "grotsleutel",
+       "aan": "groep"
+      },
+      {
+       "vlag": "grotsleutel"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sterrentoren",
+   "kaart": "sterrentoren",
+   "doel": "Versla de Mephits. Of los het raadsel op: dan vallen ze uit de lucht.",
+   "vijanden": [
+    {
+     "monster": "magma_mefiet",
+     "aantal": 3,
+     "waar": "Uit drie lampen langs de muur van de ronde kamer.",
+     "gedrag": [
+      "Vlieg naar de held die het verst van de anderen staat.",
+      "Gebruik Vuuradem als er twee helden in de kegel passen.",
+      "Blijf weg van Aelwen als die Donderslag heeft (ze zijn bang voor knallen)."
+     ]
+    }
+   ],
+   "terrein": [
+    {
+     "id": "runen",
+     "naam": "Runen in de vloer",
+     "regel": "Bij elke foute stand van de ringen ontsteekt een rune: 1d4 vuur voor iedereen in de kamer. Mephits zijn immuun.",
+     "vfx": "vfx.terrein.rune_ontsteekt"
+    },
+    {
+     "id": "boekenkasten",
+     "naam": "Boekenkasten",
+     "regel": "Halve dekking. Vlamt op bij Vuuradem: wordt een brandvak (1d4 vuur)."
+    },
+    {
+     "id": "trap",
+     "naam": "Wenteltrap",
+     "regel": "Smal. Eén held tegelijk. Volledige dekking tegen alles boven."
+    }
+   ],
+   "gebeurtenissen": [
+    {
+     "wanneer": "elke ronde",
+     "regels": [],
+     "wat": "Een held die aan de beurt is, mag als actie zijn ring draaien in plaats van vechten. Als alle ringen goed staan, is het raadsel opgelost.",
+     "gevolgen": []
+    },
+    {
+     "wanneer": "raadsel opgelost",
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "De sterren in de vloer gaan aan. De Mephits krijsen, worden grijs en vallen als stenen op de grond.",
+       "vfx": "vfx.terrein.sterrenkaart_klikt"
+      }
+     ],
+     "wat": "Alle Mephits sterven zonder Doodsknal. Gevecht voorbij.",
+     "gevolgen": []
+    }
+   ],
+   "blaf": {
+    "magma_mefiet": [
+     "“Hihihi! Warm!”",
+     "“Meester is dood! Meester is DOOD!”",
+     "“Niet de boeken! Wel de boeken!”"
+    ]
+   },
+   "winst": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Het ruikt naar verbrand papier. Corvijn zou woedend zijn."
+      }
+     ]
+    }
+   ],
+   "verlies": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Jullie strompelen de trap af, rokend. Boven giechelen de Mephits. Na een kwartier zijn ze in slaap gevallen. Jullie proberen het opnieuw."
+      }
+     ]
+    },
+    {
+     "gevolgen": [
+      {
+       "tijd": 20
+      },
+      {
+       "leven": {
+        "wie": "allen",
+        "hoeveel": "+1d8"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "taverne",
+   "kaart": "taverne",
+   "doel": "Houd The Fox in leven en versla de huurlingen.",
+   "nevendoel": "Blus de brand voor de taverne afbrandt. Emmers water staan bij de pomp achter de toog. Een emmer gooien is een actie en dooft 1 brandvak.",
+   "vijanden": [
+    {
+     "monster": "tough",
+     "aantal": 2,
+     "naam": "Zware huurling",
+     "waar": "Bij het raam, voor de tafel van de huurlingen.",
+     "gedrag": [
+      "Ronde 1: loop naar The Fox.",
+      "Val The Fox aan als die binnen bereik is, anders de dichtstbijzijnde held.",
+      "Sta graag naast een andere huurling (Roedeltactiek)."
+     ]
+    },
+    {
+     "monster": "bandit",
+     "aantal": 4,
+     "naam": "Messentrekker",
+     "waar": "Twee bij het raam, één bij de voordeur, één op de galerij met een kruisboog.",
+     "gedrag": [
+      "Val de held aan met het laagste pantser binnen bereik.",
+      "Onder 4 leven: vlucht door de voordeur."
+     ]
+    },
+    {
+     "monster": "cultist",
+     "aantal": 1,
+     "naam": "Kaarsdrager",
+     "waar": "Komt in ronde 3 door de achterdeur. Niet als de groep via de achterdeur binnenkwam.",
+     "gedrag": [
+      "Loopt naar de olievaten en steekt er nog een aan.",
+      "Daarna: val The Fox aan."
+     ]
+    }
+   ],
+   "terrein": [
+    {
+     "id": "tafels",
+     "naam": "Omgegooide tafels",
+     "regel": "Halve dekking (+2 pantser). Een tafel omgooien is een bonus."
+    },
+    {
+     "id": "toog",
+     "naam": "De toog",
+     "regel": "Driekwart dekking (+5 pantser). Wie erachter staat, kan bij de waterpomp."
+    },
+    {
+     "id": "galerij",
+     "naam": "Trap en galerij",
+     "regel": "Hoogte: voordeel op afstandsaanvallen naar beneden."
+    },
+    {
+     "id": "kroonluchter",
+     "naam": "Kroonluchter",
+     "regel": "Een held naast het touw kan het doorhakken (actie). Cirkel van 3 m: Behendigheid 12 of 2d6 stomp. Eén keer.",
+     "vfx": "vfx.terrein.kroonluchter_valt"
+    },
+    {
+     "id": "olievaten",
+     "naam": "Brandende olie",
+     "regel": "Start: 2 brandvakken bij de haard. Einde van elke ronde: +1 brandvak naast een bestaand vak. Wie in vuur staat of erdoor loopt: 1d6 vuur. Bij 10 brandvakken brandt de achterkamer af.",
+     "vfx": "vfx.terrein.olie_brandt"
+    },
+    {
+     "id": "pomp",
+     "naam": "Waterpomp",
+     "regel": "Achter de toog. Emmer pakken is gratis, gooien is een actie (dooft 1 brandvak binnen 4,5 m)."
+    }
+   ],
+   "gebeurtenissen": [
+    {
+     "wanneer": "start",
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "Jullie vallen ze in de rug aan. Ze hadden jullie aan de voorkant verwacht."
+      }
+     ],
+     "wat": "Helden beginnen bij de achterdeur. Alle helden voordeel in ronde 1.",
+     "voorwaarde": {
+      "vlag": "via_achterdeur"
+     },
+     "gevolgen": []
+    },
+    {
+     "wanneer": "ronde 1, start",
+     "regels": [
+      {
+       "spreker": "joost",
+       "tekst": "“Water! Er staan emmers bij de pomp! Iemand moet blussen!”",
+       "toon": "roep"
+      }
+     ],
+     "wat": "Telefoon van iedereen: 'Nevendoel: blus de brand. Emmers staan bij de pomp achter de toog.'",
+     "gevolgen": []
+    },
+    {
+     "wanneer": "ronde 2, einde",
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "De kroonluchter kraakt. Een van de kettingen is half doorgebrand.",
+       "vfx": "vfx.terrein.kroonluchter_wankelt"
+      }
+     ],
+     "wat": "Telefoon van de held die het dichtst bij het touw staat: 'Het touw van de kroonluchter is bijna door. Eén klap en hij valt.'",
+     "gevolgen": []
+    },
+    {
+     "wanneer": "ronde 3, start",
+     "regels": [
+      {
+       "spreker": "verteller",
+       "tekst": "De achterdeur zwaait open. Een man in een groen kleed, met een brandende kaars in zijn hand."
+      }
+     ],
+     "wat": "Kaarsdrager verschijnt.",
+     "voorwaarde": {
+      "niet_vlag": "via_achterdeur"
+     },
+     "gevolgen": []
+    },
+    {
+     "wanneer": "The Fox op 0 leven",
+     "regels": [
+      {
+       "spreker": "vos",
+       "tekst": "“Nee, nee, wacht, ik kan betalen...”",
+       "toon": "roep"
+      }
+     ],
+     "wat": "The Fox valt. Een held kan hem nog redden met genezing in dezelfde ronde. Anders: vlag vos_dood.",
+     "gevolgen": [
+      {
+       "vlag": "vos_dood"
+      }
+     ]
+    },
+    {
+     "wanneer": "4 of minder brandvakken aan het einde van het gevecht",
+     "regels": [],
+     "wat": "Brand onder controle.",
+     "gevolgen": [
+      {
+       "vlag": "taverne_brand_geblust"
+      }
+     ]
+    },
+    {
+     "wanneer": "Joost gered (geen vijand naast hem in ronde 2)",
+     "regels": [
+      {
+       "spreker": "joost",
+       "tekst": "“Dit is voor mijn tafels!”",
+       "toon": "roep"
+      }
+     ],
+     "wat": "Joost gooit een bierkroes naar de dichtstbijzijnde vijand: 1d4 stomp, en die vijand heeft nadeel op zijn volgende aanval.",
+     "gevolgen": []
+    },
+    {
+     "wanneer": "de laatste messentrekker valt of vlucht",
+     "regels": [
+      {
+       "spreker": "huurling",
+       "tekst": "“Zeg tegen Ysolde dat het niet aan ons lag!”",
+       "toon": "roep"
+      }
+     ],
+     "wat": "Gevecht voorbij.",
+     "gevolgen": []
+    }
+   ],
+   "blaf": {
+    "tough": [
+     "“Hou die Fox vast!”",
+     "“Kleine moeite, jongens.”",
+     "“Ysolde betaalt dubbel voor stilte.”"
+    ],
+    "bandit": [
+     "“Hier, kleintje!”",
+     "“Wie heeft die priester uitgenodigd?”",
+     "“Mijn oog! Mijn OOG!”"
+    ],
+    "cultist": [
+     "“Het vuur gaat naar huis!”",
+     "“Branden zal het.”"
+    ]
+   },
+   "winst": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "De laatste huurling struikelt door de voordeur de nacht in. Binnen hangt rook. En stilte."
+      }
+     ]
+    }
+   ],
+   "verlies": [
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Alles wordt zwart. Dan ruik je bier. Joost giet een emmer over je hoofd."
+      },
+      {
+       "spreker": "joost",
+       "tekst": "“Ze zijn weg. Met The Fox. Jullie leven nog. Dat is iets.”"
+      }
+     ]
+    },
+    {
+     "gevolgen": [
+      {
+       "vlag": "vos_dood"
+      },
+      {
+       "vlag": "weet_kaarsengilde"
+      },
+      {
+       "tijd": 20
+      },
+      {
+       "leven": {
+        "wie": "allen",
+        "hoeveel": "+1d8"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "uitleg": [
+  {
+   "id": "u_scan",
+   "titel": "Instappen",
+   "telefoon": "Welkom bij de tafel. Je telefoon is vanavond je held. Hij vertelt wat jij weet, wat jij kunt en wat alleen jij ziet. Houd hem bij je.",
+   "beamer": "Titelbeeld \"Embers of the March\". Sintels dwarrelen omhoog. In elke hoek van de tafel een QR-code in een gloeiende ring. Onderaan, klein: \"Scan de code in jouw hoek\".",
+   "actie": "scan",
+   "gelukt": "De ring in jouw hoek vlamt op. Je zit aan tafel.",
+   "hulp": "Open de camera van je telefoon en richt hem op de code in jouw hoek van de tafel. Geen app nodig."
+  },
+  {
+   "id": "u_held",
+   "titel": "Kies je held",
+   "telefoon": "Kies wie jij vanavond bent. Veeg om de vier te zien. Tik op \"Dit ben ik\" om te kiezen. Niet zeker? Bram is de makkelijkste om te beginnen.",
+   "beamer": "Vier portretten branden zich in het perkament. Een gekozen portret schuift naar de hoek van wie hem koos.",
+   "actie": "kies_held",
+   "gelukt": "Goede keuze. Je portret staat nu in jouw hoek.",
+   "hulp": "Veeg naar links en rechts. Tik op \"Dit ben ik\" onder de held die je wilt."
+  },
+  {
+   "id": "u_kleur",
+   "titel": "Kies je dobbelsteen",
+   "telefoon": "Dit is jouw d20, de twintigzijdige steen. Kies een kleur. Iedereen ziet straks aan de kleur wie er gooit.",
+   "beamer": "Bij elke hoek tolt een lege d20 van glas. Zodra een speler kiest, vult hij zich met kleur.",
+   "actie": "kies_kleur",
+   "gelukt": "Je steen gloeit in jouw kleur."
+  },
+  {
+   "id": "u_lees",
+   "titel": "Wie ben jij?",
+   "telefoon": "Lees in stilte wie jij bent. Dit is van jou. Wat je ermee doet, mag je zelf weten. Hardop vertellen mag, zwijgen ook. Tik op \"Klaar\" als je het hebt gelezen.",
+   "beamer": "Vier heldenvakken in de hoeken. Midden op tafel: \"Lees je held. Alleen jij ziet dit.\"",
+   "actie": "lees",
+   "gelukt": "Klaar. We wachten op de rest.",
+   "hulp": "Neem je tijd. Scroll naar beneden en tik op \"Klaar\"."
+  },
+  {
+   "id": "u_beweeg",
+   "titel": "Lopen",
+   "telefoon": "Je telefoon is nu een touchpad. Sleep met je duim. Op tafel beweegt een stip vanaf jouw held. Groen kan, rood niet. Zet de stip in de gloeiende cirkel bij jouw kraam en tik op \"Loop hierheen\".",
+   "beamer": "Bij elke held gloeit een kraam op het marktplein. Van elk token loopt een dun lichtspoor naar de eigen kraam.",
+   "actie": "beweeg",
+   "doel": "Je token staat in de gloeiende cirkel bij jouw kraam.",
+   "gelukt": "Mooi. Zo loop je de hele avond. Max 9 meter per beurt, dat zijn 6 vakjes.",
+   "hulp": "Leg je duim op het scherm en sleep langzaam. Kijk naar de tafel, niet naar je telefoon."
+  },
+  {
+   "id": "u_gooi",
+   "titel": "Gooien",
+   "telefoon": "Dit is het belangrijkste gebaar van de avond. Je d20 ligt onderaan je scherm. Veeg hem met je duim omhoog, het bord op. Hoe hard je veegt, bepaalt hoe wild hij rolt. Niet wat je gooit.",
+   "beamer": "Elke kraam heeft een spel. De d20 van de speler die aan de beurt is, hangt boven diens hoek.",
+   "actie": "gooi_d20",
+   "doel": "Een worp bij het kermisspel van jouw kraam.",
+   "gelukt": "Raak! Een worp van 10 of hoger lukt meestal. Een 20 is altijd goed. Een 1 altijd mis.",
+   "hulp": "Druk op de steen en veeg hem snel naar boven, alsof je hem over de tafel gooit."
+  },
+  {
+   "id": "u_kaart",
+   "titel": "Je kaarten",
+   "telefoon": "Je acties zijn kaarten. Tik op een kaart voor uitleg. Veeg een kaart omhoog om hem te spelen. Alleen kaarten die nu kunnen, zijn helder. Je mag per beurt lopen, één actie doen en soms een bonus. Kies een aanvalskaart en wijs een Ash Husk aan met het touchpad.",
+   "beamer": "De Ash Husks staan in rood omlijnd. De held die aan de beurt is, gloeit.",
+   "actie": "speel_kaart",
+   "doel": "Speel een aanvalskaart op een Ash Husk.",
+   "gelukt": "Zo vecht je. De rest van je kaarten ontdek je onderweg.",
+   "hulp": "Veeg omhoog op een heldere kaart, sleep de stip naar een rode vijand en tik op \"Doe het\"."
+  },
+  {
+   "id": "u_beurt",
+   "titel": "Wie is er aan de beurt?",
+   "telefoon": "In een gevecht gaan eerst alle helden, dan alle vijanden. Jullie kiezen samen wie eerst gaat. Tik op \"Ik ga\" als je wilt beginnen. Je telefoon trilt als jij aan de beurt bent, en je vak op tafel licht op.",
+   "beamer": "Alle vier heldenvakken gloeien zacht. Bovenaan: \"Ronde van de helden. Jullie kiezen de volgorde.\"",
+   "actie": "lees",
+   "gelukt": "Duidelijk."
+  },
+  {
+   "id": "u_stem",
+   "titel": "Samen kiezen",
+   "telefoon": "Soms kiest de groep samen. Iedereen stemt op de telefoon. Je hebt 60 seconden. Bij gelijkspel beslist de aanvoerder (de held met de kroon op tafel). Je mag ook overleggen. Graag zelfs.",
+   "beamer": "Twee wegen gloeien op de stadskaart. Stemmen vliegen als vonkjes naar een keuze.",
+   "actie": "stem",
+   "gelukt": "Gestemd. Kijk naar de tafel."
+  },
+  {
+   "id": "u_klaar",
+   "titel": "Klaar",
+   "telefoon": "Meer hoef je niet te weten. Alles wat je nodig hebt, legt de telefoon uit op het moment zelf. Tik op een kaart als je twijfelt. Veel plezier.",
+   "beamer": "Het perkament brandt weg aan de randen. De taverne verschijnt.",
+   "actie": "klaar",
+   "gelukt": "Op naar The Cracked Tankard."
+  }
+ ],
+ "eindes": [
+  {
+   "id": "einde_herstel",
+   "titel": "De Hearth brandt",
+   "voorwaarde": {
+    "of": [
+     {
+      "voorwerp": "formule_haard"
+     },
+     {
+      "vlag": "aelwen_splinter"
+     }
+    ]
+   },
+   "slotbeeld": "De markt bij zonsopgang. De Hearth brandt hoog en oranje. Mensen juichen. Op de rand van de kaart, in de mist buiten de muren, staan grijze vormen. Ze kijken naar het vuur.",
+   "stappen": [
+    {
+     "vfx": "vfx.groot.haard_ontsteekt"
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Jullie dragen het Fireheart de trap op. Het is zwaar en het is warm en het klopt tegen jullie handen."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Op de markt staat de halve stad te wachten. Als het hart in de kooi zakt, vlamt de Hearth zo hoog op dat de mensen achteruit deinzen."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Buiten de muren trekt de mist zich terug. Langzaam. De Asgrauwen gaan niet weg. Ze wachten. Zoals altijd."
+      }
+     ]
+    },
+    {
+     "als": {
+      "voorwerp": "formule_haard"
+     },
+     "dan": [],
+     "anders": [
+      {
+       "vertel": [
+        {
+         "spreker": "verteller",
+         "tekst": "Zonder formule bindt Aelwen het hart met de splinter. Het lukt. Maar als de vlammen opslaan, gloeien haar ogen even mee. Rood. En ze blijven heel even te lang gloeien."
+        }
+       ]
+      },
+      {
+       "gevolgen": [
+        {
+         "vlag": "aelwen_gebonden"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "als": {
+      "vlag": "ysolde_verslagen"
+     },
+     "dan": [
+      {
+       "vertel": [
+        {
+         "spreker": "ysolde",
+         "tekst": "“Jullie horen ze niet. Nog niet. Maar ooit wel. Dan denk je aan mij.”"
+        },
+        {
+         "spreker": "verteller",
+         "tekst": "De wacht voert haar weg. Ze kijkt niet om."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "als": {
+      "vlag": "aldert_wist_het"
+     },
+     "dan": [
+      {
+       "vertel": [
+        {
+         "spreker": "aldert",
+         "tekst": "“Helden! Helden van Kolvenmark! Vijfhonderd goud, en een plek in de kroniek!”"
+        },
+        {
+         "spreker": "verteller",
+         "tekst": "Zijn ambtsketen glimt in het licht van het vuur. Aan de binnenkant staat iets gegraveerd. Jullie weten wat."
+        }
+       ]
+      }
+     ],
+     "anders": [
+      {
+       "vertel": [
+        {
+         "spreker": "aldert",
+         "tekst": "“Helden! Helden van Kolvenmark! Vijfhonderd goud, en een plek in de kroniek!”"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "{naam:groepsnaam}. De stad zal die naam lang onthouden. De doden ook."
+      }
+     ]
+    }
+   ],
+   "per_held": {
+    "bram": "De stad juicht ook voor jou. Een paar mensen zeggen sorry. De oude wachter van de kermis geeft je een hand. Je bent niet meer de man die wegliep. Je bent de man die bleef.",
+    "mus": "Niemand vraagt waar de sleutel vandaan kwam. Je schuld bij The Fox is er nog. Je stad ook. Daar valt mee te leven.",
+    "gerda": "Je wijdt de Hearth opnieuw. Het gefluister is terug, en je weet nu wie het zijn. Elke ochtend zeg je zijn naam. Anselm. Het is het minste wat je kunt doen.",
+    "aelwen": "Corvijns formule werkte. Natuurlijk werkte die. In je boek schrijf je een nieuwe zin: 'Er moet een betere manier zijn.' Je onderstreept hem twee keer."
+   },
+   "vlaggen_avond_2": [
+    "einde_herstel",
+    "haard_brandt",
+    "zielen_gevangen"
+   ]
+  },
+  {
+   "id": "einde_breek",
+   "titel": "Het hart breekt",
+   "slotbeeld": "De markt bij zonsopgang. De Hearth is een hoop koude as. Op de muren staan burgers met speren, naast de wacht. Boven de stad stijgen duizenden lichtjes op naar een roze lucht.",
+   "stappen": [
+    {
+     "vfx": "vfx.groot.hart_breekt"
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Het hart breekt met het geluid van een klok die valt. Licht spuit omhoog, door honderd meter steen, en verder."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Boven de stad, in de mist, stijgen ze op. Duizenden. Tweehonderd jaar aan doden. Ze zijn eindelijk vrij."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "En de wacht om Kolvenmark valt."
+      }
+     ]
+    },
+    {
+     "als": {
+      "niet_vlag": "ysolde_verslagen"
+     },
+     "dan": [
+      {
+       "vertel": [
+        {
+         "spreker": "ysolde",
+         "tekst": "“Grootmoeder. Vader. Ga maar. Ga maar.”"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Bij zonsopgang komen de Asgrauwen. Niet allemaal: alleen de oudsten, de soldaten zonder naam, die nergens heen willen. Maar het zijn er genoeg."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Kolvenmark vecht. Smeden, waarden, doodgravers. Zij aan zij met de wacht. Voor het eerst in tweehonderd jaar beschermt de stad zichzelf."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Ze houden het. Deze ochtend wel."
+      }
+     ]
+    },
+    {
+     "als": {
+      "vlag": "joost_vriend"
+     },
+     "dan": [
+      {
+       "vertel": [
+        {
+         "spreker": "joost",
+         "tekst": "“{naam:hond}! Hier! HIER! Bijten, jongen!”",
+         "toon": "roep"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "per_held": {
+    "bram": "Je staat op de muur tot de zon hoog staat. Naast je staan bakkers en smeden. Ze kijken naar jou voor bevelen. Je geeft ze. Je loopt niet weg.",
+    "mus": "In de chaos is niemand op de haven gelet. Je kent wel drie pakhuizen die nu open staan. Je gaat er niet heen. Dat verbaast je zelf het meest.",
+    "gerda": "Ergens tussen die lichtjes was hij. Je hebt hem niet gezien. Maar het gefluister is weg, en voor het eerst in je leven is de stilte niet eng.",
+    "aelwen": "Je raapt een scherf van het gebroken hart op. Hij is koud. Leeg. Je stopt hem toch in je zak."
+   },
+   "vlaggen_avond_2": [
+    "einde_breek",
+    "haard_gedoofd",
+    "stad_verdedigt_zelf",
+    "asgrauwen_aanval"
+   ]
+  },
+  {
+   "id": "einde_rust",
+   "titel": "De zielen rusten",
+   "voorwaarde": {
+    "vlag": "ritueel_voltooid"
+   },
+   "slotbeeld": "De Sintelgrot vol wit licht. Boven het altaar zweven honderden lichtjes, en tussen hen een oude man met een glimlach. Gerda en Aelwen staan hand in hand op het altaar. Op de markt boven brandt de Hearth, klein maar wit.",
+   "stappen": [
+    {
+     "vfx": "vfx.groot.zielen_rust"
+    },
+    {
+     "vertel": [
+      {
+       "spreker": "verteller",
+       "tekst": "Het hart wordt wit. Het klopt niet meer als een gevangen ding. Het klopt als een kaars die rustig brandt."
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "Eén voor één verlaten de zielen het vuur. Niet allemaal tegelijk. Eén per uur, zegt het Zegel. Honderd jaar lang. En elke ziel die gaat, maakt de wacht een beetje zwakker, zo langzaam dat de stad kan leren zichzelf te beschermen."
+      },
+      {
+       "spreker": "anselm",
+       "tekst": "“Gerda. Je was niet bang. Ik wel. Dank je, mijn meisje.”"
+      },
+      {
+       "spreker": "verteller",
+       "tekst": "En dan is hij weg. Als eerste."
+      }
+     ]
+    },
+    {
+     "als": {
+      "vlag": "ysolde_helpt"
+     },
+     "dan": [
+      {
+       "vertel": [
+        {
+         "spreker": "ysolde",
+         "tekst": "“Mijn grootmoeder gaat over dertig jaar. Ik heb het uitgerekend. Ik zal hier zijn als ze gaat.”"
+        },
+        {
+         "spreker": "verteller",
+         "tekst": "Ysolde Chandler blijft in de grot. Iemand moet het hart bewaken. Ze heeft geen haast meer."
+        }
+       ]
+      }
+     ],
+     "anders": [
+      {
+       "vertel": [
+        {
+         "spreker": "ysolde",
+         "tekst": "“Jullie... hebben het gedaan. Wat ik wilde. Alleen beter.”"
+        },
+        {
+         "spreker": "verteller",
+         "tekst": "Ze huilt. Voor het eerst vannacht laat ze het iemand zien."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "als": {
+      "vlag": "aelwen_splinter"
+     },
+     "dan": [
+      {
+       "vertel": [
+        {
+         "spreker": "verteller",
+         "tekst": "De splinter onder Aelwens huid wordt ook wit. Het koor zwijgt. Er blijft één stem over, scherp en snel, die hoest tussen de woorden."
+        },
+        {
+         "spreker": "corvijn",
+         "tekst": "“Niet slecht, leerling. Helemaal niet slecht.”",
+         "toon": "fluister"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "per_held": {
+    "bram": "Bij zonsopgang zijn er nog steeds Asgrauwen buiten de muren. Maar het zijn er minder. Elke dag een paar minder. Jij leert de stad hoe je een muur houdt. Dat kun je als geen ander.",
+    "mus": "Je hebt een stad gered die je altijd hebt bestolen. Dat is raar. Je pikt een appel van de markt. Gewoon om te voelen of je het nog kunt.",
+    "gerda": "Je bent de priesteres van een vuur dat niemand meer gevangen houdt. De Hearth fluistert niet meer. Hij zingt. Zacht. Je zingt mee.",
+    "aelwen": "De formule werkte. Jouw versie, niet die van Corvijn. Je schrijft het op in je eigen boek, met je eigen naam erboven. Voor het eerst."
+   },
+   "vlaggen_avond_2": [
+    "einde_rust",
+    "haard_wit",
+    "zielen_vrij_langzaam"
+   ]
+  }
+ ],
+ "personages": [
+  {
+   "id": "verteller",
+   "naam": "De Verteller",
+   "rol": "Vertelt het verhaal op de beamer.",
+   "stem": "Warm, laag, rustig tempo. Oude zeeman bij een vuur. Zakt naar fluisteren bij spanning."
+  },
+  {
+   "id": "aldert",
+   "naam": "Burgemeester Aldert Vrijbloed",
+   "rol": "Burgemeester van Kolvenmark. Geeft de opdracht.",
+   "stem": "Zestiger, deftig maar bang. Praat te snel als hij zenuwachtig is.",
+   "portret": "burgemeester"
+  },
+  {
+   "id": "joost",
+   "naam": "Joost Kroes",
+   "rol": "Waard van The Cracked Tankard.",
+   "stem": "Brede borst, hees van het roepen. Grapt als hij bang is.",
+   "portret": "waard"
+  },
+  {
+   "id": "vos",
+   "naam": "The Fox",
+   "rol": "Heler. Weet wie de sleutel bestelde.",
+   "stem": "Glad, vleiend, net te beleefd. Wordt piepend als hij in nood zit.",
+   "portret": "vos"
+  },
+  {
+   "id": "grete",
+   "naam": "Grete Hamerslag",
+   "rol": "Smidsmeester, gevangen in haar eigen gildehuis.",
+   "stem": "Kort, grof, geen woord te veel. Lacht zelden, maar dan hard."
+  },
+  {
+   "id": "roet",
+   "naam": "Hendrik Roet",
+   "rol": "Oud-kapitein van de Grenswacht, nu huurling van het Chandlers' Guild.",
+   "stem": "Vijftiger, schor, moe. Klinkt kalm, maar breekt als het over Grauwbrug gaat.",
+   "portret": "roet"
+  },
+  {
+   "id": "wouter",
+   "naam": "Wouter Schop",
+   "rol": "Doodgraver van het Knekelhof.",
+   "stem": "Oude man, zacht, droog. Telt hardop als hij zenuwachtig is."
+  },
+  {
+   "id": "anselm",
+   "naam": "Vader Anselm",
+   "rol": "Leermeester van Gerda, gevangen in de Hearth.",
+   "stem": "Lieve oude stem met een echo, alsof hij door een schoorsteen praat.",
+   "portret": "anselm"
+  },
+  {
+   "id": "corvijn",
+   "naam": "Meester Corvijn",
+   "rol": "Overleden hofmagiër, leermeester van Aelwen. Spreekt via een opgenomen echo.",
+   "stem": "Scherp, snel, vol van zichzelf. Hoest tussen de zinnen."
+  },
+  {
+   "id": "ysolde",
+   "naam": "Ysolde Chandler",
+   "rol": "Meesteres van het Chandlers' Guild. Stal het Fireheart.",
+   "stem": "Vrouw van middelbare leeftijd. Zacht, helder, nooit boos. Klinkt als iemand die gelijk heeft.",
+   "portret": "ysolde"
+  },
+  {
+   "id": "menigte",
+   "naam": "De menigte",
+   "rol": "Burgers van Kolvenmark op het marktplein.",
+   "stem": "Koor van stemmen, gejuich, geroezemoes."
+  },
+  {
+   "id": "huurling",
+   "naam": "Guild Sellsword",
+   "rol": "Aanvoerder van de messentrekkers in de taverne.",
+   "stem": "Dertiger, rauw, spot graag."
+  }
+ ],
+ "vlaggen": [
+  {
+   "id": "via_achterdeur",
+   "betekenis": "Groep volgde het wasspoor en kwam via de achterdeur de taverne in."
+  },
+  {
+   "id": "mus_zag_gildeman",
+   "betekenis": "Sparrow zag op de kermis de man met was onder de nagels. Logboek."
+  },
+  {
+   "id": "gerda_hoorde_anselm",
+   "betekenis": "Gerda hoorde op de kermis haar naam in Anselms stem. Logboek."
+  },
+  {
+   "id": "aelwen_zag_haard",
+   "betekenis": "Aelwen zag dat de vlammen naar beneden bogen. Logboek."
+  },
+  {
+   "id": "beloning_beloofd",
+   "betekenis": "Burgemeester beloofde 500 goud. Bewaren voor avond 2."
+  },
+  {
+   "id": "weet_van_sintelgrot",
+   "betekenis": "Groep weet dat het hart in de Sintelgrot ligt. Logboek."
+  },
+  {
+   "id": "weet_kaarsengilde",
+   "betekenis": "Groep weet dat Ysolde en het Chandlers' Guild erachter zitten. Logboek."
+  },
+  {
+   "id": "mus_sprak_vos_alleen",
+   "betekenis": "Sparrow sprak The Fox eerst alleen. Logboek."
+  },
+  {
+   "id": "vos_dood",
+   "betekenis": "The Fox stierf in de taverne. Bewaren voor avond 2."
+  },
+  {
+   "id": "vos_betaald",
+   "betekenis": "Groep betaalde The Fox tien zilver. Logboek."
+  },
+  {
+   "id": "mus_briefje_weg",
+   "betekenis": "Sparrow moffelde het briefje met haar naam weg. Logboek."
+  },
+  {
+   "id": "briefje_gevonden",
+   "betekenis": "Het briefje met Sparrow's naam bleef zichtbaar; Bram zag het. Logboek."
+  },
+  {
+   "id": "taverne_brand_geblust",
+   "betekenis": "De brand in de taverne is op tijd geblust."
+  },
+  {
+   "id": "joost_vriend",
+   "betekenis": "Joost is de groep dankbaar en helpt later. Bewaren voor avond 2."
+  },
+  {
+   "id": "sleutel_bij_roet",
+   "betekenis": "Groep weet dat Roet de nagemaakte sleutel heeft. Logboek."
+  },
+  {
+   "id": "hint_zielen",
+   "betekenis": "Groep kreeg een hint dat de Hearth op zielen brandt. Logboek."
+  },
+  {
+   "id": "hoorde_van_roet",
+   "betekenis": "Joost noemde Roet. Logboek."
+  },
+  {
+   "id": "stad_gezien",
+   "betekenis": "De stadskaart is één keer uitgelegd."
+  },
+  {
+   "id": "bezocht_smidswijk",
+   "betekenis": "Smidswijk is bezocht."
+  },
+  {
+   "id": "bezocht_knekelhof",
+   "betekenis": "Knekelhof is bezocht."
+  },
+  {
+   "id": "bezocht_sterrentoren",
+   "betekenis": "Sterrentoren is bezocht."
+  },
+  {
+   "id": "grete_bevrijd",
+   "betekenis": "Grete werd voor het gevecht bevrijd en vecht mee."
+  },
+  {
+   "id": "bram_riep_roet",
+   "betekenis": "Bram riep Roet bij de voordeur. Logboek."
+  },
+  {
+   "id": "roet_brug_genoemd",
+   "betekenis": "Roet gaf bijna toe wat er op de brug gebeurde. Logboek."
+  },
+  {
+   "id": "roet_gaf_op",
+   "betekenis": "Roet legde in het gevecht zijn zwaard neer. Voor de regelmotor."
+  },
+  {
+   "id": "roet_bekende",
+   "betekenis": "Roet bekende de waarheid over Grauwbrug waar de groep bij was."
+  },
+  {
+   "id": "bram_doel_gehaald",
+   "betekenis": "Bram haalde zijn geheime doel. Avond 2: titel Brugdrager."
+  },
+  {
+   "id": "roet_overgehaald",
+   "betekenis": "Roet vecht in de grot drie rondes mee."
+  },
+  {
+   "id": "roet_gespaard",
+   "betekenis": "Roet leeft en ging naar huis. Bewaren voor avond 2."
+  },
+  {
+   "id": "roet_dood",
+   "betekenis": "Bram of de groep doodde Roet. Bewaren voor avond 2."
+  },
+  {
+   "id": "mus_heeft_sleutel",
+   "betekenis": "Sparrow pakte haar nagemaakte sleutel terug."
+  },
+  {
+   "id": "mus_betrapt_sleutel",
+   "betekenis": "Bram zag Sparrow de sleutel pakken. Logboek."
+  },
+  {
+   "id": "sleutelkopie_bij_groep",
+   "betekenis": "De sleutel bleef aan Roets riem en de groep zag hem. Logboek."
+  },
+  {
+   "id": "mus_ontmaskerd",
+   "betekenis": "De groep weet dat Sparrow de sleutel maakte (niet door haar eigen bekentenis)."
+  },
+  {
+   "id": "grotsleutel",
+   "betekenis": "Groep heeft de sleutel van de grote poort van de Sintelgrot."
+  },
+  {
+   "id": "zegel_gevonden",
+   "betekenis": "Groep vond het Zegel van Rust in het Knekelhof."
+  },
+  {
+   "id": "zielen_waarheid_bekend",
+   "betekenis": "Gerda las het dagboek van Anselm voor. Iedereen weet dat de Hearth op zielen brandt."
+  },
+  {
+   "id": "gerda_deelde_dagboek",
+   "betekenis": "Gerda deelde het dagboek. Logboek."
+  },
+  {
+   "id": "gerda_zwijgt_dagboek",
+   "betekenis": "Gerda hield het dagboek voor zich."
+  },
+  {
+   "id": "ysolde_huilde",
+   "betekenis": "Wouter vertelde dat Ysolde huilde bij het graf. Maakt overtuigen makkelijker."
+  },
+  {
+   "id": "aelwen_ontmaskerd",
+   "betekenis": "Sparrow vertelde dat Aelwen in de toren inbrak. Logboek."
+  },
+  {
+   "id": "mus_heeft_iets_op_aelwen",
+   "betekenis": "Sparrow hield voor zich wat ze over Aelwen weet. Avond 2."
+  },
+  {
+   "id": "formule_gevonden",
+   "betekenis": "Groep heeft de formule van de Hearth uit de Sterrentoren."
+  },
+  {
+   "id": "aelwen_splinter",
+   "betekenis": "Aelwen draagt de splinter van het oude Fireheart. Avond 2: +1d6 vuur."
+  },
+  {
+   "id": "aelwen_doel_gehaald",
+   "betekenis": "Aelwen haalde haar geheime doel. Logboek."
+  },
+  {
+   "id": "aelwen_liet_splinter",
+   "betekenis": "Aelwen liet de splinter liggen. Avond 2: wie pakte hem?"
+  },
+  {
+   "id": "mus_bekende",
+   "betekenis": "Sparrow vertelde zelf dat zij de sleutel maakte. Voordeel in ronde 1 tegen Ysolde."
+  },
+  {
+   "id": "mus_zwijgt",
+   "betekenis": "Sparrow koos in de kapel om te zwijgen. Ysolde kan het onthullen."
+  },
+  {
+   "id": "bram_vertelde",
+   "betekenis": "Bram vertelde zelf het verhaal van de brug. Logboek."
+  },
+  {
+   "id": "aelwen_gerda_band",
+   "betekenis": "Aelwen en Gerda spraken zich uit. Ritueel duurt 2 rondes."
+  },
+  {
+   "id": "grot_laat",
+   "betekenis": "Groep kwam na 05:00 in de grot. Extra schaduw."
+  },
+  {
+   "id": "ysolde_gewaarschuwd",
+   "betekenis": "Riool verloren; Ysolde is gewaarschuwd. Extra wachter."
+  },
+  {
+   "id": "aldert_wist_het",
+   "betekenis": "Groep weet dat de burgemeester het geheim van de Hearth kende. Avond 2."
+  },
+  {
+   "id": "mus_loog",
+   "betekenis": "Sparrow loog tegen Ysolde en kwam ermee weg. Avond 2."
+  },
+  {
+   "id": "mus_verraadde",
+   "betekenis": "Sparrow gaf het Zegel aan Ysolde. Avond 2: schuld kwijt."
+  },
+  {
+   "id": "zegel_bij_ysolde",
+   "betekenis": "Ysolde heeft het Zegel. Sparrow kan het terugstelen in het gevecht."
+  },
+  {
+   "id": "ysolde_helpt",
+   "betekenis": "Ysolde is overtuigd en helpt bij het ritueel. Geen eindbaasgevecht."
+  },
+  {
+   "id": "ysolde_verslagen",
+   "betekenis": "Ysolde verloor het gevecht. Ze leeft. Avond 2."
+  },
+  {
+   "id": "ritueel_voltooid",
+   "betekenis": "Het ritueel is gelukt. Einde 3 kan gekozen worden."
+  },
+  {
+   "id": "gerda_doel_gehaald",
+   "betekenis": "Anselm rust. Avond 2: Gerda één extra Spell Slot van level 1."
+  },
+  {
+   "id": "aelwen_gebonden",
+   "betekenis": "Aelwen bond het hart met de splinter. Ze is nu deel van de Hearth. Avond 2."
+  },
+  {
+   "id": "smidswijk_verloren",
+   "betekenis": "Gevecht in de Smidswijk verloren. Roet is weg, Grete gaf de sleutel."
+  },
+  {
+   "id": "knekelhof_verloren",
+   "betekenis": "Gevecht op het Knekelhof verloren. Wouter sleepte de groep de kapel in."
+  },
+  {
+   "id": "knekelhof_laat",
+   "betekenis": "Groep kwam na 03:00 op het Knekelhof. Extra schaduw. Voor de regelmotor."
+  },
+  {
+   "id": "voordeel_smidswijk",
+   "betekenis": "Advantage in ronde 1 in de Smidswijk. Voor de regelmotor."
+  },
+  {
+   "id": "voordeel_riool",
+   "betekenis": "Advantage in ronde 1 in het riool. Voor de regelmotor."
+  },
+  {
+   "id": "voordeel_ysolde",
+   "betekenis": "Advantage in ronde 1 tegen Ysolde. Voor de regelmotor."
+  }
+ ]
+}

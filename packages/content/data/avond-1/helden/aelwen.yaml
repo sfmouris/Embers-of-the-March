@@ -1,19 +1,19 @@
 id: aelwen
-naam: Aelwen Doornvel
+naam: Aelwen Thornvale
 kort: Elfse tovenaar. Raakt groepen met vuur en donder, maar valt snel om.
 uiterlijk: Lange elf met as-blond haar, inktvlekken op haar vingers en een boek dat ze nooit dichtdoet.
 speelstijl: Plannen en mikken. Je hebt de meeste spreuken en ziet de vorm ervan op tafel. Blijf achteraan, want je kunt weinig hebben.
 intro:
-  - Jij bent Aelwen Doornvel. Elf jaar lang was je de leerling van Meester Corvijn, hofmagiër van Kolvenmark.
+  - Jij bent Aelwen Thornvale. Elf jaar lang was je de leerling van Meester Corvijn, hofmagiër van Kolvenmark.
   - Een maand geleden vond men Corvijn dood in zijn toren. Een ongeluk met een experiment, zei de burgemeester. De toren werd verzegeld. Zijn boeken ook.
-  - Jij weet waar hij aan werkte. Hij wilde een nieuw Vuurhart maken. Een tweede Haard, sterker dan de eerste. Hij was dichtbij. Je zag het in zijn ogen in de laatste week.
+  - Jij weet waar hij aan werkte. Hij wilde een nieuw Fireheart maken. Een tweede Hearth, sterker dan de eerste. Hij was dichtbij. Je zag het in zijn ogen in de laatste week.
   - Je hebt al eens ingebroken in de toren. Je vond niets. De echte aantekeningen moeten ergens anders liggen.
 band:
   met: gerda
-  tekst: Je vindt Gerda's geloof kinderachtig. Een vuur is een vuur. Maar voor de formule van de Haard heb je een priester nodig, en zij is de enige die je vertrouwt.
+  tekst: Je vindt Gerda's geloof kinderachtig. Een vuur is een vuur. Maar voor de formule van de Hearth heb je een priester nodig, en zij is de enige die je vertrouwt.
 geheim:
-  tekst: In zijn laatste brief aan jou schreef Corvijn één zin die je niet begreep. "Het oude hart heeft een splinter. Wie die draagt, hoort wat het vuur weet."
-  doel: Haal de splinter van het oude Vuurhart uit de Sterrentoren.
+  tekst: In zijn laatste brief aan jou schreef Corvijn één zin die je niet begreep. “Het oude hart heeft een splinter. Wie die draagt, hoort wat het vuur weet.”
+  doel: Haal de splinter van het oude Fireheart uit de Sterrentoren.
   beloning: Draag je de splinter, dan doen je vuurspreuken 1d6 extra. Maar het vuur kent jou dan ook.
 kaarten:
   - id: vuurschicht

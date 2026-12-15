@@ -15,35 +15,34 @@ vijanden:
 terrein:
   - { id: smeltput, naam: Smeltput, regel: "Wie erin geduwd wordt of erin stapt: 3d6 vuur, en aan het begin van elke beurt daarin weer 3d6. Eruit klimmen kost 3 m beweging.", vfx: vfx.terrein.smeltput_spat }
   - { id: blaasbalg, naam: Blaasbalgen, regel: "Een held naast de blaasbalg kan hem gebruiken (actie): kegel van 4,5 m, Behendigheid 12 of 2d6 vuur. Herlaadt na 2 rondes.", vfx: vfx.terrein.vuurstoot }
-  - { id: kettingen, naam: Kettingen, regel: "Mus en Bram kunnen aan een ketting over de smeltput slingeren (Atletiek 10): 6 m bewegen zonder het vak te raken." }
-  - { id: aambeelden, naam: Aambeelden en werkbanken, regel: "Halve dekking." }
+  - { id: kettingen, naam: Kettingen, regel: "Sparrow en Bram kunnen aan een ketting over de smeltput slingeren (Atletiek 10): 6 m bewegen zonder het vak te raken." }
+  - { id: aambeelden, naam: Anvilen en werkbanken, regel: "Halve dekking." }
   - { id: kruisbogen, naam: Rek met kruisbogen, regel: "Een held kan een geladen kruisboog pakken (bonus): één schot, +4, 1d10 stekend." }
 gebeurtenissen:
   - wanneer: "start"
     voorwaarde: { vlag: grete_bevrijd }
     regels:
-      - { spreker: grete, tekst: "Die harnassen zijn van mij! Ik heb ze zelf gesmeed! Sla ze op de naden!", toon: roep }
+      - { spreker: grete, tekst: "“Die harnassen zijn van mij! Ik heb ze zelf gesmeed! Sla ze op de naden!”", toon: roep }
     wat: "Grete vecht mee als bondgenoot: elke ronde 1d8+2 stomp op een harnas naast haar. Ze kan niet neergaan."
   - wanneer: "ronde 2, start"
     regels:
-      - { spreker: roet, tekst: "Weet je nog, Haverkamp? Linkerflank. Altijd de linkerflank." }
+      - { spreker: roet, tekst: "“Weet je nog, Haverford? Linkerflank. Altijd de linkerflank.”" }
     wat: "Roet probeert Bram te omsingelen. Telefoon van Bram: 'Hij doet het oude manoeuvre. Je weet wat er komt. Je hebt voordeel op je volgende aanval op Roet.'"
-    gevolgen: [{ voordeel: { wie: bram, wanneer: "volgende aanval op roet" } }]
   - wanneer: "Roet op 26 leven of minder"
     regels:
-      - { spreker: roet, tekst: "Genoeg. Genoeg! Ik ben te oud om te sterven voor een kaarsenmaakster.", vfx: vfx.vijand.zwaard_neerleggen }
+      - { spreker: roet, tekst: "“Genoeg. Genoeg! Ik ben te oud om te sterven voor een kaarsenmaakster.”", vfx: vfx.vijand.zwaard_neerleggen }
     wat: "Roet legt zijn zwaard neer en stapt uit het gevecht. De harnassen vechten door."
     gevolgen: [{ vlag: roet_gaf_op }]
   - wanneer: "harnas valt"
     regels:
-      - { spreker: verteller, tekst: "Het harnas valt uit elkaar. Uit het vizier ontsnapt een bleek vlammetje. Het zweeft even, en vliegt dan weg. Naar het zuiden. Naar de Haard." }
+      - { spreker: verteller, tekst: "Het harnas valt uit elkaar. Uit het vizier ontsnapt een bleek vlammetje. Het zweeft even, en vliegt dan weg. Naar het zuiden. Naar de Hearth." }
     wat: "Telefoon van Gerda: 'Een ziel. Dat was een ziel. Op weg terug naar haar kooi.'"
 blaf:
-  roet: ["Je bent langzaam geworden.", "Nog steeds die schildhand te laag.", "Ik had je moeten ontslaan toen het kon."]
+  roet: ["“Je bent langzaam geworden.”", "“Nog steeds die schildhand te laag.”", "“Ik had je moeten ontslaan toen het kon.”"]
 winst:
   - vertel: [{ spreker: verteller, tekst: "Het tweede harnas klettert op de stenen. Het is stil in de hal, op het pruttelen van de smeltput na." }]
 verlies:
   - vertel:
       - { spreker: verteller, tekst: "Jullie worden wakker op de stoep van het gildehuis. Iemand heeft jullie eruit gesleept. Grete Hamerslag zit op een ton en stopt een pijp." }
-      - { spreker: grete, tekst: "Ze zijn weg. Naar beneden, denk ik. Hier. De sleutel. Hij hing nog aan de muur. Dom van ze." }
-  - gevolgen: [{ vlag: roet_gespaard }, { tijd: 30 }, { leven: { wie: allen, hoeveel: "+1d8" } }]
+      - { spreker: grete, tekst: "“Ze zijn weg. Naar beneden, denk ik. Hier. De sleutel. Hij hing nog aan de muur. Dom van ze.”" }
+  - gevolgen: [{ vlag: roet_gespaard }, { tijd: 30 }, { leven: { wie: allen, hoeveel: "+1d8" } }, { vlag: smidswijk_verloren }, { voorwerp: grotsleutel }, { vlag: grotsleutel }]

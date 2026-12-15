@@ -21,7 +21,7 @@ stappen:
       - als: { klok_na: "03:00" }
         dan:
           - vertel:
-              - { spreker: verteller, tekst: "De mist ligt nu in de straten zelf. Op de markt staat de gedoofde Haard als een zwarte tand. De maan zakt al." }
+              - { spreker: verteller, tekst: "De mist ligt nu in de straten zelf. Op de markt staat de gedoofde Hearth als een zwarte tand. De maan zakt al." }
         anders:
           - vertel:
               - { spreker: verteller, tekst: "Jullie staan weer op het plein. De mist is over de eerste daken gekropen. Waarheen nu?" }
@@ -48,7 +48,7 @@ stappen:
           gevolgen: [{ vlag: bezocht_knekelhof }, { tijd: 60 }, { mist: 1 }, { naar: knekelhof }]
         - id: sterrentoren
           tekst: De Sterrentoren
-          uitleg: "Een raadsel en de formule van de Haard. Weinig vechten, wel gevaar. Aelwens leermeester woonde hier."
+          uitleg: "Een raadsel en de formule van de Hearth. Weinig vechten, wel gevaar. Aelwens leermeester woonde hier."
           voorwaarde: { niet_vlag: bezocht_sterrentoren }
           gevolgen: [{ vlag: bezocht_sterrentoren }, { tijd: 60 }, { mist: 1 }, { naar: sterrentoren }]
         - id: naar_kapel

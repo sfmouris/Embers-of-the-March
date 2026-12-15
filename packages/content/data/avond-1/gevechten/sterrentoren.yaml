@@ -1,14 +1,14 @@
 # Klein gevecht, alleen als het raadsel te lang duurt of twee keer fout gaat. Het raadsel loopt door.
 id: sterrentoren
 kaart: sterrentoren
-doel: "Versla de mefieten. Of los het raadsel op: dan vallen ze uit de lucht."
+doel: "Versla de Mephits. Of los het raadsel op: dan vallen ze uit de lucht."
 vijanden:
   - monster: magma_mefiet
     aantal: 3
     waar: "Uit drie lampen langs de muur van de ronde kamer."
     gedrag: ["Vlieg naar de held die het verst van de anderen staat.", "Gebruik Vuuradem als er twee helden in de kegel passen.", "Blijf weg van Aelwen als die Donderslag heeft (ze zijn bang voor knallen)."]
 terrein:
-  - { id: runen, naam: Runen in de vloer, regel: "Bij elke foute stand van de ringen ontsteekt een rune: 1d4 vuur voor iedereen in de kamer. Mefieten zijn immuun.", vfx: vfx.terrein.rune_ontsteekt }
+  - { id: runen, naam: Runen in de vloer, regel: "Bij elke foute stand van de ringen ontsteekt een rune: 1d4 vuur voor iedereen in de kamer. Mephits zijn immuun.", vfx: vfx.terrein.rune_ontsteekt }
   - { id: boekenkasten, naam: Boekenkasten, regel: "Halve dekking. Vlamt op bij Vuuradem: wordt een brandvak (1d4 vuur)." }
   - { id: trap, naam: Wenteltrap, regel: "Smal. Eén held tegelijk. Volledige dekking tegen alles boven." }
 gebeurtenissen:
@@ -16,12 +16,12 @@ gebeurtenissen:
     wat: "Een held die aan de beurt is, mag als actie zijn ring draaien in plaats van vechten. Als alle ringen goed staan, is het raadsel opgelost."
   - wanneer: "raadsel opgelost"
     regels:
-      - { spreker: verteller, tekst: "De sterren in de vloer gaan aan. De mefieten krijsen, worden grijs en vallen als stenen op de grond.", vfx: vfx.terrein.sterrenkaart_klikt }
-    wat: "Alle mefieten sterven zonder Doodsknal. Gevecht voorbij."
+      - { spreker: verteller, tekst: "De sterren in de vloer gaan aan. De Mephits krijsen, worden grijs en vallen als stenen op de grond.", vfx: vfx.terrein.sterrenkaart_klikt }
+    wat: "Alle Mephits sterven zonder Doodsknal. Gevecht voorbij."
 blaf:
-  magma_mefiet: ["Hihihi! Warm!", "Meester is dood! Meester is DOOD!", "Niet de boeken! Wel de boeken!"]
+  magma_mefiet: ["“Hihihi! Warm!”", "“Meester is dood! Meester is DOOD!”", "“Niet de boeken! Wel de boeken!”"]
 winst:
   - vertel: [{ spreker: verteller, tekst: "Het ruikt naar verbrand papier. Corvijn zou woedend zijn." }]
 verlies:
-  - vertel: [{ spreker: verteller, tekst: "Jullie strompelen de trap af, rokend. Boven giechelen de mefieten. Na een kwartier zijn ze in slaap gevallen. Jullie proberen het opnieuw." }]
+  - vertel: [{ spreker: verteller, tekst: "Jullie strompelen de trap af, rokend. Boven giechelen de Mephits. Na een kwartier zijn ze in slaap gevallen. Jullie proberen het opnieuw." }]
   - gevolgen: [{ tijd: 20 }, { leven: { wie: allen, hoeveel: "+1d8" } }]

@@ -1,7 +1,7 @@
 # Alleen zonder grotsleutel. Kort gevecht in een smalle gang.
 id: riool
 kaart: riool
-doel: "Versla de wachters van het Gilde."
+doel: "Versla de wachters van het Guild."
 vijanden:
   - monster: cultist
     aantal: 3
@@ -22,8 +22,8 @@ gebeurtenissen:
       - { spreker: verteller, tekst: "Een kaarsdrager gooit de groene kaars in het water. Het water vat vlam. Natuurlijk vat het vlam.", vfx: vfx.terrein.olie_vlamt_op }
     wat: "3 brandvakken op het water. 1d6 vuur voor wie erin staat."
 blaf:
-  cultist: ["Het vuur gaat naar huis!", "Jullie zijn te laat."]
-  tough: ["Hier kom je niet langs, kaaskop."]
+  cultist: ["“Het vuur gaat naar huis!”", "“Jullie zijn te laat.”"]
+  tough: ["“Hier kom je niet langs, kaaskop.”"]
 winst:
   - vertel: [{ spreker: verteller, tekst: "Het luik gaat open met een zucht van warme lucht." }]
 verlies:

@@ -36,7 +36,29 @@
    ],
    "rol": "Groepen raken, terrein beheersen",
    "speelstijl": "Sterk op afstand, kwetsbaar van dichtbij. Kies je plek goed.",
-   "achtergrond": "Elfse leerling van de overleden hofmagiër Corvin. Corvin stierf vorige maand bij een 'ongeluk' in zijn toren."
+   "achtergrond": "Elfse leerling van de overleden hofmagiër Corvin. Corvin stierf vorige maand bij een 'ongeluk' in zijn toren.",
+   "intro": [
+    "Jij bent Aelwen Thornvale. Elf jaar lang was je de leerling van Meester Corvijn, hofmagiër van Kolvenmark.",
+    "Een maand geleden vond men Corvijn dood in zijn toren. Een ongeluk met een experiment, zei de burgemeester. De toren werd verzegeld. Zijn boeken ook.",
+    "Jij weet waar hij aan werkte. Hij wilde een nieuw Fireheart maken. Een tweede Hearth, sterker dan de eerste. Hij was dichtbij. Je zag het in zijn ogen in de laatste week.",
+    "Je hebt al eens ingebroken in de toren. Je vond niets. De echte aantekeningen moeten ergens anders liggen."
+   ],
+   "uiterlijk": "Lange elf met as-blond haar, inktvlekken op haar vingers en een boek dat ze nooit dichtdoet.",
+   "citaten": [
+    "“Iedereen weg bij die kant.”",
+    "“Dit is geen magie. Dit is werk.”",
+    "“Corvijn had gelijk. Natuurlijk had hij gelijk.”"
+   ],
+   "proeven": {
+    "atletiek": 0,
+    "vingervlugheid": 2,
+    "sluipen": 2,
+    "religie": 3,
+    "arcana": 5,
+    "overtuigen": 0,
+    "intimideren": 0,
+    "misleiden": 2
+   }
   },
   {
    "id": "bram",
@@ -71,7 +93,29 @@
    ],
    "rol": "Muur en voorhoede",
    "speelstijl": "Weinig knoppen, grote klappen.",
-   "achtergrond": "Oud-soldaat van de Border Watch. Iedereen denkt dat hij vluchtte bij de slag om Greybridge."
+   "achtergrond": "Oud-soldaat van de Border Watch. Iedereen denkt dat hij vluchtte bij de slag om Greybridge.",
+   "intro": [
+    "Jij bent Bram Haverford. Twaalf jaar droeg je de grijze mantel van de Grenswacht. Nu draag je hem niet meer.",
+    "Iedereen in Kolvenmark kent je verhaal, of denkt dat te kennen. Bij de slag om Grauwbrug liep je weg. Zo zegt men het. Je hebt het nooit tegengesproken.",
+    "De waarheid ligt anders. Jij droeg zes gewonden van de brug, één voor één, terwijl je kapitein Hendrik Roet met de paarden vertrok. Toen het stof ging liggen, vertelde Roet het verhaal. Niemand vroeg naar het jouwe.",
+    "Vanavond is het Fire Night. Je bent hier voor het bier en om niet alleen te zijn. Meer verwacht je er niet van."
+   ],
+   "uiterlijk": "Brede mens van in de veertig, grijze stoppels, een deuk in zijn schild in de vorm van een hoefijzer.",
+   "citaten": [
+    "“Achter mij blijven.”",
+    "“Ik ben niet weggelopen. Niet die dag.”",
+    "“Nog één. Altijd nog één.”"
+   ],
+   "proeven": {
+    "atletiek": 5,
+    "vingervlugheid": 1,
+    "sluipen": 1,
+    "religie": 0,
+    "arcana": 0,
+    "overtuigen": 1,
+    "intimideren": 3,
+    "misleiden": 0
+   }
   },
   {
    "id": "gerda",
@@ -110,7 +154,29 @@
    ],
    "rol": "Genezen en steunen",
    "speelstijl": "Houd de levensbalken in de gaten. Jij houdt iedereen overeind.",
-   "achtergrond": "Dwergpriesteres van de Hearth. Ze hoort al haar hele leven gefluister in het vuur en dacht dat het haar god was."
+   "achtergrond": "Dwergpriesteres van de Hearth. Ze hoort al haar hele leven gefluister in het vuur en dacht dat het haar god was.",
+   "intro": [
+    "Jij bent Gerda Anvil, priesteres van de Eternal Hearth. Zestig jaar oud, wat voor een dwerg jong is.",
+    "Sinds je kind was hoor je gefluister in het vuur. Zachte woorden, nooit helemaal te verstaan. Je leermeester, Vader Anselm, zei dat het de stem van de Hearth was. Dat het een gave was.",
+    "Anselm stierf vorige winter. Je hebt hem zelf begraven op het Knekelhof. Sinds die dag is het gefluister luider geworden. En het klinkt bekend.",
+    "Vanavond wijd jij de Hearth opnieuw. Het is de eerste keer dat je het alleen doet."
+   ],
+   "uiterlijk": "Brede dwerg met een vlecht vol koperen ringen, roet op haar wangen en een hamer die ooit een smidshamer was.",
+   "citaten": [
+    "“Blijf liggen. Ik kom eraan.”",
+    "“Het vuur heeft namen. Ik hoor ze.”",
+    "“Licht. Nu.”"
+   ],
+   "proeven": {
+    "atletiek": 2,
+    "vingervlugheid": 0,
+    "sluipen": 0,
+    "religie": 4,
+    "arcana": 1,
+    "overtuigen": 4,
+    "intimideren": 1,
+    "misleiden": 0
+   }
   },
   {
    "id": "mus",
@@ -145,10 +211,461 @@
    ],
    "rol": "Hard op één doel, verkenner",
    "speelstijl": "Slim lopen loont. Sta naast een vijand die al bezig is met een vriend.",
-   "achtergrond": "Kleine dievegge uit de havenbuurt, snel met sloten en sneller met haar mond."
+   "achtergrond": "Kleine dievegge uit de havenbuurt, snel met sloten en sneller met haar mond.",
+   "intro": [
+    "Jij bent Sparrow. Je echte naam is Merel Shortlane, maar die gebruikt alleen je moeder, en die is dood.",
+    "Je groeide op tussen de touwen en de natte kisten van de haven. Je kunt elk slot in Kolvenmark openen. De meeste heb je ook geopend.",
+    "Je hebt een schuld bij The Fox, de heler van The Cracked Tankard. Veertig zilver. Twee dagen geleden kwam hij met een klus om die schuld te halveren. Een sleutel namaken, van een wasafdruk. Simpel werk.",
+    "Het was een rare sleutel. Te zwaar voor zijn maat, en warm, alsof hij net uit een oven kwam. Je stelde geen vragen. Dat doe je nooit."
+   ],
+   "uiterlijk": "Halfling met een te grote pet, sproeten en vingers die nooit stilstaan. Draagt drie zakken die je niet ziet.",
+   "citaten": [
+    "“Ik had het al. Echt.”",
+    "“Wie heeft hier de sleutel? O. Ik.”",
+    "“Niet naar mij kijken.”"
+   ],
+   "proeven": {
+    "atletiek": 1,
+    "vingervlugheid": 7,
+    "sluipen": 7,
+    "religie": 0,
+    "arcana": 0,
+    "overtuigen": 3,
+    "intimideren": 1,
+    "misleiden": 5
+   }
   }
  ],
  "monsters": [
+  {
+   "id": "asflard",
+   "naam": "Ash Husk",
+   "srd": "Zombie",
+   "leven": 4,
+   "pantser": 8,
+   "snelheid": 6,
+   "redding": {
+    "kra": 1,
+    "beh": -2,
+    "gez": 0,
+    "int": -4,
+    "wij": -2,
+    "cha": -3
+   },
+   "aanvallen": [
+    {
+     "naam": "Ash Grasp",
+     "bonus": 3,
+     "schade": "1d4+1",
+     "type": "necrotisch",
+     "bereik": 1.5,
+     "vfx": "slag"
+    }
+   ],
+   "meervoudig": 1,
+   "gedrag": "dichtstbij",
+   "kleur": "#8f8f8f",
+   "letter": "A",
+   "ondood": true,
+   "kwetsbaar": [],
+   "weerstand": [],
+   "immuun": [
+    "gif"
+   ]
+  },
+  {
+   "id": "kaarsdrager",
+   "naam": "Wax Cultist",
+   "srd": "Cultist",
+   "leven": 9,
+   "pantser": 12,
+   "snelheid": 9,
+   "redding": {
+    "kra": 0,
+    "beh": 1,
+    "gez": 0,
+    "int": 0,
+    "wij": 1,
+    "cha": 0
+   },
+   "aanvallen": [
+    {
+     "naam": "Ritual Sickle",
+     "bonus": 3,
+     "schade": "1d4+2",
+     "type": "snij",
+     "bereik": 1.5,
+     "vfx": "slag"
+    }
+   ],
+   "meervoudig": 1,
+   "gedrag": "dichtstbij",
+   "kleur": "#a86f1f",
+   "letter": "C",
+   "ondood": false,
+   "kwetsbaar": [],
+   "weerstand": [],
+   "immuun": []
+  },
+  {
+   "id": "roet",
+   "naam": "Hendrik Roet",
+   "srd": "Warrior Veteran",
+   "leven": 52,
+   "pantser": 17,
+   "snelheid": 9,
+   "redding": {
+    "kra": 3,
+    "beh": 1,
+    "gez": 2,
+    "int": 0,
+    "wij": 0,
+    "cha": 0
+   },
+   "aanvallen": [
+    {
+     "naam": "Greatsword",
+     "bonus": 5,
+     "schade": "2d6+1",
+     "type": "snij",
+     "bereik": 1.5,
+     "vfx": "slag"
+    },
+    {
+     "naam": "Heavy Crossbow",
+     "bonus": 3,
+     "schade": "1d10+1",
+     "type": "steek",
+     "bereik": 30,
+     "vfx": "pijl"
+    }
+   ],
+   "meervoudig": 2,
+   "gedrag": "dichtstbij",
+   "kleur": "#4d5a66",
+   "letter": "R",
+   "ondood": false,
+   "kwetsbaar": [],
+   "weerstand": [],
+   "immuun": [],
+   "aartsvijand": "bram",
+   "geeftOp": {
+    "bijLeven": 26,
+    "vlag": "roet_gaf_op",
+    "tekst": [
+     {
+      "spreker": "Hendrik Roet",
+      "tekst": "“Genoeg. Genoeg! Ik ben te oud om te sterven voor een kaarsenmaakster.”"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bezield_harnas",
+   "naam": "Animated Armor",
+   "srd": "Animated Armor",
+   "leven": 33,
+   "pantser": 18,
+   "snelheid": 7.5,
+   "redding": {
+    "kra": 2,
+    "beh": 0,
+    "gez": 1,
+    "int": -5,
+    "wij": -4,
+    "cha": -5
+   },
+   "aanvallen": [
+    {
+     "naam": "Slam",
+     "bonus": 4,
+     "schade": "1d6+2",
+     "type": "slag",
+     "bereik": 1.5,
+     "vfx": "slag"
+    }
+   ],
+   "meervoudig": 2,
+   "gedrag": "dichtstbij",
+   "kleur": "#6f7b85",
+   "letter": "H",
+   "ondood": false,
+   "kwetsbaar": [],
+   "weerstand": [],
+   "immuun": [
+    "gif",
+    "psychisch"
+   ]
+  },
+  {
+   "id": "skelet",
+   "naam": "March Skeleton",
+   "srd": "Skeleton",
+   "leven": 13,
+   "pantser": 14,
+   "snelheid": 9,
+   "redding": {
+    "kra": 0,
+    "beh": 3,
+    "gez": 2,
+    "int": -2,
+    "wij": -1,
+    "cha": -3
+   },
+   "aanvallen": [
+    {
+     "naam": "Shortsword",
+     "bonus": 5,
+     "schade": "1d6+3",
+     "type": "steek",
+     "bereik": 1.5,
+     "vfx": "slag"
+    }
+   ],
+   "meervoudig": 1,
+   "gedrag": "dichtstbij",
+   "kleur": "#d8d2c0",
+   "letter": "S",
+   "ondood": true,
+   "kwetsbaar": [
+    "slag"
+   ],
+   "weerstand": [],
+   "immuun": [
+    "gif"
+   ]
+  },
+  {
+   "id": "skelet_schutter",
+   "naam": "March Skeleton Archer",
+   "srd": "Skeleton",
+   "leven": 13,
+   "pantser": 14,
+   "snelheid": 9,
+   "redding": {
+    "kra": 0,
+    "beh": 3,
+    "gez": 2,
+    "int": -2,
+    "wij": -1,
+    "cha": -3
+   },
+   "aanvallen": [
+    {
+     "naam": "Shortsword",
+     "bonus": 5,
+     "schade": "1d6+3",
+     "type": "steek",
+     "bereik": 1.5,
+     "vfx": "slag"
+    },
+    {
+     "naam": "Shortbow",
+     "bonus": 5,
+     "schade": "1d6+3",
+     "type": "steek",
+     "bereik": 24,
+     "vfx": "pijl"
+    }
+   ],
+   "meervoudig": 1,
+   "gedrag": "afstand",
+   "kleur": "#d8d2c0",
+   "letter": "SA",
+   "ondood": true,
+   "kwetsbaar": [
+    "slag"
+   ],
+   "weerstand": [],
+   "immuun": [
+    "gif"
+   ]
+  },
+  {
+   "id": "ghoul",
+   "naam": "Grave Ghoul",
+   "srd": "Ghoul",
+   "leven": 22,
+   "pantser": 12,
+   "snelheid": 9,
+   "redding": {
+    "kra": 1,
+    "beh": 2,
+    "gez": 0,
+    "int": -2,
+    "wij": 0,
+    "cha": -2
+   },
+   "aanvallen": [
+    {
+     "naam": "Bite",
+     "bonus": 4,
+     "schade": "2d6+2",
+     "type": "steek",
+     "bereik": 1.5,
+     "vfx": "slag"
+    },
+    {
+     "naam": "Claw",
+     "bonus": 4,
+     "schade": "1d4+2",
+     "type": "snij",
+     "bereik": 1.5,
+     "vfx": "slag"
+    }
+   ],
+   "meervoudig": 2,
+   "gedrag": "zwakste",
+   "kleur": "#5d6b4a",
+   "letter": "G",
+   "ondood": true,
+   "kwetsbaar": [],
+   "weerstand": [],
+   "immuun": [
+    "gif"
+   ]
+  },
+  {
+   "id": "schaduw",
+   "naam": "Ashen Shadow",
+   "srd": "Shadow",
+   "leven": 27,
+   "pantser": 12,
+   "snelheid": 12,
+   "redding": {
+    "kra": -2,
+    "beh": 2,
+    "gez": 1,
+    "int": -2,
+    "wij": 0,
+    "cha": -1
+   },
+   "aanvallen": [
+    {
+     "naam": "Draining Swipe",
+     "bonus": 4,
+     "schade": "1d6+2",
+     "type": "necrotisch",
+     "bereik": 1.5,
+     "vfx": "slag"
+    }
+   ],
+   "meervoudig": 1,
+   "gedrag": "zwakste",
+   "kleur": "#3a3a44",
+   "letter": "Sh",
+   "ondood": true,
+   "kwetsbaar": [
+    "stralend"
+   ],
+   "weerstand": [
+    "zuur",
+    "kou",
+    "vuur",
+    "bliksem",
+    "donder"
+   ],
+   "immuun": [
+    "necrotisch",
+    "gif"
+   ]
+  },
+  {
+   "id": "magma_mefiet",
+   "naam": "Magma Mephit",
+   "srd": "Magma Mephit",
+   "leven": 18,
+   "pantser": 11,
+   "snelheid": 9,
+   "redding": {
+    "kra": -1,
+    "beh": 1,
+    "gez": 1,
+    "int": -2,
+    "wij": 0,
+    "cha": 0
+   },
+   "aanvallen": [
+    {
+     "naam": "Claw",
+     "bonus": 3,
+     "schade": "2d4+2",
+     "type": "vuur",
+     "bereik": 1.5,
+     "vfx": "slag"
+    }
+   ],
+   "meervoudig": 1,
+   "gedrag": "dichtstbij",
+   "kleur": "#d9541e",
+   "letter": "M",
+   "ondood": false,
+   "kwetsbaar": [
+    "kou"
+   ],
+   "weerstand": [],
+   "immuun": [
+    "vuur",
+    "gif"
+   ]
+  },
+  {
+   "id": "ysolde",
+   "naam": "Ysolde Chandler",
+   "srd": "Cultist Fanatic",
+   "leven": 88,
+   "pantser": 14,
+   "snelheid": 9,
+   "redding": {
+    "kra": 0,
+    "beh": 2,
+    "gez": 1,
+    "int": 0,
+    "wij": 2,
+    "cha": 1
+   },
+   "aanvallen": [
+    {
+     "naam": "Candle Knife",
+     "bonus": 5,
+     "schade": "3d6+3",
+     "type": "vuur",
+     "bereik": 1.5,
+     "vfx": "slag"
+    },
+    {
+     "naam": "Candle Flame",
+     "bonus": 5,
+     "schade": "2d8",
+     "type": "vuur",
+     "bereik": 18,
+     "vfx": "pijl"
+    }
+   ],
+   "meervoudig": 1,
+   "gedrag": "afstand",
+   "kleur": "#3f7d4a",
+   "letter": "Y",
+   "ondood": false,
+   "kwetsbaar": [],
+   "weerstand": [
+    "vuur"
+   ],
+   "immuun": [],
+   "fase2": {
+    "bijLeven": 44,
+    "meervoudig": 2,
+    "tekst": [
+     {
+      "spreker": "Ysolde Chandler",
+      "tekst": "“Nee. Nee! Niet nu! Ik ben zo dichtbij!”"
+     },
+     {
+      "tekst": "De grot schreeuwt. Scheuren lopen door het plafond. De lava begint te stijgen."
+     }
+    ]
+   }
+  },
   {
    "id": "huurling",
    "naam": "Sellsword",
@@ -185,7 +702,11 @@
    "meervoudig": 1,
    "gedrag": "zwakste",
    "kleur": "#8a2a22",
-   "letter": "S"
+   "letter": "S",
+   "ondood": false,
+   "kwetsbaar": [],
+   "weerstand": [],
+   "immuun": []
   },
   {
    "id": "huurling_devos",
@@ -215,7 +736,11 @@
    "meervoudig": 1,
    "gedrag": "devos",
    "kleur": "#8a2a22",
-   "letter": "S"
+   "letter": "S",
+   "ondood": false,
+   "kwetsbaar": [],
+   "weerstand": [],
+   "immuun": []
   },
   {
    "id": "kleerkast",
@@ -245,7 +770,11 @@
    "meervoudig": 2,
    "gedrag": "dichtstbij",
    "kleur": "#6e1f1a",
-   "letter": "T"
+   "letter": "T",
+   "ondood": false,
+   "kwetsbaar": [],
+   "weerstand": [],
+   "immuun": []
   },
   {
    "id": "kaarsknecht",
@@ -275,7 +804,11 @@
    "meervoudig": 1,
    "gedrag": "devos",
    "kleur": "#a86f1f",
-   "letter": "C"
+   "letter": "C",
+   "ondood": false,
+   "kwetsbaar": [],
+   "weerstand": [],
+   "immuun": []
   }
  ],
  "vaardigheden": [
@@ -677,6 +1210,199 @@
  ],
  "scenes": [
   {
+   "id": "proloog_markt",
+   "naam": "Marktplein bij de Hearth",
+   "kaart": {
+    "beeld": "/kaarten/markt.jpg",
+    "kolommen": 30,
+    "rijen": 17,
+    "terrein": "##############################\n##############################\n#............................#\n#............................#\n#...KK................KK.....#\n#...KK................KK.....#\n#............................#\n#............HHHH............#\n#............HHHH............#\n#............HHHH............#\n#............................#\n#...KK................KK.....#\n#...KK................KK.....#\n#............................#\n#............................#\n#............................#\n##############################\n",
+    "legenda": {
+     "#": {
+      "naam": "stadsmuur",
+      "begaanbaar": false,
+      "zicht": true,
+      "dekking": false,
+      "moeilijk": false,
+      "brandbaar": false,
+      "gewijd": false,
+      "ritueel": false
+     },
+     ".": {
+      "naam": "plein",
+      "begaanbaar": true,
+      "zicht": false,
+      "dekking": false,
+      "moeilijk": false,
+      "brandbaar": false,
+      "gewijd": false,
+      "ritueel": false
+     },
+     "K": {
+      "naam": "kermiskraam",
+      "begaanbaar": false,
+      "zicht": false,
+      "dekking": true,
+      "moeilijk": false,
+      "brandbaar": true,
+      "gewijd": false,
+      "ritueel": false
+     },
+     "H": {
+      "naam": "gedoofde Hearth",
+      "begaanbaar": false,
+      "zicht": true,
+      "dekking": true,
+      "moeilijk": false,
+      "brandbaar": false,
+      "gewijd": false,
+      "ritueel": false
+     }
+    },
+    "lichten": [
+     {
+      "cel": [
+       4,
+       4
+      ],
+      "straal": 3,
+      "kleur": "#ffd27a",
+      "flakker": 0.15
+     },
+     {
+      "cel": [
+       22,
+       4
+      ],
+      "straal": 3,
+      "kleur": "#ffd27a",
+      "flakker": 0.15
+     },
+     {
+      "cel": [
+       4,
+       11
+      ],
+      "straal": 3,
+      "kleur": "#ffd27a",
+      "flakker": 0.15
+     },
+     {
+      "cel": [
+       22,
+       11
+      ],
+      "straal": 3,
+      "kleur": "#ffd27a",
+      "flakker": 0.15
+     }
+    ]
+   },
+   "intro": [
+    {
+     "tekst": "Ash Husks. Eén voor elk van jullie. Zo lijkt het tenminste."
+    }
+   ],
+   "helden": {
+    "bram": [
+     13,
+     13
+    ],
+    "mus": [
+     11,
+     13
+    ],
+    "gerda": [
+     16,
+     13
+    ],
+    "aelwen": [
+     18,
+     13
+    ]
+   },
+   "vijanden": [
+    {
+     "monster": "asflard",
+     "cel": [
+      13,
+      10
+     ],
+     "id": "asflard_1",
+     "vanafHelden": 1,
+     "als": []
+    },
+    {
+     "monster": "asflard",
+     "cel": [
+      11,
+      10
+     ],
+     "id": "asflard_2",
+     "vanafHelden": 2,
+     "als": []
+    },
+    {
+     "monster": "asflard",
+     "cel": [
+      16,
+      10
+     ],
+     "id": "asflard_3",
+     "vanafHelden": 3,
+     "als": []
+    },
+    {
+     "monster": "asflard",
+     "cel": [
+      18,
+      10
+     ],
+     "id": "asflard_4",
+     "vanafHelden": 4,
+     "als": []
+    }
+   ],
+   "npc": [],
+   "gebeurtenissen": [
+    {
+     "ronde": 3,
+     "tekst": {
+      "tekst": "Op de muur steken de wachters eindelijk fakkels aan. Pijlen zoeven over het plein. De laatste Ash Husks vallen."
+     },
+     "als": [],
+     "versterking": []
+    }
+   ],
+   "doelen": [
+    {
+     "id": "versla",
+     "tekst": "Versla de Ash Husks die over de muur komen"
+    }
+   ],
+   "afloop": {
+    "gewonnen": [
+     {
+      "als": [],
+      "tekst": [
+       {
+        "tekst": "De laatste Ash Husk valt uiteen in een wolk stof. Op de muren hebben de wachters het overgenomen. Voor nu."
+       }
+      ]
+     }
+    ],
+    "verloren": [
+     {
+      "tekst": "De wacht grijpt in. Pijlen vegen het plein schoon."
+     }
+    ]
+   },
+   "bondgenoten": [],
+   "voordeelRonde1": [],
+   "maxRondes": 3,
+   "kreten": {}
+  },
+  {
    "id": "taverne",
    "naam": "The Cracked Tankard",
    "kaart": {
@@ -691,7 +1417,9 @@
       "zicht": true,
       "dekking": false,
       "moeilijk": false,
-      "brandbaar": false
+      "brandbaar": false,
+      "gewijd": false,
+      "ritueel": false
      },
      ".": {
       "naam": "vloer",
@@ -699,7 +1427,9 @@
       "zicht": false,
       "dekking": false,
       "moeilijk": false,
-      "brandbaar": true
+      "brandbaar": true,
+      "gewijd": false,
+      "ritueel": false
      },
      "B": {
       "naam": "toog",
@@ -707,7 +1437,9 @@
       "zicht": false,
       "dekking": true,
       "moeilijk": false,
-      "brandbaar": false
+      "brandbaar": false,
+      "gewijd": false,
+      "ritueel": false
      },
      "H": {
       "naam": "haard",
@@ -715,7 +1447,9 @@
       "zicht": false,
       "dekking": true,
       "moeilijk": false,
-      "brandbaar": false
+      "brandbaar": false,
+      "gewijd": false,
+      "ritueel": false
      },
      "T": {
       "naam": "tafel",
@@ -723,7 +1457,9 @@
       "zicht": false,
       "dekking": true,
       "moeilijk": false,
-      "brandbaar": true
+      "brandbaar": true,
+      "gewijd": false,
+      "ritueel": false
      },
      "v": {
       "naam": "vaten en kisten",
@@ -731,7 +1467,9 @@
       "zicht": false,
       "dekking": true,
       "moeilijk": false,
-      "brandbaar": true
+      "brandbaar": true,
+      "gewijd": false,
+      "ritueel": false
      },
      "p": {
       "naam": "plant",
@@ -739,7 +1477,9 @@
       "zicht": false,
       "dekking": true,
       "moeilijk": false,
-      "brandbaar": false
+      "brandbaar": false,
+      "gewijd": false,
+      "ritueel": false
      },
      "S": {
       "naam": "trap",
@@ -747,7 +1487,9 @@
       "zicht": false,
       "dekking": false,
       "moeilijk": true,
-      "brandbaar": false
+      "brandbaar": false,
+      "gewijd": false,
+      "ritueel": false
      },
      "D": {
       "naam": "voordeur",
@@ -755,7 +1497,9 @@
       "zicht": false,
       "dekking": false,
       "moeilijk": false,
-      "brandbaar": false
+      "brandbaar": false,
+      "gewijd": false,
+      "ritueel": false
      }
     },
     "lichten": [
@@ -895,7 +1639,8 @@
       7
      ],
      "id": "huurling_1",
-     "vanafHelden": 1
+     "vanafHelden": 1,
+     "als": []
     },
     {
      "monster": "huurling_devos",
@@ -904,7 +1649,8 @@
       6
      ],
      "id": "huurling_2",
-     "vanafHelden": 1
+     "vanafHelden": 1,
+     "als": []
     },
     {
      "monster": "huurling",
@@ -913,7 +1659,8 @@
       11
      ],
      "id": "huurling_3",
-     "vanafHelden": 2
+     "vanafHelden": 2,
+     "als": []
     },
     {
      "monster": "huurling_devos",
@@ -922,7 +1669,8 @@
       9
      ],
      "id": "huurling_4",
-     "vanafHelden": 3
+     "vanafHelden": 3,
+     "als": []
     },
     {
      "monster": "kleerkast",
@@ -931,7 +1679,8 @@
       10
      ],
      "id": "kleerkast_1",
-     "vanafHelden": 1
+     "vanafHelden": 1,
+     "als": []
     },
     {
      "monster": "kleerkast",
@@ -940,7 +1689,8 @@
       11
      ],
      "id": "kleerkast_2",
-     "vanafHelden": 4
+     "vanafHelden": 4,
+     "als": []
     }
    ],
    "npc": [
@@ -977,6 +1727,7 @@
      "tekst": {
       "tekst": "De achterdeur zwaait open. Een cultist van het Chandlers' Guild stapt binnen, met was tot aan zijn ellebogen."
      },
+     "als": [],
      "versterking": [
       {
        "monster": "kaarsknecht",
@@ -984,7 +1735,8 @@
         28,
         13
        ],
-       "id": "kaarsknecht_1"
+       "id": "kaarsknecht_1",
+       "vanafHelden": 1
       }
      ]
     }
@@ -1049,7 +1801,10 @@
       "tekst": "De regieknop op de telefoon van de gastheer start het gevecht opnieuw."
      }
     ]
-   }
+   },
+   "bondgenoten": [],
+   "voordeelRonde1": [],
+   "kreten": {}
   }
  ]
 }

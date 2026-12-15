@@ -1,4 +1,4 @@
-# AKTE 2b. Knekelhof. Subverhaal Gerda. Ondoden, gewijde grond, de waarheid over de Haard.
+# AKTE 2b. Knekelhof. Subverhaal Gerda. Ondoden, gewijde grond, de waarheid over de Hearth.
 id: knekelhof
 titel: Het Knekelhof
 akte: Akte 2b
@@ -15,7 +15,7 @@ stappen:
       gerda: "Rechts achter de kapel ligt het graf van Vader Anselm. Je weet de weg blind. Je hebt hier elke week bloemen gebracht."
       bram: "Bij de muur staat een rij grijze stenen. Grenswacht. Een van de namen ken je. Jorrit Klaver. Jij droeg hem van de brug. Hij stierf een jaar later aan koorts."
       aelwen: "In de kapel brandt licht. Geen kaars. Gewijde grond geeft zelf licht als er ondoden in de buurt zijn. Corvijn schreef daar een verhandeling over."
-      mus: "Bij de poort ligt een gildekaars, half opgebrand. Groen. Iemand van het Kaarsengilde was hier, en niet lang geleden."
+      mus: "Bij de poort ligt een gildekaars, half opgebrand. Groen. Iemand van het Chandlers' Guild was hier, en niet lang geleden."
   - vertel:
       - { spreker: verteller, tekst: "Uit een schuurtje bij de poort klinkt geschuifel. Een oude man met een lantaarn en een schop kijkt om het hoekje. Hij telt hardop." }
   - gesprek: g_wouter
@@ -23,22 +23,31 @@ stappen:
       - { spreker: verteller, tekst: "Dan beweegt de mist. Overal tegelijk." }
       - { spreker: verteller, tekst: "Uit de open graven klimmen ze. Botten, grijs van ouderdom, met roestige zwaarden in hun hand. Ze draaien hun schedels naar jullie toe. Allemaal tegelijk.", vfx: vfx.vijand.skeletten_rijzen }
   - telefoon:
-      gerda: "Ondoden. Dit is waar je voor bent opgeleid. Je kaart Ondoden Verdrijven is vannacht je sterkste kaart. Ga in de kapel staan: daar hebben ondoden nadeel."
+      gerda: "Ondoden. Dit is waar je voor bent opgeleid. Je kaart Turn Undead is vannacht je sterkste kaart. Ga in de kapel staan: daar hebben ondoden Disadvantage."
+  - als: { klok_na: "03:00" }
+    dan:
+      - gevolgen: [{ vlag: knekelhof_laat }]
   - gevecht: knekelhof
   # De crypte
+  - als: { vlag: knekelhof_verloren }
+    dan:
+      - vertel:
+          - { spreker: verteller, tekst: "Als de mist optrekt, liggen de botten stil. De doden zijn terug in hun graven. Voor nu." }
+    anders:
+      - vertel:
+          - { spreker: verteller, tekst: "Het laatste skelet zakt in elkaar. De mist trekt zich een paar meter terug, alsof hij nadenkt." }
   - vertel:
-      - { spreker: verteller, tekst: "Het laatste skelet zakt in elkaar. De mist trekt zich een paar meter terug, alsof hij nadenkt." }
       - { spreker: verteller, tekst: "Achter de kapel ligt het graf van Vader Anselm. De steen is opzij geschoven. Het graf is leeg. Geen kist, geen lijk. Alleen een dun laagje grijze as." }
   - telefoon:
       gerda: "Leeg. Je knielt neer. Je raakt de as aan. Ze is warm. Als iets wat net uit een vuur komt."
   - vertel:
-      - { spreker: verteller, tekst: "In de kapel staat een kist van eikenhout op het altaar. Op het deksel een slot in de vorm van een vlam. Het past alleen op de hand van een priester van de Haard." }
+      - { spreker: verteller, tekst: "In de kapel staat een kist van eikenhout op het altaar. Op het deksel een slot in de vorm van een vlam. Het past alleen op de hand van een priester van de Hearth." }
   - proef:
       id: crypte_slot
       vaardigheid: religie
       dc: 10
       vorm: gerda
-      vraag: "Leg je hand op het slot en spreek de wijding. Gooi voor Religie."
+      vraag: "Leg je hand op het slot en spreek de wijding. Gooi voor Religion."
       helpen: true
       gelukt:
         - vertel:
@@ -54,7 +63,7 @@ stappen:
       gerda: "Het dagboek van Anselm. Zijn handschrift. Je slaat het open bij de laatste bladzijde. Je mag dit voorlezen aan de anderen. Of niet."
       allen: "Gerda heeft een dagboek gevonden. Alleen zij kan het lezen."
   - telefoon:
-      gerda: "'Gerda, als je dit leest, ben ik in het vuur. Ik heb het geweten. Ik heb het veertig jaar geweten. De Haard brandt niet op hout. Hij brandt op wie er sterft in Kolvenmark. Op mij, nu. Op de soldaten van de Mark. De Asgrauwen zijn geen vijanden. Het zijn de zielen die het vuur niet kan vasthouden. Ik heb het Zegel gemaakt om ze ooit vrij te laten zonder de stad te verliezen. Ik was te bang om het te gebruiken. Wees jij niet bang.'"
+      gerda: "“Gerda, als je dit leest, ben ik in het vuur. Ik heb het geweten. Ik heb het veertig jaar geweten. De Hearth brandt niet op hout. Hij brandt op wie er sterft in Kolvenmark. Op mij, nu. Op de soldaten van de Mark. De Asgrauwen zijn geen vijanden. Het zijn de zielen die het vuur niet kan vasthouden. Ik heb het Zegel gemaakt om ze ooit vrij te laten zonder de stad te verliezen. Ik was te bang om het te gebruiken. Wees jij niet bang.”"
   - keuze:
       id: gerda_dagboek
       vraag: "Lees je de laatste bladzijde voor aan de groep?"
@@ -74,13 +83,13 @@ stappen:
           uitleg: "Je houdt het voor jezelf. Voor nu."
           gevolgen: [{ vlag: gerda_zwijgt_dagboek }]
           dan:
-            - telefoon: { gerda: "Je klapt het boek dicht. 'Gebeden,' zeg je. 'Oude gebeden.' Niemand vraagt door." }
+            - telefoon: { gerda: "Je klapt het boek dicht. “Gebeden,” zeg je. “Oude gebeden.” Niemand vraagt door." }
   # Anselm spreekt
   - vfx: vfx.groot.ziel_anselm_klein
   - vertel:
       - { spreker: verteller, tekst: "In de lantaarn van Wouter buigt de vlam opzij. Er klinkt een stem. Zacht, ver weg, alsof iemand door een schoorsteen praat." }
-      - { spreker: anselm, tekst: "Gerda. Mijn meisje. Het is zo warm, Gerda. Het is zo warm en het houdt niet op.", toon: fluister }
-      - { spreker: anselm, tekst: "Ze neemt het hart naar beneden. Laat haar niet alles kapot maken. Maar laat ons hier ook niet. Alsjeblieft.", toon: fluister }
+      - { spreker: anselm, tekst: "“Gerda. Mijn meisje. Het is zo warm, Gerda. Het is zo warm en het houdt niet op.”", toon: fluister }
+      - { spreker: anselm, tekst: "“Ze neemt het hart naar beneden. Laat haar niet alles kapot maken. Maar laat ons hier ook niet. Alsjeblieft.”", toon: fluister }
   - telefoon:
       gerda: "Dat was hij. Echt hij. Je geheime doel is nu ook een belofte."
   - als: { vlag: bezocht_sterrentoren }
@@ -88,5 +97,5 @@ stappen:
       - telefoon:
           aelwen: "In het dagboek, als Gerda het opent, zie je een tekening die je kent. Corvijns handschrift in de kantlijn. Ze werkten samen. De formule en het Zegel horen bij elkaar."
   - vertel:
-      - { spreker: wouter, tekst: "Zeventien, achttien, negentien. Jullie zijn er nog. Goed. Goed. Ga maar. Ik zet de stenen terug. Iemand moet het doen." }
+      - { spreker: wouter, tekst: "“Zeventien, achttien, negentien. Jullie zijn er nog. Goed. Goed. Ga maar. Ik zet de stenen terug. Iemand moet het doen.”" }
   - gevolgen: [{ naar: stad }]

@@ -54,9 +54,9 @@
 - id: u_kaart
   titel: Je kaarten
   actie: speel_kaart
-  doel: Speel een aanvalskaart op een asflard.
-  beamer: De asflarden staan in rood omlijnd. De held die aan de beurt is, gloeit.
-  telefoon: Je acties zijn kaarten. Tik op een kaart voor uitleg. Veeg een kaart omhoog om hem te spelen. Alleen kaarten die nu kunnen, zijn helder. Je mag per beurt lopen, één actie doen en soms een bonus. Kies een aanvalskaart en wijs een asflard aan met het touchpad.
+  doel: Speel een aanvalskaart op een Ash Husk.
+  beamer: De Ash Husks staan in rood omlijnd. De held die aan de beurt is, gloeit.
+  telefoon: Je acties zijn kaarten. Tik op een kaart voor uitleg. Veeg een kaart omhoog om hem te spelen. Alleen kaarten die nu kunnen, zijn helder. Je mag per beurt lopen, één actie doen en soms een bonus. Kies een aanvalskaart en wijs een Ash Husk aan met het touchpad.
   gelukt: Zo vecht je. De rest van je kaarten ontdek je onderweg.
   hulp: Veeg omhoog op een heldere kaart, sleep de stip naar een rode vijand en tik op "Doe het".
 
@@ -79,4 +79,4 @@
   actie: klaar
   beamer: Het perkament brandt weg aan de randen. De taverne verschijnt.
   telefoon: Meer hoef je niet te weten. Alles wat je nodig hebt, legt de telefoon uit op het moment zelf. Tik op een kaart als je twijfelt. Veel plezier.
-  gelukt: Op naar de Gebarsten Kroes.
+  gelukt: Op naar The Cracked Tankard.

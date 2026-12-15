@@ -19,11 +19,11 @@ stappen:
     anders:
       - als: { vlag: mus_bekende }
         dan: [{ telefoon: { mus: "Geheim doel anders gehaald: je vertelde het zelf. Dat telt. Titel voor avond 2: Eerlijke Dief." } }]
-        anders: [{ telefoon: { mus: "Geheim doel niet gehaald: ze weten het, en niet van jou. Je schuld staat nog open. Bij De Vos, en bij de groep." } }]
+        anders: [{ telefoon: { mus: "Geheim doel niet gehaald: ze weten het, en niet van jou. Je schuld staat nog open. Bij The Fox, en bij de groep." } }]
   - als: { vlag: ritueel_voltooid }
     dan:
       - gevolgen: [{ vlag: gerda_doel_gehaald }]
-      - telefoon: { gerda: "Geheim doel gehaald: Anselm rust. Hij zegende je bij het weggaan. Avond 2: één extra mana van niveau 1." }
+      - telefoon: { gerda: "Geheim doel gehaald: Anselm rust. Hij zegende je bij het weggaan. Avond 2: één extra Spell Slot van level 1." }
     anders: [{ telefoon: { gerda: "Geheim doel niet gehaald: Anselm is nog in het vuur, of zonder afscheid verdwenen. Je weet nu wel wat het gefluister is." } }]
   - als: { vlag: aelwen_splinter }
     dan: [{ telefoon: { aelwen: "Geheim doel gehaald: je draagt de splinter van het oude hart. Avond 2: je vuurspreuken doen 1d6 extra. En het vuur kent je." } }]

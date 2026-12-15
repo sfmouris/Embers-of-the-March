@@ -1,18 +1,26 @@
 {
  "aelwen": {
-  "geheim": "Corvin probeerde een nieuw Fireheart te maken. Jij weet dat, en je wilt die kennis zelf. Doel: haal de splinter van het oude hart uit zijn toren.",
-  "band": "Je vindt Gerda's geloof dom, maar je hebt haar nodig voor de formule."
+  "geheim": "In zijn laatste brief aan jou schreef Corvijn één zin die je niet begreep. “Het oude hart heeft een splinter. Wie die draagt, hoort wat het vuur weet.”",
+  "band": "Je vindt Gerda's geloof kinderachtig. Een vuur is een vuur. Maar voor de formule van de Hearth heb je een priester nodig, en zij is de enige die je vertrouwt.",
+  "doel": "Haal de splinter van het oude Fireheart uit de Sterrentoren.",
+  "beloning": "Draag je de splinter, dan doen je vuurspreuken 1d6 extra. Maar het vuur kent jou dan ook."
  },
  "bram": {
-  "geheim": "Je vluchtte niet. Je droeg gewonden weg nadat Captain Henrik Soot ze liet liggen en jou de schuld gaf. Doel: laat Soot bekennen waar de anderen bij zijn.",
-  "band": "Je arresteerde Sparrow ooit. Je liet haar lopen, en zij weet niet waarom."
+  "geheim": "Hendrik Roet leeft. Je hoorde vanmiddag in de haven dat hij terug is in de stad, met geld van iemand anders op zak.",
+  "band": "Drie jaar geleden betrapte je Sparrow bij een inbraak in het tolhuis. Je liet haar lopen. Ze weet niet waarom. Jij wel. Ze deed je denken aan een van de jongens op de brug.",
+  "doel": "Laat Roet hardop bekennen wat er bij Grauwbrug gebeurde, waar de anderen bij zijn.",
+  "beloning": "Lukt het, dan krijg je Heroic Inspiration terug en de titel \"Brugdrager\" in avond 2."
  },
  "gerda": {
-  "geheim": "Het gefluister in het vuur klinkt steeds meer als je oude leermeester, Father Anselm. Hij is vorig jaar begraven. Doel: zoek uit waarom je hem hoort.",
-  "band": "Je verzorgde Bram na Greybridge en gelooft zijn verhaal."
+  "geheim": "Midden in het gefluister van de Hearth hoorde je vorige week je eigen naam. In de stem van Anselm.",
+  "band": "Na Grauwbrug verzorgde jij de gewonden die Bram binnenbracht. Zes man, één voor één. Jij gelooft zijn verhaal. Je bent de enige.",
+  "doel": "Geef Vader Anselm rust.",
+  "beloning": "Lukt het, dan spreekt Anselm een zegen uit. Je krijgt in avond 2 een extra Spell Slot van level 1."
  },
  "mus": {
-  "geheim": "Je hebt een schuld bij The Fox. Twee dagen geleden kopieerde je voor een onbekende klant een vreemde sleutel. Het was de sleutel van de Eternal Hearth. Doel: vind de kopie terug voor de anderen weten wat je deed.",
-  "band": "Je zag Aelwen 's nachts de toren van haar meester in sluipen."
+  "geheim": "De sleutel die jij namaakte, opende de kooi van het Fireheart. Jij hebt het mogelijk gemaakt.",
+  "band": "Vorige week zag je Aelwen 's nachts de Sterrentoren in sluipen, met een sleutel die niet van haar was. Jij weet hoe dat eruitziet. Je hebt niets gezegd. Nog niet.",
+  "doel": "Vind je nagemaakte sleutel terug voor de anderen weten wat je deed. Of vertel het zelf, op jouw moment.",
+  "beloning": "Vind je hem stil terug, dan krijg je een gratis Sneak Attack in de grot. Beken je in de kapel, dan krijgt de groep Advantage in de eerste ronde tegen Ysolde."
  }
 }

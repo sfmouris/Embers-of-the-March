@@ -8,12 +8,16 @@
  * Fouten stoppen de bouw. Waarschuwingen niet.
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { dirname, join, relative } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseAllDocuments } from "yaml";
 import { z } from "zod";
 import * as S from "../src/verhaal-schema";
 
-const map = process.argv.slice(2).find((a) => !a.startsWith("--")) ?? join(__dirname, "..", "data", "avond-1");
+export const STANDAARD_MAP = join(dirname(fileURLToPath(import.meta.url)), "..", "data", "avond-1");
+
+/** Leest en controleert het draaiboek. Gooit niets; fouten en waarschuwingen komen terug. */
+export function controleerVerhaal(map: string = STANDAARD_MAP) {
 const fouten: string[] = [];
 const waarschuwingen: string[] = [];
 const fout = (m: string) => fouten.push(m);
@@ -194,11 +198,19 @@ const bereikt = new Set(["lobby"]); const rij = ["lobby"];
 while (rij.length) for (const n of naarScene.get(rij.shift()!) ?? []) if (!bereikt.has(n)) { bereikt.add(n); rij.push(n); }
 for (const s of scenes) if (!bereikt.has(s)) fout(`scène ${s} is niet bereikbaar vanaf lobby`);
 
-// Overzicht
 const woorden = JSON.stringify(data).split(/\s+/).length;
-console.log(`Scènes ${scenes.size}, gesprekken ${gesprekken.size}, gevechten ${gevechten.size}, monsters ${monsters.size}, eindes ${eindes.size}, vlaggen ${vlagGezet.size}, effecten ${vfx.size}, ~${woorden} woorden.`);
+const overzicht = `Scènes ${scenes.size}, gesprekken ${gesprekken.size}, gevechten ${gevechten.size}, monsters ${monsters.size}, eindes ${eindes.size}, vlaggen ${vlagGezet.size}, effecten ${vfx.size}, ~${woorden} woorden.`;
+const vlaggen = [...new Set([...vlagGezet.keys(), ...vlagGelezen.keys()])].sort();
+return { data, fouten, waarschuwingen, overzicht, vfx: [...vfx].sort(), vlaggen };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+const map = process.argv.slice(2).find((a) => !a.startsWith("--")) ?? STANDAARD_MAP;
+const { fouten, waarschuwingen, overzicht, vfx, vlaggen } = controleerVerhaal(map);
+console.log(overzicht);
 waarschuwingen.forEach((w) => console.log("let op: " + w));
 fouten.forEach((f) => console.error("FOUT: " + f));
-if (process.argv.includes("--vfx")) console.log([...vfx].sort().join("\n"));
-if (process.argv.includes("--vlaggen")) console.log([...new Set([...vlagGezet.keys(), ...vlagGelezen.keys()])].sort().join("\n"));
+if (process.argv.includes("--vfx")) console.log(vfx.join("\n"));
+if (process.argv.includes("--vlaggen")) console.log(vlaggen.join("\n"));
 process.exit(fouten.length ? 1 : 0);
+}

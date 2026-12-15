@@ -1,6 +1,6 @@
-# AKTE 1. De Gebarsten Kroes. Gesprekken, een naam geven, het eerste echte gevecht.
+# AKTE 1. The Cracked Tankard. Gesprekken, een naam geven, het eerste echte gevecht.
 id: taverne_aankomst
-titel: De Gebarsten Kroes
+titel: The Cracked Tankard
 akte: Akte 1
 kaart: taverne
 minuten: 15
@@ -10,34 +10,34 @@ stappen:
   - als: { vlag: via_achterdeur }
     dan:
       - vertel:
-          - { spreker: verteller, tekst: "Het wasspoor leidt door drie stegen, over een schutting en eindigt bij een deur die jullie kennen. De achterdeur van De Gebarsten Kroes." }
-          - { spreker: verteller, tekst: "Door een kier zien jullie de gelagkamer. Zes mannen aan de tafel bij het raam. Te stil voor Vuurnacht. Te veel messen onder de jassen." }
+          - { spreker: verteller, tekst: "Het wasspoor leidt door drie stegen, over een schutting en eindigt bij een deur die jullie kennen. De achterdeur van The Cracked Tankard." }
+          - { spreker: verteller, tekst: "Door een kier zien jullie de gelagkamer. Zes mannen aan de tafel bij het raam. Te stil voor Fire Night. Te veel messen onder de jassen." }
       - telefoon:
-          allen: "Jullie zijn binnen zonder dat iemand het zag. Als het misgaat, hebben jullie de eerste ronde voordeel."
-          mus: "Het wasspoor eindigt hier. Wie het Vuurhart ook heeft, kwam door deze deur. Of iemand die voor diegene werkt."
+          allen: "Jullie zijn binnen zonder dat iemand het zag. Als het misgaat, hebben jullie de eerste ronde Advantage."
+          mus: "Het wasspoor eindigt hier. Wie het Fireheart ook heeft, kwam door deze deur. Of iemand die voor diegene werkt."
     anders:
       - vertel:
-          - { spreker: verteller, tekst: "De Gebarsten Kroes is de oudste taverne van de stad. Het dak hangt scheef, de vloer plakt en de waard heeft een hart van goud. Vannacht is het er stiller dan anders." }
+          - { spreker: verteller, tekst: "The Cracked Tankard is de oudste taverne van de stad. Het dak hangt scheef, de vloer plakt en de waard heeft een hart van goud. Vannacht is het er stiller dan anders." }
           - { spreker: verteller, tekst: "Bij het raam zitten zes mannen. Ze drinken niet. Ze kijken naar de deur. Naar jullie." }
   - vertel:
-      - { spreker: joost, tekst: "Daar zijn jullie! Ga zitten, ga zitten. Op het huis. Niemand betaalt vannacht, het is toch het einde van de wereld." }
+      - { spreker: joost, tekst: "“Daar zijn jullie! Ga zitten, ga zitten. Op het huis. Niemand betaalt vannacht, het is toch het einde van de wereld.”" }
       - { spreker: verteller, tekst: "Onder de toog snuffelt een enorme, slordige hond. Hij legt zijn kop op de voet van een van jullie en zucht diep." }
   - benoem:
       id: hond
-      vraag: "Joost heeft zijn hond nooit een naam gegeven. 'Hij luistert toch niet.' Hoe heet hij vanaf nu?"
+      vraag: "Joost heeft zijn hond nooit een naam gegeven. “Hij luistert toch niet.” Hoe heet hij vanaf nu?"
       wie: aanvoerder
-      voorstellen: ["Bokkepoot", "Kroes", "Meneer Worst", "Sintel"]
+      voorstellen: ["Bokkepoot", "Tankard", "Meneer Worst", "Sintel"]
   - vertel:
-      - { spreker: joost, tekst: "{naam:hond}? Hm. Ja. Hij kijkt alsof hij het goed vindt." }
-      - { spreker: joost, tekst: "De Vos zit achterin. In het hokje bij de trap. Hij is al een uur niet naar buiten gekomen. Ik denk dat hij bang is voor die heren bij het raam." }
+      - { spreker: joost, tekst: "“{naam:hond}? Hm. Ja. Hij kijkt alsof hij het goed vindt.”" }
+      - { spreker: joost, tekst: "“The Fox zit achterin. In het hokje bij de trap. Hij is al een uur niet naar buiten gekomen. Ik denk dat hij bang is voor die heren bij het raam.”" }
   - gesprek: g_joost
   - als: { niet_vlag: via_achterdeur }
     dan:
       - telefoon:
-          mus: "Voor de anderen bij De Vos zijn, kun je hem alleen spreken. Jij kent hem. Wil je dat?"
+          mus: "Voor de anderen bij The Fox zijn, kun je hem alleen spreken. Jij kent hem. Wil je dat?"
       - keuze:
           id: mus_eerst_alleen
-          vraag: "Ga je eerst alleen naar De Vos?"
+          vraag: "Ga je eerst alleen naar The Fox?"
           vorm: eigen
           wie: mus
           seconden: 30
@@ -48,24 +48,24 @@ stappen:
               gevolgen: [{ vlag: mus_sprak_vos_alleen }]
               dan:
                 - telefoon:
-                    mus: "De Vos grijpt je pols. 'Merel. Ze weten het. Die heren bij het raam zijn van het Kaarsengilde. Ze komen voor mij, en dan voor jou. Die sleutel, Merel. Ik dacht dat het een kluis was.' Dan kijkt hij langs je heen. Naar het raam. De stoelen schuiven."
-                    bram: "Mus loopt in haar eentje naar het hokje van De Vos. Ze fluisteren. Ze kennen elkaar."
-                    gerda: "Mus zit bij De Vos in het hokje. Haar gezicht wordt wit."
-                    aelwen: "Mus fluistert met de heler. Interessant."
+                    mus: "The Fox grijpt je pols. “Merel. Ze weten het. Die heren bij het raam zijn van het Chandlers' Guild. Ze komen voor mij, en dan voor jou. Die sleutel, Merel. Ik dacht dat het een kluis was.” Dan kijkt hij langs je heen. Naar het raam. De stoelen schuiven."
+                    bram: "Sparrow loopt in haar eentje naar het hokje van The Fox. Ze fluisteren. Ze kennen elkaar."
+                    gerda: "Sparrow zit bij The Fox in het hokje. Haar gezicht wordt wit."
+                    aelwen: "Sparrow fluistert met de heler. Interessant."
             - id: nee
               tekst: Nee, samen
-              uitleg: Je gaat met de groep. De Vos zal voorzichtiger praten.
+              uitleg: Je gaat met de groep. The Fox zal voorzichtiger praten.
   # De huurlingen staan op. Gevecht.
   - vertel:
       - { spreker: verteller, tekst: "Bij het raam schuift een stoel naar achteren. Dan nog een. Zes mannen staan op." }
-      - { spreker: huurling, tekst: "De Vos. Je had je mond moeten houden vanmiddag. Ysolde houdt niet van kletsers." }
-      - { spreker: huurling, tekst: "En jullie. Jullie hadden thuis moeten blijven." }
-      - { spreker: joost, tekst: "Niet in mijn taverne! NIET IN MIJN..." , toon: roep }
+      - { spreker: huurling, tekst: "“The Fox. Je had je mond moeten houden vanmiddag. Ysolde houdt niet van kletsers.”" }
+      - { spreker: huurling, tekst: "“En jullie. Jullie hadden thuis moeten blijven.”" }
+      - { spreker: joost, tekst: "“Niet in mijn taverne! NIET IN MIJN...”" , toon: roep }
       - { spreker: verteller, tekst: "Een van de mannen schopt tegen een olievat. Het rolt naar de haard. Glas breekt. Er klinkt een zachte plof.", vfx: vfx.terrein.olie_vlamt_op }
   - gevecht: taverne
   - gevolgen: [{ naar: taverne_na }]
 ---
-# Na het gevecht. Kort ademhalen, De Vos praat.
+# Na het gevecht. Kort ademhalen, The Fox praat.
 id: taverne_na
 titel: Na de vechtpartij
 akte: Akte 1
@@ -77,20 +77,20 @@ stappen:
   - als: { vlag: taverne_brand_geblust }
     dan:
       - vertel:
-          - { spreker: verteller, tekst: "Waar de olie brandde, sist natte as. De Gebarsten Kroes staat nog. Iets schever dan eerst." }
-          - { spreker: joost, tekst: "Mijn taverne. Mijn prachtige, lelijke taverne. Ze staat nog. Jullie drinken hier de rest van je leven gratis." }
+          - { spreker: verteller, tekst: "Waar de olie brandde, sist natte as. The Cracked Tankard staat nog. Iets schever dan eerst." }
+          - { spreker: joost, tekst: "“Mijn taverne. Mijn prachtige, lelijke taverne. Ze staat nog. Jullie drinken hier de rest van je leven gratis.”" }
       - gevolgen: [{ vlag: joost_vriend }]
     anders:
       - vertel:
           - { spreker: verteller, tekst: "Het vuur heeft de achterkamer genomen. Rook vult de gelagkamer. Iedereen moet naar buiten. Joost staat in de straat en kijkt naar zijn taverne. Hij zegt niets." }
-          - { spreker: joost, tekst: "Gaat wel. Het was toch een krot. Het was mijn krot." }
+          - { spreker: joost, tekst: "“Gaat wel. Het was toch een krot. Het was mijn krot.”" }
       - gevolgen: [{ tijd: 10 }]
   - als: { vlag: vos_dood }
     dan:
       - vertel:
-          - { spreker: verteller, tekst: "De Vos ligt naast de trap. Zijn ogen staan open. In zijn hand een stukje groen gildekleed, en een wasafdruk van een sleutel." }
+          - { spreker: verteller, tekst: "The Fox ligt naast de trap. Zijn ogen staan open. In zijn hand een stukje groen gildekleed, en een wasafdruk van een sleutel." }
       - telefoon:
-          mus: "De Vos is dood. Wat hij wist over jou, neemt hij mee. Bijna. In zijn binnenzak zit een briefje met jouw naam en 'sleutel, 20 zilver korting'. Pak je het snel weg?"
+          mus: "The Fox is dood. Wat hij wist over jou, neemt hij mee. Bijna. In zijn binnenzak zit een briefje met jouw naam en 'sleutel, 20 zilver korting'. Pak je het snel weg?"
       - keuze:
           id: mus_briefje
           vraag: "Pak je het briefje met je naam weg voor iemand het ziet?"
@@ -108,10 +108,10 @@ stappen:
               dan:
                 - telefoon:
                     mus: "Je laat het zitten. Als iemand het vindt, vindt iemand het."
-                    bram: "In de binnenzak van De Vos zit een briefje: 'Merel K. Sleutel. 20 zilver korting.' Merel. Dat is Mus."
+                    bram: "In de binnenzak van The Fox zit een briefje: 'Merel S. Sleutel. 20 zilver korting.' Merel. Dat is Sparrow."
       - gevolgen: [{ voorwerp: wasafdruk }, { vlag: weet_kaarsengilde }]
     anders:
       - gesprek: g_vos
   - vertel:
-      - { spreker: verteller, tekst: "Buiten slaat de klok één keer. De mist ligt nu op de muren als een deken. Jullie hebben een naam: Ysolde Kaarsmaker. En jullie hebben een stad vol plekken waar het antwoord kan liggen." }
+      - { spreker: verteller, tekst: "Buiten slaat de klok één keer. De mist ligt nu op de muren als een deken. Jullie hebben een naam: Ysolde Chandler. En jullie hebben een stad vol plekken waar het antwoord kan liggen." }
   - gevolgen: [{ naar: stad }]

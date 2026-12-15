@@ -10,11 +10,11 @@
   portret: burgemeester
 - id: joost
   naam: Joost Kroes
-  rol: Waard van De Gebarsten Kroes.
+  rol: Waard van The Cracked Tankard.
   stem: Brede borst, hees van het roepen. Grapt als hij bang is.
   portret: waard
 - id: vos
-  naam: Reinout Valk, "De Vos"
+  naam: The Fox
   rol: Heler. Weet wie de sleutel bestelde.
   stem: Glad, vleiend, net te beleefd. Wordt piepend als hij in nood zit.
   portret: vos
@@ -24,7 +24,7 @@
   stem: Kort, grof, geen woord te veel. Lacht zelden, maar dan hard.
 - id: roet
   naam: Hendrik Roet
-  rol: Oud-kapitein van de Grenswacht, nu huurling van het Kaarsengilde.
+  rol: Oud-kapitein van de Grenswacht, nu huurling van het Chandlers' Guild.
   stem: Vijftiger, schor, moe. Klinkt kalm, maar breekt als het over Grauwbrug gaat.
   portret: roet
 - id: wouter
@@ -33,7 +33,7 @@
   stem: Oude man, zacht, droog. Telt hardop als hij zenuwachtig is.
 - id: anselm
   naam: Vader Anselm
-  rol: Leermeester van Gerda, gevangen in de Haard.
+  rol: Leermeester van Gerda, gevangen in de Hearth.
   stem: Lieve oude stem met een echo, alsof hij door een schoorsteen praat.
   portret: anselm
 - id: corvijn
@@ -41,8 +41,8 @@
   rol: Overleden hofmagiër, leermeester van Aelwen. Spreekt via een opgenomen echo.
   stem: Scherp, snel, vol van zichzelf. Hoest tussen de zinnen.
 - id: ysolde
-  naam: Ysolde Kaarsmaker
-  rol: Meesteres van het Kaarsengilde. Stal het Vuurhart.
+  naam: Ysolde Chandler
+  rol: Meesteres van het Chandlers' Guild. Stal het Fireheart.
   stem: Vrouw van middelbare leeftijd. Zacht, helder, nooit boos. Klinkt als iemand die gelijk heeft.
   portret: ysolde
 - id: menigte
@@ -50,6 +50,6 @@
   rol: Burgers van Kolvenmark op het marktplein.
   stem: Koor van stemmen, gejuich, geroezemoes.
 - id: huurling
-  naam: Huurling van het Gilde
+  naam: Guild Sellsword
   rol: Aanvoerder van de messentrekkers in de taverne.
   stem: Dertiger, rauw, spot graag.

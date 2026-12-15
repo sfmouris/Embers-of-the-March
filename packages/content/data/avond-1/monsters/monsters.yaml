@@ -4,7 +4,7 @@
 # Balans wordt getoetst met nagespeelde gevechten; getallen met (*) zijn de eerste schatting.
 
 - id: asflard
-  naam: Asflard
+  naam: Ash Husk
   srd: Zombie (SRD 5.2.1), sterk afgezwakt
   aanpassing: "Oefenvijand voor de proloog. Valt bij elke treffer om. Leven 4 (*), geen Undead Fortitude."
   leven: 4
@@ -47,7 +47,7 @@
     - { naam: Klap, soort: nabij, raak: 4, bereik_m: 1.5, schade: "1d6+2 stomp", vfx: vfx.wapen.ijzerklap }
   immuun: [gif, psychisch, betoverd, verlamd, versteend, bang]
   xp: 200
-  beschrijving: "Leeg harnas met een bleek vuur achter het vizier. Ysolde bezielde het met een ziel uit de Haard."
+  beschrijving: "Leeg harnas met een bleek vuur achter het vizier. Ysolde bezielde het met een ziel uit de Hearth."
 
 - id: skelet
   naam: Skelet van de Mark
@@ -94,10 +94,10 @@
   kwetsbaar: [stralend]
   immuun: [necrotisch, gif]
   xp: 100
-  beschrijving: "Een Asgrauwe: een ziel die de Haard niet kon vasthouden. Grijs, zonder gezicht, koud."
+  beschrijving: "Een Asgrauwe: een ziel die de Hearth niet kon vasthouden. Grijs, zonder gezicht, koud."
 
 - id: magma_mefiet
-  naam: Magmamefiet
+  naam: Magma Mephit
   srd: Magma Mephit (SRD 5.2.1)
   leven: 18
   pantser: 11
@@ -114,7 +114,7 @@
   beschrijving: "Klein, giechelend en druipend. Corvijn hield ze als lampen. Ze vonden dat nooit leuk."
 
 - id: ysolde
-  naam: Ysolde Kaarsmaker
+  naam: Ysolde Chandler
   srd: Cultist Fanatic (SRD 5.2.1)
   aanpassing: "Eindbaas. Leven 44 naar 88 (*), pantser 13 naar 14, twee fasen, kaarsvuur in plaats van necrotisch, eigen grotacties. Geen Command of Hold Person in avond 1."
   leven: 88
@@ -126,11 +126,11 @@
     - { naam: Kaarsmes, soort: nabij, raak: 5, bereik_m: 1.5, schade: "1d8+2 snijdend plus 2d6 vuur", vfx: vfx.wapen.kaarsmes }
     - { naam: Kaarsvlam, soort: afstand, raak: 5, bereik_m: 18, schade: "2d8 vuur", uitleg: "Ze knipt met haar vingers en een vlam springt van haar kaars naar het doel.", vfx: vfx.spreuk.kaarsvlam }
   eigenschappen:
-    - "Fase 1 (88 tot 45): één aanval per beurt. Bonus: Asgrauwen roepen, 2 asflarden uit de muur (om de beurt)."
-    - "Fase 2 (44 of minder): twee aanvallen per beurt. De grot stort in (zie gevecht). Ze roept geen asflarden meer, maar haar kaars wordt een vlammenzweep (bereik 3 m)."
+    - "Fase 1 (88 tot 45): één aanval per beurt. Bonus: Asgrauwen roepen, 2 Ash Husks uit de muur (om de beurt)."
+    - "Fase 2 (44 of minder): twee aanvallen per beurt. De grot stort in (zie gevecht). Ze roept geen Ash Husks meer, maar haar kaars wordt een vlammenzweep (bereik 3 m)."
     - "Trek aan de splinter (fase 2, één keer): als Aelwen de splinter draagt, rolt Aelwen Wijsheid 13. Mislukt: ze verliest haar volgende beurt. Gelukt: Ysolde krijgt zelf 2d6 vuur."
-    - "Wraak van het Zegel: heeft zij het Zegel (Mus verried), dan heeft ze voordeel op reddingsworpen. Wie het met Vlugge Handen terugpakt, ontneemt haar dat."
+    - "Wraak van het Zegel: heeft zij het Zegel (Sparrow verried), dan heeft ze Advantage op Saving Throws. Wie het met Fast Hands terugpakt, ontneemt haar dat."
     - "Op 0 leven: ze valt op haar knieën en geeft op. Ze sterft niet, tenzij de groep dat kiest."
   weerstand: [vuur]
   xp: 1100
-  beschrijving: "Meesteres van het Kaarsengilde. Rustig, helder, nooit boos. Vecht als iemand die al heeft verloren wat ze kon verliezen."
+  beschrijving: "Meesteres van het Chandlers' Guild. Rustig, helder, nooit boos. Vecht als iemand die al heeft verloren wat ze kon verliezen."

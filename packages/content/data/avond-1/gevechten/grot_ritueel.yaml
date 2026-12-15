@@ -17,16 +17,16 @@ terrein:
 gebeurtenissen:
   - wanneer: "ronde 2, start"
     regels:
-      - { spreker: ysolde, tekst: "Grootmoeder? Grootmoeder, ik ben het!", toon: roep }
-    wat: "Een van de asflarden blijft staan en kijkt naar Ysolde. Hij doet niet mee in deze ronde."
+      - { spreker: ysolde, tekst: "“Grootmoeder? Grootmoeder, ik ben het!”", toon: roep }
+    wat: "Een van de Ash Husks blijft staan en kijkt naar Ysolde. Hij doet niet mee in deze ronde."
   - wanneer: "ronde 3, einde"
     regels:
-      - { spreker: anselm, tekst: "Gerda. Dank je. Het is niet meer warm.", toon: fluister }
-      - { spreker: verteller, tekst: "Alle asflarden blijven staan. Ze kijken omhoog. En dan, één voor één, lossen ze op in licht.", vfx: vfx.groot.ritueel_klaar }
+      - { spreker: anselm, tekst: "“Gerda. Dank je. Het is niet meer warm.”", toon: fluister }
+      - { spreker: verteller, tekst: "Alle Ash Husks blijven staan. Ze kijken omhoog. En dan, één voor één, lossen ze op in licht.", vfx: vfx.groot.ritueel_klaar }
     wat: "Gevecht voorbij."
     gevolgen: [{ vlag: ritueel_voltooid }]
 blaf:
-  asflard: ["(een vrouw) Waar is mijn huis?", "(een soldaat) Houd de linie!", "(een kind) Mag ik nu slapen?"]
+  asflard: ["(een vrouw) “Waar is mijn huis?”", "(een soldaat) “Houd de linie!”", "(een kind) “Mag ik nu slapen?”"]
 winst: []
 verlies:
   - vertel: [{ spreker: verteller, tekst: "Het ritueel breekt. Het hart klopt weer rood. Ysolde schreeuwt." }]
