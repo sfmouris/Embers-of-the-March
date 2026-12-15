@@ -41,7 +41,7 @@ export function eventMs(e: GameEventBody): number {
     case 'move':
       return e.teleport ? 900 : 200 + Math.max(1, e.path.length - 1) * 170;
     case 'roll':
-      return e.dice.some(d => d.sides === 20) ? (e.throw ? 2000 : 1500) : 1000;
+      return e.dice.some(d => d.sides === 20) ? (e.throw ? 2600 : 1700) : 1000;
     case 'vfx':
       return VFX_MS[e.name] ?? 900;
     case 'damage':

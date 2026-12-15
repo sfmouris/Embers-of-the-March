@@ -671,7 +671,10 @@ export class Stage {
     const flip = !!corner?.flip && isHeroThrow;
 
     // Richting: de veeg van de speler, met een duw naar het midden van de tafel.
-    let dir = { x: W / 2 - from.x, y: H / 2 - from.y };
+    // Bij Initiative staat het bord bovenaan: gooi dan naar het onderste deel van de kaart.
+    const init = !!this.state?.initWacht;
+    const minY = init ? H * 0.45 : 90;
+    let dir = { x: W / 2 - from.x, y: (init ? H * 0.66 : H / 2) - from.y };
     const len = Math.hypot(dir.x, dir.y) || 1;
     dir = { x: dir.x / len, y: dir.y / len };
     let power = 0.6;
@@ -735,7 +738,7 @@ export class Stage {
           d.x += st.vx * dt;
           d.y += st.vy * dt;
           if (d.x < margin || d.x > W - margin) { st.vx = -st.vx * 0.6; d.x = Math.max(margin, Math.min(W - margin, d.x)); }
-          if (d.y < margin || d.y > H - margin) { st.vy = -st.vy * 0.6; d.y = Math.max(margin, Math.min(H - margin, d.y)); }
+          if (d.y < minY || d.y > H - margin) { st.vy = -st.vy * 0.6; d.y = Math.max(minY, Math.min(H - margin, d.y)); }
           d.lift = st.z;
           d.step(dt);
           d.draw();
@@ -758,6 +761,9 @@ export class Stage {
       d.draw(e.dice[i].value);
     }));
     dice.forEach((d, i) => d.draw(e.dice[i].value));
+    // Landen: stofje en een kleine sprong, dan ligt het getal vast.
+    for (const d of dice) this.parts.emit({ x: d.x, y: d.y + 8, n: 14, tex: this.tex.dot, colors: [0xfff2c0, 0xffd27a, look.body], speed: [1, 3.2], life: [250, 520], size: [3, 7] });
+    await this.tween(260, k => dice.forEach(d => d.scale.set(1 + 0.16 * Math.sin(k * Math.PI))));
 
     // Kritiek of blunder
     const kept = e.dice.find(d => d.sides === 20 && !d.dropped);

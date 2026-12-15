@@ -1079,3 +1079,9 @@ body:has(.verder-balk) .tel { padding-bottom: 240px; }
 .vt-personages li div { display: flex; flex-direction: column; gap: 2px; }
 .vt-personages b { font: 700 15px var(--serif); color: var(--ink); }
 .vt-personages li span { font: 500 13px / 1.3 var(--sans); color: var(--mute); }
+
+/* Initiative-bord bovenaan, zodat de dobbelstenen in het midden zichtbaar rollen. */
+.init-bord { top: calc(var(--u) * 7); transform: translateX(-50%); padding: calc(var(--u) * 1.2) calc(var(--u) * 2.4); }
+.init-bord h2 { font-size: calc(var(--u) * 2.4); }
+.init-bord p { margin: calc(var(--u) * .3) 0 calc(var(--u) * .8); }
+.init-bord img { width: calc(var(--u) * 4.5); height: calc(var(--u) * 4.5); }

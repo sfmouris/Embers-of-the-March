@@ -130,6 +130,11 @@ export default function Tafel({ code }: { code: string }) {
     switch (e.t) {
       case 'narrate':
         setNarr({ id: e.seq, spreker: e.spreker, wie: e.wie, nieuw: e.nieuw, tekst: e.tekst, shown: 0, ms: eventMs(e) });
+        // Brabbelstem zolang de tekst uittypt (zelfde tempo als het uittypen hieronder).
+        if (stateRef.current?.settings.stem !== false) {
+          const stap = Math.max(12, Math.min(40, (eventMs(e) * 0.55) / e.tekst.length));
+          geluid.brabbel(e.wie ?? e.spreker, e.tekst.length, stap * e.tekst.length);
+        }
         break;
       case 'phase':
         setGevechtLoopt(true);

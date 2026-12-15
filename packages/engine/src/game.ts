@@ -665,7 +665,7 @@ function regie(ctx: Ctx, actie: RegieActie) {
   }
   if (actie === 'stem') {
     s.settings.stem = !s.settings.stem;
-    emit(ctx, { t: 'toast', tekst: s.settings.stem ? 'Vertellersstem aan.' : 'Vertellersstem uit.' });
+    emit(ctx, { t: 'toast', tekst: s.settings.stem ? 'Brabbelstemmen aan.' : 'Brabbelstemmen uit.' });
     return;
   }
   if (actie === 'lobby') {
