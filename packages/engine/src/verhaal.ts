@@ -17,7 +17,7 @@ const START_SCENE = 'lobby';
 const KLOK_START = -20; // 23:40
 const MAX_BERICHTEN = 30;
 /** Uitlegstappen die de lobby al deed */
-const UITLEG_OVERSLAAN = new Set(['u_scan', 'u_held', 'u_kleur']);
+const UITLEG_OVERSLAAN = new Set(['u_scan', 'u_held', 'u_kleur', 'u_beweeg', 'u_gooi']);
 
 // ---------------------------------------------------------------- hulpjes
 
