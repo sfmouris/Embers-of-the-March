@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyCommand, createGame, GameError, reachable, type GameState, type Command } from './index';
+import { applyCommand, createGame, GameError, hervat, reachable, type GameState, type Command } from './index';
 
 const run = (s: GameState, cmd: Command) => applyCommand(s, cmd).state;
 
@@ -119,5 +119,32 @@ describe('gevecht', () => {
     const a = run(run(lobby(), { t: 'start', token: 'tok-bram' }), { t: 'ability', token: 'tok-aelwen', abilityId: 'vuurschicht', targetId: 'kleerkast_1' });
     const b = run(run(lobby(), { t: 'start', token: 'tok-bram' }), { t: 'ability', token: 'tok-aelwen', abilityId: 'vuurschicht', targetId: 'kleerkast_1' });
     expect(a.units).toEqual(b.units);
+  });
+});
+
+describe('opslaan en verder spelen', () => {
+  const bezig = () => run(lobby(), { t: 'start', token: 'tok-bram' });
+  it('gastheer slaat op en stopt; daarna kan niemand meer iets', () => {
+    const s = run(bezig(), { t: 'regie', token: 'tok-bram', actie: 'opslaan' });
+    expect(s.bewaard).toBe(true);
+    expect(s.gestopt).toBe(true);
+    expect(() => applyCommand(s, { t: 'endTurn', token: 'tok-mus' })).toThrow('opgeslagen');
+    expect(() => applyCommand(bezig(), { t: 'regie', token: 'tok-mus', actie: 'opslaan' })).toThrow('gastheer');
+  });
+  it('hervatten: helden wachten op een telefoon, de gastheersleutel maakt je gastheer', () => {
+    const voor = run(bezig(), { t: 'regie', token: 'tok-bram', actie: 'opslaan' });
+    let s = hervat(voor, { gastheer: 'sleutel', scherm: 'tv' });
+    expect(s.gestopt).toBe(false);
+    expect(s.settings.scherm).toBe('tv');
+    expect(s.players.every(p => p.vrij && !p.host)).toBe(true);
+    expect(s.units).toEqual(voor.units);
+    expect(s.round).toBe(voor.round);
+    // Oude telefoon kan niet zomaar verder
+    expect(() => applyCommand(s, { t: 'endTurn', token: 'tok-mus' })).toThrow('Kies eerst');
+    s = run(s, { t: 'join', heroId: 'mus', name: 'Lies', token: 'nieuw-mus' });
+    expect(s.players.find(p => p.heroId === 'mus')).toMatchObject({ vrij: false, host: true, name: 'Lies' });
+    s = run(s, { t: 'join', heroId: 'gerda', name: 'Scott', token: 'nieuw-gerda', gastheer: 'sleutel' });
+    expect(s.players.filter(p => p.host).map(p => p.heroId)).toEqual(['gerda']);
+    expect(() => applyCommand(s, { t: 'join', heroId: 'gerda', name: '', token: 'x' })).toThrow();
   });
 });

@@ -52,6 +52,8 @@ export interface Player {
   /** Account-id van de speler (alleen met accounts). Token is dan "<uid>:<heroId>". */
   uid?: string;
   corner: Corner;
+  /** Na hervatten: de held wacht tot een telefoon hem terugneemt. */
+  vrij?: boolean;
 }
 
 export interface Throw {
@@ -124,18 +126,25 @@ export interface GameState {
   busyMs: number;
   /** Geheimen die nooit naar een scherm gaan */
   /** koppel: geheime id van het grote scherm dat op deze tafel wacht (zie /scherm) */
-  secret: { tokens: Record<string, string>; koppel?: string };
+  /** gastheer: sleutel waarmee de maker (of wie hervat) gastheer wordt */
+  secret: { tokens: Record<string, string>; koppel?: string; gastheer?: string };
+  /** Ooit opgeslagen met "Sla op en stop": staat in de lijst "Verder spelen". */
+  bewaard?: boolean;
+  /** Opgeslagen en gestopt: niemand speelt tot iemand hervat. */
+  gestopt?: boolean;
 }
 
 export type Scherm = 'tafel' | 'tv';
 
 export type Command =
-  | { t: 'join'; heroId: string; name: string; token: string }
+  | { t: 'join'; heroId: string; name: string; token: string; gastheer?: string }
   | { t: 'leave'; token: string }
   | { t: 'start'; token: string }
   | { t: 'move'; token: string; to: Cell }
   | { t: 'ability'; token: string; abilityId: string; targetId?: string; point?: Cell; throw?: Throw }
   | { t: 'endTurn'; token: string }
-  | { t: 'regie'; token: string; actie: 'herstart' | 'winnen' | 'stem' | 'scherm' | 'lobby' | 'vijandbeurt' };
+  | { t: 'regie'; token: string; actie: RegieActie };
+
+export type RegieActie = 'herstart' | 'winnen' | 'stem' | 'scherm' | 'lobby' | 'vijandbeurt' | 'opslaan';
 
 export class GameError extends Error {}

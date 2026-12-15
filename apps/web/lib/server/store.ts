@@ -1,5 +1,5 @@
 import { publicState, type GameState } from '@embers/engine';
-import { MAX_PUBLIC_EVENTS, type CursorMsg, type PublicState, type StateMsg } from '../shared/net';
+import { MAX_PUBLIC_EVENTS, type BewaardeAvond, type CursorMsg, type PublicState, type StateMsg } from '../shared/net';
 import { memoryStore } from './memoryStore';
 import { supabaseStore } from './supabaseStore';
 
@@ -13,7 +13,24 @@ export interface RoomStore {
   publishCursor(code: string, msg: CursorMsg): Promise<void>;
   /** Tafelcode die bij een wachtend groot scherm hoort, of null. */
   findByKoppel(koppel: string): Promise<string | null>;
+  /** Opgeslagen avonden, nieuwste eerst. Met `owner` alleen die van dat account. */
+  listBewaard(owner?: string): Promise<BewaardeAvond[]>;
 }
+
+/** Samenvatting voor de lijst "Verder spelen". */
+export function samenvatting(s: Pick<GameState, 'code' | 'sceneId' | 'phase' | 'round' | 'players' | 'gestopt'>, op: string): BewaardeAvond {
+  return {
+    code: s.code,
+    sceneId: s.sceneId,
+    phase: s.phase,
+    round: s.round ?? 0,
+    helden: (s.players ?? []).map(p => ({ heroId: p.heroId, name: p.name })),
+    op,
+    gestopt: !!s.gestopt,
+  };
+}
+
+export const MAX_BEWAARD = 12;
 
 export function supabaseEnv() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

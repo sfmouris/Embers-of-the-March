@@ -822,3 +822,31 @@ a.keuze-knop { justify-content: center; text-decoration: none; }
 .maak-lijst { margin: 0; padding-left: 22px; display: grid; gap: 10px; text-align: left; font-size: 16px; line-height: 1.4; color: #3a2414; }
 .maak-knoppen { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .maak-knoppen .link { font-size: 16px; }
+
+/* Opslaan en verder spelen */
+.lobby.opgeslagen, .lobby.terug { z-index: 30; }
+.lobby.opgeslagen .lobby-kaart { max-width: calc(var(--u) * 60); }
+.lobby.terug .lobby-hint { max-width: calc(var(--u) * 44); }
+.lobby.terug .lobby-qr { width: calc(var(--u) * 14); }
+.lobby.terug .lobby-logo { max-height: calc(var(--u) * 12); width: auto; }
+.opgeslagen-tel { gap: 14px; text-align: center; }
+.opgeslagen-logo { width: min(70vw, 280px); height: auto; margin: 0 auto; }
+.terug-balk { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; background: #2a1a0fcc; border-bottom: 1px solid #f6d29a55; font-size: 14px; }
+.terug-balk .keuze-knop { padding: 6px 12px; font-size: 14px; }
+.regie-uitleg { font-size: 13px; opacity: .8; margin: -4px 0 10px; }
+.verder { margin-top: 18px; padding-top: 14px; border-top: 1px solid #f6d29a33; display: grid; gap: 8px; }
+.verder h3 { margin: 0; font: 800 22px var(--serif); color: #7a2a14; }
+.verder-lijst { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.verder-avond { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; padding: 10px 12px; border-radius: 10px; border: 2px solid #8a5a2a; background: #fff6e2; color: #3a2414; font: inherit; cursor: pointer; }
+.verder-avond:hover, .verder-avond:focus-visible { border-color: #b4321a; background: #fff1d0; }
+.verder-avond b { font-family: var(--serif); color: #7a2a14; }
+.verder-helden { display: flex; flex: none; }
+.verder-helden img { width: 30px; height: 30px; border-radius: 50%; margin-left: -8px; box-shadow: 0 0 0 2px #2a1a0f; }
+.verder-helden img:first-child { margin-left: 0; }
+.verder-tekst { display: grid; gap: 2px; min-width: 0; }
+.verder-tekst small { opacity: .8; }
+.home button.verder-avond::before, .home button.verder-avond::after { display: none; }
+.home button.verder-avond { display: flex; justify-content: flex-start; width: 100%; min-height: 0; padding: 10px 12px; border-radius: 10px; border: 2px solid #8a5a2a; background: #fff6e2; color: #3a2414; text-shadow: none; font: 400 15px/1.3 var(--sans, inherit); box-shadow: none; }
+.home button.verder-avond:hover, .home button.verder-avond:focus-visible { border-color: #b4321a; background: #fff1d0; }
+.home button.verder-avond small { color: #5a3a22; font-size: 14px; }
+.home button.verder-avond b { font: 800 17px/1.2 var(--serif); color: #7a2a14; }

@@ -1,4 +1,4 @@
-import { applyCommand, createGame, GameError, type Command, type Scherm } from '@embers/engine';
+import { applyCommand, createGame, GameError, hervat, type Command, type Scherm } from '@embers/engine';
 import { getStore, toPublic } from './store';
 import type { StateMsg } from '../shared/net';
 
@@ -46,6 +46,27 @@ export async function runCommand(code: string, cmd: Command): Promise<CommandRes
     const msg: StateMsg = { version: res.state.version, state: toPublic(res.state), events: res.events, busyMs: res.busyMs };
     await store.publish(s.code, msg);
     return { ok: true, msg };
+  }
+  return { ok: false, error: 'Het is even druk. Probeer het nog eens.', status: 409 };
+}
+
+/** Geheime sleutel: wie hem bij het kiezen van een held meestuurt, wordt gastheer. */
+export const nieuweSleutel = () => Array.from(crypto.getRandomValues(new Uint8Array(18)), b => b.toString(16).padStart(2, '0')).join('');
+
+export type HervatResult = { ok: true; code: string; gastheer: string } | { ok: false; error: string; status: number };
+
+/** Een opgeslagen avond weer openen, eventueel voor een wachtend groot scherm (`koppel`). */
+export async function resumeRoom(code: string, opts: { scherm?: Scherm; koppel?: string; owner?: string }): Promise<HervatResult> {
+  const store = getStore();
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const s = await store.load(normCode(code));
+    if (!s || !s.bewaard) return { ok: false, error: 'Deze avond is niet (meer) bewaard.', status: 404 };
+    if (opts.owner !== undefined && s.owner && s.owner !== opts.owner) return { ok: false, error: 'Dit is niet jouw avond.', status: 403 };
+    const gastheer = nieuweSleutel();
+    const nieuw = hervat(s, { scherm: opts.scherm, koppel: opts.koppel, gastheer });
+    if (!(await store.save(nieuw, s.version))) continue;
+    await store.publish(s.code, { version: nieuw.version, state: toPublic(nieuw), events: [], busyMs: 0 });
+    return { ok: true, code: s.code, gastheer };
   }
   return { ok: false, error: 'Het is even druk. Probeer het nog eens.', status: 409 };
 }

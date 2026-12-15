@@ -163,7 +163,8 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
   useEffect(() => {
     if (!state) return;
     if (uid) helden.sync(state.players.filter(p => p.uid === uid).map(p => ({ heroId: p.heroId, token: `${uid}:${p.heroId}` })));
-    helden.keep(new Set(state.players.map(p => p.heroId)));
+    // Een vrije held (na hervatten) hoort bij geen enkele telefoon meer: opnieuw kiezen.
+    helden.keep(new Set(state.players.filter(p => !p.vrij).map(p => p.heroId)));
   }, [state, helden, uid]);
 
   // Solo: spring naar de held die nu aan de beurt is
@@ -208,7 +209,14 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
   const hostToken = hostHeld?.token ?? token;
   const kies = async (h: string, name: string) => {
     const t = uid ? `${uid}:${h}` : helden.nextToken;
-    if (await act({ t: 'join', heroId: h, name: uid ? naam : name, token: t })) {
+    // Wie de tafel maakte of hervatte heeft een gastheersleutel op deze telefoon.
+    let gastheer: string | undefined;
+    try {
+      gastheer = localStorage.getItem(`embers:gastheer:${code}`) ?? undefined;
+    } catch {
+      /* geen opslag */
+    }
+    if (await act({ t: 'join', heroId: h, name: uid ? naam : name, token: t, ...(gastheer ? { gastheer } : {}) })) {
       helden.add(h, t);
       setErbij(false);
     }
@@ -228,7 +236,14 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
           ))}
         </div>
       )}
-      {!me || erbij ? (
+      {state.gestopt ? (
+        <div className="tel-midden opgeslagen-tel">
+          <img className="opgeslagen-logo" src="/ui/logo.webp" alt="Embers of the March" />
+          <h2>De avond is opgeslagen</h2>
+          <p>Tot de volgende keer! De gastheer kiest dan <b>Verder spelen</b> en jij neemt je held weer op.</p>
+          <a className="keuze-knop" href="/">Naar de startpagina</a>
+        </div>
+      ) : !me || erbij ? (
         <Kiezen state={state} onPick={kies} terug={erbij ? () => setErbij(false) : undefined} naamVast={uid ? naam : undefined} />
       ) : state.phase === 'lobby' ? (
         <Wachten
@@ -239,7 +254,15 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
           onErbij={state.players.length < 4 ? () => setErbij(true) : undefined}
         />
       ) : (
+        <>
+        {state.players.some(p => p.vrij) && (
+          <div className="terug-balk">
+            <span>Wacht op: {state.players.filter(p => p.vrij).map(p => getHeld(p.heroId).roepnaam).join(', ')}</span>
+            <button className="keuze-knop" onClick={() => setErbij(true)}>Speel er een bij</button>
+          </div>
+        )}
         <Gevecht state={state} heroId={me.heroId} token={token} hostToken={hostToken} act={act} busyUntil={room.busyUntil} sendCursor={room.sendCursor} feed={feed} isHost={isHost} />
+        </>
       )}
     </div>
   );
@@ -251,25 +274,29 @@ function outcomeNl(o: string) {
 
 // ------------------------------------------------------------------ held kiezen
 
-function Kiezen({ state, onPick, terug, naamVast }: { state: PublicState; onPick: (heroId: string, name: string) => void; terug?: () => void; naamVast?: string }) {
+function Kiezen({ state, onPick, terug: terugKnop, naamVast }: { state: PublicState; onPick: (heroId: string, name: string) => void; terug?: () => void; naamVast?: string }) {
   const [name, setName] = useState('');
   const [open, setOpen] = useState<string | null>(null);
   useEffect(() => setName(localStorage.getItem('embers:naam') ?? ''), []);
-  if (state.phase !== 'lobby') {
+  // Na hervatten midden in het avontuur: alleen de wachtende helden zijn te kiezen.
+  const terug = state.phase !== 'lobby' && state.players.some(p => p.vrij);
+  if (state.phase !== 'lobby' && !terug) {
     return <div className="tel-midden"><h2>Het avontuur is al begonnen</h2><p>Vraag de gastheer om terug te gaan naar de lobby als je nog mee wilt doen.</p></div>;
   }
   return (
     <div className="kiezen">
-      <h1>{terug ? 'Kies nog een held' : 'Kies je held'}</h1>
-      {terug && <p className="sub">Solo of met minder spelers: deze telefoon speelt dan meerdere helden.</p>}
+      <h1>{terug ? 'Neem je held terug' : terugKnop ? 'Kies nog een held' : 'Kies je held'}</h1>
+      {terug && <p className="sub">Jullie gaan verder waar je was gebleven.</p>}
+      {terugKnop && <p className="sub">Solo of met minder spelers: deze telefoon speelt dan meerdere helden.</p>}
       {naamVast ? <p className="sub">Je speelt als <b>{naamVast}</b>.</p> : (
       <label className="naam">
         Jouw naam
         <input value={name} maxLength={20} onChange={e => { setName(e.target.value); localStorage.setItem('embers:naam', e.target.value); }} placeholder="Bijvoorbeeld Scott" />
       </label>
       )}
-      {content.helden.map(h => {
-        const taken = state.players.find(p => p.heroId === h.id);
+      {content.helden.filter(h => !terug || state.players.some(p => p.heroId === h.id && p.vrij)).map(h => {
+        const speler = state.players.find(p => p.heroId === h.id);
+        const taken = speler?.vrij ? undefined : speler;
         return (
           <div key={h.id} className={`heldkaart ${taken ? 'bezet' : ''} ${open === h.id ? 'open' : ''}`} style={{ ['--kleur' as string]: h.kleur }}>
             <button
@@ -286,7 +313,7 @@ function Kiezen({ state, onPick, terug, naamVast }: { state: PublicState; onPick
               <span>
                 <b>{h.naam}</b>
                 <small>{h.klasse}, {h.volk.toLowerCase()}</small>
-                <small>{taken ? `Gekozen door ${taken.name}` : h.rol}</small>
+                <small>{taken ? `Gekozen door ${taken.name}` : speler?.vrij ? `Was van ${speler.name}` : h.rol}</small>
               </span>
             </button>
             {open === h.id && !taken && (
@@ -294,12 +321,13 @@ function Kiezen({ state, onPick, terug, naamVast }: { state: PublicState; onPick
                 <p>{h.achtergrond}</p>
                 <p><i>{h.speelstijl}</i></p>
                 <div className="stats3"><span><b>{h.leven}</b>leven</span><span><b>{h.pantser}</b>pantser</span><span><b>{h.snelheid} m</b>snelheid</span></div>
-                <button className="groot" onClick={() => onPick(h.id, name)}>Speel als {h.roepnaam}</button>
+                <button className="groot" onClick={() => onPick(h.id, name)}>{speler?.vrij ? `Neem ${h.roepnaam} terug` : `Speel als ${h.roepnaam}`}</button>
               </div>
             )}
           </div>
         );
       })}
+      {terugKnop && <button className="link" onClick={terugKnop}>Terug</button>}
     </div>
   );
 }
@@ -476,6 +504,7 @@ function Gevecht(props: {
           <div className="regie-knoppen">
             <RegieKnop label="Speel het gevecht opnieuw" onClick={() => act({ t: 'regie', token: hostToken, actie: 'herstart' })} />
             <RegieKnop label="Terug naar de lobby" onClick={() => act({ t: 'regie', token: hostToken, actie: 'lobby' })} />
+            <RegieKnop label="Sla op en stop" onClick={() => act({ t: 'regie', token: hostToken, actie: 'opslaan' })} />
           </div>
         )}
       </div>
@@ -602,6 +631,8 @@ function Gevecht(props: {
 
       {regie && (
         <Regie onClose={() => setRegie(false)}>
+          <RegieKnop label="Sla op en stop" onClick={() => { setRegie(false); void act({ t: 'regie', token: hostToken, actie: 'opslaan' }); }} />
+          <p className="regie-uitleg">Stopt de avond voor iedereen. Volgende keer kies je bij het maken van een tafel <b>Verder spelen</b>.</p>
           <RegieKnop label="Vijanden nu aan zet" onClick={() => act({ t: 'regie', token: hostToken, actie: 'vijandbeurt' })} />
           <RegieKnop label="Gevecht winnen (inkorten)" onClick={() => act({ t: 'regie', token: hostToken, actie: 'winnen' })} />
           <RegieKnop label="Gevecht opnieuw" onClick={() => act({ t: 'regie', token: hostToken, actie: 'herstart' })} />
