@@ -69,7 +69,6 @@ export function SchermStart({ naarTelefoon }: { naarTelefoon?: () => void }) {
         <div className="scherm-start">
           <div className="scherm-start-kop">
             <h1 className="met-logo"><img className="lobby-logo" src="/ui/logo.webp" alt="Embers of the March" /></h1>
-            <p className="lobby-sub">De Nacht van de Doofpot</p>
           </div>
           <div className="scherm-start-qr">
             {qr ? <img className="lobby-qr" src={qr} alt="QR-code voor de gastheer" /> : <div className="lobby-qr leeg" />}

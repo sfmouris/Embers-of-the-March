@@ -149,8 +149,8 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
         const res = e.outcome ? ` ${outcomeNl(e.outcome)}` : '';
         lines.push(`${u?.short ?? ''}: ${e.label}. ${kept}${e.bonus ? ` ${e.bonus > 0 ? '+' : '-'} ${Math.abs(e.bonus)}` : ''} = ${e.total}${e.vs ? ` tegen ${e.vs}` : ''}.${res}`);
       }
-      if (e.t === 'damage' && e.unitId === me) lines.push(`Je krijgt ${e.amount} schade.`);
-      if (e.t === 'heal' && e.unitId === me) lines.push(`Je geneest ${e.amount}.`);
+      if (e.t === 'damage' && e.unitId === me) lines.push(`Je krijgt ${e.amount} damage.`);
+      if (e.t === 'heal' && e.unitId === me) lines.push(`Je geneest ${e.amount} HP.`);
       if (e.t === 'narrate') lines.push(`${e.spreker ? `${e.spreker}: ` : ''}${e.tekst}`);
     }
     if (lines.length) setFeed(f => [...lines.reverse(), ...f].slice(0, 30));
@@ -269,7 +269,7 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
 }
 
 function outcomeNl(o: string) {
-  return o === 'kritiek' ? 'Kritiek!' : o === 'raak' ? 'Raak!' : o === 'mis' ? 'Mis.' : o === 'blunder' ? 'Blunder.' : o === 'gered' ? 'Ontweken.' : o === 'mislukt' ? 'Geraakt.' : '';
+  return o === 'kritiek' ? 'Critical hit!' : o === 'raak' ? 'Hit!' : o === 'mis' ? 'Miss.' : o === 'blunder' ? 'Critical miss.' : o === 'gered' ? 'Save geslaagd.' : o === 'mislukt' ? 'Save mislukt.' : '';
 }
 
 // ------------------------------------------------------------------ held kiezen
@@ -320,7 +320,7 @@ function Kiezen({ state, onPick, terug: terugKnop, naamVast }: { state: PublicSt
               <div className="heldkaart-meer">
                 <p>{h.achtergrond}</p>
                 <p><i>{h.speelstijl}</i></p>
-                <div className="stats3"><span><b>{h.leven}</b>leven</span><span><b>{h.pantser}</b>pantser</span><span><b>{h.snelheid} m</b>snelheid</span></div>
+                <div className="stats3"><span><b>{h.leven}</b>HP</span><span><b>{h.pantser}</b>AC</span><span><b>{h.snelheid} m</b>Speed</span></div>
                 <button className="groot" onClick={() => onPick(h.id, name)}>{speler?.vrij ? `Neem ${h.roepnaam} terug` : `Speel als ${h.roepnaam}`}</button>
               </div>
             )}
@@ -546,12 +546,12 @@ function Gevecht(props: {
         <div className="kop2-tekst">
           <div className="kop2-rij">
             <b>{held.roepnaam}</b>
-            <span className="kop2-pantser" aria-label={`Pantser ${me.ac}`}>Pantser {me.ac}</span>
+            <span className="kop2-pantser" aria-label={`Armor Class ${me.ac}`}>AC {me.ac}</span>
             {Object.entries(me.maxSlots).map(([lvl, max]) => (
-              <span key={lvl} className="slots" aria-label={`Spreukplaatsen niveau ${lvl}: ${me.slots[lvl] ?? 0} van ${max}`}>{Array.from({ length: max }, (_, i) => <i key={i} className={`orb l${lvl} ${i < (me.slots[lvl] ?? 0) ? '' : 'uit'}`} />)}</span>
+              <span key={lvl} className="slots" aria-label={`Level ${lvl} spell slots: ${me.slots[lvl] ?? 0} van ${max}`}>{Array.from({ length: max }, (_, i) => <i key={i} className={`orb l${lvl} ${i < (me.slots[lvl] ?? 0) ? '' : 'uit'}`} />)}</span>
             ))}
           </div>
-          <div className="kop2-hp" role="meter" aria-valuemin={0} aria-valuemax={me.maxHp} aria-valuenow={me.hp} aria-label="Leven"><i style={{ width: `${pct}%` }} /><span>{me.hp}/{me.maxHp} leven</span></div>
+          <div className="kop2-hp" role="meter" aria-valuemin={0} aria-valuemax={me.maxHp} aria-valuenow={me.hp} aria-label="Hit Points"><i style={{ width: `${pct}%` }} /><span>{me.hp}/{me.maxHp} HP</span></div>
         </div>
         {props.isHost && <button className="regie-knop" onClick={() => setRegie(true)} aria-label="Regie" aria-haspopup="dialog">⚙</button>}
       </header>
@@ -560,8 +560,8 @@ function Gevecht(props: {
         <span>{beurt.tekst}</span>
         {beurt.kan && (
           <span className="middelen2">
-            <span className={me.turn.move > 0 ? '' : 'op'}>Lopen {fmtM(me.turn.move)}</span>
-            <span className={me.turn.action > 0 ? '' : 'op'}>Actie {me.turn.action}</span>
+            <span className={me.turn.move > 0 ? '' : 'op'}>Move {fmtM(me.turn.move)}</span>
+            <span className={me.turn.action > 0 ? '' : 'op'}>Action {me.turn.action}</span>
             <span className={me.turn.bonus > 0 ? '' : 'op'}>Bonus {me.turn.bonus}</span>
           </span>
         )}
@@ -579,7 +579,7 @@ function Gevecht(props: {
         )}
         {tab === 'held' && (
           <div className="heldinfo">
-            <p><b>{held.naam}</b>, {held.klasse.toLowerCase()}. Pantser {me.ac}, snelheid {me.speed} m.</p>
+            <p><b>{held.naam}</b>, {held.klasse}. AC {me.ac}, Speed {me.speed} m.</p>
             <p>{held.achtergrond}</p>
             <p><i>{held.speelstijl}</i></p>
             <Geheim key={heroId} code={state.code} token={token} />
@@ -615,7 +615,7 @@ function Gevecht(props: {
         <div className="onder">
           {eindVraag ? (
             <div className="eind-vraag" role="alertdialog" aria-label="Beurt eindigen?">
-              <p>Je hebt nog een actie over.</p>
+              <p>Je hebt nog een Action over.</p>
               <div className="modus-knoppen">
                 <button onClick={() => setEindVraag(false)} autoFocus>Verder spelen</button>
                 <button onClick={eindig} disabled={bezig}>Toch eindigen</button>
@@ -658,11 +658,11 @@ function beurtStatus(state: PublicState, heroId: string, wachten: boolean): { ka
   if (!me || state.phase !== 'gevecht') return { kan: false, tekst: 'Kijk naar de tafel.', kort: 'Even wachten' };
   if (wachten) return { kan: false, tekst: 'Kijk naar de tafel.', kort: 'Even wachten' };
   if (state.side === 'vijanden') return { kan: false, tekst: 'De vijanden zijn aan zet.', kort: 'Vijanden aan zet' };
-  if (me.down) return { kan: false, tekst: 'Je ligt neer.', kort: 'Je ligt neer' };
-  if (me.turn.done) return { kan: false, tekst: 'Klaar voor deze ronde.', kort: 'Klaar deze ronde' };
+  if (me.down) return { kan: false, tekst: 'Je bent Unconscious.', kort: 'Unconscious' };
+  if (me.turn.done) return { kan: false, tekst: 'Klaar voor deze round.', kort: 'Klaar deze round' };
   if (actief && actief.id !== heroId) return { kan: false, tekst: `${actief.short} is aan zet.`, kort: `${actief.short} is aan zet` };
   if (actief?.id === heroId) return { kan: true, tekst: 'Jij bent aan zet.', kort: '' };
-  return { kan: true, tekst: 'Wie begint? Kies een actie.', kort: '' };
+  return { kan: true, tekst: 'Wie begint? Kies een Action.', kort: '' };
 }
 
 /** Regiepaneel als echt dialoogvenster: focus erin, Escape sluit, focus terug naar de knop. */
@@ -701,7 +701,7 @@ function RegieKnop({ label, onClick }: { label: string; onClick: () => void }) {
   );
 }
 
-const KOSTEN_NL = { actie: 'Actie', bonus: 'Bonusactie', gratis: 'Gratis' };
+const KOSTEN_NL = { actie: 'Action', bonus: 'Bonus Action', gratis: 'Gratis' };
 
 /** Eigen icoon per vaardigheid waar dat kan, anders een icoon per soort. */
 const ICOON: Record<string, string> = {
@@ -779,7 +779,7 @@ function Acties({ gs, me, mode, setMode, canAct, block: beurtBlock, flip, onCurs
   return (
     <div className="hand2">
       <Kaart
-        naam="Lopen"
+        naam="Move"
         icoon="beweeg"
         kosten={`Nog ${fmtM(me.turn.move)}`}
         knop="Kies plek"
@@ -791,7 +791,7 @@ function Acties({ gs, me, mode, setMode, canAct, block: beurtBlock, flip, onCurs
       />
       {vs.map(v => {
         const block = beurtBlock ?? (!canAct ? 'Niet jouw beurt' : abilityBlock(gs, me, v) ?? geenDoel(gs, me, v));
-        const kosten = [KOSTEN_NL[v.kosten], v.plaats ? `plaats ${v.plaats}` : null, v.max ? `${v.max - (me.uses[v.id] ?? 0)}x over` : null, v.bereik > 1.5 ? fmtM(v.bereik) : null].filter(Boolean).join(' · ');
+        const kosten = [KOSTEN_NL[v.kosten], v.plaats ? `level ${v.plaats} slot` : null, v.max ? `${v.max - (me.uses[v.id] ?? 0)}x over` : null, v.bereik > 1.5 ? fmtM(v.bereik) : null].filter(Boolean).join(' · ');
         return (
           <Kaart
             key={v.id}
@@ -931,7 +931,7 @@ function Lopen({ gs, me, flip, onCursor, onBack, onGo }: { gs: GameState; me: Un
   const cost = ok ? pathTo(gs, me, me.turn.move, cell)?.cost ?? reach.get(key(cell))?.cost ?? 0 : 0;
   return (
     <div className="modus">
-      <p className="modus-titel">Lopen: nog {fmtM(me.turn.move)}</p>
+      <p className="modus-titel">Move: nog {fmtM(me.turn.move)}</p>
       <Touchpad
         start={{ x: me.x, y: me.y }}
         bounds={{ cols: t.cols, rows: t.rows }}
@@ -980,7 +980,7 @@ function Doelen({ gs, me, v, start, onCursor, onBack, onPick }: { gs: GameState;
             <span className="doel-naam">
               <b>{u.side === 'vijand' ? `${tafelLetter(u)} · ${u.short}` : `${u.short}${u.id === me.id ? ' (jij)' : ''}`} · {fmtM(afstand)}</b>
               <small>
-                {reden ? REDEN_NL[reden] ?? reden : v.aanval ? (dekking ? `Pantser ${pantser} + ${dekking} dekking = ${pantser + dekking}` : `Pantser ${pantser}`) : u.side === 'held' ? `${u.hp}/${u.maxHp} leven${u.down ? ' · neer' : ''}` : `Pantser ${pantser}`}
+                {reden ? REDEN_NL[reden] ?? reden : v.aanval ? (dekking ? `AC ${pantser} + ${dekking} cover = ${pantser + dekking}` : `AC ${pantser}`) : u.side === 'held' ? `${u.hp}/${u.maxHp} HP${u.down ? ' · Unconscious' : ''}` : `AC ${pantser}`}
               </small>
             </span>
           </button>
@@ -1035,7 +1035,7 @@ function Mikken({ gs, me, v, flip, startPunt, onCursor, onBack, onPick }: { gs: 
     const vos = in_.some(u => u.id === 'devos');
     const delen = [`${vijanden} ${vijanden === 1 ? 'vijand' : 'vijanden'} in het gebied`];
     if (vrienden.length) delen.push(`ook ${vrienden.join(' en ')}`);
-    tekst = reden ? `Kan niet: ${reden.toLowerCase()}.` : delen.join(' · ') + (vos ? '. Let op: De Vos staat erin.' : '');
+    tekst = reden ? `Kan niet: ${reden.toLowerCase()}.` : delen.join(' · ') + (vos ? '. Let op: The Fox staat erin.' : '');
   }
   return (
     <div className="modus">

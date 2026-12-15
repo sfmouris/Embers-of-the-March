@@ -35,7 +35,6 @@ function TelefoonStart({ klaar, naarScherm }: { klaar: boolean; naarScherm: () =
       <div className="home-achter" aria-hidden />
       <div className="home-vonken" aria-hidden>{vonken.map((v, i) => <span key={i} style={v} />)}</div>
       <h1 className="home-logo"><img src="/ui/logo.webp" alt="Embers of the March" /></h1>
-      <p className="home-titel">De Nacht van de Doofpot</p>
       {klaar && (
         <div className="home-blokken een">
           <section className="home-blok home-mee">

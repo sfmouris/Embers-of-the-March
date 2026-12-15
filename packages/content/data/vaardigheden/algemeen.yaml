@@ -1,6 +1,6 @@
 # Acties die elke held heeft.
 - id: blussen
-  naam: Blussen
+  naam: Douse
   uitleg: Gooi een emmer water op het vuur naast je. Dooft dat vak en de vakken eromheen.
   kosten: actie
   doel: vuur
@@ -11,8 +11,8 @@
   kleur: "#2f6f9a"
   icoon: "💧"
 - id: sprinten
-  naam: Sprinten
-  uitleg: Je gebruikt je actie om nog eens 9 m te lopen.
+  naam: Dash
+  uitleg: Je gebruikt je Action om nog eens 9 m te lopen.
   kosten: actie
   doel: zelf
   bereik: 0
