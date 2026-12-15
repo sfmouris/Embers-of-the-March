@@ -1012,7 +1012,7 @@ body:has(.verder-balk) .tel { padding-bottom: 240px; }
 .tafel.tv .tv-stand .strook-doelen span + span::before { content: none; }
 .tafel.tv .tv-stand .strook-beurt { display: none; }
 .tafel.tv .volgorde { top: calc(var(--u) * .8); }
-.tafel.tv.met-stroken .volledig { top: calc(var(--u) * .8); left: calc(var(--u) * .8); bottom: auto; right: auto; }
+.tafel.tv.met-stroken .volledig { top: calc(var(--u) * .8); left: calc(var(--u) * .8); bottom: auto; right: auto; transform: none; }
 .tafel.tv.met-stroken .verbinding { bottom: calc(var(--u) * 6); }
 
 /* -- telefoon: kaartje om een plek te kiezen */
