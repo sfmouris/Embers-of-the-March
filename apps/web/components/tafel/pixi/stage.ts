@@ -18,7 +18,7 @@ import {
 import type { CursorMsg, PublicState } from '@/lib/shared/net';
 import { Particles } from './particles';
 import { textures, type Tex } from './textures';
-import { Die3D } from './dice';
+import { Die3D, weg as dobbelWeg } from './dice';
 import { playVfx } from './vfx';
 
 export const W = 1920;
@@ -246,6 +246,11 @@ export class Stage {
   destroy() {
     this.ro?.disconnect();
     this.destroyed = true;
+    try {
+      dobbelWeg(this.app.canvas);
+    } catch {
+      /* nooit gemaakt */
+    }
     try {
       this.app.destroy(true, { children: true });
     } catch {
@@ -701,7 +706,7 @@ export class Stage {
     const big = e.dice.some(d => d.sides === 20);
     const size = big ? 124 : 80;
     const dice = e.dice.map((d, i) => {
-      const die = new Die3D(d.sides, size, look);
+      const die = new Die3D(d.sides, size, look, this.app.canvas);
       die.x = from.x + (i - (e.dice.length - 1) / 2) * 30;
       die.y = from.y;
       this.diceLayer.addChild(die);
