@@ -236,7 +236,7 @@ export default function Tafel({ code }: { code: string }) {
           <div className="lobby-kaart">
             <h1 className="met-logo"><img className="lobby-logo" src="/ui/logo.webp" alt="Embers of the March" /></h1>
             <p className="lobby-sub">De avond is opgeslagen</p>
-            <p className="lobby-hint">{scene.naam}{state.phase === 'gevecht' && state.round > 0 ? `, round ${state.round}` : ''}. {state.players.map(p => `${p.name} (${getHeld(p.heroId).roepnaam})`).join(', ')}.</p>
+            <p className="lobby-hint">{scene.naam}{state.phase === 'gevecht' && state.round > 0 ? `, round ${state.round}` : ''}. {state.players.map(p => { const r = getHeld(p.heroId).roepnaam; return !p.name || p.name === r ? r : `${p.name} (${r})`; }).join(', ')}.</p>
             <p className="lobby-url">Volgende keer: scan de QR op het grote scherm, kies <b>Verder spelen</b> en dan deze avond.</p>
             <p className="lobby-code">Tot de volgende keer!</p>
           </div>

@@ -1187,3 +1187,6 @@ img.tint-wit { filter: saturate(.2) brightness(1.4) drop-shadow(0 2px 3px #000c)
 /* Sparrow: Advantage en Sneak Attack zichtbaar bij het kiezen van een doel */
 .doel2 small .doel-plus{font-style:normal;font-weight:700;color:#9fdc78}
 .doel2 small .doel-min{font-style:normal;font-weight:700;color:#ff9a7a}
+
+/* Tv-test: Verder-balk dekt de tekst eronder helemaal af */
+.verder-balk { background: linear-gradient(#1b0d05, #0f0603); }
