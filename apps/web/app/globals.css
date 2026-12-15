@@ -1028,3 +1028,17 @@ body:has(.verder-balk) .tel { padding-bottom: 240px; }
 .mk-eenheid text { font: 800 .5px var(--sans); fill: #fff; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 .mk-keus { fill: none; stroke: #ffd27a; stroke-width: .12; }
 .mk-keus.nee { stroke: #ff7a6a; }
+
+/* -- telefoon: Alleen voor jou overzichtelijk (dec 2026) */
+.vt-berichten .geheim { margin: 0; }
+.vt-bericht { position: relative; margin: 0; padding: 10px 12px; border-radius: 10px; background: #efe0c2; color: var(--inkt); }
+.vt-bericht h4 { margin: 0 0 4px; font: 800 13px var(--sans); text-transform: uppercase; letter-spacing: .06em; color: #8a5a2a; }
+.vt-berichten .vt-bericht p { margin: 0; padding: 0; background: none; font: 600 16px/1.4 var(--serif); }
+.vt-bericht.groot p { font-size: 18px; }
+.vt-bericht.nieuw { box-shadow: 0 0 0 3px var(--gold), 0 0 18px #ffd27a88; animation: inschuif .4s ease-out; }
+.vt-nieuw { position: absolute; top: -9px; right: 10px; padding: 1px 8px; border-radius: 8px; background: var(--gold); color: #3a1a08; font: 800 11px var(--sans); text-transform: uppercase; }
+.vt-eerder { display: grid; gap: 8px; }
+.vt-eerder summary { cursor: pointer; padding: 8px 2px; font: 700 15px var(--sans); color: var(--mute); }
+.vt-eerder[open] summary { margin-bottom: 4px; }
+.vt-eerder .vt-bericht { opacity: .85; margin-bottom: 8px; }
+.geheim-doel { font-weight: 700; }

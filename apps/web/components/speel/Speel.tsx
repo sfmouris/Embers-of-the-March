@@ -29,6 +29,7 @@ import { authHeader, useAccount } from '@/lib/client/auth';
 import { Inloggen, KiesNaam } from '@/components/account/Inloggen';
 import type { PublicState } from '@/lib/shared/net';
 import { VerhaalTel } from './Verhaal';
+import { Geheim } from './Geheim';
 
 type Mode =
   | { m: 'hand' }
@@ -462,42 +463,6 @@ function TafelPlan({ state, heroId }: { state: PublicState; heroId: string }) {
   );
 }
 
-function Geheim({ code, token }: { code: string; token: string }) {
-  // Het geheim hoort bij tafel én held. Wisselt de held (solo), dan geeft de ouder een nieuwe key
-  // en begint dit onderdeel dicht en leeg. Een laat antwoord voor een andere held telt niet.
-  const [open, setOpen] = useState(false);
-  const [g, setG] = useState<{ voor: string; geheim: string; band: string } | null>(null);
-  const [fout, setFout] = useState(false);
-  const [poging, setPoging] = useState(0);
-  const voor = `${code}:${token}`;
-  useEffect(() => {
-    if (!open || (g && g.voor === voor)) return;
-    let geldig = true;
-    setFout(false);
-    authHeader()
-      .then(h => fetch(`/api/rooms/${code}/geheim`, { method: 'POST', headers: { 'content-type': 'application/json', ...h }, body: JSON.stringify({ token }) }))
-      .then(r => (r.ok ? r.json() : Promise.reject()))
-      .then(j => geldig && setG({ voor, geheim: j.geheim, band: j.band }))
-      .catch(() => geldig && setFout(true));
-    return () => {
-      geldig = false;
-    };
-  }, [open, g, code, token, voor, poging]);
-  const zichtbaar = g && g.voor === voor ? g : null;
-  return (
-    <div className={`geheim ${open ? 'open' : ''}`}>
-      <button aria-expanded={open} onClick={() => { setOpen(!open); vibrate(30); }}>{open ? 'Verberg je geheim' : 'Tik voor je geheim (alleen voor jou)'}</button>
-      {open && (zichtbaar ? (
-        <>
-          <p><b>Geheim:</b> {zichtbaar.geheim}</p>
-          <p><b>Band:</b> {zichtbaar.band}</p>
-        </>
-      ) : fout ? (
-        <p>Ophalen mislukt. <button className="link" onClick={() => setPoging(p => p + 1)}>Opnieuw proberen</button></p>
-      ) : <p>Even ophalen...</p>)}
-    </div>
-  );
-}
 
 // ------------------------------------------------------------------ gevecht
 
@@ -526,7 +491,7 @@ function Gevecht(props: {
   const gs = state as GameState;
   const me = state.units.find(u => u.id === heroId);
   const [mode, setMode] = useState<Mode>({ m: 'hand' });
-  const [tab, setTab] = useState<'acties' | 'verloop' | 'held'>('acties');
+  const [tab, setTab] = useState<'acties' | 'held'>('acties');
   const [regie, setRegie] = useState(false);
   const [splash, setSplash] = useState(0);
   const [eindVraag, setEindVraag] = useState(false);
@@ -674,14 +639,10 @@ function Gevecht(props: {
 
       <nav className="tabs" role="tablist">
         <button role="tab" aria-selected={tab === 'acties'} className={tab === 'acties' ? 'aan' : ''} onClick={() => setTab('acties')}>Acties</button>
-        <button role="tab" aria-selected={tab === 'verloop'} className={tab === 'verloop' ? 'aan' : ''} onClick={() => setTab('verloop')}>Verloop</button>
         <button role="tab" aria-selected={tab === 'held'} className={tab === 'held' ? 'aan' : ''} onClick={() => setTab('held')}>Held</button>
       </nav>
 
       <div className="midden">
-        {tab === 'verloop' && (
-          <ol className="verloop">{props.feed.length ? props.feed.map((l, i) => <li key={i}>{l}</li>) : <li>Nog niets gebeurd.</li>}</ol>
-        )}
         {tab === 'held' && (
           <div className="heldinfo">
             <p><b>{held.naam}</b>, {held.klasse}. AC {me.ac}, Speed {me.speed} m.</p>

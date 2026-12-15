@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { getHeld } from '@embers/content';
 import { ongelezen, type Command, type VerhaalActie, type VerhaalStand, type Wacht } from '@embers/engine';
 import type { PublicState } from '@/lib/shared/net';
+import { Geheim } from './Geheim';
 
 const klok = (min: number) => {
   const t = ((min % 1440) + 1440) % 1440;
@@ -71,15 +72,31 @@ export function VerhaalTel(props: {
         {st.wacht && !ongelezen(state).length ? <WachtKaart w={st.wacht} st={st} heroId={heroId} isHost={isHost} bezig={bezig} doe={doe} /> : <p className="vt-luister">Kijk en luister naar het grote scherm.</p>}
       </section>
 
-      <section className="vt-berichten" aria-label="Berichten">
+      <section className="vt-berichten" aria-label="Alleen voor jou">
         <h3>Alleen voor jou</h3>
+        <Geheim key={heroId} code={state.code} token={token} />
         {berichten.length === 0 && <p className="vt-leeg">Nog geen berichten.</p>}
-        {berichten.map(b => (
-          <p key={b.n} className={b.n === nieuw ? 'nieuw' : ''}>{b.tekst}</p>
-        ))}
+        {berichten[0] && <Bericht tekst={berichten[0].tekst} nieuw={berichten[0].n === nieuw} groot />}
+        {berichten.length > 1 && (
+          <details className="vt-eerder">
+            <summary>Eerdere berichten ({berichten.length - 1})</summary>
+            {berichten.slice(1).map(b => <Bericht key={b.n} tekst={b.tekst} />)}
+          </details>
+        )}
       </section>
 
     </div>
+  );
+}
+
+/** Een bericht. "Titel: tekst" krijgt een kop. */
+function Bericht({ tekst, nieuw, groot }: { tekst: string; nieuw?: boolean; groot?: boolean }) {
+  const m = /^([^:“"]{2,40}?):\s+(.*)$/s.exec(tekst);
+  return (
+    <article className={`vt-bericht ${groot ? 'groot' : ''} ${nieuw ? 'nieuw' : ''}`}>
+      {nieuw && <span className="vt-nieuw">Nieuw</span>}
+      {m ? <><h4>{m[1]}</h4><p>{m[2]}</p></> : <p>{tekst}</p>}
+    </article>
   );
 }
 
