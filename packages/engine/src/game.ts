@@ -26,6 +26,7 @@ import { eventMs } from './timing';
 import { runEnemyTurn } from './ai';
 import {
   GameError,
+  GELUID_STANDAARD,
   type Cell,
   type Command,
   type Corner,
@@ -388,6 +389,14 @@ function regie(ctx: Ctx, actie: RegieActie) {
   if (actie === 'scherm') {
     s.settings.scherm = s.settings.scherm === 'tv' ? 'tafel' : 'tv';
     emit(ctx, { t: 'toast', tekst: s.settings.scherm === 'tv' ? 'Groot scherm: tv.' : 'Groot scherm: beamer.' });
+    return;
+  }
+  if (actie === 'muziek+' || actie === 'muziek-' || actie === 'effecten+' || actie === 'effecten-') {
+    const soort = actie.startsWith('muziek') ? 'muziek' : 'effecten';
+    const nu = s.settings[soort] ?? GELUID_STANDAARD[soort];
+    const nieuw = Math.max(0, Math.min(100, nu + (actie.endsWith('+') ? 20 : -20)));
+    s.settings[soort] = nieuw;
+    emit(ctx, { t: 'toast', tekst: `${soort === 'muziek' ? 'Muziek' : 'Effecten'}: ${nieuw === 0 ? 'uit' : `${nieuw}%`}.` });
     return;
   }
   if (actie === 'stem') {
