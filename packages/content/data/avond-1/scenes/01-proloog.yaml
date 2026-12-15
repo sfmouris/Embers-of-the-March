@@ -9,6 +9,8 @@ minuten: 15
 klok: "23:40"
 aanvoerder: gerda
 sfeer: [vfx.sfeer.haard_groot, vfx.sfeer.lantaarns, vfx.sfeer.maan_rand]
+quest:
+  stap: "Vier Fire Night mee op de markt."
 stappen:
   # --- Koude opening. De beamer is zwart. Eén sintel. ---
   - vfx: vfx.groot.zwart_met_sintel

@@ -6,6 +6,8 @@ kaart: sintelgrot
 minuten: 20
 aanvoerder: rouleer
 sfeer: [vfx.sfeer.lava_gloed, vfx.sfeer.sintelregen, vfx.sfeer.hitte_trilling]
+quest:
+  stap: "Bereik het altaar met het Fireheart."
 stappen:
   - vfx: vfx.overgang.perkament_brandt_weg
   - vertel:
@@ -36,6 +38,8 @@ kaart: sintelgrot
 minuten: 40
 aanvoerder: rouleer
 sfeer: [vfx.sfeer.lava_gloed, vfx.sfeer.sintelregen, vfx.sfeer.hitte_trilling, vfx.sfeer.hart_klopt]
+quest:
+  stap: "Houd Ysolde Chandler tegen."
 stappen:
   - vertel:
       - { spreker: verteller, tekst: "De laatste schaduw verwaait. Over een smalle brug van zwart glas lopen jullie naar het eiland. Ysolde Chandler wacht. Ze heeft geen wapen in haar handen. Alleen een kaars." }
@@ -58,6 +62,8 @@ kaart: sintelgrot
 minuten: 25
 aanvoerder: gerda
 sfeer: [vfx.sfeer.lava_gloed, vfx.sfeer.hart_klopt, vfx.sfeer.zielen_stroom]
+quest:
+  stap: "Maak het ritueel af voor de zon opkomt."
 stappen:
   - vertel:
       - { spreker: ysolde, tekst: "“Twee aan het altaar. Ik houd het hart stil. Jullie anderen: houd ze weg. Ze weten niet dat we ze willen helpen. Ze weten alleen honger.”" }
@@ -77,6 +83,8 @@ kaart: sintelgrot
 minuten: 8
 aanvoerder: rouleer
 sfeer: [vfx.sfeer.hart_klopt, vfx.sfeer.lava_gloed]
+quest:
+  stap: "Kies wat er met het Fireheart gebeurt."
 stappen:
   - vertel:
       - { spreker: verteller, tekst: "Het is stil in de grot. Alleen het hart klopt nog. Langzamer nu. Het wacht." }

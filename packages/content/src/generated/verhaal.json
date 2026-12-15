@@ -57,6 +57,9 @@
     "vfx.sfeer.lantaarns",
     "vfx.sfeer.maan_rand"
    ],
+   "quest": {
+    "stap": "Vier Fire Night mee op de markt."
+   },
    "stappen": [
     {
      "vfx": "vfx.groot.zwart_met_sintel"
@@ -591,6 +594,10 @@
     "vfx.sfeer.rook_plafond",
     "vfx.sfeer.kaarslicht"
    ],
+   "quest": {
+    "hoofd": "Steek de Hearth weer aan voor zonsopgang.",
+    "stap": "Volg het wasspoor en vind wie de Hearth doofde."
+   },
    "stappen": [
     {
      "als": {
@@ -768,6 +775,10 @@
     "vfx.sfeer.rook_plafond",
     "vfx.sfeer.kaarslicht"
    ],
+   "quest": {
+    "hoofd": "Steek de Hearth weer aan voor zonsopgang.",
+    "stap": "Hoor van The Fox wie de dader is."
+   },
    "stappen": [
     {
      "als": {
@@ -925,6 +936,9 @@
     "vfx.sfeer.mist_muur",
     "vfx.sfeer.lantaarns_stad"
    ],
+   "quest": {
+    "stap": "Kies een wijk. Elke wijk kost een uur."
+   },
    "stappen": [
     {
      "vfx": "vfx.stad.mist_stap"
@@ -1121,6 +1135,9 @@
     "vfx.sfeer.vonken",
     "vfx.sfeer.rook_plafond"
    ],
+   "quest": {
+    "stap": "Bevrijd Grete en vind de sleutel van de grot."
+   },
    "stappen": [
     {
      "vertel": [
@@ -1430,6 +1447,9 @@
     "vfx.sfeer.maan_rand",
     "vfx.sfeer.kapel_licht"
    ],
+   "quest": {
+    "stap": "Zoek uit waarom de graven leeg zijn."
+   },
    "stappen": [
     {
      "vertel": [
@@ -1740,6 +1760,9 @@
     "vfx.sfeer.stofdeeltjes",
     "vfx.sfeer.sterren_draaien"
    ],
+   "quest": {
+    "stap": "Zet de sterrenringen goed."
+   },
    "stappen": [
     {
      "vertel": [
@@ -2080,6 +2103,9 @@
     "vfx.sfeer.kaarslicht",
     "vfx.sfeer.mist_muur"
    ],
+   "quest": {
+    "stap": "Rust uit voor je afdaalt naar de Sintelgrot."
+   },
    "stappen": [
     {
      "vertel": [
@@ -2391,6 +2417,9 @@
     "vfx.sfeer.druppels",
     "vfx.sfeer.mist_laag"
    ],
+   "quest": {
+    "stap": "Vind de weg naar de Sintelgrot."
+   },
    "stappen": [
     {
      "vertel": [
@@ -2464,6 +2493,9 @@
     "vfx.sfeer.sintelregen",
     "vfx.sfeer.hitte_trilling"
    ],
+   "quest": {
+    "stap": "Bereik het altaar met het Fireheart."
+   },
    "stappen": [
     {
      "vfx": "vfx.overgang.perkament_brandt_weg"
@@ -2554,6 +2586,9 @@
     "vfx.sfeer.hitte_trilling",
     "vfx.sfeer.hart_klopt"
    ],
+   "quest": {
+    "stap": "Houd Ysolde Chandler tegen."
+   },
    "stappen": [
     {
      "vertel": [
@@ -2618,6 +2653,9 @@
     "vfx.sfeer.hart_klopt",
     "vfx.sfeer.zielen_stroom"
    ],
+   "quest": {
+    "stap": "Maak het ritueel af voor de zon opkomt."
+   },
    "stappen": [
     {
      "vertel": [
@@ -2665,6 +2703,9 @@
     "vfx.sfeer.hart_klopt",
     "vfx.sfeer.lava_gloed"
    ],
+   "quest": {
+    "stap": "Kies wat er met het Fireheart gebeurt."
+   },
    "stappen": [
     {
      "vertel": [

@@ -131,7 +131,11 @@ function naarScene(s: GameState, id: string) {
   st.aanvoerder = kiesAanvoerder(s, sc.aanvoerder);
   st.stack = [{ ref: `scene:${id}/stappen`, i: 0 }];
   st.wacht = null;
+  if (sc.quest) st.quest = { hoofd: sc.quest.hoofd ?? st.quest?.hoofd, stap: sc.quest.stap };
 }
+
+/** Eerste zin: het nevendoel in het draaiboek bevat ook regeluitleg. */
+const eersteZin = (t?: string) => t?.match(/^[^.!?]*[.!?]/)?.[0] ?? t;
 
 /** Wisselt van scène of start een gevecht na een lijst gevolgen. */
 interface Sprong { naar?: string; einde?: string; gevecht?: string }
@@ -193,6 +197,8 @@ function begin(ctx: Ctx, id: string) {
   const st = v(s);
   st.gevecht = id;
   st.wacht = null;
+  const g = root('gevecht', id);
+  st.quest = { ...st.quest, doel: g.doel, neven: eersteZin(g.nevendoel) };
   startGevecht(ctx, id);
 }
 
@@ -455,6 +461,7 @@ function naGevecht(ctx: Ctx) {
     st.vlaggen.weet_kaarsengilde = true;
   }
   st.gevecht = undefined;
+  if (st.quest) { delete st.quest.doel; delete st.quest.neven; }
   s.phase = 'verhaal';
   s.afloop = undefined;
   s.units = [];

@@ -30,6 +30,7 @@ import { Inloggen, KiesNaam } from '@/components/account/Inloggen';
 import type { PublicState } from '@/lib/shared/net';
 import { VerhaalTel } from './Verhaal';
 import { Geheim } from './Geheim';
+import { QuestBalk } from '../Quest';
 
 type Mode =
   | { m: 'hand' }
@@ -625,6 +626,8 @@ function Gevecht(props: {
         </div>
         {props.isHost && <button className="regie-knop" onClick={() => setRegie(true)} aria-label="Regie" aria-haspopup="dialog">⚙</button>}
       </header>
+
+      <QuestBalk state={state} />
 
       <div className={`status2 ${beurt.kan ? 'aan' : ''}`} role="status" aria-live="polite">
         <span>{beurt.tekst}</span>

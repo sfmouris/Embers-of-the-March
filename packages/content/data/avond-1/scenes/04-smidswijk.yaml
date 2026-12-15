@@ -6,6 +6,8 @@ kaart: smidswijk
 minuten: 35
 aanvoerder: bram
 sfeer: [vfx.sfeer.ovengloed, vfx.sfeer.vonken, vfx.sfeer.rook_plafond]
+quest:
+  stap: "Bevrijd Grete en vind de sleutel van de grot."
 stappen:
   - vertel:
       - { spreker: verteller, tekst: "De Smidswijk ruikt naar ijzer en kolen. Vannacht branden de ovens van het gildehuis nog, terwijl de rest van de stad donker is." }

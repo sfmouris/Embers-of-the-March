@@ -10,6 +10,7 @@ import type { CursorMsg, PublicState } from '@/lib/shared/net';
 import type { Stage } from './pixi/stage';
 import { VerhaalBeeld } from './VerhaalBeeld';
 import { portretVoor } from '@/lib/client/tokens';
+import { questVan } from '../Quest';
 
 interface Narration {
   id: number;
@@ -198,6 +199,7 @@ export default function Tafel({ code }: { code: string }) {
   const scene = getScene(state.sceneId);
   const heroes = state.units.filter(u => u.side === 'held');
   const foesLeft = state.units.filter(u => u.side === 'vijand' && !u.dead).length;
+  const quest = questVan(state);
   const joinUrl = info ? `${info.joinOrigin}/speel/${code}` : '';
   const actief = state.activeHeroId ? heroes.find(u => u.id === state.activeHeroId) : null;
   // Tv: alles rechtop voor mensen op de bank. Tafel: beamer van boven, spelers rondom.
@@ -275,10 +277,11 @@ export default function Tafel({ code }: { code: string }) {
               <div className="strook-midden">
                 <span className="strook-ronde">{state.phase === 'gevecht' && state.round > 0 ? `Round ${state.round}` : scene.naam}</span>
                 <span className="strook-beurt">{beurtTekst}</span>
+                {quest?.doel && <span className="strook-quest">{quest.doel}</span>}
                 <span className="strook-doelen">
                   <span className={foesLeft === 0 ? 'klaar' : ''}>{foesLeft ? `${foesLeft} vijanden` : 'Vijanden verslagen'}</span>
-                  <span className={state.flags.devos_leeft ? '' : 'mislukt'}>{state.flags.devos_leeft ? 'The Fox leeft' : 'The Fox gevallen'}</span>
-                  <span className={state.flags.brand_geblust ? 'klaar' : 'vuur'}>{state.flags.brand_geblust ? 'Brand geblust' : `${state.fire.length} vakken vuur`}</span>
+                  {state.sceneId === 'taverne' && <span className={state.flags.devos_leeft ? '' : 'mislukt'}>{state.flags.devos_leeft ? 'The Fox leeft' : 'The Fox gevallen'}</span>}
+                  {(state.fire.length > 0 || state.flags.brand_geblust) && <span className={state.flags.brand_geblust ? 'klaar' : 'vuur'}>{state.flags.brand_geblust ? 'Brand geblust' : `${state.fire.length} vakken vuur`}</span>}
                 </span>
               </div>
             );

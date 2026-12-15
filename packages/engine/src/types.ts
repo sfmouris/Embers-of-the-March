@@ -228,7 +228,11 @@ export interface VerhaalStand {
   gevecht?: string;
   einde?: string;
   klaar?: boolean;
+  /** Opdracht in beeld: hoofdopdracht, stap van deze scène en het doel van het gevecht */
+  quest?: Quest;
 }
+
+export interface Quest { hoofd?: string; stap?: string; doel?: string; neven?: string }
 
 export type RegieActie = 'overslaan' | 'herstart' | 'winnen' | 'stem' | 'scherm' | 'lobby' | 'vijandbeurt' | 'opslaan' | 'muziek+' | 'muziek-' | 'effecten+' | 'effecten-' | 'initiatief';
 

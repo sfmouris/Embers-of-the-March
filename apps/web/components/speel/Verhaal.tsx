@@ -4,6 +4,7 @@ import { getHeld } from '@embers/content';
 import { ongelezen, type Command, type VerhaalActie, type VerhaalStand, type Wacht } from '@embers/engine';
 import type { PublicState } from '@/lib/shared/net';
 import { Geheim } from './Geheim';
+import { QuestBalk } from '../Quest';
 
 const klok = (min: number) => {
   const t = ((min % 1440) + 1440) % 1440;
@@ -68,6 +69,8 @@ export function VerhaalTel(props: {
         {isHost && <button className="regie-knop" onClick={props.onRegie} aria-label="Regie" aria-haspopup="dialog">⚙</button>}
       </header>
 
+      <QuestBalk state={state} />
+
       <section className="vt-nu">
         {st.wacht && !ongelezen(state).length ? <WachtKaart w={st.wacht} st={st} heroId={heroId} isHost={isHost} bezig={bezig} doe={doe} /> : <p className="vt-luister">Kijk en luister naar het grote scherm.</p>}
       </section>
@@ -93,7 +96,7 @@ export function VerhaalTel(props: {
 function Bericht({ tekst, nieuw, groot }: { tekst: string; nieuw?: boolean; groot?: boolean }) {
   const m = /^([^:“"]{2,40}?):\s+(.*)$/s.exec(tekst);
   return (
-    <article className={`vt-bericht ${groot ? 'groot' : ''} ${nieuw ? 'nieuw' : ''}`}>
+    <article className={`vt-bericht ${groot ? 'vt-groot' : ''} ${nieuw ? 'nieuw' : ''}`}>
       {nieuw && <span className="vt-nieuw">Nieuw</span>}
       {m ? <><h4>{m[1]}</h4><p>{m[2]}</p></> : <p>{tekst}</p>}
     </article>

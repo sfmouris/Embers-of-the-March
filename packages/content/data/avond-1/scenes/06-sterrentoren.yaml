@@ -6,6 +6,8 @@ kaart: sterrentoren
 minuten: 35
 aanvoerder: aelwen
 sfeer: [vfx.sfeer.blauwe_lampen, vfx.sfeer.stofdeeltjes, vfx.sfeer.sterren_draaien]
+quest:
+  stap: "Zet de sterrenringen goed."
 stappen:
   - vertel:
       - { spreker: verteller, tekst: "De Sterrentoren staat scheef tegen de nacht, zoals een oude man tegen een muur. Op de deur hangt het zegel van de burgemeester. Het is gebroken." }
