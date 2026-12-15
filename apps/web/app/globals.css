@@ -1000,3 +1000,31 @@ a.keuze-knop { justify-content: center; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .verteller-verder { animation: none; } }
 
 body:has(.verder-balk) .tel { padding-bottom: 240px; }
+
+/* -- tv: kaart schermvullend, stand en helden als laag erover (dec 2026) */
+.tafel.tv.met-stroken .tafel-canvas { top: 0; bottom: 0; }
+.tafel.tv .strook.onder { background: none; box-shadow: none; pointer-events: none; padding-bottom: calc(var(--u) * .6); }
+.tafel.tv .strook.onder .strook-held { background: #140b06d9; box-shadow: 0 0 0 calc(var(--u) * .12) #c8944a88, 0 calc(var(--u) * .3) calc(var(--u) * 1) #000a; }
+.tafel.tv .strook.onder .strook-held.actief { background: #6a3a1ae6; }
+.tafel.tv .tv-stand { position: absolute; z-index: 14; top: calc(var(--u) * .8); right: calc(var(--u) * .8); padding: calc(var(--u) * .5) calc(var(--u) * 1); border-radius: calc(var(--u) * .8); background: #140b06d9; box-shadow: 0 0 0 calc(var(--u) * .12) #c8944a88; color: var(--ink); font-family: var(--sans); }
+.tafel.tv .tv-stand .strook-midden { flex-direction: column; align-items: flex-end; gap: calc(var(--u) * .3); }
+.tafel.tv .tv-stand .strook-doelen { flex-direction: column; align-items: flex-end; gap: calc(var(--u) * .2); font-size: calc(var(--u) * 1.1); }
+.tafel.tv .tv-stand .strook-doelen span + span::before { content: none; }
+.tafel.tv .tv-stand .strook-beurt { display: none; }
+.tafel.tv .volgorde { top: calc(var(--u) * .8); }
+.tafel.tv.met-stroken .volledig { top: calc(var(--u) * .8); left: calc(var(--u) * .8); bottom: auto; right: auto; }
+.tafel.tv.met-stroken .verbinding { bottom: calc(var(--u) * 6); }
+
+/* -- telefoon: kaartje om een plek te kiezen */
+.minikaart { position: relative; width: 100%; overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 2px #c8944a88, 0 6px 16px #000a; background: #1b0d05; touch-action: manipulation; }
+.mk-binnen { position: absolute; inset: 0; }
+.minikaart.om .mk-binnen { transform: rotate(180deg); }
+.minikaart img { position: absolute; max-width: none; pointer-events: none; user-select: none; }
+.minikaart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mk-vak { fill: #6fe06a40; stroke: #9af07a99; stroke-width: .05; }
+.mk-pad { fill: none; stroke: #ffe6a0; stroke-width: .12; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: .3 .2; }
+.mk-eenheid circle { stroke: #1b0d05; stroke-width: .08; }
+.mk-eenheid.vijand circle { fill: #a8302a !important; stroke: #ffb0a0; }
+.mk-eenheid text { font: 800 .5px var(--sans); fill: #fff; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.mk-keus { fill: none; stroke: #ffd27a; stroke-width: .12; }
+.mk-keus.nee { stroke: #ff7a6a; }

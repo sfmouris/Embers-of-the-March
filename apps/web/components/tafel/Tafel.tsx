@@ -283,10 +283,10 @@ export default function Tafel({ code }: { code: string }) {
               </div>
             );
             if (tv) {
-              // Tv: bovenaan de stand, onderaan alle vier de helden naast elkaar, alles rechtop.
+              // Tv: de kaart vult het hele scherm. De stand staat in een hoek, de helden zweven onderaan.
               return (
                 <>
-                  <div className="strook boven">{midden}</div>
+                  <div className="tv-stand">{midden}</div>
                   <div className="strook onder">{CORNERS.filter(c => heroes.some(h => (state.players.find(p => p.heroId === h.id)?.corner ?? HERO_CORNERS[h.id]) === c)).map(vak)}</div>
                 </>
               );

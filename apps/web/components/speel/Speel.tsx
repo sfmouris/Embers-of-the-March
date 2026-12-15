@@ -703,7 +703,7 @@ function Gevecht(props: {
                 setMode={setMode}
                 canAct={myTurnPossible}
                 block={beurt.kan ? null : beurt.kort}
-                flip={/boven/.test(state.players.find(p => p.heroId === heroId)?.corner ?? '')}
+                flip={state.settings.scherm !== 'tv' && /boven/.test(state.players.find(p => p.heroId === heroId)?.corner ?? '')}
                 onCursor={(m, x, y, abilityId) => sendCursor({ heroId, mode: m, x, y, abilityId })}
                 send={async (cmd) => {
                   const ok = await verstuur({ ...cmd, token } as Parameters<typeof act>[0]);
@@ -928,7 +928,7 @@ function Acties({ gs, me, mode, setMode, canAct, block: beurtBlock, flip, onCurs
         knop="Kies plek"
         block={moveBlock}
         open={info === 'lopen'}
-        uitleg="Sleep met je vinger over het vlak, of gebruik de pijlen. Op tafel loopt een markering mee vanaf je held. Groen kan, rood kan niet."
+        uitleg="Tik op het kaartje waar je heen wilt. Groen kan. Het grote scherm toont de route."
         onOpen={() => setMode(info === 'lopen' ? { m: 'hand' } : { m: 'info', v: 'lopen' })}
         onPlay={() => setMode({ m: 'lopen' })}
       />
@@ -1067,29 +1067,76 @@ function vakReden(gs: GameState, me: Unit, c: Cell): string {
 
 function Lopen({ gs, me, flip, onCursor, onBack, onGo }: { gs: GameState; me: Unit; flip: boolean; onCursor: (m: 'move', x: number, y: number) => void; onBack: () => void; onGo: (c: Cell) => Promise<boolean> }) {
   const reach = useMemo(() => reachable(gs, me, me.turn.move), [gs, me]);
-  const t = terrainOf(gs.sceneId);
   const [cell, setCell] = useState<Cell>({ x: me.x, y: me.y });
   const thuis = cell.x === me.x && cell.y === me.y;
   const ok = reach.has(key(cell)) && !thuis;
-  const cost = ok ? pathTo(gs, me, me.turn.move, cell)?.cost ?? reach.get(key(cell))?.cost ?? 0 : 0;
+  const pad = ok ? pathTo(gs, me, me.turn.move, cell) : null;
+  const cost = ok ? pad?.cost ?? reach.get(key(cell))?.cost ?? 0 : 0;
+  const kies = (c: Cell) => {
+    setCell(c);
+    vibrate(8);
+    onCursor('move', c.x, c.y);
+  };
   return (
     <div className="modus">
       <p className="modus-titel">Move: nog {fmtM(me.turn.move)}</p>
-      <Touchpad
-        start={{ x: me.x, y: me.y }}
-        bounds={{ cols: t.cols, rows: t.rows }}
-        flip={flip}
-        hint="Sleep hier met je vinger. Kijk op tafel waar je uitkomt."
-        onMove={c => {
-          const r = { x: Math.round(c.x), y: Math.round(c.y) };
-          setCell(r);
-          onCursor('move', c.x, c.y);
-        }}
-      />
-      <p className="modus-uitleg" aria-live="polite">{thuis ? 'Sleep of gebruik de pijlen.' : ok ? `Loop ${fmtM(cost)} · daarna nog ${fmtM(me.turn.move - cost)}` : `Kan niet: ${vakReden(gs, me, cell)}.`}</p>
+      <MiniKaart gs={gs} me={me} reach={reach} cell={cell} pad={pad?.path ?? null} flip={flip} onPick={kies} />
+      <p className="modus-uitleg" aria-live="polite">{thuis ? 'Tik op een groen vak.' : ok ? `Loop ${fmtM(cost)} · daarna nog ${fmtM(me.turn.move - cost)}` : `Kan niet: ${vakReden(gs, me, cell)}.`}</p>
       <div className="modus-knoppen">
         <button onClick={onBack}>Terug</button>
         <button className="ga" disabled={!ok} onClick={() => onGo(cell)}>{ok ? 'Loop hierheen' : thuis ? 'Kies een plek' : 'Kan niet'}</button>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Kaartje van het stuk kaart rond je held. Groen = daar kun je heen. Tik een vak aan;
+ * het grote scherm toont de route. Aan de overkant van een tafel staat het kaartje andersom.
+ */
+function MiniKaart({ gs, me, reach, cell, pad, flip, onPick }: {
+  gs: GameState; me: Unit; reach: Map<string, unknown>; cell: Cell; pad: Cell[] | null; flip: boolean; onPick: (c: Cell) => void;
+}) {
+  const scene = getScene(gs.sceneId);
+  const t = terrainOf(gs.sceneId);
+  // Uitsnede: alle bereikbare vakken plus een rand, minstens 9 x 6 vakken, binnen de kaart.
+  const xs = [me.x, ...[...reach.keys()].map(k => unkey(k).x)];
+  const ys = [me.y, ...[...reach.keys()].map(k => unkey(k).y)];
+  const span = (lo: number, hi: number, min: number, max: number) => {
+    let a = lo - 1, b = hi + 1;
+    while (b - a + 1 < min) { a--; b++; }
+    a = Math.max(0, a);
+    b = Math.min(max - 1, b);
+    if (b - a + 1 < min) { if (a === 0) b = Math.min(max - 1, min - 1); else a = Math.max(0, max - min); }
+    return [a, b - a + 1] as const;
+  };
+  const [x0, bw] = span(Math.min(...xs), Math.max(...xs), 9, t.cols);
+  const [y0, bh] = span(Math.min(...ys), Math.max(...ys), 6, t.rows);
+  const svg = useRef<SVGSVGElement>(null);
+  const tik = (e: React.PointerEvent) => {
+    const r = svg.current!.getBoundingClientRect();
+    let fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    if (flip) { fx = 1 - fx; fy = 1 - fy; }
+    const c = { x: x0 + Math.floor(fx * bw), y: y0 + Math.floor(fy * bh) };
+    if (inBounds(t, c)) onPick(c);
+  };
+  const vakken = [...reach.keys()].map(unkey);
+  const levend = gs.units.filter(u => !u.dead);
+  return (
+    <div className={`minikaart ${flip ? 'om' : ''}`} style={{ aspectRatio: `${bw} / ${bh}` }}>
+      <div className="mk-binnen">
+      <img src={scene.kaart.beeld} alt="" draggable={false} style={{ width: `${(t.cols / bw) * 100}%`, height: `${(t.rows / bh) * 100}%`, left: `${(-x0 / bw) * 100}%`, top: `${(-y0 / bh) * 100}%` }} />
+      <svg ref={svg} viewBox={`${x0} ${y0} ${bw} ${bh}`} onPointerDown={tik} role="img" aria-label="Kies waar je heen loopt">
+        {vakken.map(c => <rect key={key(c)} className="mk-vak" x={c.x + 0.06} y={c.y + 0.06} width={0.88} height={0.88} rx={0.15} />)}
+        {pad && <polyline className="mk-pad" points={[{ x: me.x, y: me.y }, ...pad].map(p => `${p.x + 0.5},${p.y + 0.5}`).join(' ')} />}
+        {levend.map(u => (
+          <g key={u.id} className={`mk-eenheid ${u.side}`}>
+            <circle cx={u.x + 0.5} cy={u.y + 0.5} r={0.42} style={{ fill: u.color }} />
+            <text x={u.x + 0.5} y={u.y + 0.5} transform={flip ? `rotate(180 ${u.x + 0.5} ${u.y + 0.5})` : undefined}>{u.side === 'held' ? u.short[0] : u.letter}</text>
+          </g>
+        ))}
+        <rect className={`mk-keus ${reach.has(key(cell)) ? '' : 'nee'}`} x={cell.x} y={cell.y} width={1} height={1} rx={0.15} />
+      </svg>
       </div>
     </div>
   );
