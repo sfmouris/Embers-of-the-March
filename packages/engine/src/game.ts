@@ -187,6 +187,11 @@ function handle(ctx: Ctx, cmd: Command) {
   const { s } = ctx;
   if (s.gestopt) throw new GameError('Deze avond is opgeslagen. Ga verder via "Verder spelen" bij het maken van een tafel.');
   switch (cmd.t) {
+    case 'klaar': {
+      const p = s.players.find(x => x.heroId === heroOf(s, cmd.token));
+      if (p) p.klaar = cmd.klaar !== false;
+      return;
+    }
     case 'join': {
       const known = s.secret.tokens[cmd.token];
       const vrij = s.players.find(p => p.heroId === cmd.heroId && p.vrij);

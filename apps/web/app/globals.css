@@ -1249,3 +1249,41 @@ img.tint-wit { filter: saturate(.2) brightness(1.4) drop-shadow(0 2px 3px #000c)
 .tafel.met-stroken .verteller { bottom: calc(var(--strook, 0px) + var(--u) * 1.5); }
 .tafel:has(.verhaal-beeld) .verteller { left: 50%; bottom: calc(var(--u) * 10.5); width: min(64%, calc(var(--u) * 72)); font-size: calc(var(--u) * 1.4); }
 @keyframes onder-in { from { opacity: 0; transform: translate(-50%, 20px); } }
+
+/* -- introductie van je held (lobby) en uitleg */
+.held-intro { position: relative; display: grid; gap: 12px; padding: 14px 4px 8px; min-height: 70dvh; align-content: start; }
+.held-intro h2 { margin: 0; font: 800 26px/1.1 var(--serif); color: var(--gold); text-align: center; }
+.intro-over { position: absolute; right: 4px; top: 4px; font-size: 13px; }
+.intro-stip { display: flex; justify-content: center; gap: 6px; }
+.intro-stip i { width: 8px; height: 8px; border-radius: 50%; background: #c8944a55; }
+.intro-stip i.aan { background: var(--gold); }
+.intro-inhoud { display: grid; gap: 10px; font-size: 16px; line-height: 1.45; animation: intro-in .3s ease-out; }
+.intro-inhoud p { margin: 0; }
+@keyframes intro-in { from { opacity: 0; transform: translateX(14px); } }
+.intro-portret { width: 128px; height: 128px; justify-self: center; border-radius: 50%; box-shadow: 0 0 0 3px #e8b45a, 0 0 18px #ff9a4a66; background: #2a1a0e; }
+.intro-sub { text-align: center; color: #c8b89a; font-size: 14px; }
+.intro-stats { display: flex; justify-content: center; gap: 10px; margin: 0; }
+.intro-stats div { min-width: 70px; padding: 6px 8px; border-radius: 8px; background: #1b120bcc; box-shadow: inset 0 0 0 1px #c8944a66; text-align: center; }
+.intro-stats dt { font-size: 12px; color: #c8b89a; }
+.intro-stats dd { margin: 0; font: 800 20px var(--serif); color: var(--gold); }
+.intro-kaarten { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.intro-kaarten li { display: grid; gap: 2px; padding: 8px 10px; border-radius: 8px; background: #f3e4c4; color: var(--inkt); font-size: 14px; line-height: 1.35; }
+.intro-kaarten b { font: 800 16px var(--serif); color: #5a1e0c; }
+.intro-zo { margin: 0; padding-left: 22px; display: grid; gap: 8px; font-size: 15px; line-height: 1.4; }
+.intro-knoppen { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; margin-top: 6px; }
+.uitleg-knop { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; background: #1b120b; color: var(--gold); font: 800 18px var(--serif); box-shadow: 0 0 0 2px #c8944a; }
+.wachten > .uitleg-knop { position: absolute; right: 12px; top: 12px; z-index: 2; }
+.woordenlijst { position: fixed; inset: 0; z-index: 60; display: grid; grid-template-rows: auto 1fr; gap: 10px; padding: 14px; overflow: auto; background: #120a05f5; }
+.wl-kop { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.wl-tabs { display: flex; gap: 6px; }
+.wl-tabs button { padding: 8px 14px; border-radius: 99px; border: 0; background: #2a1a0e; color: #f3e4c4; font-weight: 700; }
+.wl-tabs button.aan { background: var(--gold); color: #1b120b; }
+.wl-sluit { width: 40px; height: 40px; border-radius: 50%; border: 0; background: #2a1a0e; color: #f3e4c4; font-size: 18px; }
+.wl-termen { margin: 0; display: grid; gap: 8px; align-content: start; }
+.wl-termen div { padding: 8px 10px; border-radius: 8px; background: #f3e4c4; color: var(--inkt); }
+.wl-termen dt { font: 800 16px var(--serif); color: #5a1e0c; }
+.wl-termen dd { margin: 2px 0 0; font-size: 14px; line-height: 1.35; }
+.wachten { position: relative; }
+.held-intro { text-align: left; justify-self: stretch; }
+.held-intro h2, .intro-sub { text-align: center; }
+.woordenlijst { text-align: left; }

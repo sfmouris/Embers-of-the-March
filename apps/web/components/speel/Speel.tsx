@@ -32,6 +32,7 @@ import { Inloggen, KiesNaam } from '@/components/account/Inloggen';
 import type { PublicState } from '@/lib/shared/net';
 import { VerhaalTel } from './Verhaal';
 import { Geheim } from './Geheim';
+import { HeldIntro, UitlegKnop } from './Uitleg';
 import { QuestBalk } from '../Quest';
 
 type Mode =
@@ -276,6 +277,7 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
           onScherm={() => act({ t: 'regie', token: hostToken, actie: 'scherm' })}
           onLeave={async () => { if (await act({ t: 'leave', token })) helden.remove(me.heroId); }}
           onErbij={state.players.length < 4 ? () => setErbij(true) : undefined}
+          klaar={!!me.klaar} onKlaar={k => act({ t: 'klaar', token, klaar: k })}
         />
       ) : (
         <>
@@ -418,11 +420,14 @@ function Kiezen({ state, onPick, terug: terugKnop, naamVast }: { state: PublicSt
   );
 }
 
-function Wachten({ state, heroId, token, isHost, onStart, onScherm, onLeave, onErbij, corner }: { state: PublicState; heroId: string; token: string; isHost: boolean; onStart: () => void; onScherm: () => void; onLeave: () => void; onErbij?: () => void; corner: string }) {
+function Wachten({ state, heroId, token, isHost, onStart, onScherm, onLeave, onErbij, corner, klaar, onKlaar }: { state: PublicState; heroId: string; token: string; isHost: boolean; onStart: () => void; onScherm: () => void; onLeave: () => void; onErbij?: () => void; corner: string; klaar: boolean; onKlaar: (k: boolean) => void }) {
   const h = getHeld(heroId);
   const tv = state.settings.scherm === 'tv';
+  if (!klaar) return <div className="wachten"><HeldIntro key={heroId} heroId={heroId} code={state.code} token={token} onKlaar={() => onKlaar(true)} /></div>;
+  const nogNiet = state.players.filter(p => !p.klaar).map(p => getHeld(p.heroId).roepnaam);
   return (
     <div className="wachten">
+      <UitlegKnop />
       {!tv && <TafelPlan state={state} heroId={heroId} />}
       <div className="wachten-held">
         <span className="ring"><img className="wachten-portret" src={`/tokens/${h.id}-groot.webp`} alt="" /></span>
@@ -436,6 +441,7 @@ function Wachten({ state, heroId, token, isHost, onStart, onScherm, onLeave, onE
         : <p className="plek">Ga zitten op de hoek <b>{CORNER_NL[corner] ?? corner}</b>. Daar staat jouw naam op de tafel.</p>}
       <Geheim key={heroId} code={state.code} token={token} />
       <p className="spelers">Aan tafel: {state.players.map(p => `${p.name} (${getHeld(p.heroId).roepnaam})`).join(', ')}</p>
+      {nogNiet.length > 0 && <p className="wacht-tekst">Nog aan het lezen: {nogNiet.join(', ')}</p>}
       {isHost ? (
         <button className="groot start" onClick={onStart}>Start het avontuur</button>
       ) : (
@@ -445,6 +451,7 @@ function Wachten({ state, heroId, token, isHost, onStart, onScherm, onLeave, onE
         <summary>{isHost ? 'Scherm en andere opties' : 'Andere opties'}</summary>
         {isHost && <SchermKeuze tv={tv} onScherm={onScherm} />}
         {onErbij && <button className="keuze-knop" onClick={onErbij}>Nog een held spelen (solo)</button>}
+        <button className="link" onClick={() => onKlaar(false)}>Lees je held nog eens</button>
         <button className="link" onClick={onLeave}>Andere held kiezen</button>
       </details>
     </div>
@@ -606,7 +613,8 @@ function Gevecht(props: {
         <header className="kop2">
           <span className="kop2-portret"><img src={`/tokens/${heroId}-groot.webp`} alt="" /></span>
           <div className="kop2-tekst"><div className="kop2-rij"><b>{held.roepnaam}</b><span className="kop2-pantser">AC {me.ac}</span></div></div>
-          {props.isHost && <button className="regie-knop" onClick={() => setRegie(true)} aria-label="Regie" aria-haspopup="dialog">⚙</button>}
+          <UitlegKnop />
+        {props.isHost && <button className="regie-knop" onClick={() => setRegie(true)} aria-label="Regie" aria-haspopup="dialog">⚙</button>}
         </header>
         {!gegooid && !ongelezen(state).length ? (
           <Werp titel={`Initiative: gooi de d20 (${bonusTekst(initBonusVan(heroId))})`} die={20} color={me.color} onThrow={thr => act({ t: 'initiatief', token, throw: thr })} />
@@ -668,6 +676,7 @@ function Gevecht(props: {
           </div>
           <div className="kop2-hp" role="meter" aria-valuemin={0} aria-valuemax={me.maxHp} aria-valuenow={toonHp} aria-label="Hit Points"><i style={{ width: `${pct}%` }} /><span>{toonHp}/{me.maxHp} HP</span></div>
         </div>
+        <UitlegKnop />
         {props.isHost && <button className="regie-knop" onClick={() => setRegie(true)} aria-label="Regie" aria-haspopup="dialog">⚙</button>}
       </header>
 

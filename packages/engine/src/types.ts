@@ -60,6 +60,8 @@ export interface Player {
   corner: Corner;
   /** Na hervatten: de held wacht tot een telefoon hem terugneemt. */
   vrij?: boolean;
+  /** Heeft de introductie van zijn held gelezen (lobby) */
+  klaar?: boolean;
 }
 
 export interface Throw {
@@ -176,6 +178,7 @@ export type Scherm = 'tafel' | 'tv';
 export type Command =
   | { t: 'join'; heroId: string; name: string; token: string; gastheer?: string }
   | { t: 'leave'; token: string }
+  | { t: 'klaar'; token: string; klaar?: boolean }
   | { t: 'start'; token: string }
   | { t: 'move'; token: string; to: Cell }
   | { t: 'ability'; token: string; abilityId: string; targetId?: string; point?: Cell; throw?: Throw }
