@@ -6,21 +6,21 @@ kaart:
   rijen: 17
   terrein: |
     ##############################
-    #llllllllllllllllllllllllllll#
-    #.........lllllllllllllllllll#
-    #..I......lllll...........lll#
-    #.........lllll............ll#
-    #......I..lllll............ll#
-    #.........lllll............ll#
-    #.........lllll.....aFF....ll#
-    #.........bbbbb.....aFF....ll#
-    #.........lllll............ll#
-    #......I..lllll............ll#
-    #.........lllll............ll#
-    #..I......lllll...........lll#
-    #.........lllllllllllllllllll#
-    #llllllllllllllllllllllllllll#
-    #llllllllllllllllllllllllllll#
+    ##############################
+    ####llllll.I...............###
+    ####llllll.I........I......###
+    ####l..lll.................###
+    ####......llllll...........###
+    #......II.llllll...ll......###
+    #.........ll......lllII....###
+    #.........bbaFFFFalllII....###
+    #.........llaFFFFalll......###
+    #......I..llaFFFFalll......###
+    ####......ll......lll......###
+    ####lllllllllllllllll......###
+    ####llllllllllllll........l###
+    ####lllllllllllllllllllllll###
+    ##############################
     ##############################
   legenda:
     "#": { naam: rots, begaanbaar: false, zicht: true }
@@ -31,18 +31,18 @@ kaart:
     "a": { naam: altaar, begaanbaar: true, ritueel: true }
     "F": { naam: Fireheart, begaanbaar: false, dekking: true }
   lichten:
-    - { cel: [21, 7], straal: 7, kleur: "#ff5a2a", flakker: 0.3 }
-    - { cel: [12, 4], straal: 4, kleur: "#ff7a2a", flakker: 0.2 }
-    - { cel: [12, 11], straal: 4, kleur: "#ff7a2a", flakker: 0.2 }
+    - { cel: [14, 9], straal: 7, kleur: "#ff5a2a", flakker: 0.3 }
+    - { cel: [9, 3], straal: 4, kleur: "#ff7a2a", flakker: 0.2 }
+    - { cel: [20, 12], straal: 4, kleur: "#ff7a2a", flakker: 0.2 }
 intro:
   - tekst: Ysolde blaast haar kaars uit. Elke vlam in de grot buigt naar haar toe.
 helden:
-  bram: [16, 8]
-  mus: [15, 7]
-  gerda: [16, 7]
-  aelwen: [15, 8]
+  bram: [12, 7]
+  mus: [13, 7]
+  gerda: [12, 11]
+  aelwen: [13, 11]
 vijanden:
-  - { monster: ysolde, cel: [20, 6], id: ysolde }
+  - { monster: ysolde, cel: [19, 4], id: ysolde }
 voordeelRonde1: [voordeel_ysolde]
 gebeurtenissen:
   - ronde: 1
@@ -51,7 +51,7 @@ gebeurtenissen:
   - ronde: 2
     versterking:
       - { monster: asflard, cel: [16, 3], id: asflard_1, gedrag: altaar }
-      - { monster: asflard, cel: [16, 12], id: asflard_2, gedrag: altaar, vanafHelden: 3 }
+      - { monster: asflard, cel: [17, 11], id: asflard_2, gedrag: altaar, vanafHelden: 3 }
   - ronde: 4
     versterking:
       - { monster: asflard, cel: [25, 4], id: asflard_3, gedrag: altaar }
@@ -59,7 +59,7 @@ gebeurtenissen:
   - ronde: 6
     versterking:
       - { monster: asflard, cel: [16, 3], id: asflard_5, gedrag: altaar }
-      - { monster: asflard, cel: [16, 12], id: asflard_6, gedrag: altaar, vanafHelden: 3 }
+      - { monster: asflard, cel: [17, 11], id: asflard_6, gedrag: altaar, vanafHelden: 3 }
 ritueel:
   helden: 2
   rondes: 3

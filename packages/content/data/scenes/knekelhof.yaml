@@ -6,22 +6,22 @@ kaart:
   rijen: 17
   terrein: |
     ##############################
+    ##############################
+    ##############################
     #............................#
-    #..g...g..............g...g..#
+    #..gggg.gg.gg......ggg.g.g...#
+    #..gggg......................#
+    #....................WWWWWWW.#
+    #.........gg.........WcccccW.#
+    #.........gg..oo.....ccccccW.#
+    #.............oo.....WcccccW.#
+    #.....ooo............WWWWWWW.#
+    #.....ooogg.g................#
     #............................#
-    #....o.................o.....#
-    #...........WWWWWW...........#
-    #..g........WccccW........g..#
-    #...........WccccW...........#
-    #..g........WWccWW........g..#
-    #............................#
-    #....o.................o.....#
-    #............................#
-    #..g...g..............g...g..#
-    #............................#
-    #............................#
-    #............................#
-    ##############DD##############
+    #................oo..........#
+    #....gg....gg....oog.g.gg.g..#
+    ##############################
+    ##############################
   legenda:
     "#": { naam: muur, begaanbaar: false, zicht: true }
     ".": { naam: gras en mist, begaanbaar: true }
@@ -31,7 +31,7 @@ kaart:
     "c": { naam: gewijde kapelvloer, begaanbaar: true, gewijd: true }
     "D": { naam: poort, begaanbaar: false }
   lichten:
-    - { cel: [14, 6], straal: 4, kleur: "#fff1c9", flakker: 0.05 }
+    - { cel: [24, 8], straal: 4, kleur: "#fff1c9", flakker: 0.05 }
     - { cel: [10, 15], straal: 2.5, kleur: "#ffd27a" }
 intro:
   - tekst: Uit de open graven klimmen ze. Botten, grijs van ouderdom, met roestige zwaarden in hun hand.
@@ -42,9 +42,9 @@ helden:
   aelwen: [16, 14]
 vijanden:
   - { monster: skelet, cel: [5, 10], id: skelet_1 }
-  - { monster: skelet_schutter, cel: [23, 4], id: schutter_1 }
-  - { monster: skelet, cel: [23, 10], id: skelet_2, vanafHelden: 3 }
-  - { monster: skelet_schutter, cel: [5, 4], id: schutter_2, vanafHelden: 4 }
+  - { monster: skelet_schutter, cel: [24, 4], id: schutter_1 }
+  - { monster: skelet, cel: [19, 10], id: skelet_2, vanafHelden: 3 }
+  - { monster: skelet_schutter, cel: [7, 4], id: schutter_2, vanafHelden: 4 }
 gebeurtenissen:
   - ronde: 2
     tekst: { tekst: "Achter de kapel scheurt de aarde open. Iets met lange armen en een open mond trekt zich omhoog." }
@@ -54,7 +54,7 @@ gebeurtenissen:
     als: [knekelhof_laat]
     tekst: { tekst: "Jullie zijn laat. De mist heeft iets meegebracht." }
     versterking:
-      - { monster: schaduw, cel: [14, 1], id: schaduw_1 }
+      - { monster: schaduw, cel: [14, 3], id: schaduw_1 }
 doelen:
   - { id: versla, tekst: Versla de ondoden }
   - { id: kapel_vrij, tekst: Houd de kapel vrij van ondoden }

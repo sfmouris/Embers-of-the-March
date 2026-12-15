@@ -7,20 +7,20 @@ kaart:
   terrein: |
     ##############################
     ##############################
-    #............................#
-    #............................#
-    #...KK................KK.....#
-    #...KK................KK.....#
-    #............................#
-    #............HHHH............#
-    #............HHHH............#
-    #............HHHH............#
-    #............................#
-    #...KK................KK.....#
-    #...KK................KK.....#
-    #............................#
-    #............................#
-    #............................#
+    ##############################
+    ##..........................##
+    ##...KKKKKK........KKKKK....##
+    ##...KKKKKK........KKKKK....##
+    ##...KKKKKK..HHHH..KKKKK....##
+    ##...KKKKKK.HHHHHH.KKKKK....##
+    ##..........HHHHHH..........##
+    ##..........HHHHHH..........##
+    ##..........HHHHHH..........##
+    ##...KKKKKK..HHHH...KKKKK...##
+    ##...KKKKKK.........KKKKK...##
+    ##...KKKKKK.........KKKKK...##
+    ##...KKKKKK.........KKKKK...##
+    ##..........................##
     ##############################
   legenda:
     "#": { naam: stadsmuur, begaanbaar: false, zicht: true }
@@ -28,22 +28,22 @@ kaart:
     "K": { naam: kermiskraam, begaanbaar: false, dekking: true, brandbaar: true }
     "H": { naam: gedoofde Hearth, begaanbaar: false, dekking: true, zicht: true }
   lichten:
-    - { cel: [4, 4], straal: 3, kleur: "#ffd27a" }
-    - { cel: [22, 4], straal: 3, kleur: "#ffd27a" }
-    - { cel: [4, 11], straal: 3, kleur: "#ffd27a" }
-    - { cel: [22, 11], straal: 3, kleur: "#ffd27a" }
+    - { cel: [7, 5], straal: 3, kleur: "#ffd27a" }
+    - { cel: [21, 5], straal: 3, kleur: "#ffd27a" }
+    - { cel: [7, 12], straal: 3, kleur: "#ffd27a" }
+    - { cel: [22, 12], straal: 3, kleur: "#ffd27a" }
 intro:
   - tekst: Ash Husks. Eén voor elk van jullie. Zo lijkt het tenminste.
 helden:
-  bram: [13, 13]
-  mus: [11, 13]
+  bram: [12, 13]
+  mus: [14, 13]
   gerda: [16, 13]
   aelwen: [18, 13]
 vijanden:
-  - { monster: asflard, cel: [13, 10], id: asflard_1 }
-  - { monster: asflard, cel: [11, 10], id: asflard_2, vanafHelden: 2 }
-  - { monster: asflard, cel: [16, 10], id: asflard_3, vanafHelden: 3 }
-  - { monster: asflard, cel: [18, 10], id: asflard_4, vanafHelden: 4 }
+  - { monster: asflard, cel: [12, 4], id: asflard_1 }
+  - { monster: asflard, cel: [14, 4], id: asflard_2, vanafHelden: 2 }
+  - { monster: asflard, cel: [16, 4], id: asflard_3, vanafHelden: 3 }
+  - { monster: asflard, cel: [18, 4], id: asflard_4, vanafHelden: 4 }
 gebeurtenissen:
   - ronde: 3
     tekst: { tekst: "Op de muur steken de wachters eindelijk fakkels aan. Pijlen zoeven over het plein. De laatste Ash Husks vallen." }

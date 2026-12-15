@@ -6,21 +6,21 @@ kaart:
   rijen: 17
   terrein: |
     ##############################
-    #llllllllllllllllllllllllllll#
-    #.........lllllllllllllllllll#
-    #..I......lllll...........lll#
-    #.........lllll............ll#
-    #......I..lllll............ll#
-    #.........lllll............ll#
-    #.........lllll.....aFF....ll#
-    #.........bbbbb.....aFF....ll#
-    #.........lllll............ll#
-    #......I..lllll............ll#
-    #.........lllll............ll#
-    #..I......lllll...........lll#
-    #.........lllllllllllllllllll#
-    #llllllllllllllllllllllllllll#
-    #llllllllllllllllllllllllllll#
+    ##############################
+    ####llllll.I...............###
+    ####llllll.I........I......###
+    ####l..lll.................###
+    ####......llllll...........###
+    #......II.llllll...ll......###
+    #.........ll......lllII....###
+    #.........bbaFFFFalllII....###
+    #.........llaFFFFalll......###
+    #......I..llaFFFFalll......###
+    ####......ll......lll......###
+    ####lllllllllllllllll......###
+    ####llllllllllllll........l###
+    ####lllllllllllllllllllllll###
+    ##############################
     ##############################
   legenda:
     "#": { naam: rots, begaanbaar: false, zicht: true }
@@ -31,22 +31,22 @@ kaart:
     "a": { naam: altaar, begaanbaar: true, ritueel: true }
     "F": { naam: Fireheart, begaanbaar: false, dekking: true }
   lichten:
-    - { cel: [21, 7], straal: 7, kleur: "#ff5a2a", flakker: 0.3 }
-    - { cel: [12, 4], straal: 4, kleur: "#ff7a2a", flakker: 0.2 }
-    - { cel: [12, 11], straal: 4, kleur: "#ff7a2a", flakker: 0.2 }
+    - { cel: [14, 9], straal: 7, kleur: "#ff5a2a", flakker: 0.3 }
+    - { cel: [9, 3], straal: 4, kleur: "#ff7a2a", flakker: 0.2 }
+    - { cel: [20, 12], straal: 4, kleur: "#ff7a2a", flakker: 0.2 }
 intro:
   - tekst: Bij de brug staan mannen in groene kleden met sikkels. Achter hen bewegen schaduwen die geen schaduw zijn.
 helden:
-  bram: [2, 8]
+  bram: [2, 7]
   mus: [1, 7]
-  gerda: [2, 7]
-  aelwen: [1, 8]
+  gerda: [2, 9]
+  aelwen: [1, 9]
 vijanden:
-  - { monster: schaduw, cel: [4, 3], id: schaduw_1 }
+  - { monster: schaduw, cel: [9, 5], id: schaduw_1 }
   - { monster: kaarsdrager, cel: [9, 7], id: kaarsdrager_1 }
   - { monster: kaarsdrager, cel: [9, 9], id: kaarsdrager_2, vanafHelden: 2 }
-  - { monster: schaduw, cel: [7, 11], id: schaduw_2, vanafHelden: 3 }
-  - { monster: kaarsdrager, cel: [8, 8], id: kaarsdrager_3, als: [ysolde_gewaarschuwd] }
+  - { monster: schaduw, cel: [6, 11], id: schaduw_2, vanafHelden: 3 }
+  - { monster: kaarsdrager, cel: [12, 7], id: kaarsdrager_3, als: [ysolde_gewaarschuwd] }
 bondgenoten:
   - id: roet
     naam: Henrik Soot
@@ -68,7 +68,7 @@ gebeurtenissen:
     als: [grot_laat]
     tekst: { tekst: "Uit de wand stapt nog een schaduw. De mist is jullie gevolgd." }
     versterking:
-      - { monster: schaduw, cel: [8, 2], id: schaduw_3 }
+      - { monster: schaduw, cel: [10, 3], id: schaduw_3 }
   - ronde: 3
     als: [roet_overgehaald]
     tekst: { spreker: Henrik Soot, tekst: "“Mijn knieën. Ik zei het toch. Ga. Ik houd de ingang.”" }
