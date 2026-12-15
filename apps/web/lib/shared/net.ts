@@ -34,3 +34,16 @@ export interface InfoMsg {
 }
 
 export const MAX_PUBLIC_EVENTS = 40;
+
+/** Een opgeslagen avond in de lijst "Verder spelen". */
+export interface BewaardeAvond {
+  code: string;
+  sceneId: string;
+  phase: string;
+  round: number;
+  /** Wie er speelde: held en naam van de speler */
+  helden: { heroId: string; name: string }[];
+  /** Laatst gespeeld (ISO) */
+  op: string;
+  gestopt: boolean;
+}

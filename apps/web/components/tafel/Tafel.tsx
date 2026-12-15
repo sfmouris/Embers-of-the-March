@@ -167,6 +167,8 @@ export default function Tafel({ code }: { code: string }) {
   const actief = state.activeHeroId ? heroes.find(u => u.id === state.activeHeroId) : null;
   // Tv: alles rechtop voor mensen op de bank. Tafel: beamer van boven, spelers rondom.
   const tv = state.settings.scherm === 'tv';
+  // Na hervatten: helden wachten tot hun speler ze terugneemt.
+  const terug = state.phase !== 'lobby' && state.players.some(p => p.vrij);
   const beurtTekst = state.phase !== 'gevecht' ? '' : state.side === 'vijanden' ? 'Vijanden aan zet' : actief ? `${actief.short} aan zet` : 'Helden: wie begint?';
 
   return (
@@ -174,17 +176,31 @@ export default function Tafel({ code }: { code: string }) {
       <div ref={hostRef} className="tafel-canvas" />
       {!stageReady && <div className="tafel-laden">De taverne wordt opgebouwd...</div>}
 
-      {state.phase === 'lobby' && (
-        <div className="lobby">
+      {state.gestopt && (
+        <div className="lobby opgeslagen">
           <div className="lobby-kaart">
             <h1 className="met-logo"><img className="lobby-logo" src="/ui/logo.webp" alt="Embers of the March" /></h1>
-            <p className="lobby-sub">De Nacht van de Doofpot</p>
+            <p className="lobby-sub">De avond is opgeslagen</p>
+            <p className="lobby-hint">{scene.naam}{state.phase === 'gevecht' && state.round > 0 ? `, ronde ${state.round}` : ''}. {state.players.map(p => `${p.name} (${getHeld(p.heroId).roepnaam})`).join(', ')}.</p>
+            <p className="lobby-url">Volgende keer: scan de QR op het grote scherm, kies <b>Verder spelen</b> en dan deze avond.</p>
+            <p className="lobby-code">Tot de volgende keer!</p>
+          </div>
+        </div>
+      )}
+
+      {!state.gestopt && (state.phase === 'lobby' || terug) && (
+        <div className={`lobby ${terug ? 'terug' : ''}`}>
+          <div className="lobby-kaart">
+            <h1 className="met-logo"><img className="lobby-logo" src="/ui/logo.webp" alt="Embers of the March" /></h1>
+            <p className="lobby-sub">{terug ? 'Welkom terug! Neem je held weer op.' : 'De Nacht van de Doofpot'}</p>
             <h2 className="lobby-oproep">Spelers, scan deze code</h2>
             {qr && <img className="lobby-qr" src={qr} alt={`QR-code naar ${joinUrl}`} />}
             <p className="lobby-url">Scan met je telefoon of ga naar <b>{joinUrl.replace(/^https?:\/\//, '')}</b></p>
             <p className="lobby-code">Tafelcode <b>{code}</b></p>
             <p className="lobby-hint">
-              {state.players.length === 0
+              {terug
+                ? `Nog terug te nemen: ${state.players.filter(p => p.vrij).map(p => getHeld(p.heroId).roepnaam).join(', ')}. Speelt iemand niet mee? Neem die held erbij op een andere telefoon.`
+                : state.players.length === 0
                 ? tv ? 'Kies je held op je telefoon.' : 'Kies je held op je telefoon. Ga zitten op de hoek van je held.'
                 : `${state.players.length} van 4 helden gekozen. ${state.players.find(p => p.host)?.name ?? 'De gastheer'} start op de telefoon.`}
             </p>
@@ -193,13 +209,14 @@ export default function Tafel({ code }: { code: string }) {
           {CORNERS.map(c => {
             const held = content.helden.find(h => HERO_CORNERS[h.id] === c)!;
             const p = state.players.find(x => x.heroId === held.id);
+            if (terug && !p) return null;
             return (
-              <div key={c} className={`stoel ${c} ${p ? 'bezet' : ''}`}>
+              <div key={c} className={`stoel ${c} ${p && !p.vrij ? 'bezet' : ''}`}>
                 <img src={`/tokens/${held.id}-groot.webp`} alt="" />
                 <div>
                   <b>{held.naam}</b>
                   <span>{held.klasse}</span>
-                  <em>{p ? `${p.name}${p.host ? ' (gastheer)' : ''}` : 'Nog vrij'}</em>
+                  <em>{p?.vrij ? `Wacht op ${p.name}` : p ? `${p.name}${p.host ? ' (gastheer)' : ''}` : 'Nog vrij'}</em>
                 </div>
               </div>
             );

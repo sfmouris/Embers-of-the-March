@@ -52,6 +52,8 @@ export interface Player {
   /** Account-id van de speler (alleen met accounts). Token is dan "<uid>:<heroId>". */
   uid?: string;
   corner: Corner;
+  /** Na hervatten: de held wacht tot een telefoon hem terugneemt. */
+  vrij?: boolean;
 }
 
 export interface Throw {
@@ -132,6 +134,10 @@ export interface GameState {
     /** Tokens van helden die met de gastheersleutel instapten. */
     gastheerTokens?: string[];
   };
+  /** Ooit opgeslagen met "Sla op en stop": staat in de lijst "Verder spelen". */
+  bewaard?: boolean;
+  /** Opgeslagen en gestopt: niemand speelt tot iemand hervat. */
+  gestopt?: boolean;
 }
 
 export type Scherm = 'tafel' | 'tv';
@@ -143,6 +149,8 @@ export type Command =
   | { t: 'move'; token: string; to: Cell }
   | { t: 'ability'; token: string; abilityId: string; targetId?: string; point?: Cell; throw?: Throw }
   | { t: 'endTurn'; token: string }
-  | { t: 'regie'; token: string; actie: 'herstart' | 'winnen' | 'stem' | 'scherm' | 'lobby' | 'vijandbeurt' };
+  | { t: 'regie'; token: string; actie: RegieActie };
+
+export type RegieActie = 'herstart' | 'winnen' | 'stem' | 'scherm' | 'lobby' | 'vijandbeurt' | 'opslaan';
 
 export class GameError extends Error {}

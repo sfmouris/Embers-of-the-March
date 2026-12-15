@@ -3,6 +3,7 @@ import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { authHeader, useAccount } from '@/lib/client/auth';
 import { Inloggen, KiesNaam } from '@/components/account/Inloggen';
+import { VerderSpelen } from '@/components/home/VerderSpelen';
 
 type Scherm = 'tafel' | 'tv';
 
@@ -128,6 +129,7 @@ function Maak() {
               <button type="button" className="link" onClick={() => setStap(2)}>Terug</button>
               <button type="button" className="groot" onClick={maak} disabled={busy || (account.beta && !beta.trim())}>Maak tafel</button>
             </div>
+            <VerderSpelen koppel={koppel} scherm={scherm} beta={beta} betaNodig={account.beta} />
             {!koppel && <p className="home-klein">Tip: open op het grote scherm <b>/scherm</b> en scan de QR, dan springt dat scherm vanzelf mee.</p>}
           </>
         )}

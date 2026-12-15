@@ -34,6 +34,7 @@ import {
   type Throw,
   type Unit,
   type Scherm,
+  type RegieActie,
 } from './types';
 
 export const HERO_CORNERS: Record<string, Corner> = {
@@ -78,6 +79,28 @@ export function createGame(code: string, seed: number, sceneId = 'taverne', owne
     busyMs: 0,
     secret: { tokens: {} },
   };
+}
+
+/**
+ * Een opgeslagen avond weer openen. Alle helden wachten tot een telefoon ze terugneemt
+ * (oude tokens vervallen, want het kunnen andere telefoons zijn). Wie de `gastheer`-sleutel
+ * meestuurt bij het terugnemen, wordt gastheer; anders de eerste die terugkomt.
+ */
+export function hervat(prev: GameState, opts: { scherm?: Scherm; koppel?: string; gastheer: string }): GameState {
+  const s: GameState = structuredClone(prev);
+  s.gestopt = false;
+  s.bewaard = true;
+  for (const p of s.players) {
+    p.vrij = true;
+    p.host = false;
+    delete p.uid;
+  }
+  s.secret = { tokens: {}, gastheer: opts.gastheer, ...(opts.koppel ? { koppel: opts.koppel } : {}) };
+  if (opts.scherm) s.settings.scherm = opts.scherm;
+  // Wat de beamer nog moest afspelen is oud nieuws.
+  s.busyMs = 0;
+  s.version += 1;
+  return s;
 }
 
 /** De stand zoals schermen hem zien: zonder geheimen. */
@@ -127,9 +150,29 @@ function isHost(s: GameState, token: string) {
 
 function handle(ctx: Ctx, cmd: Command) {
   const { s } = ctx;
+  if (s.gestopt) throw new GameError('Deze avond is opgeslagen. Ga verder via "Verder spelen" bij het maken van een tafel.');
   switch (cmd.t) {
     case 'join': {
       const known = s.secret.tokens[cmd.token];
+      const vrij = s.players.find(p => p.heroId === cmd.heroId && p.vrij);
+      if (vrij && !known) {
+        // Na hervatten: een telefoon neemt een wachtende held terug.
+        s.secret.tokens[cmd.token] = cmd.heroId;
+        vrij.vrij = false;
+        vrij.name = cmd.name.trim().slice(0, 20) || vrij.name;
+        const uid = cmd.token.includes(':') ? cmd.token.split(':')[0] : undefined;
+        if (uid) vrij.uid = uid;
+        else delete vrij.uid;
+        const sleutel = !!cmd.gastheer && cmd.gastheer === s.secret.gastheer;
+        if (sleutel) {
+          // Zelfde regel als bij een nieuwe tafel: alle helden van de gastheertelefoon zijn gastheer.
+          s.secret.gastheerTokens = [...(s.secret.gastheerTokens ?? []), cmd.token];
+          const vanGastheer = new Set(s.secret.gastheerTokens.map(t => s.secret.tokens[t]).filter(Boolean));
+          for (const p of s.players) p.host = vanGastheer.has(p.heroId);
+        } else vrij.host = !s.players.some(p => p.host && !p.vrij);
+        emit(ctx, { t: 'toast', tekst: `${getHeld(cmd.heroId).roepnaam} is terug aan tafel.` });
+        return;
+      }
       if (known) {
         // Opnieuw verbonden: dezelfde held.
         if (known !== cmd.heroId && s.phase !== 'lobby') throw new GameError('Je speelt al met een andere held.');
@@ -334,8 +377,14 @@ function freeCellNear(s: GameState, c: Cell): Cell | null {
   return null;
 }
 
-function regie(ctx: Ctx, actie: 'herstart' | 'winnen' | 'stem' | 'scherm' | 'lobby' | 'vijandbeurt') {
+function regie(ctx: Ctx, actie: RegieActie) {
   const { s } = ctx;
+  if (actie === 'opslaan') {
+    s.bewaard = true;
+    s.gestopt = true;
+    emit(ctx, { t: 'toast', tekst: 'De avond is opgeslagen. Tot de volgende keer!' });
+    return;
+  }
   if (actie === 'scherm') {
     s.settings.scherm = s.settings.scherm === 'tv' ? 'tafel' : 'tv';
     emit(ctx, { t: 'toast', tekst: s.settings.scherm === 'tv' ? 'Groot scherm: tv.' : 'Groot scherm: beamer.' });
