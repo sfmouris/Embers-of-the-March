@@ -101,3 +101,24 @@ describe('verhaal avond 1', () => {
     expect(JSON.parse(JSON.stringify(r.s))).toEqual(r.s);
   });
 });
+
+describe('gastheer kiest een scène', () => {
+  it('springt naar een gevecht en daarna verder met het verhaal', () => {
+    let s = lobby();
+    s = run(s, { t: 'start', token: host(s) });
+    s = run(s, { t: 'regie', token: host(s), actie: 'naar:gevecht:smidswijk' });
+    expect(s.phase).toBe('gevecht');
+    expect(s.sceneId).toBe('smidswijk');
+    s = run(s, { t: 'regie', token: host(s), actie: 'winnen' });
+    s = run(s, { t: 'verhaal', token: host(s), actie: { soort: 'verder' } });
+    expect(s.phase).toBe('verhaal');
+    expect(s.verhaal!.scene).not.toBe('lobby');
+  });
+  it('springt naar een verhaalscène', () => {
+    let s = lobby();
+    s = run(s, { t: 'start', token: host(s) });
+    s = run(s, { t: 'regie', token: host(s), actie: 'naar:scene:knekelhof' });
+    expect(s.phase).toBe('verhaal');
+    expect(s.verhaal!.scene).toBe('knekelhof');
+  });
+});

@@ -1287,3 +1287,7 @@ img.tint-wit { filter: saturate(.2) brightness(1.4) drop-shadow(0 2px 3px #000c)
 .held-intro { text-align: left; justify-self: stretch; }
 .held-intro h2, .intro-sub { text-align: center; }
 .woordenlijst { text-align: left; }
+.scene-kiezer { display: grid; gap: 6px; margin-top: 6px; }
+.scene-kiezer summary { cursor: pointer; font-weight: 800; color: var(--gold); padding: 6px 0; }
+.scene-kiezer[open] { gap: 6px; }
+.scene-kiezer > b { margin-top: 6px; font: 800 14px var(--serif); color: #c8b89a; }

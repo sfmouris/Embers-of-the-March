@@ -44,6 +44,8 @@ export interface VerhaalHook {
   start(ctx: Ctx): void;
   command(ctx: Ctx, heroId: string, actie: VerhaalActie, host: boolean): void;
   overslaan(ctx: Ctx): void;
+  /** Gastheer springt naar een scène (verhaal) of meteen naar een gevecht. */
+  naar(ctx: Ctx, id: string, gevecht: boolean): void;
 }
 let verhaalHook: VerhaalHook | null = null;
 export function setVerhaalHook(h: VerhaalHook | null) {
@@ -647,6 +649,14 @@ function winNu(ctx: Ctx) {
 
 function regie(ctx: Ctx, actie: RegieActie) {
   const { s } = ctx;
+  if (actie.startsWith('naar:')) {
+    if (!verhaalHook) throw new GameError('Scène kiezen kan alleen met het verhaal.');
+    const [, soort, id] = actie.split(':');
+    // Wat nog op Verder wachtte, vervalt.
+    s.gelezen = s.seq;
+    verhaalHook.naar(ctx, id, soort === 'gevecht');
+    return;
+  }
   if (actie === 'overslaan') {
     if (!verhaalHook || !s.verhaal) throw new GameError('Er is niets om over te slaan.');
     verhaalHook.overslaan(ctx);

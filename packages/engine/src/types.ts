@@ -244,7 +244,7 @@ export interface VerhaalStand {
 
 export interface Quest { hoofd?: string; stap?: string; doel?: string; neven?: string }
 
-export type RegieActie = 'overslaan' | 'herstart' | 'winnen' | 'stem' | 'scherm' | 'lobby' | 'vijandbeurt' | 'opslaan' | 'muziek+' | 'muziek-' | 'effecten+' | 'effecten-' | 'initiatief';
+export type RegieActie = `naar:${string}` | 'overslaan' | 'herstart' | 'winnen' | 'stem' | 'scherm' | 'lobby' | 'vijandbeurt' | 'opslaan' | 'muziek+' | 'muziek-' | 'effecten+' | 'effecten-' | 'initiatief';
 
 /** Volume als een oude stand nog geen waarde heeft */
 export const GELUID_STANDAARD = { muziek: 40, effecten: 80 } as const;

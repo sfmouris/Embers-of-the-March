@@ -217,6 +217,9 @@ function spring(ctx: Ctx, sp: Sprong): boolean {
   return false;
 }
 
+/** Gevecht en de verhaalscène waar het in zit (voor "Ga naar gevecht" in het gastheermenu). */
+const GEVECHT_SCENE: Record<string, string> = { proloog_markt: 'proloog', taverne: 'taverne_aankomst' };
+
 function begin(ctx: Ctx, id: string) {
   const s = ctx.s;
   const st = v(s);
@@ -602,6 +605,33 @@ export function installeerVerhaal() {
           break;
         }
       }
+      loop(ctx);
+    },
+    naar(ctx, id, gevecht) {
+      const s = ctx.s;
+      s.verhaal ??= nieuwVerhaal(s);
+      const st = v(s);
+      st.klaar = false;
+      st.gevecht = undefined;
+      s.afloop = undefined;
+      if (gevecht) {
+        if (!data.gevechten.some(g => g.id === id)) throw new GameError('Dat gevecht bestaat niet.');
+        const sc = GEVECHT_SCENE[id] ?? id;
+        if (data.scenes.some(x => x.id === sc)) {
+          naarScene(s, sc);
+          // Na het gevecht gaat het verhaal verder met de stap erna, niet opnieuw vanaf het begin van de scène.
+          const i = (root('scene', sc).stappen as Any[]).findIndex(x => x.gevecht === id);
+          if (i >= 0) st.stack[0].i = i + 1;
+        }
+        s.phase = 'verhaal';
+        begin(ctx, id);
+        return;
+      }
+      if (!data.scenes.some(x => x.id === id)) throw new GameError('Die scène bestaat niet.');
+      s.phase = 'verhaal';
+      s.units = [];
+      naarScene(s, id);
+      emit(ctx, { t: 'toast', tekst: `Naar ${st.titel}.` });
       loop(ctx);
     },
     overslaan(ctx) {

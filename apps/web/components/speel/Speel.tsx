@@ -33,6 +33,7 @@ import type { PublicState } from '@/lib/shared/net';
 import { VerhaalTel } from './Verhaal';
 import { Geheim } from './Geheim';
 import { HeldIntro, UitlegKnop } from './Uitleg';
+import { GEVECHT_KEUZE, SCENE_KEUZE } from '@/lib/shared/scenes';
 import { QuestBalk } from '../Quest';
 
 type Mode =
@@ -305,6 +306,7 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
             <VolumeRij label="Muziek" waarde={state.settings.muziek ?? GELUID_STANDAARD.muziek} onMin={() => act({ t: 'regie', token: hostToken, actie: 'muziek-' })} onPlus={() => act({ t: 'regie', token: hostToken, actie: 'muziek+' })} />
             <VolumeRij label="Effecten" waarde={state.settings.effecten ?? GELUID_STANDAARD.effecten} onMin={() => act({ t: 'regie', token: hostToken, actie: 'effecten-' })} onPlus={() => act({ t: 'regie', token: hostToken, actie: 'effecten+' })} />
             <SchermKeuze tv={state.settings.scherm === 'tv'} onScherm={() => act({ t: 'regie', token: hostToken, actie: 'scherm' })} />
+            <SceneKiezer onKies={actie => { setRegieOpen(false); void act({ t: 'regie', token: hostToken, actie }); }} />
             <RegieKnop label="Terug naar de lobby" onClick={() => { setRegieOpen(false); void act({ t: 'regie', token: hostToken, actie: 'lobby' }); }} />
           </Regie>
         )}
@@ -597,6 +599,7 @@ function Gevecht(props: {
           <div className="regie-knoppen">
             <RegieKnop label="Speel het gevecht opnieuw" onClick={() => act({ t: 'regie', token: hostToken, actie: 'herstart' })} />
             <RegieKnop label="Terug naar de lobby" onClick={() => act({ t: 'regie', token: hostToken, actie: 'lobby' })} />
+          <SceneKiezer onKies={actie => { setRegie(false); void act({ t: 'regie', token: hostToken, actie }); }} />
             <RegieKnop label="Sla op en stop" onClick={() => act({ t: 'regie', token: hostToken, actie: 'opslaan' })} />
           </div>
         )}
@@ -766,6 +769,7 @@ function Gevecht(props: {
           <RegieKnop label="Gevecht winnen (inkorten)" onClick={() => act({ t: 'regie', token: hostToken, actie: 'winnen' })} />
           <RegieKnop label="Gevecht opnieuw" onClick={() => act({ t: 'regie', token: hostToken, actie: 'herstart' })} />
           <RegieKnop label="Terug naar de lobby" onClick={() => act({ t: 'regie', token: hostToken, actie: 'lobby' })} />
+          <SceneKiezer onKies={actie => { setRegie(false); void act({ t: 'regie', token: hostToken, actie }); }} />
           <label className="stem-schakel">
             <input type="checkbox" checked={state.settings.stem} onChange={() => act({ t: 'regie', token: hostToken, actie: 'stem' })} />
             Brabbelstemmen op het grote scherm
@@ -849,6 +853,20 @@ function Regie({ onClose, children }: { onClose: () => void; children: ReactNode
         <button className="link" onClick={onClose}>Sluiten</button>
       </div>
     </div>
+  );
+}
+
+/** Gastheermenu: spring naar een scène of meteen naar een gevecht. */
+function SceneKiezer({ onKies }: { onKies: (actie: `naar:${string}`) => void }) {
+  return (
+    <details className="scene-kiezer">
+      <summary>Ga naar scène of gevecht</summary>
+      <p className="regie-uitleg">Het verhaal springt meteen. Leven, vlaggen en voorwerpen blijven zoals ze zijn.</p>
+      <b>Verhaal</b>
+      {SCENE_KEUZE.map(k => <RegieKnop key={k.id} label={k.naam} onClick={() => onKies(`naar:scene:${k.id}`)} />)}
+      <b>Gevecht</b>
+      {GEVECHT_KEUZE.map(k => <RegieKnop key={k.id} label={k.naam} onClick={() => onKies(`naar:gevecht:${k.id}`)} />)}
+    </details>
   );
 }
 
