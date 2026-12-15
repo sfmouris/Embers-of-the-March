@@ -1,5 +1,5 @@
 import { attackRoll, rollDice } from '@embers/rules-5e';
-import { getMonster } from '@embers/content';
+import { getMonster, getScene } from '@embers/content';
 import { adjacent, distM, hasCover, hasSight, living, pathTo, reachable, terrainOf, unkey } from './grid';
 import type { Ctx } from './game';
 import { damage, emit } from './game';
@@ -25,6 +25,11 @@ export function runEnemyTurn(ctx: Ctx, e: Unit) {
   let candidates: Unit[] = heroes;
   // Achter De Vos aan, tenzij er geen plek naast hem vrij is: dan de helden.
   if (m.gedrag === 'devos' && devos && canEverReach(devos)) candidates = [devos];
+  // Altaar: wie op het altaar staat eerst (het ritueel breken).
+  if ((e.gedrag ?? m.gedrag) === 'altaar') {
+    const op = heroes.filter(h => opAltaar(s.sceneId, h));
+    if (op.length) candidates = op;
+  }
   if (!candidates.length) return;
 
   // Kosten om naast elk doel te komen (alleen binnen deze beurt).
@@ -54,7 +59,7 @@ export function runEnemyTurn(ctx: Ctx, e: Unit) {
 
   if (target && stand) {
     if (stand.cost > 0) moveTo(ctx, e, stand.cell);
-    const times = m.meervoudig;
+    const times = e.meervoudig ?? m.meervoudig;
     for (let i = 0; i < times; i++) {
       if (target.dead || target.down) break;
       enemyAttack(ctx, e, target, melee!);
@@ -129,4 +134,10 @@ function enemyAttack(ctx: Ctx, e: Unit, target: Unit, a: { naam: string; bonus: 
   const d = rollDice(a.schade, rand, { crit });
   emit(ctx, { t: 'roll', unitId: e.id, kind: 'schade', label: `${a.naam}: damage${crit ? ' (critical hit)' : ''}`, dice: d.dice, bonus: d.bonus, total: d.total, targetId: target.id });
   damage(ctx, target, d.total, a.type, crit);
+}
+
+function opAltaar(sceneId: string, c: Cell): boolean {
+  const scene = getScene(sceneId);
+  const rows = scene.kaart.terrein.replace(/\n$/, '').split('\n');
+  return !!scene.kaart.legenda[rows[c.y]?.[c.x]]?.ritueel;
 }

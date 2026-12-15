@@ -43,6 +43,10 @@ export interface Unit {
   uses: Record<string, number>;
   turn: TurnState;
   lastRoll?: { label: string; natural: number; total: number; outcome?: string };
+  /** Aantal aanvallen per beurt als het afwijkt van het monster (tweede fase) */
+  meervoudig?: number;
+  /** Gedrag als het afwijkt van het monster (versterking met eigen gedrag) */
+  gedrag?: string;
 }
 
 export interface Player {
@@ -98,7 +102,7 @@ export type GameEventBody =
 
 export type GameEvent = GameEventBody & { seq: number };
 
-export type Phase = 'lobby' | 'gevecht' | 'afloop';
+export type Phase = 'lobby' | 'verhaal' | 'gevecht' | 'afloop';
 
 export interface GameState {
   code: string;
@@ -140,6 +144,10 @@ export interface GameState {
     /** Tokens van helden die met de gastheersleutel instapten. */
     gastheerTokens?: string[];
   };
+  /** Het verhaal van de avond (data/avond-1). Ontbreekt bij alleen het taverne-gevecht. */
+  verhaal?: VerhaalStand;
+  /** Rondes van het ritueel die al gelukt zijn in dit gevecht */
+  ritueel?: number;
   /** Ooit opgeslagen met "Sla op en stop": staat in de lijst "Verder spelen". */
   bewaard?: boolean;
   /** Opgeslagen en gestopt: niemand speelt tot iemand hervat. */
@@ -155,9 +163,56 @@ export type Command =
   | { t: 'move'; token: string; to: Cell }
   | { t: 'ability'; token: string; abilityId: string; targetId?: string; point?: Cell; throw?: Throw }
   | { t: 'endTurn'; token: string }
-  | { t: 'regie'; token: string; actie: RegieActie };
+  | { t: 'regie'; token: string; actie: RegieActie }
+  | { t: 'verhaal'; token: string; actie: VerhaalActie };
 
-export type RegieActie = 'herstart' | 'winnen' | 'stem' | 'scherm' | 'lobby' | 'vijandbeurt' | 'opslaan' | 'muziek+' | 'muziek-' | 'effecten+' | 'effecten-';
+/** Wat een telefoon in het verhaal doet. */
+export type VerhaalActie =
+  | { soort: 'kies'; optie: string }
+  | { soort: 'beslis' }
+  | { soort: 'gooi'; throw?: Throw }
+  | { soort: 'noem'; naam: string }
+  | { soort: 'ring'; stand: string }
+  | { soort: 'antwoord'; i: number }
+  | { soort: 'verder' };
+
+/** Plek in het draaiboek: een lijst stappen ("scene:proloog/stappen") en de volgende stap. */
+export interface Frame { ref: string; i: number; end?: number; zonderVertel?: boolean }
+
+export type Wacht =
+  | { t: 'keuze'; id: string; vraag: string; vorm: 'stemming' | 'aanvoerder' | 'eigen'; wie: string; ref: string; opties: { id: string; tekst: string; uitleg?: string }[]; stemmen: Record<string, string> }
+  | { t: 'proef'; vraag: string; vaardigheid: string; dc: number; wie: string[] | 'iemand'; groep: boolean; worpen: Record<string, { d20: number; totaal: number; gelukt: boolean }>; na: { gelukt: Frame | string; mislukt: Frame | string } }
+  | { t: 'benoem'; id: string; vraag: string; wie: string; voorstellen: string[] }
+  | { t: 'raadsel'; id: string; uitleg: string; ref: string; ringen: { held: string; naam: string; standen: string[]; hint: string }[]; standen: Record<string, string>; fouten: number; max: number }
+  | { t: 'gesprek'; id: string; met: string; knoop: string; wie: string; antwoorden: { i: number; tekst: string; proef?: string }[] }
+  | { t: 'verder'; tekst: string };
+
+export interface VerhaalStand {
+  scene: string;
+  titel: string;
+  kaart: string;
+  stack: Frame[];
+  wacht: Wacht | null;
+  /** Nachtklok in minuten na middernacht (23:40 = -20) */
+  klok: number;
+  mist: number;
+  voorwerpen: string[];
+  namen: Record<string, string>;
+  vlaggen: Record<string, boolean>;
+  aanvoerder: string;
+  rouleer: number;
+  /** Leven van de helden tussen gevechten */
+  hp: Record<string, number>;
+  /** Berichten per held op de telefoon, nieuwste laatst */
+  telefoon: Record<string, { n: number; tekst: string }[]>;
+  berichtNr: number;
+  raadsels: Record<string, { fouten: number; teLaat: boolean; opgelost: boolean }>;
+  gevecht?: string;
+  einde?: string;
+  klaar?: boolean;
+}
+
+export type RegieActie = 'overslaan' | 'herstart' | 'winnen' | 'stem' | 'scherm' | 'lobby' | 'vijandbeurt' | 'opslaan' | 'muziek+' | 'muziek-' | 'effecten+' | 'effecten-';
 
 /** Volume als een oude stand nog geen waarde heeft */
 export const GELUID_STANDAARD = { muziek: 40, effecten: 80 } as const;
