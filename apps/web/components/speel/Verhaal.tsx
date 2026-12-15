@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { getHeld } from '@embers/content';
-import type { Command, VerhaalActie, VerhaalStand, Wacht } from '@embers/engine';
+import { ongelezen, type Command, type VerhaalActie, type VerhaalStand, type Wacht } from '@embers/engine';
 import type { PublicState } from '@/lib/shared/net';
 
 const klok = (min: number) => {
@@ -68,7 +68,7 @@ export function VerhaalTel(props: {
       </header>
 
       <section className="vt-nu">
-        {st.wacht ? <WachtKaart w={st.wacht} st={st} heroId={heroId} isHost={isHost} bezig={bezig} doe={doe} /> : <p className="vt-luister">Kijk en luister naar het grote scherm.</p>}
+        {st.wacht && !ongelezen(state).length ? <WachtKaart w={st.wacht} st={st} heroId={heroId} isHost={isHost} bezig={bezig} doe={doe} /> : <p className="vt-luister">Kijk en luister naar het grote scherm.</p>}
       </section>
 
       <section className="vt-berichten" aria-label="Berichten">

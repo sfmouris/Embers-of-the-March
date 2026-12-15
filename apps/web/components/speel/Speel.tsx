@@ -13,6 +13,7 @@ import {
   idx,
   inBounds,
   key,
+  ongelezen,
   pathTo,
   reachable,
   terrainOf,
@@ -263,6 +264,7 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
             <button className="keuze-knop" onClick={() => setErbij(true)}>Speel er een bij</button>
           </div>
         )}
+        <VerderBalk state={state} isHost={isHost} onVerder={alles => act({ t: 'gelezen', token: hostToken, alles })} />
         {state.phase === 'verhaal' && state.verhaal ? (
           <VerhaalTel state={state} heroId={me.heroId} token={token} hostToken={hostToken} isHost={isHost} act={act} onRegie={() => setRegieOpen(true)} />
         ) : (
@@ -284,6 +286,38 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
           </Regie>
         )}
         </>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Verteltekst wacht op de gastheer. Die krijgt een grote knop Verder; de anderen lezen mee op het grote scherm.
+ */
+function VerderBalk({ state, isHost, onVerder }: { state: PublicState; isHost: boolean; onVerder: (alles: boolean) => Promise<boolean> }) {
+  const wacht = ongelezen(state);
+  const [bezig, setBezig] = useState(false);
+  if (!wacht.length || state.phase === 'lobby') return null;
+  const nu = wacht[0];
+  const klik = async (alles: boolean) => {
+    if (bezig) return;
+    setBezig(true);
+    try {
+      await onVerder(alles);
+    } finally {
+      setBezig(false);
+    }
+  };
+  return (
+    <div className="verder-balk" role="status">
+      <p className="vb-regel">{nu.spreker && <b>{nu.spreker}: </b>}{nu.tekst}</p>
+      {isHost ? (
+        <div className="vb-knoppen">
+          <button className="groot verder-knop" onClick={() => void klik(false)} disabled={bezig}>Verder ▶</button>
+          {wacht.length > 2 && <button className="link" onClick={() => void klik(true)} disabled={bezig}>Sla alle {wacht.length} over</button>}
+        </div>
+      ) : (
+        <p className="vb-wacht">Lees mee op het grote scherm. {state.players.find(p => p.host)?.name ?? 'De gastheer'} klikt verder.</p>
       )}
     </div>
   );
@@ -499,7 +533,7 @@ function Gevecht(props: {
   const [bezig, setBezig] = useState(false);
   const busy = props.busyUntil > performance.now();
   const now = useNow(busy);
-  const waiting = props.busyUntil > now;
+  const waiting = props.busyUntil > now || ongelezen(state).length > 0;
   const beurt = beurtStatus(state, heroId, waiting);
   const kanNu = beurt.kan;
 

@@ -1,6 +1,6 @@
 'use client';
 import { getHeld } from '@embers/content';
-import type { VerhaalStand, Wacht } from '@embers/engine';
+import { ongelezen, type VerhaalStand, type Wacht } from '@embers/engine';
 import type { PublicState } from '@/lib/shared/net';
 
 /** Achtergrond per verhaalscène of kaart-id uit het draaiboek. */
@@ -35,7 +35,7 @@ export function VerhaalBeeld({ state }: { state: PublicState }) {
         <span className="vb-titel-tekst">{st.titel}</span>
         <span className="vb-klok">{klok(st.klok)}</span>
       </div>
-      {st.wacht && <WachtBord w={st.wacht} st={st} />}
+      {st.wacht && !ongelezen(state).length && <WachtBord w={st.wacht} st={st} />}
       <div className="vb-helden">
         {state.players.map(p => {
           const h = getHeld(p.heroId);

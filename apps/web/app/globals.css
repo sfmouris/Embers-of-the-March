@@ -987,3 +987,16 @@ a.keuze-knop { justify-content: center; text-decoration: none; }
 .beurt-splash img { box-shadow: 0 0 0 4px #ffe6a0, 0 0 0 8px #5a3414 !important; animation: splash-in 1.5s ease-out forwards; will-change: transform; }
 .beurt-splash b { filter: none !important; text-shadow: 0 3px 0 #3a1a08; color: #ffd27a; background: none !important; -webkit-background-clip: initial !important; background-clip: initial !important; animation: splash-in 1.5s ease-out forwards; will-change: transform; }
 @keyframes splash-in { 0% { transform: scale(.7); } 25% { transform: scale(1.05); } 40%, 100% { transform: scale(1); } }
+
+/* -- verteltekst wacht op de gastheer (dec 2026) */
+.verteller-verder { position: absolute; right: calc(var(--u) * 1.2); bottom: calc(var(--u) * .6); color: var(--gold); font-size: calc(var(--u) * 1.4); animation: verder-hup 1.2s ease-in-out infinite; }
+@keyframes verder-hup { 0%, 100% { transform: translateY(0); opacity: .6; } 50% { transform: translateY(calc(var(--u) * .3)); opacity: 1; } }
+.verder-balk { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; gap: 10px; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(#1b0d05f0, #0f0603fa); box-shadow: 0 -2px 0 #c8944a66, 0 -10px 30px #000a; }
+.verder-balk .vb-regel { margin: 0; max-height: 7.5em; overflow: auto; font: 16px/1.45 var(--sans); color: var(--ink); }
+.verder-balk .vb-regel b { color: var(--gold); }
+.verder-balk .vb-knoppen { display: grid; gap: 6px; justify-items: center; }
+.verder-balk .verder-knop { width: 100%; min-height: 58px; font-size: 22px; }
+.verder-balk .vb-wacht { margin: 0; font: 600 14px var(--sans); color: var(--mute); text-align: center; }
+@media (prefers-reduced-motion: reduce) { .verteller-verder { animation: none; } }
+
+body:has(.verder-balk) .tel { padding-bottom: 240px; }

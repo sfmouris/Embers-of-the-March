@@ -135,6 +135,8 @@ export interface GameState {
   flags: Record<string, boolean>;
   events: GameEvent[];
   seq: number;
+  /** Laatste verteltekst (seq) die de gastheer heeft doorgeklikt. Tekst erna staat te wachten op "Verder". */
+  gelezen?: number;
   afloop?: { result: 'gewonnen' | 'verloren'; tekst: { spreker?: string; tekst: string }[] };
   /** scherm: 'tafel' = beamer plat boven tafel (spelers rondom), 'tv' = scherm rechtop voor de bank. Ontbreekt in oude standen = 'tafel'. */
   settings: {
@@ -177,6 +179,8 @@ export type Command =
   | { t: 'endTurn'; token: string }
   | { t: 'initiatief'; token: string; throw?: Throw }
   | { t: 'wacht'; token: string }
+  /** Gastheer klikt de verteltekst door. alles = sla alle wachtende tekst over. */
+  | { t: 'gelezen'; token: string; alles?: boolean }
   | { t: 'regie'; token: string; actie: RegieActie }
   | { t: 'verhaal'; token: string; actie: VerhaalActie };
 

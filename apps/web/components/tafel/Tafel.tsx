@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import QRCode from 'qrcode';
 import { content, getHeld, getScene } from '@embers/content';
-import { eventMs, GELUID_STANDAARD, HERO_CORNERS, type Corner, type GameEvent, type Unit } from '@embers/engine';
+import { eventMs, GELUID_STANDAARD, HERO_CORNERS, ongelezen, type Corner, type GameEvent, type Unit } from '@embers/engine';
 import { geluid, sceneMuziek, type Track } from '@/lib/client/geluid';
 import { geluidBijEvent } from './geluidBijEvent';
 import { useRoom } from '@/lib/client/useRoom';
@@ -61,6 +61,7 @@ export default function Tafel({ code }: { code: string }) {
       if (!alive) return st.destroy();
       stageRef.current = st;
       st.onEvent = e => handleEvent(e);
+      st.leesTot = () => stateRef.current?.gelezen ?? Infinity;
       st.onIdle = () => {
         setHpOverride({});
         if (stateRef.current?.phase === 'afloop') setShowEnd(true);
@@ -120,31 +121,12 @@ export default function Tafel({ code }: { code: string }) {
     QRCode.toDataURL(url, { margin: 4, width: 520, color: { dark: '#1b120b', light: '#f6e8d2' } }).then(setQr);
   }, [info, code]);
 
-  const speak = useCallback((text: string, spreker?: string) => {
-    if (!stateRef.current?.settings.stem || typeof speechSynthesis === 'undefined') return;
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'nl-NL';
-    const voices = speechSynthesis.getVoices().filter(v => v.lang.startsWith('nl'));
-    if (voices.length) u.voice = voices[spreker ? Math.min(1, voices.length - 1) : 0];
-    u.rate = 1.02;
-    u.pitch = spreker ? 0.85 : 1;
-    // Muziek zakt onder de stem en komt daarna rustig terug.
-    const terug = setTimeout(() => geluid.duik(false), Math.min(15000, 2500 + text.length * 90));
-    u.onstart = () => geluid.duik(true);
-    u.onend = u.onerror = () => {
-      clearTimeout(terug);
-      geluid.duik(false);
-    };
-    speechSynthesis.cancel();
-    speechSynthesis.speak(u);
-  }, []);
 
   const handleEvent = (e: GameEvent) => {
     geluidBijEvent(e, stateRef.current);
     switch (e.t) {
       case 'narrate':
         setNarr({ id: e.seq, spreker: e.spreker, tekst: e.tekst, shown: 0, ms: eventMs(e) });
-        speak(e.tekst, e.spreker);
         break;
       case 'phase':
         setGevechtLoopt(true);
@@ -178,13 +160,20 @@ export default function Tafel({ code }: { code: string }) {
     const t = setTimeout(() => setNarr(n => (n && n.id === narr.id ? { ...n, shown: Math.min(n.tekst.length, n.shown + 1) } : n)), step);
     return () => clearTimeout(t);
   }, [narr]);
-  const narrId = narr?.id;
-  const narrMs = narr?.ms ?? 0;
+  // Tafel net geopend of herladen: toon de verteltekst die nog op de gastheer wacht.
+  const eersteOngelezen = state ? ongelezen(state)[0] : undefined;
   useEffect(() => {
-    if (narrId === undefined) return;
-    const t = setTimeout(() => setNarr(n => (n?.id === narrId ? null : n)), narrMs + 200);
+    if (!eersteOngelezen || stageRef.current?.busy) return;
+    setNarr(n => (n && n.id >= eersteOngelezen.seq ? n : { id: eersteOngelezen.seq, spreker: eersteOngelezen.spreker, tekst: eersteOngelezen.tekst, shown: eersteOngelezen.tekst.length, ms: 0 }));
+  }, [eersteOngelezen]);
+
+  // Verteltekst verdwijnt pas als de gastheer verder klikt (of als er nieuwe tekst komt).
+  const gelezen = state?.gelezen;
+  useEffect(() => {
+    if (gelezen === undefined) return;
+    const t = setTimeout(() => setNarr(n => (n && n.id <= gelezen ? null : n)), 150);
     return () => clearTimeout(t);
-  }, [narrId, narrMs]);
+  }, [gelezen, narr?.id]);
   useEffect(() => {
     if (!banner) return;
     const t = setTimeout(() => setBanner(b => (b?.id === banner.id ? null : b)), 1700);
@@ -330,6 +319,7 @@ export default function Tafel({ code }: { code: string }) {
         <div key={narr.id} className="verteller">
           {narr.spreker && <div className="spreker">{narr.spreker}</div>}
           <div className="verteller-tekst">{narr.tekst.slice(0, narr.shown)}<span className="rest">{narr.tekst.slice(narr.shown)}</span></div>
+          {narr.shown >= narr.tekst.length && (state.gelezen ?? Infinity) < narr.id && <div className="verteller-verder" aria-hidden>▼</div>}
         </div>
       )}
 

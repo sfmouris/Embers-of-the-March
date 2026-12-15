@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyCommand, createGame, GameError, hervat, publicState, reachable, type GameState, type Command } from './index';
+import { applyCommand, createGame, GameError, hervat, ongelezen, publicState, reachable, type GameState, type Command } from './index';
 
 const run = (s: GameState, cmd: Command) => applyCommand(s, cmd).state;
 
@@ -206,6 +206,26 @@ describe('gevecht', () => {
     oud.activeHeroId = null;
     const n = run(oud, { t: 'regie', token: 'tok-bram', actie: 'vijandbeurt' });
     expect(n.order?.length).toBe(10);
+  });
+});
+
+describe('verteltekst wacht op de gastheer', () => {
+  it('Verder klikt één tekst door, alles slaat de rest over; alleen de gastheer', () => {
+    let s = run(lobby(), { t: 'start', token: 'tok-bram' });
+    const wacht = ongelezen(s);
+    expect(wacht.length).toBeGreaterThan(0);
+    expect(() => applyCommand(s, { t: 'gelezen', token: 'tok-mus' })).toThrow('gastheer');
+    s = run(s, { t: 'gelezen', token: 'tok-bram' });
+    expect(ongelezen(s).length).toBe(wacht.length - 1);
+    s = run(s, { t: 'gelezen', token: 'tok-bram', alles: true });
+    expect(ongelezen(s).length).toBe(0);
+  });
+  it('oude stand zonder gelezen: oude tekst telt als gelezen', () => {
+    const s = run(lobby(), { t: 'start', token: 'tok-bram' });
+    const oud = structuredClone(s);
+    delete oud.gelezen;
+    const n = run(oud, { t: 'regie', token: 'tok-bram', actie: 'muziek+' });
+    expect(ongelezen(n).length).toBe(0);
   });
 });
 

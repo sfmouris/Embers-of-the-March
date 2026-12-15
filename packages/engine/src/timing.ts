@@ -30,7 +30,8 @@ export const VFX_MS: Record<string, number> = {
 export function eventMs(e: GameEventBody): number {
   switch (e.t) {
     case 'narrate':
-      return Math.min(9000, 1600 + e.tekst.length * 42);
+      // Alleen het uittypen: daarna wacht de tekst op "Verder" van de gastheer.
+      return Math.min(3500, 400 + e.tekst.length * 18);
     case 'phase':
       return 1600;
     case 'turn':

@@ -101,6 +101,7 @@ export function createGame(code: string, seed: number, sceneId = 'taverne', owne
     flags: {},
     events: [],
     seq: 0,
+    gelezen: 0,
     settings: { stem: true, scherm },
     busyMs: 0,
     secret: { tokens: {} },
@@ -129,6 +130,12 @@ export function hervat(prev: GameState, opts: { scherm?: Scherm; koppel?: string
   return s;
 }
 
+/** Vertelteksten die nog op "Verder" van de gastheer wachten, oudste eerst. */
+export function ongelezen(s: Pick<GameState, 'events' | 'gelezen' | 'seq'>) {
+  const tot = s.gelezen ?? s.seq;
+  return s.events.filter((e): e is Extract<GameState['events'][number], { t: 'narrate' }> => e.t === 'narrate' && e.seq > tot);
+}
+
 /** De stand zoals schermen hem zien: zonder geheimen. */
 export function publicState(s: GameState): Omit<GameState, 'secret'> {
   const { secret: _secret, ...rest } = s;
@@ -147,6 +154,8 @@ export interface ApplyResult {
  */
 export function applyCommand(prev: GameState, cmd: Command): ApplyResult {
   const s: GameState = structuredClone(prev);
+  // Oude stand zonder "gelezen": alles wat er al was, telt als gelezen.
+  s.gelezen ??= s.seq;
   const ctx: Ctx = { s, rand: makeRand(s), out: [] };
   handle(ctx, cmd);
   const first = s.seq + 1;
@@ -266,6 +275,13 @@ function handle(ctx: Ctx, cmd: Command) {
       return naActie(ctx);
     case 'endTurn':
       return endTurn(ctx, heroOf(s, cmd.token));
+    case 'gelezen': {
+      if (!isHost(s, cmd.token)) throw new GameError('Alleen de gastheer klikt verder.');
+      const wacht = ongelezen(s);
+      if (!wacht.length) return;
+      s.gelezen = cmd.alles ? wacht[wacht.length - 1].seq : wacht[0].seq;
+      return;
+    }
     case 'initiatief':
       return gooiInitiatief(ctx, heroOf(s, cmd.token), cmd.throw);
     case 'wacht':

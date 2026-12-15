@@ -186,6 +186,8 @@ export class Stage {
   private time = 0;
   onIdle?: () => void;
   onEvent?: (e: GameEvent) => void;
+  /** Tot welke verteltekst (seq) de gastheer heeft doorgeklikt. Verteltekst wacht daarop. */
+  leesTot?: () => number;
   destroyed = false;
 
   async init(el: HTMLElement, sceneId: string) {
@@ -444,6 +446,8 @@ export class Stage {
       } catch (err) {
         console.error('animatie', e, err);
       }
+      // Verteltekst blijft staan tot de gastheer op "Verder" tikt.
+      while (e.t === 'narrate' && !this.destroyed && (this.leesTot?.() ?? Infinity) < e.seq) await wait(120);
     }
     this.playing = false;
     if (this.state && !this.destroyed) this.sync(this.state);
