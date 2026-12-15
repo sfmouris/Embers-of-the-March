@@ -1,6 +1,6 @@
 - id: kortzwaard
-  naam: Kortzwaard
-  uitleg: Steek een vijand naast je. +5 om te raken, 1d6+3. Sluipaanval geeft 2d6 extra als een bondgenoot naast het doel staat.
+  naam: Shortsword
+  uitleg: Steek een vijand naast je. +5 to hit, 1d6+3 piercing damage. Sneak Attack geeft 2d6 extra als een bondgenoot naast het doel staat.
   kosten: actie
   doel: vijand
   bereik: 1.5
@@ -9,8 +9,8 @@
   vfx: dolk
   icoon: "🗡️"
 - id: korte_boog
-  naam: Korte boog
-  uitleg: Schiet tot 24 m ver. +5 om te raken, 1d6+3. Sluipaanval telt ook hier.
+  naam: Shortbow
+  uitleg: Schiet tot 24 m ver. +5 to hit, 1d6+3 piercing damage. Sneak Attack telt ook hier.
   kosten: actie
   doel: vijand
   bereik: 24
@@ -19,8 +19,8 @@
   vfx: pijl
   icoon: "🏹"
 - id: listige_actie
-  naam: Listige Actie
-  uitleg: Als bonusactie schiet je weg. Je krijgt 9 m extra beweging.
+  naam: Cunning Action
+  uitleg: Als Bonus Action schiet je weg. Je krijgt 9 m extra beweging.
   kosten: bonus
   doel: zelf
   bereik: 0

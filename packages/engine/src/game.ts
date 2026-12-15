@@ -440,7 +440,7 @@ function claimTurn(ctx: Ctx, heroId: string): Unit {
   if (s.phase !== 'gevecht') throw new GameError('Er loopt geen gevecht.');
   if (s.side !== 'helden') throw new GameError('De vijanden zijn aan zet.');
   const u = unit(s, heroId);
-  if (u.down) throw new GameError(`${u.short} ligt neer. Een genezer kan helpen.`);
+  if (u.down) throw new GameError(`${u.short} is Unconscious. Een genezer kan helpen.`);
   if (u.turn.done) throw new GameError('Je beurt is al geweest deze ronde.');
   if (s.activeHeroId && s.activeHeroId !== heroId) {
     throw new GameError(`${unit(s, s.activeHeroId).short} is nog aan zet.`);
@@ -466,7 +466,7 @@ function doMove(ctx: Ctx, heroId: string, to: Cell) {
 export function abilityBlock(s: GameState, u: Unit, v: Vaardigheid): string | null {
   if (v.kosten === 'actie' && u.turn.action <= 0) return 'Je actie is op.';
   if (v.kosten === 'bonus' && u.turn.bonus <= 0) return 'Je bonusactie is op.';
-  if (v.plaats && (u.slots[String(v.plaats)] ?? 0) <= 0) return `Geen spreukplaats van niveau ${v.plaats} meer.`;
+  if (v.plaats && (u.slots[String(v.plaats)] ?? 0) <= 0) return `Geen level ${v.plaats} spell slot meer.`;
   if (v.max && (u.uses[v.id] ?? 0) >= v.max) return 'Al gebruikt dit gevecht.';
   if (v.genezing && v.doel === 'zelf' && u.hp >= u.maxHp) return 'Je bent nog helemaal fit.';
   if (v.doel === 'vuur' && s.fire.length === 0) return 'Er brandt niets.';
@@ -547,7 +547,7 @@ function doAbility(ctx: Ctx, heroId: string, abilityId: string, targetId?: strin
       }
       if (v.extraActie) {
         u.turn.action += 1;
-        emit(ctx, { t: 'toast', heroId: u.id, tekst: 'Je krijgt een extra actie!' });
+        emit(ctx, { t: 'toast', heroId: u.id, tekst: 'Je krijgt een extra Action!' });
       }
       break;
     }
@@ -564,7 +564,7 @@ function doAbility(ctx: Ctx, heroId: string, abilityId: string, targetId?: strin
       emit(ctx, { t: 'fire', add: [], remove: removed });
       if (s.fire.length === 0 && !s.flags.brand_geblust) {
         s.flags.brand_geblust = true;
-        emit(ctx, { t: 'narrate', tekst: 'Sissend dooft de laatste vlam. De Gebarsten Kroes blijft staan.' });
+        emit(ctx, { t: 'narrate', tekst: 'Sissend dooft de laatste vlam. The Cracked Tankard blijft staan.' });
       }
       break;
     }
@@ -585,6 +585,10 @@ function doAbility(ctx: Ctx, heroId: string, abilityId: string, targetId?: strin
 }
 
 const cell = (u: Unit): Cell => ({ x: u.x, y: u.y });
+/** Officiële Engelse D&D-termen voor wat spelers zien. */
+const EDGE_EN = { voordeel: 'Advantage', nadeel: 'Disadvantage' } as const;
+const SAVE_EN = { kra: 'Strength', beh: 'Dexterity', gez: 'Constitution', int: 'Intelligence', wij: 'Wisdom', cha: 'Charisma' } as const;
+
 export const fmtM = (m: number) => `${String(Math.round(m * 10) / 10).replace('.', ',')} m`;
 
 function heroAttack(ctx: Ctx, u: Unit, target: Unit, v: Vaardigheid, thr?: Throw) {
@@ -609,7 +613,7 @@ function heroAttack(ctx: Ctx, u: Unit, target: Unit, v: Vaardigheid, thr?: Throw
       extraBonus: bless?.total ?? 0,
     });
     const dice: DieResult[] = [...a.dice, ...(bless?.dice ?? [])];
-    const label = `${v.naam} tegen ${target.short}${cover ? ' (dekking +2)' : ''}${edge ? `, ${edge}` : ''}`;
+    const label = `${v.naam} tegen ${target.short}${cover ? ' (cover +2)' : ''}${edge ? `, ${EDGE_EN[edge]}` : ''}`;
     emit(ctx, { t: 'roll', unitId: u.id, kind: 'aanval', label, dice, bonus: a.bonus, total: a.total, vs: a.ac, outcome: a.outcome, throw: r === 0 ? thr : undefined, targetId: target.id });
     u.lastRoll = { label: v.naam, natural: a.natural, total: a.total, outcome: a.outcome };
     const hit = a.outcome === 'raak' || a.outcome === 'kritiek';
@@ -623,10 +627,10 @@ function heroAttack(ctx: Ctx, u: Unit, target: Unit, v: Vaardigheid, thr?: Throw
       if (extra.length) u.turn.sneak = true;
       const d = rollDice(v.schade.dobbel, rand, { crit, extra });
       let amount = d.total;
-      let label2 = `${v.naam}: schade${extra.length ? ' + sluipaanval' : ''}${crit ? ' (kritiek)' : ''}`;
+      let label2 = `${v.naam}: damage${extra.length ? ' + Sneak Attack' : ''}${crit ? ' (critical hit)' : ''}`;
       if (!hit) {
         amount = Math.floor(d.total / 2);
-        label2 = `${v.naam}: mis, toch de helft`;
+        label2 = `${v.naam}: miss, toch de helft`;
       }
       emit(ctx, { t: 'roll', unitId: u.id, kind: 'schade', label: label2, dice: d.dice, bonus: d.bonus, total: amount, targetId: target.id });
       damage(ctx, target, amount, v.schade.type, crit);
@@ -645,12 +649,12 @@ function heroSaveSpell(ctx: Ctx, u: Unit, targets: Unit[], v: Vaardigheid, thr: 
   }
   // Eén schadeworp voor iedereen, zoals in 5e. De speler gooit die.
   const d = rollDice(v.schade.dobbel, rand);
-  emit(ctx, { t: 'roll', unitId: u.id, kind: 'schade', label: `${v.naam}: schade`, dice: d.dice, bonus: d.bonus, total: d.total, throw: thr });
+  emit(ctx, { t: 'roll', unitId: u.id, kind: 'schade', label: `${v.naam}: damage`, dice: d.dice, bonus: d.bonus, total: d.total, throw: thr });
   u.lastRoll = { label: v.naam, natural: d.total, total: d.total };
   for (const target of targets) {
     const bonus = saveBonus(target, v.redding.stat);
     const sv = savingThrow(rand, bonus, v.redding.dc);
-    emit(ctx, { t: 'roll', unitId: target.id, kind: 'redding', label: `${target.short} probeert te ontwijken`, dice: sv.dice, bonus: sv.bonus, total: sv.total, vs: sv.dc, outcome: sv.success ? 'gered' : 'mislukt' });
+    emit(ctx, { t: 'roll', unitId: target.id, kind: 'redding', label: `${target.short}: ${SAVE_EN[v.redding.stat]} saving throw`, dice: sv.dice, bonus: sv.bonus, total: sv.total, vs: sv.dc, outcome: sv.success ? 'gered' : 'mislukt' });
     const amount = sv.success ? (v.redding.half ? Math.floor(d.total / 2) : 0) : d.total;
     if (amount > 0) damage(ctx, target, amount, v.schade.type, false);
   }
@@ -694,7 +698,7 @@ export function damage(ctx: Ctx, target: Unit, amount: number, type: string, cri
     emit(ctx, { t: 'death', unitId: target.id });
     if (target.id === 'devos') {
       s.flags.devos_leeft = false;
-      emit(ctx, { t: 'narrate', tekst: 'De Vos zakt achter de toog in elkaar. Zijn geheim gaat met hem mee.' });
+      emit(ctx, { t: 'narrate', tekst: 'The Fox zakt achter de toog in elkaar. Zijn geheim gaat met hem mee.' });
     }
   }
 }

@@ -1,7 +1,7 @@
 id: aelwen
-naam: Aelwen Doornvel
+naam: Aelwen Thornvale
 roepnaam: Aelwen
-klasse: Tovenaar (Opwekker)
+klasse: Wizard (Evoker)
 volk: Elf
 leven: 17
 pantser: 12
@@ -13,6 +13,6 @@ spreukplaatsen: { "1": 4, "2": 2 }
 vaardigheden: [vuurschicht, brandende_handen, verbrijzelen, mistige_stap, sprinten, blussen]
 rol: Groepen raken, terrein beheersen
 speelstijl: "Sterk op afstand, kwetsbaar van dichtbij. Kies je plek goed."
-achtergrond: "Elfse leerling van de overleden hofmagiër Corvijn. Corvijn stierf vorige maand bij een 'ongeluk' in zijn toren."
-geheim: "Corvijn probeerde een nieuw Vuurhart te maken. Jij weet dat, en je wilt die kennis zelf. Doel: haal de splinter van het oude hart uit zijn toren."
+achtergrond: "Elfse leerling van de overleden hofmagiër Corvin. Corvin stierf vorige maand bij een 'ongeluk' in zijn toren."
+geheim: "Corvin probeerde een nieuw Fireheart te maken. Jij weet dat, en je wilt die kennis zelf. Doel: haal de splinter van het oude hart uit zijn toren."
 band: "Je vindt Gerda's geloof dom, maar je hebt haar nodig voor de formule."

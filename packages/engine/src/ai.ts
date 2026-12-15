@@ -119,7 +119,7 @@ function enemyAttack(ctx: Ctx, e: Unit, target: Unit, a: { naam: string; bonus: 
   if (adv) target.marked = false;
   const r = attackRoll(rand, a.bonus, target.ac + cover, { edge: adv ? 'voordeel' : null });
   emit(ctx, {
-    t: 'roll', unitId: e.id, kind: 'aanval', label: `${e.short}: ${a.naam} op ${target.short}${cover ? ' (dekking +2)' : ''}`,
+    t: 'roll', unitId: e.id, kind: 'aanval', label: `${e.short}: ${a.naam} op ${target.short}${cover ? ' (cover +2)' : ''}`,
     dice: r.dice, bonus: r.bonus, total: r.total, vs: r.ac, outcome: r.outcome, targetId: target.id,
   });
   const hit = r.outcome === 'raak' || r.outcome === 'kritiek';
@@ -127,6 +127,6 @@ function enemyAttack(ctx: Ctx, e: Unit, target: Unit, a: { naam: string; bonus: 
   emit(ctx, { t: 'vfx', name: a.vfx, unitId: e.id, from: { x: e.x, y: e.y }, to: { x: target.x, y: target.y }, targetIds: [target.id], hit, crit });
   if (!hit) return;
   const d = rollDice(a.schade, rand, { crit });
-  emit(ctx, { t: 'roll', unitId: e.id, kind: 'schade', label: `${a.naam}: schade${crit ? ' (kritiek)' : ''}`, dice: d.dice, bonus: d.bonus, total: d.total, targetId: target.id });
+  emit(ctx, { t: 'roll', unitId: e.id, kind: 'schade', label: `${a.naam}: damage${crit ? ' (critical hit)' : ''}`, dice: d.dice, bonus: d.bonus, total: d.total, targetId: target.id });
   damage(ctx, target, d.total, a.type, crit);
 }

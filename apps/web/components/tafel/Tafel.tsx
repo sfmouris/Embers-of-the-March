@@ -145,7 +145,7 @@ export default function Tafel({ code }: { code: string }) {
         break;
       case 'phase':
         setGevechtLoopt(true);
-        setBanner({ id: e.seq, text: e.side === 'helden' ? `Ronde ${e.round}` : 'De vijanden', sub: e.side === 'helden' ? 'De helden zijn aan zet. Kies zelf wie begint.' : 'Houd je vast.' });
+        setBanner({ id: e.seq, text: e.side === 'helden' ? `Round ${e.round}` : 'De vijanden', sub: e.side === 'helden' ? 'De helden zijn aan zet. Kies zelf wie begint.' : 'Houd je vast.' });
         break;
       case 'damage':
       case 'heal':
@@ -224,7 +224,7 @@ export default function Tafel({ code }: { code: string }) {
           <div className="lobby-kaart">
             <h1 className="met-logo"><img className="lobby-logo" src="/ui/logo.webp" alt="Embers of the March" /></h1>
             <p className="lobby-sub">De avond is opgeslagen</p>
-            <p className="lobby-hint">{scene.naam}{state.phase === 'gevecht' && state.round > 0 ? `, ronde ${state.round}` : ''}. {state.players.map(p => `${p.name} (${getHeld(p.heroId).roepnaam})`).join(', ')}.</p>
+            <p className="lobby-hint">{scene.naam}{state.phase === 'gevecht' && state.round > 0 ? `, round ${state.round}` : ''}. {state.players.map(p => `${p.name} (${getHeld(p.heroId).roepnaam})`).join(', ')}.</p>
             <p className="lobby-url">Volgende keer: scan de QR op het grote scherm, kies <b>Verder spelen</b> en dan deze avond.</p>
             <p className="lobby-code">Tot de volgende keer!</p>
           </div>
@@ -235,7 +235,7 @@ export default function Tafel({ code }: { code: string }) {
         <div className={`lobby ${terug ? 'terug' : ''}`}>
           <div className="lobby-kaart">
             <h1 className="met-logo"><img className="lobby-logo" src="/ui/logo.webp" alt="Embers of the March" /></h1>
-            <p className="lobby-sub">{terug ? 'Welkom terug! Neem je held weer op.' : 'De Nacht van de Doofpot'}</p>
+            {terug && <p className="lobby-sub">Welkom terug! Neem je held weer op.</p>}
             <h2 className="lobby-oproep">Spelers, scan deze code</h2>
             {qr && <img className="lobby-qr" src={qr} alt={`QR-code naar ${joinUrl}`} />}
             <p className="lobby-url">Scan met je telefoon of ga naar <b>{joinUrl.replace(/^https?:\/\//, '')}</b></p>
@@ -278,11 +278,11 @@ export default function Tafel({ code }: { code: string }) {
             };
             const midden = (
               <div className="strook-midden">
-                <span className="strook-ronde">{state.phase === 'gevecht' && state.round > 0 ? `Ronde ${state.round}` : scene.naam}</span>
+                <span className="strook-ronde">{state.phase === 'gevecht' && state.round > 0 ? `Round ${state.round}` : scene.naam}</span>
                 <span className="strook-beurt">{beurtTekst}</span>
                 <span className="strook-doelen">
                   <span className={foesLeft === 0 ? 'klaar' : ''}>{foesLeft ? `${foesLeft} vijanden` : 'Vijanden verslagen'}</span>
-                  <span className={state.flags.devos_leeft ? '' : 'mislukt'}>{state.flags.devos_leeft ? 'Vos leeft' : 'Vos gevallen'}</span>
+                  <span className={state.flags.devos_leeft ? '' : 'mislukt'}>{state.flags.devos_leeft ? 'The Fox leeft' : 'The Fox gevallen'}</span>
                   <span className={state.flags.brand_geblust ? 'klaar' : 'vuur'}>{state.flags.brand_geblust ? 'Brand geblust' : `${state.fire.length} vakken vuur`}</span>
                 </span>
               </div>
@@ -353,7 +353,7 @@ function HeldenVak(props: { unit: Unit; hp: number; active: boolean; flash?: str
   const h = getHeld(u.id);
   const pct = Math.max(0, Math.min(100, (100 * hp) / u.maxHp));
   const done = props.side === 'helden' && u.turn.done && !u.down;
-  const status = u.down ? 'Neer' : props.active ? 'Aan zet' : done ? 'Klaar' : '';
+  const status = u.down ? 'Unconscious' : props.active ? 'Aan zet' : done ? 'Klaar' : '';
   return (
     <div className={`strook-held ${props.active ? 'actief' : ''} ${props.flash ?? ''} ${u.down ? 'neer' : ''} ${done ? 'klaar' : ''}`} style={{ ['--kleur' as string]: u.color }}>
       <img className="sh-portret" src={`/tokens/${u.id}-groot.webp`} alt="" />

@@ -1,6 +1,6 @@
 - id: strijdhamer
-  naam: Strijdhamer
-  uitleg: Sla een vijand naast je. +4 om te raken, 1d8+2 slagschade.
+  naam: Warhammer
+  uitleg: Sla een vijand naast je. +4 to hit, 1d8+2 bludgeoning damage.
   kosten: actie
   doel: vijand
   bereik: 1.5
@@ -9,8 +9,8 @@
   vfx: hamer
   icoon: "🔨"
 - id: heilige_vlam
-  naam: Heilige Vlam
-  uitleg: Een zuil van licht tot 18 m. Het doel moet een behendigheidsworp (13) halen, anders 1d8 stralingsschade.
+  naam: Sacred Flame
+  uitleg: Een zuil van licht tot 18 m. Het doel moet een Dexterity saving throw (DC 13) halen, anders 1d8 radiant damage.
   kosten: actie
   doel: vijand
   bereik: 18
@@ -20,8 +20,8 @@
   kleur: "#c9a227"
   icoon: "🕯️"
 - id: leidende_schicht
-  naam: Leidende Schicht
-  uitleg: Een lichtflits tot 36 m. +5 om te raken, 4d6 stralingsschade. De volgende aanval op dit doel krijgt voordeel. Kost een spreukplaats.
+  naam: Guiding Bolt
+  uitleg: Een lichtflits tot 36 m. +5 to hit, 4d6 radiant damage. De volgende aanval op dit doel krijgt Advantage. Kost een level 1 spell slot.
   kosten: actie
   doel: vijand
   bereik: 36
@@ -33,8 +33,8 @@
   kleur: "#c9a227"
   icoon: "✨"
 - id: helend_woord
-  naam: Helend Woord
-  uitleg: Genees een held tot 18 m met 2d4+6, als bonusactie. Ook een held die neer ligt staat weer op. Kost een spreukplaats.
+  naam: Healing Word
+  uitleg: Genees een held tot 18 m met 2d4+6 HP, als Bonus Action. Ook een held die Unconscious is staat weer op. Kost een level 1 spell slot.
   kosten: bonus
   doel: bondgenoot
   bereik: 18
@@ -44,8 +44,8 @@
   kleur: "#4f8a3a"
   icoon: "💛"
 - id: zegen
-  naam: Zegen
-  uitleg: Drie helden tot 9 m tellen bij elke aanval 1d4 op, de rest van het gevecht. Kost een spreukplaats.
+  naam: Bless
+  uitleg: Drie helden tot 9 m tellen bij elke attack roll 1d4 op, de rest van het gevecht. Kost een level 1 spell slot.
   kosten: actie
   doel: bondgenoot
   bereik: 9

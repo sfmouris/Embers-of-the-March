@@ -95,12 +95,12 @@ export class Token extends Container {
     this.addChild(this.shadow, this.glow, this.ring, this.body, this.hpBar);
     // Nummer bij vijanden, gelijk aan de lijst op de telefoon.
     const nr = unit.side === 'vijand' ? /(\d+)$/.exec(unit.short)?.[1] : undefined;
-    // De Vos krijgt een duidelijk V-teken: niet raken met vuur!
+    // The Fox krijgt een duidelijk F-teken: niet raken met vuur!
     const vos = unit.id === 'devos';
     if (nr || vos) {
       const bw = vos ? 34 : 40;
       const badge = new Graphics().roundRect(r * 0.78 - bw / 2, -r * 0.78 - 13, bw, 26, 13).fill({ color: vos ? 0xf3e4c4 : 0x1b120b }).stroke({ width: 2.5, color: vos ? 0x8a3214 : 0xffd27a });
-      const t = new Text({ text: vos ? 'V' : `${unit.letter}${nr}`, style: { fontFamily: 'Alegreya Sans, system-ui', fontWeight: '800', fontSize: vos ? 20 : 18, fill: vos ? 0x8a3214 : 0xffd27a } });
+      const t = new Text({ text: vos ? 'F' : `${unit.letter}${nr}`, style: { fontFamily: 'Alegreya Sans, system-ui', fontWeight: '800', fontSize: vos ? 20 : 18, fill: vos ? 0x8a3214 : 0xffd27a } });
       t.anchor.set(0.5);
       t.x = r * 0.78;
       t.y = -r * 0.78;
@@ -494,7 +494,7 @@ export class Stage {
           tk.unit = { ...tk.unit, down: true, hp: 0 };
           tk.active = false;
           this.parts.emit({ x: tk.x, y: tk.y, n: 40, tex: this.tex.smoke, colors: [0x5a5048, 0x3a332c], speed: [0.5, 2], life: [700, 1300], size: [30, 60], grow: 1.8, alpha: 0.7, blend: 'normal' });
-          this.floatText(tk.x, tk.y - 50, 'Neer!', 0xc9c0b0, 44);
+          this.floatText(tk.x, tk.y - 50, 'Unconscious!', 0xc9c0b0, 44);
           this.screenShake(10, 400);
         }
         return wait(ms);
@@ -531,7 +531,7 @@ export class Stage {
       case 'condition': {
         for (const id of e.unitIds) {
           const tk = this.tokens.get(id);
-          if (tk) this.floatText(tk.x, tk.y - 48, e.naam === 'gezegend' ? 'Gezegend' : e.naam, 0xffe9a0, 30);
+          if (tk) this.floatText(tk.x, tk.y - 48, e.naam === 'gezegend' ? 'Blessed' : e.naam, 0xffe9a0, 30);
         }
         return wait(ms);
       }
@@ -810,16 +810,16 @@ export class Stage {
     const parts = e.bonus ? `${sum} ${e.bonus > 0 ? '+' : '-'} ${Math.abs(e.bonus)} = ${e.total}` : `${e.total}`;
     switch (e.kind) {
       case 'aanval': {
-        const res = e.outcome === 'kritiek' ? 'KRITIEK!' : e.outcome === 'raak' ? 'Raak!' : e.outcome === 'blunder' ? 'Blunder...' : 'Mis';
+        const res = e.outcome === 'kritiek' ? 'CRITICAL HIT!' : e.outcome === 'raak' ? 'Hit!' : e.outcome === 'blunder' ? 'Critical miss...' : 'Miss';
         const color = e.outcome === 'kritiek' ? 0xffd27a : e.outcome === 'raak' ? 0xbff59a : 0xff8a7a;
-        return { text: `${parts} tegen ${e.vs}\n${res}`, color };
+        return { text: `${parts} tegen AC ${e.vs}\n${res}`, color };
       }
       case 'redding':
-        return { text: `${parts} tegen ${e.vs}: ${e.outcome === 'gered' ? 'ontweken' : 'geraakt'}`, color: e.outcome === 'gered' ? 0xc9e4ff : 0xffb08a };
+        return { text: `${parts} tegen DC ${e.vs}: ${e.outcome === 'gered' ? 'save' : 'failed save'}`, color: e.outcome === 'gered' ? 0xc9e4ff : 0xffb08a };
       case 'genezing':
-        return { text: `+${e.total} leven`, color: 0xbff59a };
+        return { text: `+${e.total} HP`, color: 0xbff59a };
       default:
-        return { text: `${e.total} schade`, color: 0xffd0a0 };
+        return { text: `${e.total} damage`, color: 0xffd0a0 };
     }
   }
 
