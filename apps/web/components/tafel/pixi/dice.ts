@@ -256,10 +256,32 @@ export function vorm(sides: number): Vorm {
   return v;
 }
 
-function getalTex(tekst: string, ink: string, rand: string, gloed: string): THREE.CanvasTexture {
+function getalTex(tekst: string, ink: string, rand: string, gloed: string, groot = false): THREE.CanvasTexture {
   const c = document.createElement('canvas');
   c.width = c.height = 128;
   const x = c.getContext('2d')!;
+  if (groot) {
+    // De steen ligt stil: het getal vult het vlak, op een donkere schaduw zodat het op elke kleur steen leesbaar is.
+    const d = x.createRadialGradient(64, 64, 6, 64, 64, 54);
+    d.addColorStop(0, 'rgba(18, 9, 3, 0.8)');
+    d.addColorStop(0.55, 'rgba(18, 9, 3, 0.5)');
+    d.addColorStop(1, 'rgba(18, 9, 3, 0)');
+    x.fillStyle = d;
+    x.fillRect(0, 0, 128, 128);
+    x.font = `800 ${tekst.length > 2 ? 60 : tekst.length > 1 ? 74 : 92}px Alegreya, Georgia, serif`;
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    x.lineJoin = 'round';
+    x.lineWidth = 11;
+    x.strokeStyle = '#140a03';
+    x.strokeText(tekst, 64, 70);
+    x.fillStyle = '#fff8e2';
+    x.fillText(tekst, 64, 70);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 4;
+    return t;
+  }
   x.font = `800 ${tekst.length > 2 ? 50 : 70}px Alegreya, Georgia, serif`;
   x.textAlign = 'center';
   x.textBaseline = 'middle';
@@ -446,7 +468,7 @@ export class Die3D extends Container {
   private lijf: THREE.MeshStandardMaterial;
   private bies: THREE.MeshStandardMaterial;
   private t0 = performance.now();
-  private getallen: { mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; tekst: string }[];
+  private getallen: { mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; tekst: string; maat: number }[];
 
   constructor(sides: number, size: number, look: DieLook, host: HTMLCanvasElement) {
     super();
@@ -469,7 +491,7 @@ export class Die3D extends Container {
       mesh.position.copy(f.mid).addScaledVector(f.n, 0.004);
       mesh.scale.setScalar(f.maat);
       this.groep.add(mesh);
-      return { mesh, mat, tekst: '' };
+      return { mesh, mat, tekst: '', maat: f.maat };
     });
     this.laag.scene.add(this.groep);
     this.laag.stenen.add(this);
@@ -530,12 +552,17 @@ export class Die3D extends Container {
     const gloed = hex(this.uitslag === 'goed' ? 0x7dff6a : this.uitslag === 'fout' ? 0xff5a3a : this.gold ? 0xffb020 : this.look.glow ?? 0xff8a2a);
     this.getallen.forEach((g, i) => {
       const val = this.waarde(i);
-      const t = (this.sides >= 8 && (val === 6 || val === 9) ? `${val}.` : String(val)) + ink + rand + gloed;
+      // Ligt de steen stil (settled), dan staat het bovenste getal er groot en contrastrijk op.
+      const groot = this.settled && i === topFace;
+      const tekst = this.sides >= 8 && (val === 6 || val === 9) && !groot ? `${val}.` : String(val);
+      const t = tekst + ink + rand + gloed + (groot ? 'G' : '');
       if (t === g.tekst) return;
       g.tekst = t;
       g.mat.map?.dispose();
-      g.mat.map = getalTex(this.sides >= 8 && (val === 6 || val === 9) ? `${val}.` : String(val), ink, rand, gloed);
+      g.mat.map = getalTex(tekst, ink, rand, gloed, groot);
       g.mat.needsUpdate = true;
+      g.mesh.scale.setScalar(g.maat * (groot ? (this.sides === 6 ? 1.5 : 1.3) : 1));
+      g.mesh.renderOrder = groot ? 2 : 0;
     });
     const s = this.size * 0.5 * m.scale;
     this.shadow.clear();

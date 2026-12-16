@@ -11,6 +11,20 @@ export function getInfo(): Promise<InfoMsg> {
   return infoPromise;
 }
 
+/** fetch met tijdslimiet: een haperende verbinding mag een knop of het ophalen van de stand nooit laten hangen. */
+async function haal(url: string, init: RequestInit, ms: number): Promise<Response> {
+  const stop = new AbortController();
+  const t = setTimeout(() => stop.abort(), ms);
+  try {
+    return await fetch(url, { ...init, signal: stop.signal });
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+/** Zo vaak haalt elk scherm de stand zelf op, als vangnet voor een gemist bericht. */
+const VANGNET_MS = 2500;
+
 export interface RoomHandle {
   state: PublicState | null;
   error: string | null;
@@ -43,11 +57,21 @@ export function useRoom(
   const optsRef = useRef(opts);
   optsRef.current = opts;
   const cursorRef = useRef<(m: KanaalMsg) => void>(() => {});
+  /** Laatste bericht van het grote scherm (performance.now); 0 = nog nooit iets gehoord. */
+  const tafelOpRef = useRef(0);
+  const refreshRef = useRef<() => void>(() => {});
+  const achterOpRef = useRef(0);
   const kanaal = useCallback((m: KanaalMsg) => {
     // Meerdere grote schermen (proefstand, tweede tabblad): de verste verteltekst telt.
     if (isTafelMsg(m)) {
       // Alleen een kloppend seintje telt; een getal hoger dan de laatste stand kan niet van het grote scherm komen.
       if (!Number.isFinite(m.getoond) || typeof m.bezig !== 'boolean') return;
+      tafelOpRef.current = performance.now();
+      // Het grote scherm is verder dan wij: er is een stand gemist. Meteen ophalen, niet wachten op het vangnet.
+      if (m.getoond > seqRef.current && performance.now() - achterOpRef.current > 1000) {
+        achterOpRef.current = performance.now();
+        refreshRef.current();
+      }
       const getoond = Math.min(m.getoond, seqRef.current);
       setTafel(t => ({ ...m, getoond: Math.max(getoond, t && performance.now() - t.op < 5000 ? t.getoond : 0), op: performance.now() }));
     }
@@ -66,9 +90,13 @@ export function useRoom(
     }
   }, []);
 
+  const bezigRef = useRef(false);
   const refresh = useCallback(async (initial = false) => {
+    // Eén tegelijk: het vangnet stapelt geen vragen op als het netwerk traag is.
+    if (bezigRef.current && !initial) return;
+    bezigRef.current = true;
     try {
-      const r = await fetch(`/api/rooms/${code}`, { cache: 'no-store' });
+      const r = await haal(`/api/rooms/${code}`, { cache: 'no-store' }, 8000);
       const j = await r.json();
       if (!r.ok) {
         setError(j.error ?? 'Kan de tafel niet laden.');
@@ -78,14 +106,19 @@ export function useRoom(
       accept(j as StateMsg, initial);
     } catch {
       setError('Geen verbinding. Even geduld...');
+    } finally {
+      bezigRef.current = false;
     }
   }, [code, accept]);
+  refreshRef.current = () => void refresh();
 
   useEffect(() => {
     let closed = false;
     let es: EventSource | null = null;
     let channel: RealtimeChannel | null = null;
     let poll: ReturnType<typeof setInterval> | null = null;
+    let stilte: ReturnType<typeof setInterval> | null = null;
+    let herverbind: () => void = () => {};
     let cursorTimer: ReturnType<typeof setTimeout> | null = null;
     let pendingCursor: KanaalMsg | null = null;
 
@@ -96,27 +129,74 @@ export function useRoom(
       await refresh(true);
       if (inf.mode === 'supabase' && inf.supabaseUrl && inf.supabaseKey) {
         const sb = createClient(inf.supabaseUrl, inf.supabaseKey, { auth: { persistSession: false } });
-        channel = sb
-          .channel(`room:${code}`, { config: { broadcast: { self: false } } })
-          .on('broadcast', { event: 'state' }, ({ payload }) => accept(payload as StateMsg))
-          .on('broadcast', { event: 'cursor' }, ({ payload }) => kanaal(payload as KanaalMsg))
-          .subscribe(status => {
-            setConnected(status === 'SUBSCRIBED');
-            if (status === 'SUBSCRIBED') refresh();
-          });
+        let poging = 0;
+        const verbind = () => {
+          if (closed) return;
+          const mijn = sb
+            .channel(`room:${code}`, { config: { broadcast: { self: false } } })
+            .on('broadcast', { event: 'state' }, ({ payload }) => accept(payload as StateMsg))
+            .on('broadcast', { event: 'cursor' }, ({ payload }) => kanaal(payload as KanaalMsg))
+            .subscribe(status => {
+              if (closed || channel !== mijn) return;
+              setConnected(status === 'SUBSCRIBED');
+              if (status === 'SUBSCRIBED') {
+                poging = 0;
+                refresh();
+              } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+                // Het kanaal is stuk (slaapstand, ander netwerk): een nieuw kanaal opzetten, steeds iets later.
+                herstel(Math.min(8000, 1000 * 2 ** poging++));
+              }
+            });
+          channel = mijn;
+        };
+        let herstelTimer: ReturnType<typeof setTimeout> | null = null;
+        const herstel = (na: number) => {
+          if (closed || herstelTimer) return;
+          herstelTimer = setTimeout(() => {
+            herstelTimer = null;
+            const oud = channel;
+            channel = null;
+            if (oud) void sb.removeChannel(oud);
+            verbind();
+          }, na);
+        };
+        verbind();
+        herverbind = () => {
+          if (channel?.state !== 'joined' && channel?.state !== 'joining') herstel(0);
+        };
+        // Het grote scherm stuurt elke 2 seconden een seintje. Blijft dat weg terwijl het kanaal "goed" zegt te zijn,
+        // dan is de lijn stil gevallen: opnieuw verbinden (hooguit eens per 20 seconden).
+        let laatsteHerstel = 0;
+        stilte = setInterval(() => {
+          const nu = performance.now();
+          if (document.visibilityState !== 'visible' || !tafelOpRef.current) return;
+          if (nu - tafelOpRef.current > 8000 && nu - laatsteHerstel > 20000) {
+            laatsteHerstel = nu;
+            herstel(0);
+          }
+        }, 2000);
         cursorRef.current = m => channel?.send({ type: 'broadcast', event: 'cursor', payload: m });
       } else {
         const open = () => {
-          es = new EventSource(`/api/rooms/${code}/stream`);
-          es.addEventListener('open', () => {
+          if (closed) return;
+          const mijn = new EventSource(`/api/rooms/${code}/stream`);
+          es = mijn;
+          mijn.addEventListener('open', () => {
             setConnected(true);
             refresh();
           });
-          es.addEventListener('state', ev => accept(JSON.parse((ev as MessageEvent).data)));
-          es.addEventListener('cursor', ev => kanaal(JSON.parse((ev as MessageEvent).data)));
-          es.addEventListener('error', () => setConnected(false));
+          mijn.addEventListener('state', ev => accept(JSON.parse((ev as MessageEvent).data)));
+          mijn.addEventListener('cursor', ev => kanaal(JSON.parse((ev as MessageEvent).data)));
+          mijn.addEventListener('error', () => {
+            setConnected(false);
+            // Meestal verbindt de browser zelf opnieuw. Geeft hij het op (CLOSED), dan doen wij het.
+            if (mijn.readyState === EventSource.CLOSED && es === mijn) setTimeout(open, 1500);
+          });
         };
         open();
+        herverbind = () => {
+          if (es?.readyState === EventSource.CLOSED) open();
+        };
         // Cursor maximaal ~15 keer per seconde.
         cursorRef.current = m => {
           pendingCursor = m;
@@ -129,32 +209,52 @@ export function useRoom(
           }, 66);
         };
       }
-      // Vangnet: af en toe de stand ophalen, voor als een bericht gemist is.
-      poll = setInterval(() => refresh(), 8000);
+      // Vangnet: de stand vaak zelf ophalen, voor als een bericht gemist is. Zo komt je beurt altijd binnen een paar tellen door.
+      poll = setInterval(() => document.visibilityState === 'visible' && refresh(), VANGNET_MS);
     })();
 
-    const onVis = () => document.visibilityState === 'visible' && refresh();
-    document.addEventListener('visibilitychange', onVis);
+    // Terug uit slaapstand, van tabblad gewisseld of weer bereik: meteen de stand ophalen en de lijn nakijken.
+    const wakker = () => {
+      if (document.visibilityState !== 'visible') return;
+      refresh();
+      herverbind();
+    };
+    document.addEventListener('visibilitychange', wakker);
+    window.addEventListener('online', wakker);
+    window.addEventListener('focus', wakker);
+    window.addEventListener('pageshow', wakker);
     return () => {
       closed = true;
       es?.close();
       channel?.unsubscribe();
       if (poll) clearInterval(poll);
-      document.removeEventListener('visibilitychange', onVis);
+      if (stilte) clearInterval(stilte);
+      document.removeEventListener('visibilitychange', wakker);
+      window.removeEventListener('online', wakker);
+      window.removeEventListener('focus', wakker);
+      window.removeEventListener('pageshow', wakker);
     };
   }, [code, refresh, accept, kanaal]);
 
   const send = useCallback(async (cmd: Command) => {
+    const voor = versionRef.current;
     try {
-      const r = await fetch(`/api/rooms/${code}/command`, { method: 'POST', body: JSON.stringify(cmd), headers: { 'content-type': 'application/json', ...(await authHeader()) } });
-      const j = await r.json();
-      if (!r.ok) return { ok: false, error: j.error as string };
+      const r = await haal(`/api/rooms/${code}/command`, { method: 'POST', body: JSON.stringify(cmd), headers: { 'content-type': 'application/json', ...(await authHeader()) } }, 12000);
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        // De stand kan intussen veranderd zijn (iemand was je voor): meteen ophalen, dan klopt het scherm weer.
+        void refresh();
+        return { ok: false, error: (j.error as string) ?? 'Dat ging niet. Probeer het nog eens.' };
+      }
       accept(j as StateMsg);
       return { ok: true };
     } catch {
+      // Geen antwoord gekregen. De opdracht kan toch zijn aangekomen: kijk eerst naar de nieuwe stand.
+      await refresh();
+      if (versionRef.current > voor) return { ok: true };
       return { ok: false, error: 'Geen verbinding. Probeer het nog eens.' };
     }
-  }, [code, accept]);
+  }, [code, accept, refresh]);
 
   const sendCursor = useCallback((m: KanaalMsg) => cursorRef.current(m), []);
 

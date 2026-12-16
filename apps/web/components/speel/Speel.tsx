@@ -158,7 +158,13 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
     const meer = mijnRef.current;
     const lines: string[] = [];
     for (const e of events) {
-      if (e.t === 'toast' && (!e.heroId || e.heroId === me)) setToast({ id: e.seq, text: e.tekst });
+      if (e.t === 'toast' && (!e.heroId || e.heroId === me)) {
+        // Een melding over een worp (met kop) wacht tot het grote scherm die worp heeft laten zien.
+        const na = e.kop ? events.slice(0, events.indexOf(e)).reduce((a, x) => a + eventMs(x), 0) : 0;
+        const toon = () => setToast({ id: e.seq, text: e.kop ? `${e.kop}: ${e.tekst}` : e.tekst });
+        if (na > 0) setTimeout(toon, na);
+        else toon();
+      }
       if (e.t === 'damage' && e.unitId && meer.includes(e.unitId)) vibrate(220);
       if (e.t === 'roll' && (e.unitId === me || e.targetId === me)) {
         const u = st.units.find(x => x.id === e.unitId);
@@ -558,6 +564,11 @@ function Gevecht(props: {
   const gs = state as GameState;
   const me = state.units.find(u => u.id === heroId);
   const [mode, setMode] = useState<Mode>({ m: 'hand' });
+  // Een nieuw scherm (doel kiezen, lopen, gooien) begint bovenaan, niet waar de kaartenlijst stond.
+  const middenRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (mode.m !== 'hand' && mode.m !== 'info') middenRef.current?.scrollTo({ top: 0 });
+  }, [mode.m]);
   const [tab, setTab] = useState<'acties' | 'held'>('acties');
   const [regie, setRegie] = useState(false);
   const [splash, setSplash] = useState(0);
@@ -692,14 +703,14 @@ function Gevecht(props: {
         <span className="kop2-portret"><img src={`/tokens/${heroId}-groot.webp`} alt="" /></span>
         <div className="kop2-tekst">
           <div className="kop2-rij">
-            <b>{held.roepnaam}</b>
+            <b>{held.roepnaam}{!waiting && state.inspiratie?.includes(heroId) && <i className="insp" title="Heroic Inspiration" aria-label="Heroic Inspiration" />}</b>
             <span className="kop2-pantser" aria-label={`Armor Class ${me.ac}`}>AC {me.ac}</span>
             {Object.keys(me.maxSlots).length > 0 && <span className="slots-label">Spell slots</span>}
             {Object.entries(me.maxSlots).map(([lvl, max]) => (
               <span key={lvl} className="slots" aria-label={`Level ${lvl} spell slots: ${me.slots[lvl] ?? 0} van ${max}`}>{Array.from({ length: max }, (_, i) => <i key={i} className={`orb l${lvl} ${i < (me.slots[lvl] ?? 0) ? '' : 'uit'}`} />)}</span>
             ))}
           </div>
-          <div className="kop2-hp" role="meter" aria-valuemin={0} aria-valuemax={me.maxHp} aria-valuenow={toonHp} aria-label="Hit Points"><i style={{ width: `${pct}%` }} /><span>{toonHp}/{me.maxHp} HP</span></div>
+          <div className="kop2-hp" role="meter" aria-valuemin={0} aria-valuemax={me.maxHp} aria-valuenow={toonHp} aria-label="Hit Points"><i className={pct > 50 ? 'ruim' : pct > 25 ? 'krap' : 'laag'} style={{ width: `${pct}%` }} /><span>{toonHp}/{me.maxHp} HP</span></div>
         </div>
         <UitlegKnop />
         {props.isHost && <button className="regie-knop" onClick={() => setRegie(true)} aria-label="Regie" aria-haspopup="dialog">⚙</button>}
@@ -723,7 +734,7 @@ function Gevecht(props: {
         <button role="tab" aria-selected={tab === 'held'} className={tab === 'held' ? 'aan' : ''} onClick={() => setTab('held')}>Held</button>
       </nav>
 
-      <div className="midden">
+      <div className="midden" ref={middenRef}>
         {tab === 'held' && (
           <div className="heldinfo">
             <p><b>{held.naam}</b>, {held.klasse}. AC {me.ac}, Speed {me.speed} m.</p>

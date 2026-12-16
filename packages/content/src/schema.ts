@@ -87,6 +87,8 @@ export const Held = z.object({
   /** Geheim doel en beloning: alleen op de server, net als geheim en band */
   doel: z.string().optional(),
   beloning: z.string().optional(),
+  /** Doel, geheim en band in een paar woorden, voor het notitieboekje. Ook alleen op de server. */
+  onthoud: z.array(z.string()).default([]),
   citaten: z.array(z.string()).default([]),
   /** Bonus per proef-id: atletiek, vingervlugheid, sluipen, religie, arcana, overtuigen, intimideren, misleiden */
   proeven: z.record(Id, z.number().int()).default({}),

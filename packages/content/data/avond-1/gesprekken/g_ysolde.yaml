@@ -86,8 +86,8 @@ knopen:
       - { spreker: verteller, tekst: "Sparrow is snel. Zo snel dat Gerda het pas merkt als haar tas al lichter is en het Zegel zilver glanst in de hand van Ysolde." }
       - { spreker: ysolde, tekst: "“Dank je wel. Je schuld is betaald, dat beloof ik. Je bent nu wel net zo schuldig als ik. Welkom.”" }
     telefoon:
-      mus: "Het Zegel is weg. Je schuld ook. Je kunt het terughalen: sta naast Ysolde in het gevecht en speel Fast Hands."
-      gerda: "Je tas is lichter. Het Zegel. Sparrow."
+      mus: "Het Zegel is weg. Je schuld ook. Je kunt het terughalen: sta naast Ysolde in het gevecht en speel Fast Hands. >> Zegel terughalen: sta naast Ysolde en speel Fast Hands."
+      gerda: "Je tas is lichter. Het Zegel. Sparrow. >> Sparrow nam het Zegel."
     naar: keuzepunt_na_mus
   keuzepunt_na_mus:
     regels:

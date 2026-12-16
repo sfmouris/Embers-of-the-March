@@ -55,7 +55,7 @@ export const Verteller = memo(function Verteller({ narr, wachtOpVerder, onKlaar 
 
   const portret = portretSpreker(narr.wie, narr.spreker);
   return (
-    <div className={`verteller ${narr.nieuw ? 'onthul' : ''} ${portret ? 'met-portret' : ''}`}>
+    <div className={`verteller ${narr.nieuw ? 'onthul' : ''} ${portret ? 'met-portret' : ''}`} data-dek>
       {portret && (
         <div className="vt-portret">
           <img src={portret} alt="" />

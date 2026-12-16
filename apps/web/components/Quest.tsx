@@ -67,7 +67,7 @@ export function GevechtDoel({ state, titel, vorm }: { state: PublicState; titel:
   const vosLeeft = !!state.flags.devos_leeft;
   const brand = state.fire.length > 0 || !!state.flags.brand_geblust;
   return (
-    <aside className={`gd gd-${vorm}`} aria-label="Doel van het gevecht">
+    <aside className={`gd gd-${vorm}`} data-dek aria-label="Doel van het gevecht">
       <div className="gd-kop">
         <span className="gd-ronde">{state.phase === 'gevecht' && state.round > 0 ? `Ronde ${state.round}` : titel}</span>
         {q?.doel && <b className="gd-doel">{q.doel}</b>}

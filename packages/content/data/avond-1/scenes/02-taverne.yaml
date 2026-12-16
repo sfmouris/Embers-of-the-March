@@ -9,14 +9,14 @@ sfeer: [vfx.sfeer.haardvuur_taverne, vfx.sfeer.rook_plafond, vfx.sfeer.kaarslich
 quest:
   hoofd: "Steek de Hearth weer aan voor zonsopgang."
   stap: "Volg het wasspoor en vind wie de Hearth doofde."
-samenvatting: "Iemand stal het Fireheart en de Hearth is gedoofd. Bij zonsopgang komen de doden over de muur. Joss Kroft zegt dat The Fox meer weet. Hij zit in The Cracked Tankard."
+samenvatting: "Iemand stal het Fireheart en de Hearth is gedoofd. Bij zonsopgang komen de doden over de muur. Joss Kroft zegt dat The Fox meer weet. Hij zit in The Cracked Tankard. >> Fireheart gestolen. The Fox weet meer: The Cracked Tankard."
 stappen:
   - als: { vlag: via_achterdeur }
     dan:
       - vertel:
           - { spreker: verteller, tekst: "Het wasspoor loopt de steeg in, druppel na druppel, en houdt op bij de achterdeur van The Cracked Tankard. Door de kier valt haardlicht. Bij het raam zitten zes mannen. Te stil voor Fire Night, en met veel te veel messen voor een avondje uit." }
       - telefoon:
-          allen: "Jullie zijn binnen zonder dat iemand het zag. Als het misgaat, hebben jullie de eerste ronde Advantage."
+          allen: "Jullie zijn binnen zonder dat iemand het zag. Als het misgaat, hebben jullie de eerste ronde Advantage. >> Ongezien binnen: eerste ronde Advantage."
           mus: "Het wasspoor eindigt hier. Wie het Fireheart ook heeft, kwam door deze deur. Of iemand die voor diegene werkt."
     anders:
       - vertel:
@@ -49,8 +49,8 @@ stappen:
               gevolgen: [{ vlag: mus_sprak_vos_alleen }]
               dan:
                 - telefoon:
-                    mus: "The Fox grijpt je pols. “Merel. Ze weten het. Die heren bij het raam zijn van het Chandlers' Guild. Ze komen voor mij, en dan voor jou. Die sleutel, Merel. Ik dacht dat het een kluis was.” Dan kijkt hij langs je heen. Naar het raam. De stoelen schuiven."
-                    bram: "Sparrow loopt in haar eentje naar het hokje van The Fox. Ze fluisteren. Ze kennen elkaar."
+                    mus: "The Fox grijpt je pols. “Merel. Ze weten het. Die heren bij het raam zijn van het Chandlers' Guild. Ze komen voor mij, en dan voor jou. Die sleutel, Merel. Ik dacht dat het een kluis was.” Dan kijkt hij langs je heen. Naar het raam. De stoelen schuiven. >> The Fox: het Chandlers' Guild weet van jouw sleutel."
+                    bram: "Sparrow loopt in haar eentje naar het hokje van The Fox. Ze fluisteren. Ze kennen elkaar. >> Sparrow en The Fox kennen elkaar."
                     gerda: "Sparrow zit bij The Fox in het hokje. Haar gezicht wordt wit."
                     aelwen: "Sparrow fluistert met de heler. Interessant."
             - id: nee
@@ -75,7 +75,7 @@ sfeer: [vfx.sfeer.rook_plafond, vfx.sfeer.kaarslicht]
 quest:
   hoofd: "Steek de Hearth weer aan voor zonsopgang."
   stap: "Hoor van The Fox wie de dader is."
-samenvatting: "Huurlingen van het Chandlers' Guild wilden The Fox het zwijgen opleggen. Hij weet wie het hart stal."
+samenvatting: "Huurlingen van het Chandlers' Guild wilden The Fox het zwijgen opleggen. Hij weet wie het hart stal. >> The Fox weet wie het hart stal."
 stappen:
   - als: { vlag: taverne_brand_geblust }
     dan:
@@ -110,7 +110,7 @@ stappen:
               dan:
                 - telefoon:
                     mus: "Je laat het zitten. Als iemand het vindt, vindt iemand het."
-                    bram: "In de binnenzak van The Fox zit een briefje: 'Merel S. Sleutel. 20 zilver korting.' Merel. Dat is Sparrow."
+                    bram: "In de binnenzak van The Fox zit een briefje: 'Merel S. Sleutel. 20 zilver korting.' Merel. Dat is Sparrow. >> Briefje bij The Fox: Merel S. is Sparrow. Sleutel."
       - gevolgen: [{ voorwerp: wasafdruk }, { vlag: weet_kaarsengilde }]
     anders:
       - gesprek: g_vos

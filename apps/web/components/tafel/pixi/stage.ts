@@ -150,6 +150,24 @@ interface FireCell {
  * Het beamerbeeld: kaart, licht, tokens, vuur, dobbelstenen en effecten.
  * Speelt gebeurtenissen af in dezelfde volgorde en ongeveer dezelfde tijd als de server rekent.
  */
+type Vak = { x0: number; x1: number; y0: number; y1: number };
+const inVak = (p: { x: number; y: number }, o: Vak) => p.x > o.x0 && p.x < o.x1 && p.y > o.y0 && p.y < o.y1;
+/**
+ * Zet een punt op de dichtstbijzijnde rand van een vak, maar nooit buiten het veld.
+ * Geeft terug langs welke as het punt is verschoven (voor het terugkaatsen).
+ */
+function duwUit(p: { x: number; y: number }, o: Vak, veld: Vak): 'x' | 'y' | null {
+  const keuzes: { as: 'x' | 'y'; naar: number; ver: number }[] = [];
+  if (o.x0 >= veld.x0) keuzes.push({ as: 'x', naar: o.x0, ver: p.x - o.x0 });
+  if (o.x1 <= veld.x1) keuzes.push({ as: 'x', naar: o.x1, ver: o.x1 - p.x });
+  if (o.y0 >= veld.y0) keuzes.push({ as: 'y', naar: o.y0, ver: p.y - o.y0 });
+  if (o.y1 <= veld.y1) keuzes.push({ as: 'y', naar: o.y1, ver: o.y1 - p.y });
+  const beste = keuzes.sort((a, b) => a.ver - b.ver)[0];
+  if (!beste) return null;
+  p[beste.as] = beste.naar;
+  return beste.as;
+}
+
 export class Stage {
   app = new Application();
   world = new Container();
@@ -378,7 +396,20 @@ export class Stage {
   /** Zet alles direct op de stand van de server (als er niets meer afspeelt). */
   sync(state: PublicState) {
     this.state = state;
-    if (this.playing) return;
+    if (this.playing) {
+      // Begint een gevecht terwijl er nog tekst loopt, dan staan de figuren er meteen. Anders blijft de kaart leeg tot de tekst klaar is.
+      if (this.tokens.size === 0) for (const u of state.units) {
+        if (u.dead) continue;
+        const tk = new Token(u, this.tokenTex.get(u.defId) ?? null, this.cw);
+        const p = this.cellPx(u);
+        tk.x = p.x;
+        tk.y = p.y;
+        tk.drawHp();
+        this.tokens.set(u.id, tk);
+        this.tokenLayer.addChild(tk);
+      }
+      return;
+    }
     const seen = new Set<string>();
     for (const u of state.units) {
       if (u.dead) continue;
@@ -467,19 +498,20 @@ export class Stage {
     this.playing = true;
     while (this.queue.length && !this.destroyed) {
       const e = this.queue.shift()!;
+      // Eerst de losse worpen laten uitrollen, zodat geluid en meldingen de uitslag niet verklappen.
+      const los = e.t === 'roll' && e.kind === 'initiatief';
+      if (!los && this.losseWorpen.length) await Promise.all(this.losseWorpen.splice(0));
       this.onEvent?.(e);
       const ms = eventMs(e);
       // Bij een lange achterstand versnellen we, zodat de beamer de telefoons bijhoudt.
       const speed = this.queue.length > 40 ? 0.35 : 1;
       // Initiative gooit iedereen tegelijk: die stenen rollen naast elkaar, niet na elkaar.
-      if (e.t === 'roll' && e.kind === 'initiatief') {
+      if (los) {
         void this.handle(e, ms).catch(err => console.error('animatie', e, err));
         this.losseWorpen.push(wait(ms));
         await wait(120);
         continue;
       }
-      // Daarna eerst de losse worpen laten uitrollen.
-      if (this.losseWorpen.length) await Promise.all(this.losseWorpen.splice(0));
       try {
         const anim = this.handle(e, ms * speed);
         await Promise.race([anim, wait(ms * speed + 1500)]);
@@ -554,6 +586,7 @@ export class Stage {
       case 'spawn': {
         const u = this.state?.units.find(x => x.id === e.unitId);
         if (!u) return wait(ms);
+        this.tokens.get(u.id)?.destroy({ children: true });
         const tk = new Token(u, this.tokenTex.get(u.defId) ?? null, this.cw);
         const p = this.cellPx(u);
         tk.x = p.x;
@@ -732,7 +765,10 @@ export class Stage {
       power = Math.max(0.25, Math.min(1, e.throw.power));
     }
     const big = e.dice.some(d => d.sides === 20);
-    const size = big ? 124 : 80;
+    const size = big ? 124 : 104;
+    // Vakken van de schermlaag (doelkaart, beurtvolgorde, tekstrol): daar ketst de steen af.
+    const veld = { x0: 90, x1: W - 90, y0: minY, y1: H - 90 };
+    const dek = this.dekken(size * 0.5);
     const dice = e.dice.map((d, i) => {
       const die = new Die3D(d.sides, size, look, this.app.canvas);
       die.x = from.x + (i - (e.dice.length - 1) / 2) * 30;
@@ -741,6 +777,8 @@ export class Stage {
       return die;
     });
     const speed = (isHeroThrow ? 1.7 + power * 1.5 : 0.55) * (big ? 1 : 0.85);
+    // Een steen die in zo'n vak begint (de worp komt uit de heldenstrook), mag er eerst uit rollen.
+    const binnen = dice.map(d => new Set(dek.filter(o => inVak(d, o))));
     const state = dice.map(() => {
       const spread = (Math.random() - 0.5) * 0.5;
       const vx = (dir.x * Math.cos(spread) - dir.y * Math.sin(spread)) * speed * (0.85 + Math.random() * 0.3);
@@ -749,10 +787,9 @@ export class Stage {
     });
     for (const d of dice) d.spin = [(Math.random() - 0.5) * 0.04, (Math.random() - 0.5) * 0.04, (Math.random() - 0.5) * 0.03];
 
-    const flight = Math.min(ms * 0.55, isHeroThrow ? 1150 : 750);
+    const flight = Math.min(ms * 0.55, isHeroThrow ? 1150 : 750, big ? 1150 : 620);
     const t0 = performance.now();
     let last = t0;
-    const margin = 90;
     await new Promise<void>(res => {
       const frame = () => {
         if (this.destroyed) return res();
@@ -782,8 +819,15 @@ export class Stage {
           }
           d.x += st.vx * dt;
           d.y += st.vy * dt;
-          if (d.x < margin || d.x > W - margin) { st.vx = -st.vx * 0.6; d.x = Math.max(margin, Math.min(W - margin, d.x)); }
-          if (d.y < minY || d.y > H - margin) { st.vy = -st.vy * 0.6; d.y = Math.max(minY, Math.min(H - margin, d.y)); }
+          if (d.x < veld.x0 || d.x > veld.x1) { st.vx = -st.vx * 0.6; d.x = Math.max(veld.x0, Math.min(veld.x1, d.x)); }
+          if (d.y < veld.y0 || d.y > veld.y1) { st.vy = -st.vy * 0.6; d.y = Math.max(veld.y0, Math.min(veld.y1, d.y)); }
+          for (const o of dek) {
+            if (!inVak(d, o)) { binnen[i].delete(o); continue; }
+            if (binnen[i].has(o)) continue;
+            const kant = duwUit(d, o, veld);
+            if (kant === 'x') st.vx = -st.vx * 0.6;
+            else if (kant === 'y') st.vy = -st.vy * 0.6;
+          }
           d.lift = st.z;
           d.step(dt);
           d.draw();
@@ -800,18 +844,50 @@ export class Stage {
       d.dim = !!e.dice[i].dropped;
       d.gold = e.dice[i].sides === 20 && e.dice[i].value === 20 && !e.dice[i].dropped;
     });
+    // Ligt een steen toch nog onder een vak van de schermlaag, dan schuift hij er in dezelfde beweging onderuit.
+    const ligt = dice.map(d => ({ x: d.x, y: d.y }));
+    const vrij = dice.map(d => {
+      const p = { x: d.x, y: d.y };
+      for (const o of dek) if (inVak(p, o)) duwUit(p, o, veld);
+      return p;
+    });
     await this.tween(180, k => dice.forEach((d, i) => {
       d.slerpTo(targets[i], k);
       d.lift *= 1 - k;
+      d.x = ligt[i].x + (vrij[i].x - ligt[i].x) * k;
+      d.y = ligt[i].y + (vrij[i].y - ligt[i].y) * k;
       d.draw(e.dice[i].value);
     }));
     dice.forEach((d, i) => d.draw(e.dice[i].value));
     // Landen: stofje en een kleine sprong, dan ligt het getal vast.
     for (const d of dice) this.parts.emit({ x: d.x, y: d.y + 8, n: 14, tex: this.tex.dot, colors: [0xfff2c0, 0xffd27a, look.body], speed: [1, 3.2], life: [250, 520], size: [3, 7] });
-    await this.tween(260, k => dice.forEach(d => d.scale.set(1 + 0.16 * Math.sin(k * Math.PI))));
+    let schaal = 1;
+    if (big) await this.tween(260, k => dice.forEach(d => d.scale.set(1 + 0.16 * Math.sin(k * Math.PI))));
+    else {
+      // Schade en genezing: de stenen groeien en schuiven naast elkaar, met het getal groot bovenop.
+      schaal = 1.4;
+      const stap = Math.min(size * schaal * 1.16, (veld.x1 - veld.x0) / dice.length);
+      const half = { x: (stap * dice.length) / 2, y: size * schaal * 0.6 };
+      const mid = {
+        x: Math.max(veld.x0 + half.x - 40, Math.min(veld.x1 - half.x + 40, dice.reduce((a, d) => a + d.x, 0) / dice.length)),
+        y: Math.max(veld.y0 + 30, Math.min(veld.y1 - 60, dice.reduce((a, d) => a + d.y, 0) / dice.length)),
+      };
+      // De hele rij blijft buiten de vakken van de schermlaag.
+      for (const o of this.dekken(0)) {
+        const ruim = { x0: o.x0 - half.x, x1: o.x1 + half.x, y0: o.y0 - half.y, y1: o.y1 + half.y };
+        if (inVak(mid, ruim)) duwUit(mid, ruim, { x0: veld.x0 + half.x - 40, x1: veld.x1 - half.x + 40, y0: veld.y0, y1: veld.y1 });
+      }
+      const van = dice.map(d => ({ x: d.x, y: d.y }));
+      for (const d of dice) d.settled = true;
+      await this.tween(300, k => dice.forEach((d, i) => {
+        d.x = van[i].x + (mid.x + (i - (dice.length - 1) / 2) * stap - van[i].x) * k;
+        d.y = van[i].y + (mid.y - van[i].y) * k;
+        d.scale.set(1 + (schaal - 1) * k);
+        d.draw(e.dice[i].value);
+      }), ease.out);
+    }
 
     // In het verhaal is de worp het middelpunt: de steen schuift naar het midden van het beeld en groeit.
-    let schaal = 1;
     if (this.verhaal && e.kind === 'proef') {
       schaal = 1.7;
       const van = dice.map(d => ({ x: d.x, y: d.y }));
@@ -873,20 +949,37 @@ export class Stage {
     const label = this.rollLabel(e);
     const txt = new Text({
       text: label.text,
-      style: { fontFamily: 'Alegreya Sans, system-ui, sans-serif', fontWeight: '800', fontSize: schaal > 1 ? 46 : 34, fill: label.color, stroke: { color: 0x1b0d05, width: 7 }, align: 'center', lineHeight: 40 },
+      style: { fontFamily: 'Alegreya Sans, system-ui, sans-serif', fontWeight: '800', fontSize: schaal > 1 ? 46 : 40, fill: label.color, stroke: { color: 0x1b0d05, width: 8 }, align: 'center', lineHeight: schaal > 1 ? 52 : 46 },
     });
     txt.anchor.set(0.5);
-    const off = size * 0.95 * schaal;
-    txt.x = cx;
-    txt.y = flip ? cy - off : cy + off;
-    if (txt.y > H - 60) txt.y = cy - off;
-    if (txt.y < 60) txt.y = cy + off;
-    // Nooit buiten beeld: een steen aan de rand duwt de uitslag naar binnen.
+    const off = size * 0.6 * schaal + txt.height / 2 + 14;
     const halfW = txt.width / 2 + 16;
-    txt.x = Math.max(halfW, Math.min(W - halfW, txt.x));
+    const halfH = txt.height / 2 + 8;
+    // Onder de stenen (voor de speler), tenzij daar de rand of een vak van de schermlaag zit: dan erboven, anders ernaast.
+    const dekNu = this.dekken(0);
+    const inBeeld = (y: number) => y - halfH > 0 && y + halfH < H;
+    const raakt = (x: number, y: number) => dekNu.find(o => x + halfW > o.x0 && x - halfW < o.x1 && y + halfH > o.y0 && y - halfH < o.y1);
+    const eerst = flip ? cy - off : cy + off;
+    const anders = flip ? cy + off : cy - off;
+    txt.x = Math.max(halfW, Math.min(W - halfW, cx));
+    txt.y = eerst;
+    if (!inBeeld(eerst) || raakt(txt.x, eerst)) {
+      if (inBeeld(anders) && !raakt(txt.x, anders)) txt.y = anders;
+      else {
+        txt.y = Math.max(halfH, Math.min(H - halfH, inBeeld(eerst) ? eerst : anders));
+        const o = raakt(txt.x, txt.y);
+        if (o) {
+          const links = o.x0 - halfW;
+          const rechts = o.x1 + halfW;
+          if (links - halfW >= 0 && (txt.x - links <= rechts - txt.x || rechts + halfW > W)) txt.x = links;
+          else if (rechts + halfW <= W) txt.x = rechts;
+        }
+      }
+    }
     txt.rotation = flip ? Math.PI : 0;
     this.textLayer.addChild(txt);
-    const hold = Math.max(400, ms - (performance.now() - t0) - 300);
+    // Schade en genezing blijven lang genoeg liggen om het getal te lezen.
+    const hold = Math.max(big ? 400 : isHeroThrow ? 1000 : 600, ms - (performance.now() - t0) - 300);
     await this.tween(200, k => txt.scale.set(ease.back(k)), t => t);
     // Tijdens het wachten blijft de gloed ademen.
     await this.tween(hold, () => dice.forEach((d, i) => d.draw(e.dice[i].value)), t => t);
@@ -898,6 +991,31 @@ export class Stage {
     for (const d of dice) d.destroy({ children: true });
     txt.destroy();
     merk?.destroy({ children: true });
+  }
+
+  /**
+   * Vakken van de schermlaag boven de kaart (alles met data-dek: doelkaart, beurtvolgorde, heldenstrook, tekstrol),
+   * omgerekend naar de maten van het speelveld en `pad` ruimer. Een steen mag daar niet onder blijven liggen.
+   */
+  private dekken(pad: number): Vak[] {
+    const doek = this.app.canvas;
+    const r = doek.getBoundingClientRect();
+    if (r.width < 2) return [];
+    const f = this.app.screen.width / r.width;
+    const k = this.world.scale.x || 1;
+    const uit: Vak[] = [];
+    (doek.closest('.tafel') ?? document).querySelectorAll<HTMLElement>('[data-dek]').forEach(el => {
+      const b = el.getBoundingClientRect();
+      if (b.width < 2 || b.height < 2) return;
+      const o = {
+        x0: ((b.left - r.left) * f - this.world.x) / k - pad,
+        x1: ((b.right - r.left) * f - this.world.x) / k + pad,
+        y0: ((b.top - r.top) * f - this.world.y) / k - pad,
+        y1: ((b.bottom - r.top) * f - this.world.y) / k + pad,
+      };
+      if (o.x1 > 0 && o.x0 < W && o.y1 > 0 && o.y0 < H) uit.push(o);
+    });
+    return uit;
   }
 
   private rollLabel(e: Extract<GameEvent, { t: 'roll' }>): { text: string; color: number } {

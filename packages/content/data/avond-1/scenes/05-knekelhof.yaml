@@ -8,7 +8,7 @@ aanvoerder: gerda
 sfeer: [vfx.sfeer.mist_laag, vfx.sfeer.maan_rand, vfx.sfeer.kapel_licht]
 quest:
   stap: "Zoek uit waarom de graven leeg zijn."
-samenvatting: "In het Knekelhof raken graven leeg. Ysolde wilde hier de kist van Father Anselm openen, Gerda's oude leermeester."
+samenvatting: "In het Knekelhof raken graven leeg. Ysolde wilde hier de kist van Father Anselm openen, Gerda's oude leermeester. >> Knekelhof: Ysolde wilde de kist van Father Anselm."
 stappen:
   - vertel:
       - { spreker: verteller, tekst: "Het hek van het Knekelhof piept, natuurlijk piept het. Mist stroomt over de muur en staat kniehoog tussen de zerken. Overal liggen graven open, en de aarde ligt aan de verkeerde kant: opengeduwd van binnenuit. Alleen de kleine kapel blijft droog. Daar durft de mist niet in." }
@@ -16,14 +16,14 @@ stappen:
       gerda: "Rechts achter de kapel ligt het graf van Father Anselm. Je weet de weg blind. Je hebt hier elke week bloemen gebracht."
       bram: "Bij de muur staat een rij grijze stenen. Border Watch. Een van de namen ken je. Jorrit Klaver. Jij droeg hem van de brug. Hij stierf een jaar later aan koorts."
       aelwen: "In de kapel brandt licht. Geen kaars. Gewijde grond geeft zelf licht als er ondoden in de buurt zijn. Corvin schreef daar een verhandeling over."
-      mus: "Bij de poort ligt een gildekaars, half opgebrand. Groen. Iemand van het Chandlers' Guild was hier, en niet lang geleden."
+      mus: "Bij de poort ligt een gildekaars, half opgebrand. Groen. Iemand van het Chandlers' Guild was hier, en niet lang geleden. >> Het Chandlers' Guild was op het Knekelhof."
   - vertel:
       - { spreker: verteller, tekst: "Uit het schuurtje bij de poort klinkt geschuifel. Een lantaarn komt om het hoekje, dan een schop, dan een oude man die eraan vastzit. Hij wijst jullie één voor één aan en telt hardop." }
   - gesprek: g_wouter
   - vertel:
       - { spreker: verteller, tekst: "Dan komt er beweging in de mist. Uit de open graven klimmen skeletten, roestig zwaard eerst. Botten tikken tegen steen. Eén voor één draaien de schedels jullie kant op, en geen ervan kijkt vriendelijk.", vfx: vfx.vijand.skeletten_rijzen }
   - telefoon:
-      gerda: "Ondoden. Dit is waar je voor bent opgeleid. Je kaart Turn Undead is vannacht je sterkste kaart. Ga in de kapel staan: daar hebben ondoden Disadvantage."
+      gerda: "Ondoden. Dit is waar je voor bent opgeleid. Je kaart Turn Undead is vannacht je sterkste kaart. Ga in de kapel staan: daar hebben ondoden Disadvantage. >> Turn Undead. In de kapel hebben ondoden Disadvantage."
   - als: { klok_na: "03:00" }
     dan:
       - gevolgen: [{ vlag: knekelhof_laat }]
@@ -39,7 +39,7 @@ stappen:
   - vertel:
       - { spreker: verteller, tekst: "Achter de kapel ligt het graf van Father Anselm. De steen staat scheef. De kuil is leeg: geen kist, geen lijk. Alleen een laagje fijne, grijze as." }
   - telefoon:
-      gerda: "Leeg. Je knielt neer. Je raakt de as aan. Ze is warm. Als iets wat net uit een vuur komt."
+      gerda: "Leeg. Je knielt neer. Je raakt de as aan. Ze is warm. Als iets wat net uit een vuur komt. >> De kist van Anselm is leeg. De as is warm."
   - vertel:
       - { spreker: verteller, tekst: "Op het altaar van de kapel staat een eikenhouten kist. Het slot heeft de vorm van een vlam en heeft geen sleutelgat. Alleen een priester van de Hearth krijgt zoiets open." }
   - proef:
@@ -63,7 +63,7 @@ stappen:
       gerda: "Het dagboek van Anselm. Zijn handschrift. Je slaat het open bij de laatste bladzijde. Je mag dit voorlezen aan de anderen. Of niet."
       allen: "Gerda heeft een dagboek gevonden. Alleen zij kan het lezen."
   - telefoon:
-      gerda: "“Gerda, als je dit leest, ben ik in het vuur. Ik heb het geweten. Ik heb het veertig jaar geweten. De Hearth brandt niet op hout. Hij brandt op wie er sterft in Kolvenmark. Op mij, nu. Op de soldaten van de Mark. De Asgrauwen zijn geen vijanden. Het zijn de zielen die het vuur niet kan vasthouden. Ik heb het Zegel gemaakt om ze ooit vrij te laten zonder de stad te verliezen. Ik was te bang om het te gebruiken. Wees jij niet bang.”"
+      gerda: "“Gerda, als je dit leest, ben ik in het vuur. Ik heb het geweten. Ik heb het veertig jaar geweten. De Hearth brandt niet op hout. Hij brandt op wie er sterft in Kolvenmark. Op mij, nu. Op de soldaten van de Mark. De Asgrauwen zijn geen vijanden. Het zijn de zielen die het vuur niet kan vasthouden. Ik heb het Zegel gemaakt om ze ooit vrij te laten zonder de stad te verliezen. Ik was te bang om het te gebruiken. Wees jij niet bang.” >> Dagboek Anselm: de Hearth brandt op de doden. Het Zegel kan ze vrijlaten."
   - keuze:
       id: gerda_dagboek
       vraag: "Lees je de laatste bladzijde voor aan de groep?"
@@ -94,7 +94,7 @@ stappen:
   - als: { vlag: bezocht_sterrentoren }
     dan:
       - telefoon:
-          aelwen: "In het dagboek, als Gerda het opent, zie je een tekening die je kent. Corvins handschrift in de kantlijn. Ze werkten samen. De formule en het Zegel horen bij elkaar."
+          aelwen: "In het dagboek, als Gerda het opent, zie je een tekening die je kent. Corvins handschrift in de kantlijn. Ze werkten samen. De formule en het Zegel horen bij elkaar. >> Corvin en Anselm werkten samen. Formule en Zegel horen bij elkaar."
   - vertel:
       - { spreker: wouter, tekst: "“Vier. Nog steeds vier, en nog steeds levend. Mooi zo. Ga maar, ik zet de stenen wel recht. Dat ben ik gewend.”" }
   - gevolgen: [{ naar: stad }]

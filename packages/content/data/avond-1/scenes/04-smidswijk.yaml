@@ -8,15 +8,15 @@ aanvoerder: bram
 sfeer: [vfx.sfeer.ovengloed, vfx.sfeer.vonken, vfx.sfeer.rook_plafond]
 quest:
   stap: "Bevrijd Greta en vind de sleutel van de grot."
-samenvatting: "De smeden hebben de sleutel van de Sintelgrot. Ysoldes huurlingen onder kapitein Soot houden het gildehuis bezet."
+samenvatting: "De smeden hebben de sleutel van de Sintelgrot. Ysoldes huurlingen onder kapitein Soot houden het gildehuis bezet. >> Sleutel van de grot: bij de smeden. Soot houdt het gildehuis bezet."
 stappen:
   - vertel:
       - { spreker: verteller, tekst: "Het gildehuis van de smeden ruikt naar kolen en heet ijzer. De smeltput gloeit nog, maar niemand smeedt. Tussen de aambeelden lopen mannen met kruisbogen. En achterin, vastgebonden aan een pilaar, zit Greta Hammerstrike, meester van het gilde. Ze ziet eruit alsof ze de touwen persoonlijk gaat terugbetalen." }
   - telefoon:
-      bram: "Bij de smeltput staat een man met zijn rug naar jullie toe. Je zou die rug overal herkennen. Twaalf jaar heb je erachter gemarcheerd. Henrik Soot."
-      mus: "Aan Soots riem hangt een sleutelbos. Eén sleutel is zwaarder dan de rest. Hij gloeit zacht. Dat is de jouwe."
+      bram: "Bij de smeltput staat een man met zijn rug naar jullie toe. Je zou die rug overal herkennen. Twaalf jaar heb je erachter gemarcheerd. Henrik Soot. >> Henrik Soot is hier."
+      mus: "Aan Soots riem hangt een sleutelbos. Eén sleutel is zwaarder dan de rest. Hij gloeit zacht. Dat is de jouwe. >> Jouw sleutel hangt aan Soots riem."
       gerda: "Twee harnassen staan langs de muur. Leeg. Maar je voelt iets in ze. Hetzelfde gefluister als in de Hearth."
-      aelwen: "De harnassen langs de muur zijn bezield. Slordig werk, maar sterk. Donder en vuur doen het goed tegen ijzer."
+      aelwen: "De harnassen langs de muur zijn bezield. Slordig werk, maar sterk. Donder en vuur doen het goed tegen ijzer. >> Bezielde harnassen: donder en vuur werken goed."
   - keuze:
       id: smids_aanpak
       vraag: "Hoe gaan jullie naar binnen?"
@@ -81,7 +81,7 @@ stappen:
                           - gevolgen: [{ vlag: mus_heeft_sleutel }, { voorwerp: haardsleutel_kopie, aan: mus }, { vlag: mus_betrapt_sleutel }]
                           - telefoon:
                               mus: "Je hebt hem. Maar iemand zag je."
-                              bram: "Je ziet Sparrow iets van Soots riem trekken en in haar mouw steken. Een sleutel. Gloeiend."
+                              bram: "Je ziet Sparrow iets van Soots riem trekken en in haar mouw steken. Een sleutel. Gloeiend. >> Sparrow pakte een gloeiende sleutel van Soot."
                 - id: laten
                   tekst: Laten hangen
                   gevolgen: [{ vlag: sleutelkopie_bij_groep }]

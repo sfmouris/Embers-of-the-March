@@ -8,7 +8,7 @@
 import { rollDice } from '@embers/rules-5e';
 import { content, getHeld } from '@embers/content';
 import { verhaal as data } from '@embers/content/verhaal';
-import { emit, setVerhaalHook, startGevecht, type Ctx } from './game';
+import { emit, gebruikInspiratie, setVerhaalHook, startGevecht, verdienInspiratie, type Ctx } from './game';
 import { GameError, type Frame, type GameState, type Throw, type VerhaalActie, type VerhaalStand, type Wacht } from './types';
 
 type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -91,11 +91,18 @@ function voorwaarde(s: GameState, w: Any): boolean {
 function bericht(s: GameState, aan: string, t: string) {
   const st = v(s);
   const ontvangers = aan === 'allen' ? helden(s) : aan === 'aanvoerder' ? [st.aanvoerder] : aanwezig(s, aan) ? [aan] : [];
+  // "Bericht >> korte notitie": het bericht komt één keer voorbij, de notitie blijft in het boekje staan.
+  const [vol, kort] = t.split(/\s+>>\s+/);
   for (const h of ontvangers) {
     st.berichtNr += 1;
     const lijst = (st.telefoon[h] ??= []);
-    lijst.push({ n: st.berichtNr, tekst: tekst(s, t) });
+    lijst.push({ n: st.berichtNr, tekst: tekst(s, vol) });
     if (lijst.length > MAX_BERICHTEN) lijst.splice(0, lijst.length - MAX_BERICHTEN);
+    if (kort) {
+      const boek = ((st.notities ??= {})[h] ??= []);
+      const regel = tekst(s, kort);
+      if (!boek.includes(regel)) boek.push(regel);
+    }
   }
 }
 
@@ -176,6 +183,7 @@ function gevolgen(ctx: Ctx, gs: Any[] | undefined): Sprong {
   const sprong: Sprong = {};
   for (const g of gs ?? []) {
     if (g.vlag) st.vlaggen[g.vlag] = true;
+    if (g.inspiratie) verdienInspiratie(ctx, g.inspiratie, false);
     else if (g.wis_vlag) delete st.vlaggen[g.wis_vlag];
     else if (g.voorwerp) { if (!st.voorwerpen.includes(g.voorwerp)) st.voorwerpen.push(g.voorwerp); }
     else if (g.neem_voorwerp) st.voorwerpen = st.voorwerpen.filter(x => x !== g.neem_voorwerp);
@@ -355,15 +363,22 @@ const VAARDIGHEID_EN: Record<string, string> = {
 
 /** De held gooit een echte d20: de steen rolt over het grote scherm en laat zelf zien of het lukt. */
 function gooi(ctx: Ctx, w: Extract<Wacht, { t: 'proef' }>, held: string, thr?: Throw) {
-  const d20 = 1 + Math.floor(ctx.rand() * 20);
   const bonus = getHeld(held).proeven[w.vaardigheid] ?? 0;
-  const totaal = d20 + bonus;
-  const gelukt = d20 === 20 || (d20 !== 1 && totaal >= w.dc);
-  w.worpen[held] = { d20, totaal, gelukt };
-  emit(ctx, {
-    t: 'roll', unitId: held, kind: 'proef', label: `${getHeld(held).roepnaam}: ${VAARDIGHEID_EN[w.vaardigheid] ?? w.vaardigheid}`,
-    dice: [{ sides: 20, value: d20 }], bonus, total: totaal, vs: w.dc, outcome: gelukt ? 'gelukt' : 'mislukt', throw: thr,
-  });
+  const worp = (t?: Throw) => {
+    const d20 = 1 + Math.floor(ctx.rand() * 20);
+    const totaal = d20 + bonus;
+    const gelukt = d20 === 20 || (d20 !== 1 && totaal >= w.dc);
+    emit(ctx, {
+      t: 'roll', unitId: held, kind: 'proef', label: `${getHeld(held).roepnaam}: ${VAARDIGHEID_EN[w.vaardigheid] ?? w.vaardigheid}`,
+      dice: [{ sides: 20, value: d20 }], bonus, total: totaal, vs: w.dc, outcome: gelukt ? 'gelukt' : 'mislukt', throw: t,
+    });
+    return { d20, totaal, gelukt };
+  };
+  let uit = worp(thr);
+  // Mislukt met Heroic Inspiration op zak: de worp gaat één keer over en de nieuwe uitslag telt.
+  if (!uit.gelukt && gebruikInspiratie(ctx, held)) uit = worp();
+  if (uit.d20 === 20) verdienInspiratie(ctx, held);
+  w.worpen[held] = uit;
 }
 
 function proefKlaar(ctx: Ctx, w: Extract<Wacht, { t: 'proef' }>) {

@@ -50,7 +50,13 @@ export async function runCommand(code: string, cmd: Command): Promise<CommandRes
     }
     if (!(await store.save(res.state, s.version))) continue;
     const msg: StateMsg = { version: res.state.version, state: toPublic(res.state), events: res.events, busyMs: res.busyMs };
-    await store.publish(s.code, msg);
+    // De stand is opgeslagen. Lukt het rondsturen niet, dan is de opdracht toch gelukt:
+    // elk scherm haalt de stand binnen een paar tellen zelf op.
+    try {
+      await store.publish(s.code, msg);
+    } catch (e) {
+      console.error('rondsturen mislukt', s.code, e);
+    }
     return { ok: true, msg };
   }
   return { ok: false, error: 'Het is even druk. Probeer het nog eens.', status: 409 };

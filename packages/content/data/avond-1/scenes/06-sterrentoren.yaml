@@ -8,15 +8,15 @@ aanvoerder: aelwen
 sfeer: [vfx.sfeer.blauwe_lampen, vfx.sfeer.stofdeeltjes, vfx.sfeer.sterren_draaien]
 quest:
   stap: "Zet de sterrenringen goed."
-samenvatting: "Master Corvin, Aelwens leermeester, wist meer over de Hearth. Zijn toren is open gebroken."
+samenvatting: "Master Corvin, Aelwens leermeester, wist meer over de Hearth. Zijn toren is open gebroken. >> Sterrentoren: Corvin wist meer over de Hearth."
 stappen:
   - vertel:
       - { spreker: verteller, tekst: "Het zegel op de deur van de Sterrentoren is gebroken, netjes doormidden. Binnen branden blauwe lampen die niemand heeft aangestoken, en het ruikt naar stof en oude inkt. Helemaal bovenin ligt een vloer van koper en glas, met vier ringen vol sterrenbeelden. Geen enkele staat recht." }
   - telefoon:
       aelwen: "Je bent hier honderden keren geweest. Maar nooit kreeg je deze vloer te zien. Corvin hield deze kamer op slot. Je hart bonkt."
       mus: "Dit is de toren waar je Aelwen zag binnensluipen. Ze doet alsof ze hier nooit is geweest. Ze liegt slecht."
-      gerda: "Op de muur staan namen gekrast. Tientallen. Je herkent er een paar uit het register van de Hearth. Mensen die stierven en verbrand werden."
-      bram: "Op de vensterbank ligt een kruisboogbout met groene veren. Chandlers' Guild. Ze zijn hier geweest. Ze vonden niet wat ze zochten, of wel."
+      gerda: "Op de muur staan namen gekrast. Tientallen. Je herkent er een paar uit het register van de Hearth. Mensen die stierven en verbrand werden. >> Namen op de torenmuur: doden die in de Hearth verbrandden."
+      bram: "Op de vensterbank ligt een kruisboogbout met groene veren. Chandlers' Guild. Ze zijn hier geweest. Ze vonden niet wat ze zochten, of wel. >> Het Chandlers' Guild was al in de toren."
   - als: { vlag: mus_ontmaskerd }
     dan: []
     anders:
@@ -89,8 +89,8 @@ stappen:
       - { spreker: corvijn, tekst: "“De splinter ligt in het kistje. Neem hem, of niet. Jij was altijd de nieuwsgierigste. Dat was geen compliment. Meestal niet.”", toon: fluister }
   - gevolgen: [{ voorwerp: formule_haard }, { vlag: formule_gevonden }]
   - telefoon:
-      aelwen: "In het kistje naast de spiegel ligt een splinter van rode steen, zo groot als een vingerkootje. Hij gloeit. Als je dichterbij komt, hoor je iets. Geen woorden. Een koor. Dit is je geheime doel."
-      gerda: "Twee mensen en een lange adem. Corvin en Anselm werkten aan hetzelfde. Als jullie de zielen willen bevrijden, heb jij een rol."
+      aelwen: "In het kistje naast de spiegel ligt een splinter van rode steen, zo groot als een vingerkootje. Hij gloeit. Als je dichterbij komt, hoor je iets. Geen woorden. Een koor. Dit is je geheime doel. >> De splinter ligt in het kistje naast de spiegel."
+      gerda: "Twee mensen en een lange adem. Corvin en Anselm werkten aan hetzelfde. Als jullie de zielen willen bevrijden, heb jij een rol. >> Zielen bevrijden: daar ben jij voor nodig."
   - keuze:
       id: aelwen_splinter
       vraag: "Neem je de splinter van het oude Fireheart?"
