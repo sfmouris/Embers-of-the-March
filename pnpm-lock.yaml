@@ -123,6 +123,31 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@24.19.5)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
 
+  packages/speeltest:
+    dependencies:
+      '@embers/content':
+        specifier: workspace:*
+        version: link:../content
+      '@embers/engine':
+        specifier: workspace:*
+        version: link:../engine
+      '@embers/rules-5e':
+        specifier: workspace:*
+        version: link:../rules-5e
+    devDependencies:
+      '@types/node':
+        specifier: ^24.19.5
+        version: 24.19.5
+      tsx:
+        specifier: ^4.23.15
+        version: 4.23.15
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@24.19.5)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
+
 packages:
 
   '@dimforge/rapier3d-compat@0.12.0':

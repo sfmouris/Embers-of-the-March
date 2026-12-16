@@ -1,0 +1,23 @@
+{
+  "name": "@embers/speeltest",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "potjes": "tsx src/honderd.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "ui": "tsx ui/speel.ts"
+  },
+  "dependencies": {
+    "@embers/content": "workspace:*",
+    "@embers/engine": "workspace:*",
+    "@embers/rules-5e": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "tsx": "^4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
