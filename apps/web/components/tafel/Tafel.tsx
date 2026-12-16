@@ -34,10 +34,14 @@ export default function Tafel({ code }: { code: string }) {
   const [geluidAan, setGeluidAan] = useState(false);
   /** Initiative-worpen die nog over het scherm rollen: het getal pas tonen als de steen ligt */
   const [initRolt, setInitRolt] = useState<string[]>([]);
+  /** Personages die nog gaan spreken maar nog niet op het scherm aan de beurt waren: die staan nog niet op de kaart. */
+  const [komtNog, setKomtNog] = useState<string[]>([]);
 
   const onEvents = useCallback((events: GameEvent[], state: PublicState) => {
     const rollen = events.filter(e => e.t === 'roll' && e.kind === 'initiatief').map(e => (e as Extract<GameEvent, { t: 'roll' }>).unitId);
     if (rollen.length) setInitRolt(r => [...r, ...rollen]);
+    const sprekers = events.flatMap(e => (e.t === 'narrate' && e.wie ? [e.wie] : []));
+    if (sprekers.length) setKomtNog(k => [...k, ...sprekers]);
     // HP-balken houden de oude waarde tot de treffer echt te zien is (damage/heal-event), daarna volgt de stand.
     const oud = stateRef.current;
     if (oud && events.some(e => e.t === 'damage' || e.t === 'heal')) {
@@ -71,10 +75,12 @@ export default function Tafel({ code }: { code: string }) {
       await st.init(hostRef.current!, sceneId);
       if (!alive) return st.destroy();
       stageRef.current = st;
+      st.setCasten(!!stateRef.current?.settings.casten);
       st.onEvent = e => handleEvent(e);
       st.leesTot = () => stateRef.current?.gelezen ?? Infinity;
       st.onIdle = () => {
         setHpOverride({});
+        setKomtNog([]);
         if (stateRef.current?.phase === 'afloop') setShowEnd(true);
       };
       if (stateRef.current) st.sync(stateRef.current);
@@ -149,6 +155,10 @@ export default function Tafel({ code }: { code: string }) {
         break;
       case 'narrate':
         setNarr({ id: e.seq, spreker: e.spreker, wie: e.wie, nieuw: e.nieuw, tekst: e.tekst });
+        if (e.wie) {
+          const wie = e.wie;
+          setKomtNog(k => { const i = k.indexOf(wie); return i < 0 ? k : [...k.slice(0, i), ...k.slice(i + 1)]; });
+        }
         // Brabbelstem zolang de tekst uittypt.
         if (stateRef.current?.settings.stem !== false) geluid.brabbel(e.wie ?? e.spreker, e.tekst.length, typeDuur(e.tekst));
         break;
@@ -193,7 +203,8 @@ export default function Tafel({ code }: { code: string }) {
     let vorige = '';
     let laatst = 0;
     const t = setInterval(() => {
-      const bezig = !!stageRef.current?.busy || !stageRef.current;
+      // Zonder speelveld (laden, of WebGL werkt niet) houdt de tafel niemand tegen.
+      const bezig = !!stageRef.current?.busy;
       const msg = { heroId: '@tafel' as const, mode: 'tafel' as const, getoond: getoondRef.current, bezig };
       const sleutel = `${msg.getoond}:${msg.bezig}`;
       const nu = performance.now();
@@ -300,7 +311,7 @@ export default function Tafel({ code }: { code: string }) {
         </div>
       )}
 
-      {state.phase === 'verhaal' && state.verhaal && !state.gestopt && !terug && <VerhaalBeeld state={state} spreekt={narr?.wie} />}
+      {state.phase === 'verhaal' && state.verhaal && !state.gestopt && !terug && <VerhaalBeeld state={state} spreekt={narr?.wie} verborgen={komtNog} />}
 
       {(state.phase === 'gevecht' || state.phase === 'afloop') && (
         <>

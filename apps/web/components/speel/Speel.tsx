@@ -149,6 +149,7 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
   const [regieOpen, setRegieOpen] = useState(false);
   const [toast, setToast] = useState<{ id: number; text: string; bad?: boolean } | null>(null);
   const proefBezig = useRef(false);
+  const proefPogingen = useRef(0);
   const heroRef = useRef<string | null>(null);
   heroRef.current = heroId;
   const mijnRef = useRef<string[]>([]);
@@ -243,9 +244,11 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
 
   // Proefstand (/proef): deze telefoon kiest zelf de held uit de url.
   const proefHeld = proefKeuze();
-  if (proefHeld && !me && state.phase === 'lobby' && !state.players.some(p => p.heroId === proefHeld.held) && !proefBezig.current) {
+  // Hooguit drie pogingen, met een pauze ertussen: een mislukte join mag niet blijven herhalen.
+  if (proefHeld && !me && state.phase === 'lobby' && !state.players.some(p => p.heroId === proefHeld.held) && !proefBezig.current && proefPogingen.current < 3) {
     proefBezig.current = true;
-    void kies(proefHeld.held, proefHeld.naam).finally(() => { proefBezig.current = false; });
+    proefPogingen.current++;
+    void kies(proefHeld.held, proefHeld.naam).finally(() => setTimeout(() => { proefBezig.current = false; }, 2000));
   }
 
   return (

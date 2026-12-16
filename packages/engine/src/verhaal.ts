@@ -477,6 +477,26 @@ function raadselCheck(ctx: Ctx, w: Extract<Wacht, { t: 'raadsel' }>, forceer = f
 
 // ---------------------------------------------------------------- na een gevecht
 
+/** Speelveld leeg na een gevecht (of als de gastheer er middenin weggaat). */
+function ruimGevechtOp(s: GameState) {
+  s.phase = 'verhaal';
+  s.afloop = undefined;
+  s.units = [];
+  s.fire = [];
+  s.round = 0;
+  s.activeHeroId = null;
+  s.activeId = null;
+  s.order = [];
+  s.initWacht = false;
+}
+
+/** Zit gevecht `id` ergens in deze stap, ook diep in een keuze of tak? */
+function bevatGevecht(x: unknown, id: string): boolean {
+  if (Array.isArray(x)) return x.some(y => bevatGevecht(y, id));
+  if (x && typeof x === 'object') return (x as Any).gevecht === id || Object.values(x).some(y => bevatGevecht(y, id));
+  return false;
+}
+
 function naGevecht(ctx: Ctx) {
   const s = ctx.s;
   const st = v(s);
@@ -493,15 +513,7 @@ function naGevecht(ctx: Ctx) {
   }
   st.gevecht = undefined;
   if (st.quest) { delete st.quest.doel; delete st.quest.neven; }
-  s.phase = 'verhaal';
-  s.afloop = undefined;
-  s.units = [];
-  s.fire = [];
-  s.round = 0;
-  s.activeHeroId = null;
-  s.activeId = null;
-  s.order = [];
-  s.initWacht = false;
+  ruimGevechtOp(s);
   // Tekst na afloop kwam al uit het gevecht; uit het draaiboek alleen de rest.
   st.stack.push({ ref: `gevecht:${id}/${gewonnen ? 'winst' : 'verlies'}`, i: 0, zonderVertel: true });
   loop(ctx);
@@ -611,16 +623,18 @@ export function installeerVerhaal() {
       const s = ctx.s;
       s.verhaal ??= nieuwVerhaal(s);
       const st = v(s);
+      // Weg uit een lopend gevecht: leven blijft zoals het nu is (minstens 1), het speelveld gaat leeg.
+      for (const u of s.units) if (u.side === 'held') st.hp[u.id] = Math.max(1, u.hp);
       st.klaar = false;
       st.gevecht = undefined;
-      s.afloop = undefined;
+      ruimGevechtOp(s);
       if (gevecht) {
         if (!data.gevechten.some(g => g.id === id)) throw new GameError('Dat gevecht bestaat niet.');
         const sc = GEVECHT_SCENE[id] ?? id;
         if (data.scenes.some(x => x.id === sc)) {
           naarScene(s, sc);
           // Na het gevecht gaat het verhaal verder met de stap erna, niet opnieuw vanaf het begin van de scène.
-          const i = (root('scene', sc).stappen as Any[]).findIndex(x => x.gevecht === id);
+          const i = (root('scene', sc).stappen as Any[]).findIndex(x => bevatGevecht(x, id));
           if (i >= 0) st.stack[0].i = i + 1;
         }
         s.phase = 'verhaal';
@@ -628,8 +642,6 @@ export function installeerVerhaal() {
         return;
       }
       if (!data.scenes.some(x => x.id === id)) throw new GameError('Die scène bestaat niet.');
-      s.phase = 'verhaal';
-      s.units = [];
       naarScene(s, id);
       emit(ctx, { t: 'toast', tekst: `Naar ${st.titel}.` });
       loop(ctx);

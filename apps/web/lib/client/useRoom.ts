@@ -45,7 +45,12 @@ export function useRoom(
   const cursorRef = useRef<(m: KanaalMsg) => void>(() => {});
   const kanaal = useCallback((m: KanaalMsg) => {
     // Meerdere grote schermen (proefstand, tweede tabblad): de verste verteltekst telt.
-    if (isTafelMsg(m)) setTafel(t => ({ ...m, getoond: Math.max(m.getoond, t && performance.now() - t.op < 5000 ? t.getoond : 0), op: performance.now() }));
+    if (isTafelMsg(m)) {
+      // Alleen een kloppend seintje telt; een getal hoger dan de laatste stand kan niet van het grote scherm komen.
+      if (!Number.isFinite(m.getoond) || typeof m.bezig !== 'boolean') return;
+      const getoond = Math.min(m.getoond, seqRef.current);
+      setTafel(t => ({ ...m, getoond: Math.max(getoond, t && performance.now() - t.op < 5000 ? t.getoond : 0), op: performance.now() }));
+    }
     else optsRef.current.onCursor?.(m);
   }, []);
 

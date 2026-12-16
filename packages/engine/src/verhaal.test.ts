@@ -121,4 +121,24 @@ describe('gastheer kiest een scène', () => {
     expect(s.phase).toBe('verhaal');
     expect(s.verhaal!.scene).toBe('knekelhof');
   });
+  it('gevecht diep in een tak (sterrentoren): daarna niet opnieuw vanaf het begin', () => {
+    let s = lobby();
+    s = run(s, { t: 'start', token: host(s) });
+    s = run(s, { t: 'regie', token: host(s), actie: 'naar:gevecht:sterrentoren' });
+    expect(s.phase).toBe('gevecht');
+    expect(s.verhaal!.stack[0].i).toBeGreaterThan(0);
+  });
+  it('weg uit een lopend gevecht: speelveld leeg, leven blijft zoals het was', () => {
+    let s = lobby();
+    s = run(s, { t: 'start', token: host(s) });
+    s = run(s, { t: 'regie', token: host(s), actie: 'naar:gevecht:smidswijk' });
+    const bram = s.units.find(u => u.id === 'bram')!;
+    bram.hp = 3;
+    s = run(s, { t: 'regie', token: host(s), actie: 'naar:scene:knekelhof' });
+    expect(s.phase).toBe('verhaal');
+    expect(s.units).toEqual([]);
+    expect(s.fire).toEqual([]);
+    expect(s.activeHeroId).toBeNull();
+    expect(s.verhaal!.hp.bram).toBe(3);
+  });
 });

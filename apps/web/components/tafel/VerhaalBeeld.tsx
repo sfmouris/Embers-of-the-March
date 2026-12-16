@@ -27,7 +27,7 @@ const klok = (min: number) => {
 const roep = (h: string) => getHeld(h).roepnaam;
 
 /** Groot scherm tijdens het verhaal: de plek, de klok, de helden en waar de groep nu over beslist. */
-export function VerhaalBeeld({ state, spreekt }: { state: PublicState; spreekt?: string }) {
+export function VerhaalBeeld({ state, spreekt, verborgen = [] }: { state: PublicState; spreekt?: string; verborgen?: string[] }) {
   const st = state.verhaal as VerhaalStand;
   const beeld = beeldVoor(st);
   return (
@@ -38,7 +38,7 @@ export function VerhaalBeeld({ state, spreekt }: { state: PublicState; spreekt?:
         <span className="vb-klok">{klok(st.klok)}</span>
       </div>
       <QuestBord state={state} />
-      <Veld state={state} spreekt={spreekt} />
+      <Veld state={state} spreekt={spreekt} verborgen={verborgen} />
       {st.wacht && !ongelezen(state).length && <WachtBord w={st.wacht} st={st} />}
       <div className="vb-helden">
         {state.players.map(p => {
@@ -119,9 +119,9 @@ function WachtBord({ w, st }: { w: Wacht; st: VerhaalStand }) {
  * Wie er in de scène is, staat op de kaart: de personages boven, de helden eronder, naar elkaar toe.
  * Wie spreekt licht op. Personages zonder token staan er met hun portret in een ring.
  */
-function Veld({ state, spreekt }: { state: PublicState; spreekt?: string }) {
+function Veld({ state, spreekt, verborgen }: { state: PublicState; spreekt?: string; verborgen: string[] }) {
   const st = state.verhaal as VerhaalStand;
-  const npcs = (st.aanwezig ?? []).map(id => ({ id, src: portretSpreker(id), naam: st.ontmoet?.find(o => o.id === id)?.naam ?? '' })).filter(n => n.src);
+  const npcs = (st.aanwezig ?? []).filter(id => id === spreekt || !verborgen.includes(id)).map(id => ({ id, src: portretSpreker(id), naam: st.ontmoet?.find(o => o.id === id)?.naam ?? '' })).filter(n => n.src);
   const helden = state.players.map(p => p.heroId);
   return (
     <div className={`vb-veld ${spreekt ? 'iemand-spreekt' : ''}`} aria-hidden>
