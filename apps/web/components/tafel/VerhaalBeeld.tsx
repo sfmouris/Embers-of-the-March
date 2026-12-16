@@ -5,6 +5,7 @@ import { ongelezen, type VerhaalStand, type Wacht } from '@embers/engine';
 import type { PublicState } from '@/lib/shared/net';
 import { QuestBord } from '../Quest';
 import { portretSpreker } from '@/lib/client/tokens';
+import { vaardigheidEn } from '@/lib/shared/termen';
 
 /** Zelfde volgorde als de heldenstrook in een gevecht, zodat iedereen op zijn plek blijft. */
 const HOEKEN = ['linksboven', 'rechtsboven', 'linksonder', 'rechtsonder'];
@@ -92,7 +93,7 @@ function WachtBord({ w, st, rolt }: { w: Wacht; st: VerhaalStand; rolt: string[]
       return (
         <div className="vb-bord">
           <h2>{w.vraag}</h2>
-          <p className="vb-sub">DC {w.dc}. {w.wie === 'iemand' ? 'Wie waagt het? Gooi op je telefoon.' : `${w.wie.map(roep).join(', ')}: gooi op je telefoon.`}</p>
+          <p className="vb-sub">{vaardigheidEn(w.vaardigheid)} check, DC {w.dc}. {w.wie === 'iemand' ? 'Wie waagt het? Gooi op je telefoon.' : `${w.wie.map(roep).join(', ')}: gooi op je telefoon.`}</p>
           <ul className="vb-worpen">
             {Object.entries(w.worpen).filter(([h]) => !rolt.includes(h)).map(([h, r]) => (
               <li key={h} className={r.gelukt ? 'ok' : 'mis'}>{roep(h)}: <b>{r.d20}</b> → {r.totaal} {r.gelukt ? '✓' : '✗'}</li>

@@ -208,11 +208,22 @@ export default function Tafel({ code }: { code: string }) {
   };
 
   // Tafel net geopend of herladen: toon de verteltekst die nog op de gastheer wacht.
+  // Speelt het veld nog, dan komt de regel meestal vanzelf uit de wachtrij. Maar niet altijd (gemist bericht):
+  // daarom blijven we kijken tot de regel er staat. Anders wacht de gastheer op een regel die nooit komt.
   const eersteOngelezen = state ? ongelezen(state)[0] : undefined;
+  const eersteSeq = eersteOngelezen?.seq;
   useEffect(() => {
-    if (!eersteOngelezen || stageRef.current?.busy) return;
-    setNarr(n => (n && n.id >= eersteOngelezen.seq ? n : { id: eersteOngelezen.seq, spreker: eersteOngelezen.spreker, wie: eersteOngelezen.wie, nieuw: eersteOngelezen.nieuw, tekst: eersteOngelezen.tekst, direct: true }));
-  }, [eersteOngelezen]);
+    if (!eersteOngelezen) return;
+    const r = eersteOngelezen;
+    const toon = () => {
+      if (stageRef.current?.busy) return;
+      setNarr(n => (n && n.id >= r.seq ? n : { id: r.seq, spreker: r.spreker, wie: r.wie, nieuw: r.nieuw, tekst: r.tekst, direct: true }));
+    };
+    toon();
+    const t = setInterval(toon, 400);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [eersteSeq]);
 
   // Seintje aan de telefoons: welke verteltekst staat helemaal in beeld en speelt de tafel nog.
   // Verder op de telefoon van de gastheer werkt pas als de tv zover is.

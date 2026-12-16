@@ -31,3 +31,10 @@ export const ZO_SPEEL_JE: string[] = [
   'Jouw beurt: lopen (Move), één Action en soms een Bonus Action. Daarna tik je op Einde beurt.',
   'Gooien: veeg de d20 op je telefoon omhoog. Hoe hard je veegt, bepaalt hoe wild hij rolt.',
 ];
+
+/** Vaardigheden heten in het draaiboek Nederlands; aan tafel gebruiken we de officiële Engelse naam. */
+const VAARDIGHEID: Record<string, string> = {
+  atletiek: 'Athletics', vingervlugheid: 'Sleight of Hand', sluipen: 'Stealth', religie: 'Religion',
+  arcana: 'Arcana', overtuigen: 'Persuasion', intimideren: 'Intimidation', misleiden: 'Deception',
+};
+export const vaardigheidEn = (v: string) => VAARDIGHEID[v] ?? v;

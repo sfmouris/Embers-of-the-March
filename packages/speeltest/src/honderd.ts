@@ -96,12 +96,12 @@ export function rapport(potjes: PotjeRapport[]): string {
 
   regel();
   regel('## Inbreng per held in het verhaal (gemiddeld per avond, groep van 4)');
-  regel('| Held | Eigen keuzes | Stemmen | Worpen | Gesprekken | Namen | Privéberichten | Tekens privé |');
-  regel('| --- | --- | --- | --- | --- | --- | --- | --- |');
+  regel('| Held | Eigen keuzes | Stemmen | Worpen | Gesprekken | Namen | Berichten | waarvan voor iedereen | Tekens |');
+  regel('| --- | --- | --- | --- | --- | --- | --- | --- | --- |');
   const vier = klaar.filter(p => p.helden.length === 4);
   for (const h of HELDEN) {
     const i = vier.map(p => p.inbreng[h]);
-    regel(`| ${h} | ${gem(i.map(x => x.keuze)).toFixed(1)} | ${gem(i.map(x => x.stem)).toFixed(1)} | ${gem(i.map(x => x.proef)).toFixed(1)} | ${gem(i.map(x => x.gesprek)).toFixed(1)} | ${gem(i.map(x => x.benoem)).toFixed(1)} | ${gem(vier.map(p => p.berichten[h]?.n ?? 0)).toFixed(0)} | ${gem(vier.map(p => p.berichten[h]?.tekens ?? 0)).toFixed(0)} |`);
+    regel(`| ${h} | ${gem(i.map(x => x.keuze)).toFixed(1)} | ${gem(i.map(x => x.stem)).toFixed(1)} | ${gem(i.map(x => x.proef)).toFixed(1)} | ${gem(i.map(x => x.gesprek)).toFixed(1)} | ${gem(i.map(x => x.benoem)).toFixed(1)} | ${gem(vier.map(p => p.berichten[h]?.n ?? 0)).toFixed(0)} | ${gem(vier.map(p => p.berichten[h]?.groep ?? 0)).toFixed(0)} | ${gem(vier.map(p => p.berichten[h]?.tekens ?? 0)).toFixed(0)} |`);
   }
 
   regel();

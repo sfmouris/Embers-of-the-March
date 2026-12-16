@@ -341,7 +341,10 @@ function VerderBalk({ state, isHost, tafel, onVerder }: { state: PublicState; is
   // Verder pas als de tv de regel helemaal toont. Hoort de telefoon niets van de tafel, dan na een ruime wachttijd.
   const tafelLeeft = !!tafel && klok - tafel.op < 5000;
   const reserve = eerst?.seq === nu.seq ? klok - eerst.op > Math.max(6000, eventMs(nu) + 4000) : false;
-  const klaar = tafelLeeft ? tafel!.getoond >= nu.seq : reserve;
+  // Noodrem: het grote scherm leeft, speelt niets af en toont de regel toch niet. Dan mag de gastheer
+  // na een ruime wachttijd verder; een avond mag nooit vastlopen op één regel.
+  const noodrem = eerst?.seq === nu.seq && !tafel?.bezig && klok - eerst.op > Math.max(12000, eventMs(nu) + 8000);
+  const klaar = tafelLeeft ? tafel!.getoond >= nu.seq || noodrem : reserve;
   const klik = async (alles: boolean) => {
     if (bezig || !klaar) return;
     setBezig(true);

@@ -94,8 +94,8 @@ export interface PotjeRapport {
   inbreng: Record<string, { keuze: number; stem: number; proef: number; gesprek: number; benoem: number; ring: number }>;
   proeven: { vaardigheid: string; dc: number; gelukt: boolean; groep: boolean }[];
   raadselFouten: number;
-  /** Privéberichten per held: aantal en tekens */
-  berichten: Record<string, { n: number; tekens: number }>;
+  /** Berichten op de telefoon per held: aantal, tekens, en hoeveel daarvan aan de hele groep gingen */
+  berichten: Record<string, { n: number; tekens: number; groep: number }>;
   inspiratie: number;
   /** Nachtklok aan het eind (minuten na middernacht) */
   nachtklok: number;
@@ -131,6 +131,7 @@ export function speelPotje(o: PotjeOpties): PotjeRapport {
   let scene: PotjeRapport['scenes'][number] | null = null;
   let gevecht: (GevechtRapport & { begin: number; laatste: Record<string, number>; mis: Record<string, number>; deed: Record<string, boolean> }) | null = null;
   const post: Record<string, Map<number, number>> = Object.fromEntries(o.helden.map(h => [h, new Map()]));
+  const groepPost: Record<string, Set<number>> = Object.fromEntries(o.helden.map(h => [h, new Set()]));
   const gastheer = () => tok(s.players.find(p => p.host)!.heroId);
   const leesTps = () => persona[s.players.find(p => p.host)!.heroId].leesTps;
 
@@ -216,7 +217,7 @@ export function speelPotje(o: PotjeOpties): PotjeRapport {
       wissel();
       verwerk(uit.events, uit.busyMs, vanHeld);
       controleer(cmd.t);
-      for (const h of o.helden) for (const b of s.verhaal?.telefoon[h] ?? []) post[h].set(b.n, b.tekst.length);
+      for (const h of o.helden) for (const b of s.verhaal?.telefoon[h] ?? []) { post[h].set(b.n, b.tekst.length); if (b.groep) groepPost[h].add(b.n); }
       return true;
     } catch (e) {
       if (e instanceof GameError) {
@@ -395,7 +396,7 @@ export function speelPotje(o: PotjeOpties): PotjeRapport {
   r.duurMs = klok;
   r.nachtklok = s.verhaal?.klok ?? 0;
   for (const h of o.helden) {
-    r.berichten[h] = { n: post[h].size, tekens: [...post[h].values()].reduce((a, b) => a + b, 0) };
+    r.berichten[h] = { n: post[h].size, tekens: [...post[h].values()].reduce((a, b) => a + b, 0), groep: groepPost[h].size };
   }
   return r;
 }

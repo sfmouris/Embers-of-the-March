@@ -461,7 +461,7 @@ function antwoord(ctx: Ctx, w: Extract<Wacht, { t: 'gesprek' }>, i: number) {
   if (a.proef) {
     const held = a.proef.wie === 'aanvoerder' || !aanwezig(s, a.proef.wie) ? w.wie : a.proef.wie;
     st.wacht = {
-      t: 'proef', vraag: `${a.proef.vaardigheid}: gooi tegen DC ${a.proef.dc}`, vaardigheid: a.proef.vaardigheid, dc: a.proef.dc, wie: [held], groep: false, worpen: {},
+      t: 'proef', vraag: 'Lukt het?', vaardigheid: a.proef.vaardigheid, dc: a.proef.dc, wie: [held], groep: false, worpen: {},
       na: { gelukt: { ref: `gesprek:${w.id}:${a.proef.gelukt}`, i: 0 }, mislukt: { ref: `gesprek:${w.id}:${a.proef.mislukt}`, i: 0 } },
     };
     return;
