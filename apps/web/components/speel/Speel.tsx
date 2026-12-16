@@ -584,9 +584,10 @@ function Gevecht(props: {
   const [bezig, setBezig] = useState(false);
   const tafelBezig = tafelSpeelt(props.tafel);
   const busy = props.busyUntil > performance.now() || tafelBezig;
-  const now = useNow(busy);
+  // De klok tikt alleen om opnieuw te tekenen; `busy` zelf komt van de echte tijd (zie useTafelBezig).
+  useNow(busy);
   // Nooit voor op de tv: wacht op de geschatte animatietijd én op het seintje van de tafel zelf.
-  const waiting = props.busyUntil > now || tafelSpeelt(props.tafel, now) || ongelezen(state).length > 0;
+  const waiting = busy || ongelezen(state).length > 0;
   // Eigen HP pas aanpassen als de tafel de klap heeft laten zien.
   const hpNu = me?.hp ?? 0;
   const hpGezien = useRef(hpNu);

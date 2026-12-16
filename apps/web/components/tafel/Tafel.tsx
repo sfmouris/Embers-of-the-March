@@ -76,7 +76,8 @@ export default function Tafel({ code }: { code: string }) {
     if (!sceneId || sceneId === veldScene) return;
     const t0 = performance.now();
     const kijk = () => {
-      if (stageRef.current?.proefLoopt && performance.now() - t0 < 5000) return;
+      // Gooit de hele groep tegelijk, dan rollen er vier stenen na elkaar: ruim 10 seconden. Daarna is het een vangnet.
+      if (stageRef.current?.proefLoopt && performance.now() - t0 < 15000) return;
       setVeldScene(sceneId);
     };
     const t = setInterval(kijk, 100);
@@ -183,15 +184,18 @@ export default function Tafel({ code }: { code: string }) {
           setTimeout(() => setInitRolt(r => r.filter(x => x !== id)), Math.min(1600, eventMs(e) * 0.65));
         }
         break;
-      case 'narrate':
-        setNarr({ id: e.seq, spreker: e.spreker, wie: e.wie, nieuw: e.nieuw, tekst: e.tekst });
+      case 'narrate': {
+        // Al weggetikt voor het scherm eraan toe was (tekst overgeslagen): niet meer tonen of laten horen.
+        const al = (stateRef.current?.gelezen ?? -1) >= e.seq;
+        if (!al) setNarr({ id: e.seq, spreker: e.spreker, wie: e.wie, nieuw: e.nieuw, tekst: e.tekst });
         if (e.wie) {
           const wie = e.wie;
           setKomtNog(k => { const i = k.indexOf(wie); return i < 0 ? k : [...k.slice(0, i), ...k.slice(i + 1)]; });
         }
         // Brabbelstem zolang de tekst uittypt.
-        if (stateRef.current?.settings.stem !== false) geluid.brabbel(e.wie ?? e.spreker, e.tekst.length, typeDuur(e.tekst));
+        if (!al && stateRef.current?.settings.stem !== false) geluid.brabbel(e.wie ?? e.spreker, e.tekst.length, typeDuur(e.tekst));
         break;
+      }
       case 'toast':
         if (e.kop) {
           setBanner({ id: e.seq, text: e.kop, sub: e.tekst });

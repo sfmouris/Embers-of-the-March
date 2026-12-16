@@ -1508,3 +1508,9 @@ img.tint-wit { filter: saturate(.2) brightness(1.4) drop-shadow(0 2px 3px #000c)
 /* Labels in hoofdletters: 12 px is de ondergrens op een telefoon. */
 .quest-label, .slots-label { font-size: 12px; }
 .rij-badge { font-size: 12px; }
+/* Intro van je held: de knoppen blijven onderaan in beeld, ook als de tekst langer is dan het scherm. */
+/* Vast aan de onderrand: .tel knipt zijn inhoud af (overflow-x), daardoor werkt sticky hier niet. */
+.intro-knoppen { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; max-width: 520px; margin: 0 auto; padding: 16px 14px max(10px, env(safe-area-inset-bottom)); background: linear-gradient(#1b120b00, #1b120bf2 16px); }
+.held-intro { padding-bottom: 96px; }
+.boek-alles summary { min-height: 40px; padding: 11px 4px; }
+.scherm-wissel { font-size: calc(var(--u) * 1.1); }

@@ -11,15 +11,21 @@ export function tafelSpeelt(t: RoomHandle['tafel'], now = performance.now()) {
 export function useNow(active: boolean) {
   const [now, setNow] = useState(() => performance.now());
   useEffect(() => {
-    if (!active) return;
+    // Stopt de klok, dan nog één keer de echte tijd: de laatste tik kan 200 ms oud zijn.
+    if (!active) return setNow(performance.now());
     const t = setInterval(() => setNow(performance.now()), 200);
     return () => clearInterval(t);
   }, [active]);
   return now;
 }
 
-/** true zolang het grote scherm nog bezig is met wat er net gebeurde: de telefoon verklapt dan niets. */
+/**
+ * true zolang het grote scherm nog bezig is met wat er net gebeurde: de telefoon verklapt dan niets.
+ * Het antwoord komt van de echte tijd; de klok tikt alleen om opnieuw te tekenen. Vergelijken met de laatste tik
+ * ging mis: was het scherm net na die tik klaar, dan stopte de klok en bleef de telefoon wachten.
+ */
 export function useTafelBezig(busyUntil: number, tafel: RoomHandle['tafel']) {
-  const now = useNow(busyUntil > performance.now() || tafelSpeelt(tafel));
-  return busyUntil > now || tafelSpeelt(tafel, now);
+  const bezig = busyUntil > performance.now() || tafelSpeelt(tafel);
+  useNow(bezig);
+  return bezig;
 }

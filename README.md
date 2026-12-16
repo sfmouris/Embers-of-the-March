@@ -74,6 +74,8 @@ pnpm --filter @embers/speeltest ui -- --helden=3 --start=scene:sterrentoren --ma
 pnpm --filter @embers/speeltest ui -- --solo --snel --max=10                          # vier helden op één telefoon
 ```
 
+De browsertest gebruikt Playwright met Chromium. Staat die browser nog niet op je machine: `pnpm --filter @embers/speeltest exec playwright install chromium`. Een hele avond met vier helden duurt in de browser ongeveer een half uur.
+
 Wat de eerste ronde opleverde en wat er daarna is aangepast, staat in `docs/speeltest/verslag.md`.
 
 ## Bronnen

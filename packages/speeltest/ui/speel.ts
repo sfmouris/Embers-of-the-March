@@ -9,6 +9,7 @@
  *
  * Opties: --helden=1..4  --scherm=tv|tafel  --solo (alle helden op één telefoon)  --poort=3100
  *         --max=45 (minuten)  --start=gevecht:riool of scene:kapel (spring na de lobby)  --snel (sla tekst over)
+ *         --film=30 (seconden tussen filmbeelden van het grote scherm)
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -24,6 +25,11 @@ const AANTAL = Number(arg('helden', '4'));
 const SCHERM = arg('scherm', 'tv') as 'tv' | 'tafel';
 const SOLO = !!arg('solo');
 const SNEL = !!arg('snel');
+/** Om de hoeveel seconden een beeld van het grote scherm (--film=1 voor een trage film van een overgang). */
+const FILM = Number(arg('film', '30'));
+/** Meet op het grote scherm welke code de eerste proefworp ophoudt (--profiel). */
+const PROFIEL = !!arg('profiel');
+let profielKlaar = false;
 const MAX_MIN = Number(arg('max', '45'));
 const START = arg('start');
 const BASE = `http://localhost:${arg('poort', '3100')}`;
@@ -380,6 +386,8 @@ async function leesIntro(p: Page, held: string, fotos_: boolean) {
     }
     const knop = p.locator('.intro-knoppen .groot');
     const b = await knop.boundingBox();
+    // De langste introkaart (Gerda's kaarten): blijft de knop in beeld?
+    if (held === 'gerda' && i === 2) await kiek(p, 'tel-intro-lang', 1);
     if (b && b.y + b.height > 844) bevindingen.push({ soort: 'onder-de-vouw', waar: `telefoon lobby intro ${i + 1} (${held})`, wat: `Knop Volgende staat op ${Math.round(b.y)} px, onder de rand` });
     await knop.click();
     tel('tikken');
@@ -491,7 +499,7 @@ async function speel() {
   let vorigeVersie = -1;
   let vorigeScene = '';
   let gevechtBegin = 0;
-  const film = setInterval(() => void scherm.screenshot({ path: join(UIT, `film-${String(Math.floor((Date.now() - t0) / 1000)).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 55 }).catch(() => {}), 30000);
+  const film = setInterval(() => void scherm.screenshot({ path: join(UIT, `film-${String(Math.floor((Date.now() - t0) / 1000)).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 55 }).catch(() => {}), FILM * 1000);
 
   try {
     for (;;) {
@@ -552,9 +560,28 @@ async function speel() {
             } else if (a.soort === 'gooi') {
               await p.locator('.vt-proef .gooivlak').waitFor({ state: 'visible', timeout: 60000 });
               await kiek(p, 'tel-proef', 1);
+              const profiel = PROFIEL && !profielKlaar ? await scherm.context().newCDPSession(scherm) : null;
+              if (profiel) {
+                profielKlaar = true;
+                await profiel.send('Profiler.enable');
+                await profiel.send('Profiler.start');
+              }
               await veeg(p);
+              if (profiel) {
+                await slaap(27000);
+                const { profile } = await profiel.send('Profiler.stop');
+                // Eigen tijd per functie: het aantal monsters maal de tijd per monster.
+                const dt = (profile.endTime - profile.startTime) / Math.max(1, profile.samples?.length ?? 1) / 1000;
+                const tel_: Record<number, number> = {};
+                for (const id of profile.samples ?? []) tel_[id] = (tel_[id] ?? 0) + dt;
+                const top = profile.nodes.map(n => ({ ms: Math.round(tel_[n.id] ?? 0), f: `${n.callFrame.functionName || '(anoniem)'} ${n.callFrame.url.split('/').pop()}:${n.callFrame.lineNumber}` })).sort((x, y) => y.ms - x.ms).slice(0, 14);
+                log('profiel eerste proefworp', JSON.stringify(top));
+              }
               await slaap(1200);
-              await kiek(scherm, 'scherm-proef-worp', 1);
+              await kiek(scherm, 'scherm-proef-worp', 4);
+              // Ligt de steen er nog als het scherm al verder wil (een proef vlak voor een gevecht)?
+              await slaap(900);
+              await kiek(scherm, 'scherm-proef-uitslag', 4);
             } else if (a.soort === 'noem') {
               await p.locator('.vt-opties .keuze-knop', { hasText: a.naam }).first().waitFor({ state: 'visible', timeout: 60000 });
               await kiek(p, 'tel-benoem', 1);

@@ -492,6 +492,22 @@ export class Stage {
     return this.playing;
   }
 
+  /** Heeft de gastheer deze vertelregel al weggetikt? Zonder leesstand (oude tafel) weten we het niet. */
+  private isGelezen(seq: number) {
+    const tot = this.leesTot?.();
+    return tot !== undefined && Number.isFinite(tot) && tot >= seq;
+  }
+
+  /**
+   * Een vertelregel houdt het veld vast zolang hij uittypt, maar nooit langer dan de gastheer leest.
+   * Is de regel weggetikt (snel doorgetikt of "Sla alle over"), dan gaat het veld meteen door.
+   * Eerst liep het scherm elke overgeslagen regel nog onzichtbaar af en kwam de volgende worp seconden te laat.
+   */
+  private async totGelezen(seq: number, ms: number) {
+    const t0 = performance.now();
+    while (!this.destroyed && performance.now() - t0 < ms && !this.isGelezen(seq)) await wait(60);
+  }
+
   private nu: GameEvent | null = null;
   /** Rolt er nog een proefworp uit het verhaal, of staat die klaar in de rij. */
   get proefLoopt() {
@@ -521,7 +537,7 @@ export class Stage {
         continue;
       }
       try {
-        const anim = this.handle(e, ms * speed);
+        const anim = e.t === 'narrate' ? this.totGelezen(e.seq, ms * speed) : this.handle(e, ms * speed);
         await Promise.race([anim, wait(ms * speed + 1500)]);
         // Altijd minstens de geplande tijd, zodat telefoons en beamer gelijk lopen.
       } catch (err) {
