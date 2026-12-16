@@ -492,6 +492,13 @@ export class Stage {
     return this.playing;
   }
 
+  private nu: GameEvent | null = null;
+  /** Rolt er nog een proefworp uit het verhaal, of staat die klaar in de rij. */
+  get proefLoopt() {
+    const proef = (e: GameEvent | null) => e?.t === 'roll' && e.kind === 'proef';
+    return this.playing && (proef(this.nu) || this.queue.some(proef));
+  }
+
   private losseWorpen: Promise<void>[] = [];
 
   private async run() {
@@ -501,13 +508,14 @@ export class Stage {
       // Eerst de losse worpen laten uitrollen, zodat geluid en meldingen de uitslag niet verklappen.
       const los = e.t === 'roll' && e.kind === 'initiatief';
       if (!los && this.losseWorpen.length) await Promise.all(this.losseWorpen.splice(0));
+      this.nu = e;
       this.onEvent?.(e);
       const ms = eventMs(e);
       // Bij een lange achterstand versnellen we, zodat de beamer de telefoons bijhoudt.
       const speed = this.queue.length > 40 ? 0.35 : 1;
       // Initiative gooit iedereen tegelijk: die stenen rollen naast elkaar, niet na elkaar.
       if (los) {
-        void this.handle(e, ms).catch(err => console.error('animatie', e, err));
+        void this.handle(e, ms).catch(err => { if (!this.destroyed) console.error('animatie', e, err); });
         this.losseWorpen.push(wait(ms));
         await wait(120);
         continue;
@@ -517,8 +525,10 @@ export class Stage {
         await Promise.race([anim, wait(ms * speed + 1500)]);
         // Altijd minstens de geplande tijd, zodat telefoons en beamer gelijk lopen.
       } catch (err) {
-        console.error('animatie', e, err);
+        // Is het veld intussen afgebroken (ander gevecht), dan is een afgekapte animatie geen fout.
+        if (!this.destroyed) console.error('animatie', e, err);
       }
+      this.nu = null;
       // Verteltekst blijft staan tot de gastheer op "Verder" tikt.
       while (e.t === 'narrate' && !this.destroyed && (this.leesTot?.() ?? Infinity) < e.seq) await wait(120);
     }

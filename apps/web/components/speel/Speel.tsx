@@ -27,6 +27,7 @@ import {
 } from '@embers/engine';
 import { useRoom, type RoomHandle } from '@/lib/client/useRoom';
 import { opslag } from '@/lib/client/opslag';
+import { TOKEN_TEX } from '@/lib/client/tokens';
 import { authHeader, useAccount } from '@/lib/client/auth';
 import { Inloggen, KiesNaam } from '@/components/account/Inloggen';
 import type { PublicState } from '@/lib/shared/net';
@@ -125,8 +126,10 @@ function useHelden(code: string) {
 
 /** Portret bij een eenheid (helden en vijanden hebben een groot token). */
 function portret(u: Unit): string {
-  const id = u.side === 'held' ? u.id : u.defId === 'huurling_devos' ? 'huurling' : u.defId;
-  return `/tokens/${id}-groot.webp`;
+  if (u.side === 'held') return `/tokens/${u.id}-groot.webp`;
+  // Soorten zonder eigen beeld (de schutter is een skelet met een boog) lenen het beeld van hun verwant.
+  const klein = TOKEN_TEX[u.defId] ?? `/tokens/${u.defId}.webp`;
+  return klein.replace(/\.webp$/, '-groot.webp');
 }
 
 export default function Speel({ code }: { code: string }) {
@@ -345,6 +348,8 @@ function VerderBalk({ state, isHost, tafel, onVerder }: { state: PublicState; is
   // na een ruime wachttijd verder; een avond mag nooit vastlopen op één regel.
   const noodrem = eerst?.seq === nu.seq && !tafel?.bezig && klok - eerst.op > Math.max(12000, eventMs(nu) + 8000);
   const klaar = tafelLeeft ? tafel!.getoond >= nu.seq || noodrem : reserve;
+  // Het scherm speelt nog een aanval of worp af en is nog niet aan deze regel toe: dan valt er niets te lezen.
+  const nogSpelen = !klaar && tafelLeeft && tafel!.bezig && tafel!.toont !== undefined && tafel!.toont < nu.seq;
   const klik = async (alles: boolean) => {
     if (bezig || !klaar) return;
     setBezig(true);
@@ -356,10 +361,10 @@ function VerderBalk({ state, isHost, tafel, onVerder }: { state: PublicState; is
   };
   return (
     <div className="verder-balk" role="status">
-      <p className="vb-regel">{nu.spreker ? <><b>{nu.spreker}</b> spreekt.</> : 'De verteller spreekt.'} Lees mee op het grote scherm.</p>
+      <p className="vb-regel">{nogSpelen ? 'Kijk naar het grote scherm.' : <>{nu.spreker ? <><b>{nu.spreker}</b> spreekt.</> : 'De verteller spreekt.'} Lees mee op het grote scherm.</>}</p>
       {isHost ? (
         <div className="vb-knoppen">
-          <button className="groot verder-knop" onClick={() => void klik(false)} disabled={bezig || !klaar}>{klaar ? 'Verder ▶' : 'Even lezen...'}</button>
+          <button className="groot verder-knop" onClick={() => void klik(false)} disabled={bezig || !klaar}>{klaar ? 'Verder ▶' : nogSpelen ? 'Het scherm speelt nog...' : 'Even lezen...'}</button>
           {wacht.length > 2 && klaar && <button className="link" onClick={() => void klik(true)} disabled={bezig}>Sla alle {wacht.length} over</button>}
         </div>
       ) : (
@@ -631,6 +636,7 @@ function Gevecht(props: {
  {props.isHost && state.verhaal && (
           <button className="groot afloop-verder" onClick={() => act({ t: 'verhaal', token: hostToken, actie: { soort: 'verder' } })}>Verder met het verhaal</button>
         )}
+        {!props.isHost && state.verhaal && <p className="afloop-wacht">{state.players.find(p => p.host)?.name ?? 'De gastheer'} gaat verder met het verhaal.</p>}
         {props.isHost && (() => {
           const knoppen = (
             <div className="regie-knoppen">

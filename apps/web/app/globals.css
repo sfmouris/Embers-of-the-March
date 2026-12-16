@@ -1142,6 +1142,7 @@ body:has(.verder-balk) .tel { padding-bottom: 240px; }
 .wachten-meer summary::after { content: ' ▾'; }
 .wachten-meer[open] summary::after { content: ' ▴'; }
 .wachten-meer[open] { display: grid; justify-items: center; gap: 10px; padding-bottom: 8px; }
+.afloop-wacht { font: 600 14px var(--sans); color: #6a4a2a; }
 .afloop-meer { margin-top: 6px; }
 .afloop-meer summary { color: #6a4a2a; min-height: 44px; display: grid; place-items: center; }
 .afloop-meer[open] { justify-items: stretch; }
@@ -1494,3 +1495,16 @@ img.tint-wit { filter: saturate(.2) brightness(1.4) drop-shadow(0 2px 3px #000c)
 .afloop-hint { font: 700 calc(var(--u) * 1.3) var(--sans); }
 /* Telefoon: keuzes met uitleg eronder raken de lijst van de houten knop niet meer. */
 .vt-opties .keuze-knop { padding-top: 15px; padding-bottom: 17px; }
+/* Een bericht voor de hele groep ziet er rustiger uit dan iets dat alleen jij weet. */
+.vt-post.groep { box-shadow: inset 0 0 0 1.5px #c8944a88; }
+.vt-post.groep h3 { color: #d8c4a0; }
+/* Tikvlakken: tekstknoppen en ronde knopjes minstens 40 px hoog. Kleiner tik je mis met een duim. */
+.home button.link, .tel button.link { min-height: 40px; padding: 0 8px; }
+.tel .geheim p .link { min-height: 0; padding: 0; }
+.uitleg-knop { width: 40px; height: 40px; font-size: 20px; }
+.wachten-meer summary { min-height: 40px; padding: 10px 8px; }
+.lopen-wissel button { min-height: 40px; }
+.wl-tabs button { min-height: 40px; }
+/* Labels in hoofdletters: 12 px is de ondergrens op een telefoon. */
+.quest-label, .slots-label { font-size: 12px; }
+.rij-badge { font-size: 12px; }

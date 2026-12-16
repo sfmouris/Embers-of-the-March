@@ -10,7 +10,6 @@
  * Opties: --helden=1..4  --scherm=tv|tafel  --solo (alle helden op één telefoon)  --poort=3100
  *         --max=45 (minuten)  --start=gevecht:riool of scene:kapel (spring na de lobby)  --snel (sla tekst over)
  */
-import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,10 +17,7 @@ import { getHeld, getVaardigheid } from '@embers/content';
 import { distM, doelenVoor, ongelezen, unkey, type GameState } from '@embers/engine';
 import { gevechtZet, nieuweBeurt, PERSONAS, verhaalZetten, type BeurtGeheugen, type Zet } from '../src/bot';
 
-const require = createRequire(import.meta.url);
-// Playwright staat op de machine, niet in het project.
-const { chromium } = require('playwright') as typeof import('playwright');
-type Page = import('playwright').Page;
+import { chromium, type Page } from 'playwright';
 
 const arg = (naam: string, std?: string) => process.argv.find(a => a.startsWith(`--${naam}=`))?.split('=').slice(1).join('=') ?? (process.argv.includes(`--${naam}`) ? '1' : std);
 const AANTAL = Number(arg('helden', '4'));
