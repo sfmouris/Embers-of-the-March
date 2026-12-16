@@ -9,7 +9,7 @@ import { rollDice } from '@embers/rules-5e';
 import { content, getHeld } from '@embers/content';
 import { verhaal as data } from '@embers/content/verhaal';
 import { emit, setVerhaalHook, startGevecht, type Ctx } from './game';
-import { GameError, type Frame, type GameState, type VerhaalActie, type VerhaalStand, type Wacht } from './types';
+import { GameError, type Frame, type GameState, type Throw, type VerhaalActie, type VerhaalStand, type Wacht } from './types';
 
 type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -343,16 +343,22 @@ function telStemmen(w: Extract<Wacht, { t: 'keuze' }>, aanvoerder: string): stri
 
 // ---------------------------------------------------------------- proeven
 
-function gooi(ctx: Ctx, w: Extract<Wacht, { t: 'proef' }>, held: string) {
-  const s = ctx.s;
+const VAARDIGHEID_EN: Record<string, string> = {
+  atletiek: 'Athletics', vingervlugheid: 'Sleight of Hand', sluipen: 'Stealth', religie: 'Religion',
+  arcana: 'Arcana', overtuigen: 'Persuasion', intimideren: 'Intimidation', misleiden: 'Deception',
+};
+
+/** De held gooit een echte d20: de steen rolt over het grote scherm en laat zelf zien of het lukt. */
+function gooi(ctx: Ctx, w: Extract<Wacht, { t: 'proef' }>, held: string, thr?: Throw) {
   const d20 = 1 + Math.floor(ctx.rand() * 20);
   const bonus = getHeld(held).proeven[w.vaardigheid] ?? 0;
   const totaal = d20 + bonus;
   const gelukt = d20 === 20 || (d20 !== 1 && totaal >= w.dc);
   w.worpen[held] = { d20, totaal, gelukt };
-  emit(ctx, { t: 'toast', heroId: held, tekst: `d20: ${d20} + ${bonus} = ${totaal} tegen DC ${w.dc}. ${gelukt ? 'Gelukt!' : 'Mislukt.'}` });
-  emit(ctx, { t: 'narrate', tekst: `${getHeld(held).roepnaam} gooit ${d20}${bonus ? ` + ${bonus}` : ''} = ${totaal} tegen DC ${w.dc}. ${gelukt ? 'Gelukt!' : 'Mislukt.'}` });
-  void s;
+  emit(ctx, {
+    t: 'roll', unitId: held, kind: 'proef', label: `${getHeld(held).roepnaam}: ${VAARDIGHEID_EN[w.vaardigheid] ?? w.vaardigheid}`,
+    dice: [{ sides: 20, value: d20 }], bonus, total: totaal, vs: w.dc, outcome: gelukt ? 'gelukt' : 'mislukt', throw: thr,
+  });
 }
 
 function proefKlaar(ctx: Ctx, w: Extract<Wacht, { t: 'proef' }>) {
@@ -587,7 +593,7 @@ export function installeerVerhaal() {
             if (Object.keys(w.worpen).length) throw new GameError('Er is al gegooid.');
           } else if (!w.wie.includes(held)) throw new GameError(`${w.wie.map(h => getHeld(h).roepnaam).join(' en ')} gooit.`);
           if (w.worpen[held]) throw new GameError('Je hebt al gegooid.');
-          gooi(ctx, w, held);
+          gooi(ctx, w, held, actie.throw);
           if (w.wie === 'iemand' || w.wie.every(h => w.worpen[h])) proefKlaar(ctx, w);
           break;
         }

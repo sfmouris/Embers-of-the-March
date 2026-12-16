@@ -1,6 +1,6 @@
 import { TOKEN_TEX } from '@/lib/client/tokens';
 import { Application, Assets, Container, Graphics, RenderTexture, Sprite, Text, Texture } from 'pixi.js';
-import { getScene, getVaardigheid, type Scene } from '@embers/content';
+import { content, getScene, getVaardigheid, type Scene } from '@embers/content';
 import {
   areaFor,
   eventMs,
@@ -25,6 +25,8 @@ export const W = 1920;
 export const H = 1080;
 
 export const hex = (c: string) => parseInt(c.replace('#', ''), 16);
+/** Diepere, vollere tint van een heldenkleur: het lijf van de dobbelsteen. */
+const diep = (c: number) => (Math.round(((c >> 16) & 255) * 0.62) << 16) | (Math.round(((c >> 8) & 255) * 0.62) << 8) | Math.round((c & 255) * 0.62);
 export const wait = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 export const ease = {
   out: (t: number) => 1 - (1 - t) ** 3,
@@ -191,7 +193,8 @@ export class Stage {
   destroyed = false;
 
   async init(el: HTMLElement, sceneId: string) {
-    await this.app.init({ resizeTo: el, background: '#0b0705', antialias: true, autoDensity: true, resolution: Math.min(window.devicePixelRatio || 1, 2) });
+    // Doorzichtig doek: in het verhaal ligt het boven het scènebeeld en zie je alleen de dobbelstenen.
+    await this.app.init({ resizeTo: el, backgroundAlpha: 0, antialias: true, autoDensity: true, resolution: Math.min(window.devicePixelRatio || 1, 2) });
     if (this.destroyed) return;
     el.appendChild(this.app.canvas);
     this.tex = textures();
@@ -258,6 +261,14 @@ export class Stage {
     }
   }
 
+  private verhaal = false;
+  /** Verhaal: geen kaart, licht of tokens; alleen stenen, uitslag en vonken boven het scènebeeld. */
+  setVerhaal(aan: boolean) {
+    if (aan === this.verhaal || this.destroyed) return;
+    this.verhaal = aan;
+    for (const c of [this.mapLayer, this.reachG, this.markLayer, this.tokenLayer, this.fxLayer, this.lightSprite, this.topLayer, this.cursorG]) c.visible = !aan;
+  }
+
   private casten = false;
   /** Casten naar Chromecast: resolutie 1, 30 fps en de helft van de deeltjes. Zo blijft de stream vloeiend. */
   setCasten(aan: boolean) {
@@ -314,7 +325,7 @@ export class Stage {
     });
     // Sintels uit de haard en vlammen op brandende vakken.
     const hearth = this.scene.kaart.lichten[0];
-    if (hearth && Math.random() < dt * 0.02) {
+    if (hearth && !this.verhaal && Math.random() < dt * 0.02) {
       const p = this.cellPx({ x: hearth.cel[0], y: hearth.cel[1] });
       this.parts.emit({ x: p.x, y: p.y + 10, n: 1, tex: this.tex.dot, colors: [0xffd27a, 0xff9a3a, 0xffefc0], speed: [0.4, 1.4], dir: -Math.PI / 2, spread: 1.6, life: [900, 2200], size: [4, 9], grow: 0.2, gravity: -0.008, drag: 0.99, jitter: 70 });
     }
@@ -689,16 +700,19 @@ export class Stage {
   private async animRoll(e: Extract<GameEvent, { t: 'roll' }>, ms: number) {
     const u = this.unitById(e.unitId);
     const player = this.state?.players.find(p => p.heroId === e.unitId);
-    const isHeroThrow = !!player && u?.side === 'held';
+    // Een proef in het verhaal: er staat geen eenheid op de kaart, maar de held gooit wel zelf.
+    const isHeroThrow = !!player && (u?.side === 'held' || e.kind === 'proef');
     const corner = !player ? null
       : this.state?.settings.scherm === 'tv' ? tvPunt(player.corner, this.state.players.map(p => p.corner))
       : CORNER_PT[player.corner];
     const tk = this.tokens.get(e.unitId);
     const from = isHeroThrow && corner ? { x: corner.x, y: corner.y } : tk ? { x: tk.x, y: tk.y } : { x: W / 2, y: H / 2 };
-    const color = u ? hex(u.color) : 0xe8dcc0;
-    const look = u?.side === 'held'
-      ? { body: color, edge: 0x2a1a0e, ink: 0xffffff }
-      : { body: 0xefe3c8, edge: 0x5a3a22, ink: 0x2a1a0e };
+    const heldKleur = content.helden.find(h => h.id === e.unitId)?.kleur;
+    const color = u ? hex(u.color) : heldKleur ? hex(heldKleur) : 0xe8dcc0;
+    // Helden: steen in hun kleur met koperen bies en sintelcijfers. Vijanden: bot met zwart ijzer.
+    const look = isHeroThrow || u?.side === 'held'
+      ? { body: diep(color), edge: 0xd9a04a, ink: 0xfff0c8, glow: 0xff8a2a }
+      : { body: 0xd8cdb4, edge: 0x4a4038, ink: 0x2a1a0e, rand: 0xefe3c8, glow: 0x8a7a6a };
     const flip = !!corner?.flip && isHeroThrow;
 
     // Richting: de veeg van de speler, met een duw naar het midden van de tafel.
@@ -773,7 +787,7 @@ export class Stage {
           d.lift = st.z;
           d.step(dt);
           d.draw();
-          if (Math.random() < 0.3) this.topParts.emit({ x: d.x, y: d.y - st.z, n: 1, tex: this.tex.dot, colors: [look.body, 0xfff2c0], speed: [0, 0.3], life: [200, 400], size: [4, 8], alpha: 0.6 });
+          if (Math.random() < 0.3) this.topParts.emit({ x: d.x, y: d.y - st.z, n: 1, tex: this.tex.dot, colors: isHeroThrow ? [0xff8a2a, 0xffd27a, 0xfff2c0] : [look.body, 0xfff2c0], speed: [0, 0.5], life: [250, 600], size: [4, 9], alpha: 0.7, gravity: -0.01 });
         });
         if (k < 1) requestAnimationFrame(frame);
         else res();
@@ -809,6 +823,37 @@ export class Stage {
       keptDie.draw(1);
     }
 
+    // Gelukt of mislukt: de steen zelf laat het zien, met groen en een vinkje of rood en een kruis.
+    const goed = ['raak', 'kritiek', 'gered', 'gelukt'].includes(e.outcome ?? '');
+    const fout = ['mis', 'blunder', 'mislukt'].includes(e.outcome ?? '');
+    let merk: Container | null = null;
+    if (isHeroThrow && keptDie && kept && (goed || fout)) {
+      keptDie.uitslag = goed ? 'goed' : 'fout';
+      keptDie.draw(kept.value);
+      merk = new Container();
+      const r = size * 0.27;
+      const schijf = new Graphics().circle(0, 0, r).fill({ color: goed ? 0x2f9a2a : 0xb02a1a }).stroke({ width: 5, color: 0xfff6dc });
+      const teken = new Graphics();
+      if (goed) teken.moveTo(-r * 0.48, 0).lineTo(-r * 0.12, r * 0.38).lineTo(r * 0.5, -r * 0.36);
+      else teken.moveTo(-r * 0.38, -r * 0.38).lineTo(r * 0.38, r * 0.38).moveTo(r * 0.38, -r * 0.38).lineTo(-r * 0.38, r * 0.38);
+      teken.stroke({ width: r * 0.26, color: 0xffffff, cap: 'round', join: 'round' });
+      merk.addChild(schijf, teken);
+      const kant = flip ? -1 : 1;
+      merk.x = keptDie.x + size * 0.46 * kant;
+      merk.y = keptDie.y - size * 0.46 * kant;
+      merk.rotation = flip ? Math.PI : 0;
+      merk.scale.set(0);
+      this.textLayer.addChild(merk);
+      if (goed) {
+        this.topParts.emit({ x: keptDie.x, y: keptDie.y, n: 46, tex: this.tex.dot, colors: [0x9af07a, 0xd8ffb0, 0xffffff], speed: [1.5, 5], life: [400, 900], size: [4, 9], grow: 0.2 });
+        this.flashLight(keptDie, 0x8aff7a, 420, 700);
+      } else {
+        this.parts.emit({ x: keptDie.x, y: keptDie.y, n: 18, tex: this.tex.smoke, colors: [0x5a2a20, 0x3a2420], speed: [0.4, 1.4], life: [500, 1000], size: [24, 44], grow: 1.4, alpha: 0.5, blend: 'normal' });
+      }
+      const m = merk;
+      void this.tween(260, k => m.scale.set(ease.back(k)), t => t);
+    }
+
     // Uitslag naast de stenen, gedraaid naar de speler die gooide.
     const cx = dice.reduce((a, d) => a + d.x, 0) / dice.length;
     const cy = dice.reduce((a, d) => a + d.y, 0) / dice.length;
@@ -830,13 +875,16 @@ export class Stage {
     this.textLayer.addChild(txt);
     const hold = Math.max(400, ms - (performance.now() - t0) - 300);
     await this.tween(200, k => txt.scale.set(ease.back(k)), t => t);
-    await wait(hold);
+    // Tijdens het wachten blijft de gloed ademen.
+    await this.tween(hold, () => dice.forEach((d, i) => d.draw(e.dice[i].value)), t => t);
     await this.tween(300, k => {
       for (const d of dice) d.alpha = 1 - k;
       txt.alpha = 1 - k;
+      if (merk) merk.alpha = 1 - k;
     });
     for (const d of dice) d.destroy({ children: true });
     txt.destroy();
+    merk?.destroy({ children: true });
   }
 
   private rollLabel(e: Extract<GameEvent, { t: 'roll' }>): { text: string; color: number } {
@@ -855,6 +903,8 @@ export class Stage {
         return { text: `+${e.total} HP`, color: 0xbff59a };
       case 'initiatief':
         return { text: `Initiative ${parts}`, color: 0xffe6a0 };
+      case 'proef':
+        return { text: `${e.label}\n${parts} tegen DC ${e.vs}: ${e.outcome === 'gelukt' ? 'Gelukt!' : 'Mislukt'}`, color: e.outcome === 'gelukt' ? 0xbff59a : 0xff8a7a };
       default:
         return { text: `${e.total} schade`, color: 0xffd0a0 };
     }

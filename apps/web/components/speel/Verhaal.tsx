@@ -7,6 +7,10 @@ import type { PublicState } from '@/lib/shared/net';
 import { Geheim } from './Geheim';
 import { QuestBalk } from '../Quest';
 import { portretSpreker } from '@/lib/client/tokens';
+import { opslag } from '@/lib/client/opslag';
+import { useTafelBezig } from '@/lib/client/tafelTijd';
+import type { RoomHandle } from '@/lib/client/useRoom';
+import { Werp } from './Werp';
 
 const roep = (h: string) => getHeld(h).roepnaam;
 const VAARDIGHEID: Record<string, string> = {
@@ -25,29 +29,41 @@ export function VerhaalTel(props: {
   isHost: boolean;
   act: (cmd: Command) => Promise<boolean>;
   onRegie: () => void;
+  busyUntil: number;
+  tafel: RoomHandle['tafel'];
 }) {
   const { state, heroId, token, hostToken, isHost, act } = props;
+  // Het grote scherm speelt nog (een worp rolt): de telefoon verklapt de uitslag niet.
+  const tafelBezig = useTafelBezig(props.busyUntil, props.tafel);
+  const [boek, setBoek] = useState(false);
   const st = state.verhaal as VerhaalStand;
   const [bezig, setBezig] = useState(false);
   const held = getHeld(heroId);
   const hp = st.hp[heroId] ?? held.leven;
   const berichten = [...(st.telefoon[heroId] ?? [])].reverse();
   const laatste = berichten[0]?.n ?? 0;
+  // Berichten die je nog niet hebt weggetikt staan in beeld; daarna zitten ze in je dagboek.
+  const sleutel = `embers:${state.code}:${heroId}:gelezen`;
+  const [gelezenNr, setGelezenNr] = useState<number | null>(null);
+  useEffect(() => setGelezenNr(Number(opslag.get(sleutel) ?? 0) || 0), [sleutel]);
+  const ongelezenBerichten = gelezenNr === null ? [] : berichten.filter(b => b.n > gelezenNr);
   const gezien = useRef(laatste);
-  const [nieuw, setNieuw] = useState(0);
   useEffect(() => {
     if (laatste > gezien.current) {
-      setNieuw(laatste);
       gezien.current = laatste;
       if ('vibrate' in navigator) navigator.vibrate?.([80, 50, 80]);
     }
   }, [laatste]);
+  const leesAlles = () => {
+    opslag.set(sleutel, String(laatste));
+    setGelezenNr(laatste);
+  };
 
   const doe = async (actie: VerhaalActie, alsGastheer = false) => {
-    if (bezig) return;
+    if (bezig) return false;
     setBezig(true);
     try {
-      await act({ t: 'verhaal', token: alsGastheer ? hostToken : token, actie });
+      return await act({ t: 'verhaal', token: alsGastheer ? hostToken : token, actie });
     } finally {
       setBezig(false);
     }
@@ -63,57 +79,65 @@ export function VerhaalTel(props: {
           </div>
           <div className="kop2-hp" role="meter" aria-valuemin={0} aria-valuemax={held.leven} aria-valuenow={hp} aria-label="Hit Points"><i style={{ width: `${(100 * hp) / held.leven}%` }} /><span>{hp}/{held.leven} HP</span></div>
         </div>
+        <button className="regie-knop boek-knop" onClick={() => setBoek(true)} aria-label="Dagboek" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden><path d="M4 5.5C6.5 4.3 9.5 4.3 12 6c2.5-1.7 5.5-1.7 8-.5v13c-2.5-1.2-5.5-1.2-8 .5-2.5-1.7-5.5-1.7-8-.5z M12 6v13" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
+        </button>
         <UitlegKnop />
         {isHost && <button className="regie-knop" onClick={props.onRegie} aria-label="Regie" aria-haspopup="dialog">⚙</button>}
       </header>
 
       <QuestBalk state={state} />
 
-      <section className="vt-nu">
-        {st.wacht && !ongelezen(state).length ? <WachtKaart w={st.wacht} st={st} heroId={heroId} isHost={isHost} bezig={bezig} doe={doe} /> : <p className="vt-luister">Kijk en luister naar het grote scherm.</p>}
-      </section>
-
-      <section className="vt-berichten" aria-label="Alleen voor jou">
-        <h3>Alleen voor jou</h3>
-        <Geheim key={heroId} code={state.code} token={token} />
-        {berichten.length === 0 && <p className="vt-leeg">Nog geen berichten.</p>}
-        {berichten[0] && <Bericht tekst={berichten[0].tekst} nieuw={berichten[0].n === nieuw} groot />}
-        {berichten.length > 1 && (
-          <details className="vt-eerder">
-            <summary>Eerdere berichten ({berichten.length - 1})</summary>
-            {berichten.slice(1).map(b => <Bericht key={b.n} tekst={b.tekst} />)}
-          </details>
-        )}
-      </section>
-
-      {(st.ontmoet?.length ?? 0) > 0 && (
-        <section className="vt-personages" aria-label="Personages">
-          <details>
-            <summary>Personages ({st.ontmoet!.length})</summary>
-            <ul>
-              {[...st.ontmoet!].reverse().map(p => (
-                <li key={p.id}>
-                  {portretSpreker(p.id) ? <img src={portretSpreker(p.id)!} alt="" /> : <span className="vt-p-leeg">{p.naam[0]}</span>}
-                  <div><b>{p.naam}</b><span>{p.rol}</span></div>
-                </li>
-              ))}
-            </ul>
-          </details>
+      {ongelezenBerichten.length > 0 && (
+        <section className="vt-post" aria-label="Alleen voor jou">
+          <h3>Alleen voor jou</h3>
+          {[...ongelezenBerichten].reverse().map(b => <Bericht key={b.n} tekst={b.tekst} groot />)}
+          <button className="keuze-knop" onClick={leesAlles}>Gelezen</button>
         </section>
+      )}
+
+      <section className="vt-nu">
+        {st.wacht && !ongelezen(state).length
+          ? <WachtKaart w={st.wacht} st={st} heroId={heroId} isHost={isHost} bezig={bezig} doe={doe} tafelBezig={tafelBezig} />
+          : ongelezenBerichten.length === 0 && <p className="vt-luister">Kijk en luister naar het grote scherm.</p>}
+      </section>
+
+      {boek && (
+        <div className="regie boek" onClick={() => setBoek(false)}>
+          <div className="regie-paneel" role="dialog" aria-modal="true" aria-labelledby="boek-titel" onClick={e => e.stopPropagation()}>
+            <h2 id="boek-titel">Dagboek van {held.roepnaam}</h2>
+            <Geheim key={heroId} code={state.code} token={token} />
+            <h3>Berichten voor jou</h3>
+            {berichten.length === 0 && <p className="vt-leeg">Nog geen berichten.</p>}
+            <div className="boek-lijst">{berichten.map(b => <Bericht key={b.n} tekst={b.tekst} />)}</div>
+            {(st.ontmoet?.length ?? 0) > 0 && (
+              <>
+                <h3>Wie je ontmoette</h3>
+                <ul className="boek-personages">
+                  {[...st.ontmoet!].reverse().map(p => (
+                    <li key={p.id}>
+                      {portretSpreker(p.id) ? <img src={portretSpreker(p.id)!} alt="" /> : <span className="vt-p-leeg">{p.naam[0]}</span>}
+                      <div><b>{p.naam}</b><span>{p.rol}</span></div>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <button className="link" onClick={() => setBoek(false)}>Sluiten</button>
+          </div>
+        </div>
       )}
     </div>
   );
 }
 
-/** Wat je ziet als een ander aan zet is: wie het is, groot, en wat jij intussen kunt doen. */
-function AndereAanZet({ wie, tekst }: { wie: string[]; tekst: string }) {
+/** Kleine statusregel: wie is er aan zet en wat gebeurt er. Subtiel, zodat het grote scherm de aandacht houdt. */
+function Status({ wie, children }: { wie?: string[]; children: React.ReactNode }) {
   return (
-    <div className="vt-ander">
-      <div className="vt-ander-portretten">
-        {wie.map(h => <img key={h} src={`/tokens/${h}-groot.webp`} alt="" style={{ ['--kleur' as string]: getHeld(h).kleur }} />)}
-      </div>
-      <p>{tekst}</p>
-    </div>
+    <p className="vt-status">
+      {wie?.map(h => <img key={h} src={`/tokens/${h}-groot.webp`} alt="" style={{ ['--kleur' as string]: getHeld(h).kleur }} />)}
+      <span>{children}</span>
+    </p>
   );
 }
 
@@ -128,12 +152,13 @@ function Bericht({ tekst, nieuw, groot }: { tekst: string; nieuw?: boolean; groo
   );
 }
 
-function WachtKaart({ w, st, heroId, isHost, bezig, doe }: { w: Wacht; st: VerhaalStand; heroId: string; isHost: boolean; bezig: boolean; doe: (a: VerhaalActie, host?: boolean) => void }) {
+function WachtKaart({ w, st, heroId, isHost, bezig, doe, tafelBezig }: { w: Wacht; st: VerhaalStand; heroId: string; isHost: boolean; bezig: boolean; doe: (a: VerhaalActie, host?: boolean) => Promise<boolean>; tafelBezig: boolean }) {
   const [naam, setNaam] = useState('');
   switch (w.t) {
     case 'keuze': {
       const ik = w.vorm === 'stemming' || w.wie === heroId || (isHost && w.vorm === 'aanvoerder');
       const stemmen = Object.keys(w.stemmen).length;
+      if (!ik) return <Status wie={[w.wie]}>{w.vorm === 'eigen' ? `${roep(w.wie)} denkt even na.` : `${roep(w.wie)} kiest. Denk hardop mee!`}</Status>;
       return (
         <div className="vt-kaart">
           <h2>{w.vraag}</h2>
@@ -150,9 +175,7 @@ function WachtKaart({ w, st, heroId, isHost, bezig, doe }: { w: Wacht; st: Verha
                 </button>
               ))}
             </div>
-          ) : (
-            <AndereAanZet wie={[w.wie]} tekst={w.vorm === 'eigen' ? `${roep(w.wie)} denkt na...` : `${roep(w.wie)} kiest. Denk mee en overleg hardop!`} />
-          )}
+          ) : null}
           {isHost && w.vorm === 'stemming' && stemmen > 0 && <button className="link" onClick={() => doe({ soort: 'beslis' }, true)}>Niet iedereen stemt? Tel de stemmen nu.</button>}
         </div>
       );
@@ -160,19 +183,22 @@ function WachtKaart({ w, st, heroId, isHost, bezig, doe }: { w: Wacht; st: Verha
     case 'proef': {
       const mag = w.wie === 'iemand' ? Object.keys(w.worpen).length === 0 : w.wie.includes(heroId) && !w.worpen[heroId];
       const mijn = w.worpen[heroId];
-      return (
-        <div className="vt-kaart">
-          <h2>{w.vraag}</h2>
-          <p className="vt-sub">{vaardigheidEn(w.vaardigheid)} check, DC {w.dc}. Jouw bonus: {bonusTekst(getHeld(heroId).proeven[w.vaardigheid] ?? 0)}.</p>
-          {w.wie === 'iemand' && mag && <p className="vt-sub">Wie doet het? Wie het eerst gooit.</p>}
-          {w.wie !== 'iemand' && !w.wie.includes(heroId) && <AndereAanZet wie={w.wie} tekst={`${w.wie.map(roep).join(' en ')} gooit. Kijk naar het grote scherm.`} />}
-          {mag && <button className="groot vt-gooi" disabled={bezig} onClick={() => doe({ soort: 'gooi' })}><img src="/ui/d20.webp" alt="" /> Gooi d20</button>}
-          {mijn && <p className={`vt-worp ${mijn.gelukt ? 'ok' : 'mis'}`}>{mijn.d20} → {mijn.totaal}. {mijn.gelukt ? 'Gelukt!' : 'Mislukt.'}</p>}
-          {w.groep && <p className="vt-sub">{Object.keys(w.worpen).length} van {w.wie === 'iemand' ? 1 : w.wie.length} gegooid. De helft moet slagen.</p>}
-        </div>
-      );
+      const bonus = bonusTekst(getHeld(heroId).proeven[w.vaardigheid] ?? 0);
+      if (mag) {
+        // Echte worp: veeg de d20 omhoog, hij rolt over het grote scherm.
+        return (
+          <div className="vt-kaart vt-proef">
+            <p className="vt-oog">{vaardigheidEn(w.vaardigheid)} check · DC {w.dc} · jouw bonus {bonus}{w.wie === 'iemand' ? ' · wie het eerst gooit' : ''}</p>
+            <h2>{w.vraag}</h2>
+            <Werp titel="Gooi de d20" die={20} color={getHeld(heroId).kleur} onThrow={thr => doe({ soort: 'gooi', throw: thr })} />
+          </div>
+        );
+      }
+      if (mijn) return <Status wie={[heroId]}>{tafelBezig ? 'Je steen rolt. Kijk naar het grote scherm!' : `Je gooide ${mijn.d20}, samen ${mijn.totaal}. ${mijn.gelukt ? 'Gelukt!' : 'Mislukt.'}${w.groep ? ` ${Object.keys(w.worpen).length} van ${w.wie === 'iemand' ? 1 : w.wie.length} gegooid.` : ''}`}</Status>;
+      return <Status wie={w.wie === 'iemand' ? undefined : w.wie}>{w.wie === 'iemand' ? 'Er is al gegooid. Kijk naar het grote scherm.' : `${w.wie.map(roep).join(' en ')} gooit. Kijk naar het grote scherm.`}</Status>;
     }
     case 'benoem':
+      if (w.wie !== heroId && !isHost) return <Status wie={[w.wie]}>{roep(w.wie)} kiest een naam. Roep gerust ideeën!</Status>;
       return (
         <div className="vt-kaart">
           <h2>{w.vraag}</h2>
@@ -186,7 +212,7 @@ function WachtKaart({ w, st, heroId, isHost, bezig, doe }: { w: Wacht; st: Verha
                 <button className="keuze-knop" disabled={bezig || !naam.trim()}>OK</button>
               </form>
             </>
-          ) : <AndereAanZet wie={[w.wie]} tekst={`${roep(w.wie)} kiest een naam. Roep gerust ideeën!`} />}
+          ) : null}
         </div>
       );
     case 'raadsel': {
@@ -210,10 +236,10 @@ function WachtKaart({ w, st, heroId, isHost, bezig, doe }: { w: Wacht; st: Verha
     }
     case 'gesprek': {
       const ik = w.wie === heroId || isHost;
+      if (!ik) return <Status wie={[w.wie]}>In gesprek met {w.met}. {roep(w.wie)} voert het woord.</Status>;
       return (
         <div className="vt-kaart">
-          <h2>In gesprek met {w.met}</h2>
-          <p className="vt-sub">{roep(w.wie)} voert het woord. De rest: fluister je voorstel!</p>
+          <p className="vt-oog">In gesprek met {w.met} · {w.wie === heroId ? 'jij voert het woord' : `${roep(w.wie)} voert het woord`}</p>
           {ik ? (
             <div className="vt-opties">
               {w.antwoorden.map(a => (

@@ -1232,17 +1232,20 @@ img.tint-wit { filter: saturate(.2) brightness(1.4) drop-shadow(0 2px 3px #000c)
 @media (min-height: 1000px) { .proef { --proef-schaal: .55; } }
 
 /* -- verhaal: wie er is staat op de kaart; wie spreekt licht op */
-.vb-veld { position: absolute; left: 50%; top: 21%; transform: translateX(-50%); width: 62%; height: 44%; display: grid; grid-template-rows: 1fr 1fr; align-items: center; pointer-events: none; }
-.vb-rij { display: flex; justify-content: center; gap: calc(var(--u) * 3); }
-.vb-figuur { position: relative; display: grid; justify-items: center; gap: calc(var(--u) * .3); transition: transform .35s cubic-bezier(.2, .9, .3, 1.3), filter .35s, opacity .35s; animation: figuur-in .6s cubic-bezier(.2, .9, .3, 1.2) backwards; }
-.vb-figuur img { width: calc(var(--u) * 7); height: calc(var(--u) * 7); border-radius: 50%; object-fit: cover; }
-.vb-figuur.npc img { background: radial-gradient(#5a3a22, #2a1a0f); box-shadow: 0 0 0 calc(var(--u) * .25) #c8944a, 0 calc(var(--u) * .5) calc(var(--u) * 1.4) #000c; }
-.vb-figuur.held img { width: calc(var(--u) * 6); height: calc(var(--u) * 6); filter: drop-shadow(0 calc(var(--u) * .4) calc(var(--u) * .6) #000c); background: radial-gradient(circle, color-mix(in srgb, var(--kleur) 45%, transparent), transparent 70%); }
-.vb-figuur span { font: 800 calc(var(--u) * 1) / 1 var(--serif); color: #fff1d0; text-shadow: 0 1px 3px #000, 0 0 6px #000; white-space: nowrap; }
+.verhaal-beeld { container-type: size; }
+/* Het veld ligt precies over het scènebeeld (16:9, passend in het scherm): plekken in procenten kloppen dan altijd. */
+.vb-veld { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 100%; width: min(100cqw, 100cqh * 16 / 9); aspect-ratio: 16 / 9; pointer-events: none; --schaal: 1; }
+.vb-figuur { position: absolute; width: 0; height: 0; display: grid; justify-items: center; align-content: center; transition: scale .35s cubic-bezier(.2, .9, .3, 1.3), filter .35s, opacity .35s, left .6s, top .6s; animation: figuur-in .6s cubic-bezier(.2, .9, .3, 1.2) backwards; }
+.vb-figuur img { width: calc(var(--u) * 6 * var(--schaal)); height: calc(var(--u) * 6 * var(--schaal)); max-width: none; object-fit: cover; transition: transform .6s ease; }
+.vb-figuur.npc.portret img { width: calc(var(--u) * 5.4 * var(--schaal)); height: calc(var(--u) * 5.4 * var(--schaal)); border-radius: 50%; background: radial-gradient(#5a3a22, #2a1a0f); box-shadow: 0 0 0 calc(var(--u) * .22) #c8944a, 0 calc(var(--u) * .5) calc(var(--u) * 1.4) #000c; }
+.vb-figuur.npc.token img { filter: drop-shadow(0 calc(var(--u) * .4) calc(var(--u) * .6) #000c); }
+.vb-figuur.held img { filter: drop-shadow(0 calc(var(--u) * .4) calc(var(--u) * .6) #000c); }
+.vb-figuur.held::before { content: ''; position: absolute; width: calc(var(--u) * 5.2 * var(--schaal)); height: calc(var(--u) * 5.2 * var(--schaal)); border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--kleur) 55%, transparent) 30%, transparent 70%); }
+.vb-figuur span { position: absolute; top: calc(var(--u) * 3.1 * var(--schaal)); font: 800 calc(var(--u) * 1) / 1 var(--serif); color: #fff1d0; text-shadow: 0 1px 3px #000, 0 0 6px #000; white-space: nowrap; }
 .vb-veld.iemand-spreekt .vb-figuur:not(.spreekt) { filter: saturate(.6) brightness(.75); }
-.vb-figuur.spreekt { transform: scale(1.22); z-index: 1; }
-.vb-figuur.spreekt img { box-shadow: 0 0 0 calc(var(--u) * .3) var(--gold), 0 0 calc(var(--u) * 3) #ffd27acc; }
-.vb-figuur.held.spreekt img { filter: drop-shadow(0 0 calc(var(--u) * 1.2) #ffd27a); }
+.vb-figuur.spreekt { scale: 1.22; z-index: 1; }
+.vb-figuur.npc.portret.spreekt img { box-shadow: 0 0 0 calc(var(--u) * .3) var(--gold), 0 0 calc(var(--u) * 3) #ffd27acc; }
+.vb-figuur.held.spreekt img, .vb-figuur.npc.token.spreekt img { filter: drop-shadow(0 0 calc(var(--u) * 1.2) #ffd27a); }
 .vb-figuur.spreekt::after { content: '…'; position: absolute; top: calc(var(--u) * -1.4); right: calc(var(--u) * -1.2); padding: 0 calc(var(--u) * .6); border-radius: calc(var(--u) * 1); background: #f3e4c4; color: var(--inkt); font: 800 calc(var(--u) * 1.3) / 1.1 var(--serif); animation: wolk 1s ease-in-out infinite alternate; }
 @keyframes figuur-in { from { opacity: 0; transform: translateY(calc(var(--u) * 1)) scale(.8); } }
 @keyframes wolk { to { transform: translateY(calc(var(--u) * -.3)); } }
@@ -1296,10 +1299,24 @@ img.tint-wit { filter: saturate(.2) brightness(1.4) drop-shadow(0 2px 3px #000c)
 .held-intro { text-align: left; justify-self: stretch; }
 .held-intro h2, .intro-sub { text-align: center; }
 .woordenlijst { text-align: left; }
-.scene-kiezer { display: grid; gap: 6px; margin-top: 6px; }
-.scene-kiezer summary { cursor: pointer; font-weight: 800; color: var(--gold); padding: 6px 0; }
-.scene-kiezer[open] { gap: 6px; }
-.scene-kiezer > b { margin-top: 6px; font: 800 14px var(--serif); color: #c8b89a; }
+/* Gastheermenu: springen naar een scène of gevecht. Twee nette lijsten, gelijke rijen, geen houten platen. */
+.scene-kiezer { margin-top: 8px; border-radius: 12px; background: linear-gradient(#33200f, #24160c); color: var(--ink); box-shadow: inset 0 0 0 1px #c8944a55; }
+.scene-kiezer summary { cursor: pointer; padding: 13px 14px; font: 800 16px var(--sans); color: var(--gold); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.scene-kiezer summary::-webkit-details-marker { display: none; }
+.scene-kiezer summary::after { content: '▾'; transition: rotate .2s; }
+.scene-kiezer[open] summary::after { rotate: 180deg; }
+.scene-kiezer .regie-uitleg { margin: 0 14px 10px; color: var(--mute); opacity: 1; }
+.sk-kolommen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 10px 12px; align-items: start; }
+.sk-kolommen h3 { margin: 0 0 6px; padding: 0 4px 5px; font: 800 12px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #e8c88a; border-bottom: 1px solid #c8944a55; }
+.sk-kolommen ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.scene-kiezer .sk-kolommen button:not(.groot) { width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 10px; border: 0; border-radius: 9px; background: #f3e4c414; color: var(--ink); font: 700 14.5px / 1.2 var(--sans); text-align: left; text-shadow: none; filter: none; transform: none; box-shadow: inset 0 0 0 1px #c8944a33; }
+.scene-kiezer .sk-kolommen button:not(.groot)::before { content: none; display: none; }
+.scene-kiezer .sk-kolommen button:not(.groot) em { flex: none; font-style: normal; color: #c8944a; font-weight: 800; }
+.scene-kiezer .sk-kolommen button:not(.groot).zeker { background: linear-gradient(#c2402c, #7a1a10); box-shadow: inset 0 0 0 1.5px #ffb08a; }
+.scene-kiezer .sk-kolommen button:not(.groot).zeker em { color: #fff; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+.regie-knoppen .scene-kiezer { text-align: left; }
+.geluid-status { margin: -2px 0 4px !important; padding: 8px 10px; border-radius: 9px; background: #7a1a1040; box-shadow: inset 0 0 0 1px #ffb08a66; color: #ffd9c8 !important; font-size: 13.5px !important; line-height: 1.35; }
+.geluid-status.aan { background: none; box-shadow: none; padding: 0 2px; color: #a8d890 !important; }
 .lopen-wissel { display: flex; justify-content: center; gap: 4px; padding: 3px; margin: 0 auto 6px; border-radius: 99px; background: #1b120bcc; box-shadow: inset 0 0 0 1px #c8944a66; width: max-content; }
 .lopen-wissel button { border: 0; padding: 6px 16px; border-radius: 99px; background: transparent; color: #f3e4c4; font-weight: 700; }
 .lopen-wissel button.aan { background: var(--gold); color: #1b120b; }
@@ -1313,3 +1330,36 @@ img.tint-wit { filter: saturate(.2) brightness(1.4) drop-shadow(0 2px 3px #000c)
 .casten-uitleg { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.45; display: grid; gap: 4px; }
 /* Regiepaneel is langer dan een telefoon: laat het scrollen, anders vallen Sluiten en de schermkeuzes weg. */
 .regie-paneel { max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; }
+
+/* -- derde ronde (16 dec): menigte als losse mensen, dobbelstenen boven het scènebeeld */
+.vb-menigte { position: absolute; inset: 0; }
+.vb-burger { position: absolute; width: 0; height: 0; display: grid; place-items: center; animation: burger-wieg 4s ease-in-out infinite alternate; }
+.vb-burger svg { width: calc(var(--u) * 3.3 * var(--maat, 1)); height: calc(var(--u) * 3.3 * var(--maat, 1)); max-width: none; overflow: visible; rotate: var(--kijk, 0deg); filter: saturate(.9) drop-shadow(0 calc(var(--u) * .15) calc(var(--u) * .3) #0008); }
+@keyframes burger-wieg { from { transform: translate(calc(var(--u) * -.12), 0) rotate(-4deg); } to { transform: translate(calc(var(--u) * .12), calc(var(--u) * .08)) rotate(4deg); } }
+.vb-menigte.roept .vb-burger { animation-name: burger-roep; animation-duration: .5s !important; }
+@keyframes burger-roep { from { transform: scale(1) rotate(-5deg); } to { transform: scale(1.18) rotate(5deg); } }
+.vb-veld.iemand-spreekt .vb-menigte:not(.roept) { filter: saturate(.7) brightness(.8); transition: filter .35s; }
+@media (prefers-reduced-motion: reduce) { .vb-burger { animation: none; } }
+/* In het verhaal ligt het doorzichtige speelveld boven het scènebeeld: alleen de dobbelstenen zijn erop te zien. */
+.tafel.in-verhaal .tafel-canvas { z-index: 5; pointer-events: none; }
+
+/* ---- ronde 3: rustige telefoon tijdens het verhaal ---- */
+.vt-status { margin: 0; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 6px; color: var(--mute); font: italic 600 15px / 1.35 var(--serif); text-align: center; }
+.vt-status img { flex: none; width: 26px; height: 26px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--kleur, #c8944a); }
+.vt-oog { margin: 0; color: var(--mute); font: 700 12px / 1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+.vt-post { display: grid; gap: 8px; margin: 8px 0; padding: 12px; border-radius: 14px; background: #2a1a0fee; box-shadow: inset 0 0 0 1.5px var(--gold), 0 0 18px #ffd27a33; }
+.vt-post h3 { margin: 0; font: 800 12px / 1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.boek-knop svg { width: 22px; height: 22px; display: block; }
+.boek .regie-paneel h3 { margin: 14px 0 6px; font: 800 12px / 1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.boek-lijst { display: grid; gap: 8px; }
+.vt-leeg { margin: 0; color: var(--mute); font: 500 14px var(--sans); }
+.boek-personages { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.boek-personages li { display: flex; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 10px; background: #2a1a0fcc; box-shadow: inset 0 0 0 1px #c8944a44; }
+.boek-personages img, .boek-personages .vt-p-leeg { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: radial-gradient(#5a3a22, #2a1a0f); box-shadow: 0 0 0 2px #c8944a; display: grid; place-items: center; font: 800 20px var(--serif); color: var(--gold); }
+.boek-personages li div { display: flex; flex-direction: column; gap: 2px; }
+.boek-personages b { font: 700 15px var(--serif); color: var(--ink); }
+.boek-personages li span { font: 500 13px / 1.3 var(--sans); color: var(--mute); }
+
+/* Groot scherm: "In gesprek met ..." is een regel, geen bord. */
+.vb-bord.stil { right: auto; left: 50%; top: auto; bottom: calc(var(--u) * 10.4); transform: translateX(-50%); width: auto; max-width: 70%; padding: calc(var(--u) * .35) calc(var(--u) * 1.4); background: #140b05b8; color: #e9d7b4; border-radius: 999px; box-shadow: none; white-space: nowrap; }
+.vb-bord.stil, .vb-bord.stil p { font: italic 600 calc(var(--u) * 1.15) / 1.3 var(--serif); }

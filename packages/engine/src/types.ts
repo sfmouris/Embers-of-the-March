@@ -72,7 +72,8 @@ export interface Throw {
   power: number;
 }
 
-export type RollKind = 'aanval' | 'redding' | 'schade' | 'genezing' | 'initiatief';
+/** proef = vaardigheidsworp in het verhaal (outcome 'gelukt' of 'mislukt', vs = DC) */
+export type RollKind = 'aanval' | 'redding' | 'schade' | 'genezing' | 'initiatief' | 'proef';
 
 /** Vijandbeurt: snel = de beamer speelt het sneller af (zie timing.ts). */
 export type GameEventBody = GameEventKern & { snel?: boolean };

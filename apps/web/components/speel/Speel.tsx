@@ -31,6 +31,9 @@ import { authHeader, useAccount } from '@/lib/client/auth';
 import { Inloggen, KiesNaam } from '@/components/account/Inloggen';
 import type { PublicState } from '@/lib/shared/net';
 import { VerhaalTel } from './Verhaal';
+import { Werp, vibrate } from './Werp';
+import { useWakker } from '@/lib/client/wakker';
+import { tafelSpeelt, useNow } from '@/lib/client/tafelTijd';
 import { Geheim } from './Geheim';
 import { HeldIntro, UitlegKnop } from './Uitleg';
 import { GEVECHT_KEUZE, SCENE_KEUZE } from '@/lib/shared/scenes';
@@ -126,14 +129,6 @@ function portret(u: Unit): string {
   return `/tokens/${id}-groot.webp`;
 }
 
-const vibrate = (p: number | number[]) => {
-  try {
-    navigator.vibrate?.(p);
-  } catch {
-    /* niet elke telefoon kan trillen */
-  }
-};
-
 export default function Speel({ code }: { code: string }) {
   const account = useAccount();
   if (account.laden) return <div className="tel"><div className="tel-midden">Even laden...</div></div>;
@@ -143,6 +138,8 @@ export default function Speel({ code }: { code: string }) {
 }
 
 function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: string }) {
+  // Het scherm blijft aan zolang je meespeelt: niet steeds ontgrendelen.
+  useWakker();
   const helden = useHelden(code);
   const { token, heroId, setHeroId, mijn } = helden;
   const [erbij, setErbij] = useState(false);
@@ -293,7 +290,7 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
         )}
         <VerderBalk state={state} isHost={isHost} tafel={room.tafel} onVerder={alles => act({ t: 'gelezen', token: hostToken, alles })} />
         {state.phase === 'verhaal' && state.verhaal ? (
-          <VerhaalTel state={state} heroId={me.heroId} token={token} hostToken={hostToken} isHost={isHost} act={act} onRegie={() => setRegieOpen(true)} />
+          <VerhaalTel state={state} heroId={me.heroId} token={token} hostToken={hostToken} isHost={isHost} act={act} onRegie={() => setRegieOpen(true)} busyUntil={room.busyUntil} tafel={room.tafel} />
         ) : (
           <Gevecht state={state} heroId={me.heroId} token={token} hostToken={hostToken} act={act} busyUntil={room.busyUntil} tafel={room.tafel} sendCursor={room.sendCursor} feed={feed} isHost={isHost} />
         )}
@@ -308,6 +305,7 @@ function SpeelTafel({ code, uid, naam }: { code: string; uid?: string; naam: str
             </label>
             <VolumeRij label="Muziek" waarde={state.settings.muziek ?? GELUID_STANDAARD.muziek} onMin={() => act({ t: 'regie', token: hostToken, actie: 'muziek-' })} onPlus={() => act({ t: 'regie', token: hostToken, actie: 'muziek+' })} />
             <VolumeRij label="Effecten" waarde={state.settings.effecten ?? GELUID_STANDAARD.effecten} onMin={() => act({ t: 'regie', token: hostToken, actie: 'effecten-' })} onPlus={() => act({ t: 'regie', token: hostToken, actie: 'effecten+' })} />
+            <GeluidStatus tafel={room.tafel} />
             <SchermKeuze tv={state.settings.scherm === 'tv'} onScherm={() => act({ t: 'regie', token: hostToken, actie: 'scherm' })} />
             <Casten aan={!!state.settings.casten} onWissel={() => act({ t: 'regie', token: hostToken, actie: 'casten' })} onTest={() => room.sendCursor({ heroId: '@gastheer', mode: 'geluidtest', x: 0, y: 0 })} />
             <SceneKiezer onKies={actie => { setRegieOpen(false); void act({ t: 'regie', token: hostToken, actie }); }} />
@@ -477,6 +475,15 @@ function VolumeRij({ label, waarde, onMin, onPlus }: { label: string; waarde: nu
   );
 }
 
+/** Laat de gastheer zien of het grote scherm al geluid geeft. Browsers willen daar eerst één klik of toets. */
+function GeluidStatus({ tafel }: { tafel: RoomHandle['tafel'] }) {
+  const leeft = !!tafel && performance.now() - tafel.op < 6000;
+  if (!leeft || tafel!.geluid === undefined) return null;
+  return tafel!.geluid
+    ? <p className="geluid-status aan">Geluid op het grote scherm staat aan.</p>
+    : <p className="geluid-status">Het grote scherm geeft nog geen geluid. De browser wil daar eerst één klik of toets: klik één keer in dat venster.</p>;
+}
+
 /** Casten naar een Chromecast: lichter beeld op het grote scherm, korte uitleg en een geluidstest. */
 function Casten({ aan, onWissel, onTest }: { aan: boolean; onWissel: () => void; onTest: () => void }) {
   const [uitleg, setUitleg] = useState(false);
@@ -534,21 +541,6 @@ function TafelPlan({ state, heroId }: { state: PublicState; heroId: string }) {
 
 
 // ------------------------------------------------------------------ gevecht
-
-/** Het grote scherm meldt dat het nog animeert (seintje niet ouder dan 5 seconden). */
-function tafelSpeelt(t: RoomHandle['tafel'], now = performance.now()) {
-  return !!t && now - t.op < 5000 && t.bezig;
-}
-
-function useNow(active: boolean) {
-  const [now, setNow] = useState(() => performance.now());
-  useEffect(() => {
-    if (!active) return;
-    const t = setInterval(() => setNow(performance.now()), 200);
-    return () => clearInterval(t);
-  }, [active]);
-  return now;
-}
 
 function Gevecht(props: {
   state: PublicState;
@@ -615,7 +607,8 @@ function Gevecht(props: {
   if (!me) return <div className="tel-midden">Je held doet niet mee in deze scène.</div>;
   const held = getHeld(heroId);
 
-  if (state.phase === 'afloop' && state.afloop) {
+  // De afloop pas tonen als het grote scherm het gevecht helemaal heeft laten zien: geen spoiler op de telefoon.
+  if (state.phase === 'afloop' && state.afloop && !waiting) {
     return (
       <div className="afloop-tel">
         <h1>{state.afloop.result === 'gewonnen' ? 'Overwinning!' : 'Verslagen'}</h1>
@@ -805,6 +798,7 @@ function Gevecht(props: {
           </label>
           <VolumeRij label="Muziek" waarde={state.settings.muziek ?? GELUID_STANDAARD.muziek} onMin={() => act({ t: 'regie', token: hostToken, actie: 'muziek-' })} onPlus={() => act({ t: 'regie', token: hostToken, actie: 'muziek+' })} />
           <VolumeRij label="Effecten" waarde={state.settings.effecten ?? GELUID_STANDAARD.effecten} onMin={() => act({ t: 'regie', token: hostToken, actie: 'effecten-' })} onPlus={() => act({ t: 'regie', token: hostToken, actie: 'effecten+' })} />
+          <GeluidStatus tafel={props.tafel} />
           <SchermKeuze tv={state.settings.scherm === 'tv'} onScherm={() => act({ t: 'regie', token: hostToken, actie: 'scherm' })} />
           <Casten aan={!!state.settings.casten} onWissel={() => act({ t: 'regie', token: hostToken, actie: 'casten' })} onTest={() => sendCursor({ heroId: '@gastheer', mode: 'geluidtest', x: 0, y: 0 })} />
         </Regie>
@@ -888,14 +882,29 @@ function Regie({ onClose, children }: { onClose: () => void; children: ReactNode
 
 /** Gastheermenu: spring naar een scène of meteen naar een gevecht. */
 function SceneKiezer({ onKies }: { onKies: (actie: `naar:${string}`) => void }) {
+  const [zeker, setZeker] = useState<string | null>(null);
+  const rij = (actie: `naar:${string}`, naam: string) => (
+    <li key={actie}>
+      <button className={zeker === actie ? 'zeker' : ''} onClick={() => { if (zeker === actie) { setZeker(null); onKies(actie); } else setZeker(actie); }}>
+        <span>{naam}</span>
+        <em>{zeker === actie ? 'Tik nog eens' : '›'}</em>
+      </button>
+    </li>
+  );
   return (
     <details className="scene-kiezer">
       <summary>Ga naar scène of gevecht</summary>
       <p className="regie-uitleg">Het verhaal springt meteen. Leven, vlaggen en voorwerpen blijven zoals ze zijn.</p>
-      <b>Verhaal</b>
-      {SCENE_KEUZE.map(k => <RegieKnop key={k.id} label={k.naam} onClick={() => onKies(`naar:scene:${k.id}`)} />)}
-      <b>Gevecht</b>
-      {GEVECHT_KEUZE.map(k => <RegieKnop key={k.id} label={k.naam} onClick={() => onKies(`naar:gevecht:${k.id}`)} />)}
+      <div className="sk-kolommen">
+        <section>
+          <h3>Verhaal</h3>
+          <ul>{SCENE_KEUZE.map(k => rij(`naar:scene:${k.id}`, k.naam))}</ul>
+        </section>
+        <section>
+          <h3>Gevecht</h3>
+          <ul>{GEVECHT_KEUZE.map(k => rij(`naar:gevecht:${k.id}`, k.naam))}</ul>
+        </section>
+      </div>
     </details>
   );
 }
@@ -1375,58 +1384,3 @@ function Gooien({ v, color, doel, onBack, onThrow }: { v: Vaardigheid; color: st
   return <Werp titel={`${v.naam}${doel ? ` op ${doel}` : ''}: gooi de d${die}`} die={die} color={color} onBack={onBack} onThrow={onThrow} />;
 }
 
-/** Een steen om omhoog te vegen. Zonder onBack is er geen terugknop (Initiative). */
-function Werp({ titel, die, color, onBack, onThrow }: { titel: string; die: number; color: string; onBack?: () => void; onThrow: (t: Throw) => Promise<boolean> }) {
-  const [drag, setDrag] = useState({ x: 0, y: 0 });
-  const [gone, setGone] = useState(false);
-  const [hint, setHint] = useState('Veeg de steen omhoog, de tafel op');
-  const s = useRef<{ x: number; y: number; t: number } | null>(null);
-  const terugzetten = () => {
-    s.current = null;
-    setDrag({ x: 0, y: 0 });
-  };
-  return (
-    <div className="modus gooi">
-      <p className="modus-titel">{titel}</p>
-      <div
-        className="gooivlak"
-        onPointerDown={e => {
-          if (gone) return;
-          (e.target as HTMLElement).setPointerCapture(e.pointerId);
-          s.current = { x: e.clientX, y: e.clientY, t: performance.now() };
-        }}
-        onPointerMove={e => s.current && setDrag({ x: e.clientX - s.current.x, y: Math.min(40, e.clientY - s.current.y) })}
-        onPointerCancel={terugzetten}
-        onPointerUp={async e => {
-          const st = s.current;
-          s.current = null;
-          if (!st) return;
-          const dx = e.clientX - st.x;
-          const dy = e.clientY - st.y;
-          const dt = Math.max(60, performance.now() - st.t);
-          if (dy > -60) {
-            setDrag({ x: 0, y: 0 });
-            setHint('Harder omhoog vegen!');
-            return;
-          }
-          const len = Math.hypot(dx, dy);
-          const power = Math.min(1, len / dt / 2 + 0.2);
-          setGone(true);
-          vibrate([30, 40, 20]);
-          const ok = await onThrow({ dx: dx / len, dy: dy / len, power });
-          if (!ok) {
-            setGone(false);
-            setDrag({ x: 0, y: 0 });
-          }
-        }}
-      >
-        <div className={`steen ${gone ? 'weg' : ''}`} style={{ transform: gone ? undefined : `translate(${drag.x}px, ${drag.y}px) rotate(${drag.x / 3}deg)`, ['--steenkleur' as string]: color }}>
-          <img src="/ui/d20.webp" alt="" draggable={false} />
-          <b>d{die}</b>
-        </div>
-        <span className="gooi-hint" aria-live="polite">{gone ? 'Kijk naar het grote scherm!' : hint}</span>
-      </div>
-      {!gone && onBack && <div className="modus-knoppen"><button onClick={onBack}>Terug</button></div>}
-    </div>
-  );
-}
