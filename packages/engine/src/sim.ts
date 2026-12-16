@@ -1,10 +1,12 @@
 /**
  * Nagespeelde gevechten met domme helden, voor de balans.
- * Gebruik: pnpm --filter @embers/engine sim [aantal] [helden,komma,gescheiden]
+ * Gebruik: pnpm --filter @embers/engine sim [aantal] [helden,komma,gescheiden] [gevecht]
+ * Of alle gevechten bij 1 tot 4 helden: pnpm --filter @embers/engine sim tabel [aantal] [oud]
  */
 import { getHeld, getVaardigheid } from '@embers/content';
 import { applyCommand, createGame, GameError, abilityBlock } from './index';
 import { adjacent, distM, hasSight, reachable, terrainOf, unkey } from './grid';
+import { knoppen } from './schaal';
 import type { GameState, Unit } from './types';
 
 function tryCmd(s: GameState, cmd: Parameters<typeof applyCommand>[1]): GameState {
@@ -68,8 +70,8 @@ function heroTurn(s: GameState, h: Unit): GameState {
   return tryCmd(s, { t: 'endTurn', token });
 }
 
-export function simulate(heroes: string[], seed: number) {
-  let s = createGame('SIM', seed);
+export function simulate(heroes: string[], seed: number, sceneId = 'taverne') {
+  let s = createGame('SIM', seed, sceneId);
   for (const h of heroes) s = applyCommand(s, { t: 'join', heroId: h, name: h, token: `t-${h}` }).state;
   s = applyCommand(s, { t: 'start', token: `t-${heroes[0]}` }).state;
   s = applyCommand(s, { t: 'regie', token: `t-${heroes[0]}`, actie: 'initiatief' }).state;
@@ -86,17 +88,56 @@ export function simulate(heroes: string[], seed: number) {
     if (s.version === before) s = tryCmd(s, { t: 'endTurn', token: `t-${next.id}` });
   }
   const downs = s.events.filter(e => e.t === 'down').length;
-  return { result: s.afloop?.result ?? 'onbeslist', rounds: s.round, downs, devos: s.flags.devos_leeft, fire: s.fire.length, schade };
+  const hs = s.units.filter(u => u.side === 'held');
+  const verlies = 1 - hs.reduce((a, u) => a + Math.max(0, u.hp), 0) / hs.reduce((a, u) => a + u.maxHp, 0);
+  return { verlies, result: s.afloop?.result ?? 'onbeslist', rounds: s.round, downs, devos: s.flags.devos_leeft, fire: s.fire.length, schade };
+}
+
+const HELDEN = ['bram', 'mus', 'gerda', 'aelwen'];
+function groepen(k: number): string[][] {
+  const uit: string[][] = [];
+  const stap = (i: number, c: string[]) => {
+    if (c.length === k) { uit.push(c); return; }
+    for (let j = i; j < HELDEN.length; j++) stap(j + 1, [...c, HELDEN[j]]);
+  };
+  stap(0, []);
+  return uit;
+}
+
+/** Elk gevecht met 1, 2, 3 en 4 helden, over alle samenstellingen: is de druk gelijk? */
+function tabel(n: number) {
+  console.log('Per gevecht en aantal helden: gewonnen %, deel van het leven kwijt %, keer neer per held');
+  for (const sc of ['proloog_markt', 'taverne', 'riool', 'knekelhof', 'smidswijk', 'sterrentoren', 'grot_voorhal', 'grot_ysolde']) {
+    const cellen: string[] = [];
+    for (let k = 1; k <= 4; k++) {
+      let won = 0, tot = 0, neer = 0, kwijt = 0;
+      for (const g of groepen(k)) {
+        for (let i = 0; i < n; i++) {
+          const r = simulate(g, 500 + i, sc);
+          tot++;
+          if (r.result === 'gewonnen') won++;
+          neer += r.downs / k;
+          kwijt += r.verlies;
+        }
+      }
+      cellen.push(`${k}: ${Math.round((won / tot) * 100)}% / ${Math.round((kwijt / tot) * 100)}% / ${(neer / tot).toFixed(2)}`);
+    }
+    console.log(`  ${sc.padEnd(14)} ${cellen.join('   ')}`);
+  }
 }
 
 const isMain = process.argv[1]?.endsWith('sim.ts');
-if (isMain) {
+if (isMain && process.argv[2] === 'tabel') {
+  if (process.argv[4] === 'oud') knoppen.aan = false;
+  tabel(Number(process.argv[3] ?? 40));
+} else if (isMain) {
   const n = Number(process.argv[2] ?? 300);
   const heroes = (process.argv[3] ?? 'bram,mus,gerda,aelwen').split(',');
-  const res = Array.from({ length: n }, (_, i) => simulate(heroes, 1000 + i));
+  const scene = process.argv[4] ?? 'taverne';
+  const res = Array.from({ length: n }, (_, i) => simulate(heroes, 1000 + i, scene));
   const won = res.filter(r => r.result === 'gewonnen').length;
   const avg = (f: (r: (typeof res)[0]) => number) => (res.reduce((a, r) => a + f(r), 0) / n).toFixed(1);
-  console.log(`${heroes.join(', ')}: ${n} gevechten`);
+  console.log(`${heroes.join(', ')} in ${scene}: ${n} gevechten`);
   console.log(`  gewonnen ${((won / n) * 100).toFixed(0)}%, gemiddeld ${avg(r => r.rounds)} rondes, ${avg(r => r.downs)} keer een held neer`);
   console.log(`  schade per held: ${heroes.map(h => `${h} ${avg(r => r.schade[h] ?? 0)}`).join(', ')}`);
   console.log(`  De Vos leeft ${((res.filter(r => r.devos).length / n) * 100).toFixed(0)}%, brandende vakken aan het eind ${avg(r => r.fire)}`);

@@ -111,9 +111,9 @@ describe('gevecht', () => {
     expect(s.round).toBe(0);
     expect(() => applyCommand(s, { t: 'endTurn', token: 'tok-mus' })).toThrow('Initiative');
   });
-  it('minder helden, minder vijanden', () => {
+  it('minder helden, minder vijanden (twee helden: twee Sellswords en een Thug)', () => {
     const s = run(lobby(['bram', 'mus']), { t: 'start', token: 'tok-bram' });
-    expect(s.units.filter(u => u.side === 'vijand')).toHaveLength(4);
+    expect(s.units.filter(u => u.side === 'vijand')).toHaveLength(3);
   });
   it('na alle Initiative-worpen: één volgorde, helden en vijanden door elkaar, precies één aan zet', () => {
     const s = vecht();

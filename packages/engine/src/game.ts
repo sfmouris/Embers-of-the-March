@@ -6,6 +6,7 @@ import {
 } from '@embers/rules-5e';
 import { getHeld, getMonster, getScene, getVaardigheid, content, type Vaardigheid } from '@embers/content';
 import { makeRand } from './rng';
+import { extraLeven, opstaan, schaalGroep } from './schaal';
 import {
   adjacent,
   areaFor,
@@ -302,8 +303,9 @@ function freshTurn(u: Unit) {
   u.turn = { move: u.speed, action: 1, bonus: 1, done: false, sneak: false };
 }
 
-function makeHero(id: string, c: [number, number], hp?: number): Unit {
+function makeHero(id: string, c: [number, number], hp?: number, extra = 0): Unit {
   const h = getHeld(id);
+  const max = h.leven + extra;
   const u: Unit = {
     id,
     side: 'held',
@@ -312,8 +314,9 @@ function makeHero(id: string, c: [number, number], hp?: number): Unit {
     short: h.roepnaam,
     x: c[0],
     y: c[1],
-    hp: Math.max(1, Math.min(h.leven, hp ?? h.leven)),
-    maxHp: h.leven,
+    // Het verhaal rekent met het gewone leven; het extra leven van een kleine groep telt naar rato mee.
+    hp: Math.max(1, Math.min(max, Math.round(((hp ?? h.leven) * max) / h.leven))),
+    maxHp: max,
     ac: h.pantser,
     speed: h.snelheid,
     color: h.kleur,
@@ -331,8 +334,9 @@ function makeHero(id: string, c: [number, number], hp?: number): Unit {
   return u;
 }
 
-export function makeMonster(monsterId: string, id: string, c: [number, number]): Unit {
+export function makeMonster(monsterId: string, id: string, c: [number, number], schaal?: { leven: number; minder: boolean }): Unit {
   const m = getMonster(monsterId);
+  const leven = Math.max(1, Math.round(m.leven * (schaal?.leven ?? 1)));
   // Nummer uit het id (huurling_2 -> Huurling 2), zodat spelers vijanden uit elkaar houden.
   const nr = /_(?:r\d+_)?(\d+)$/.exec(id)?.[1];
   const short = nr ? `${m.naam} ${nr}` : m.naam;
@@ -344,8 +348,10 @@ export function makeMonster(monsterId: string, id: string, c: [number, number]):
     short,
     x: c[0],
     y: c[1],
-    hp: m.leven,
-    maxHp: m.leven,
+    hp: leven,
+    maxHp: leven,
+    ...(schaal && schaal.leven < 1 ? { kracht: schaal.leven } : {}),
+    ...(schaal?.minder ? { minder: true, meervoudig: Math.ceil(m.meervoudig / 2) } : {}),
     ac: m.pantser,
     speed: m.snelheid,
     color: m.kleur,
@@ -374,14 +380,14 @@ function startScene(ctx: Ctx) {
   const scene = getScene(s.sceneId);
   const n = s.players.length;
   s.units = [];
-  for (const p of s.players) s.units.push(makeHero(p.heroId, scene.helden[p.heroId] ?? [1, 1], s.verhaal?.hp[p.heroId]));
+  for (const p of s.players) s.units.push(makeHero(p.heroId, scene.helden[p.heroId] ?? [1, 1], s.verhaal?.hp[p.heroId], extraLeven(n)));
+  s.opgestaan = 0;
   // Vaste volgorde van de helden, zoals in de content.
   const order = content.helden.map(h => h.id);
   s.units.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   let i = 0;
-  for (const v of scene.vijanden) {
-    if (v.vanafHelden > n || !allesKlopt(s, v.als)) continue;
-    const u = makeMonster(v.monster, v.id ?? `${v.monster}_${++i}`, v.cel);
+  for (const { v, leven, minder } of schaalGroep(scene.vijanden.filter(v => allesKlopt(s, v.als)), n)) {
+    const u = makeMonster(v.monster, v.id ?? `${v.monster}_${++i}`, v.cel, { leven, minder });
     if (v.gedrag) u.gedrag = v.gedrag;
     s.units.push(u);
   }
@@ -609,11 +615,10 @@ function startRound(ctx: Ctx) {
   for (const g of scene.gebeurtenissen.filter(g => g.ronde === s.round && allesKlopt(s, g.als))) {
     if (g.tekst) emit(ctx, { t: 'narrate', spreker: g.tekst.spreker, tekst: g.tekst.tekst });
     let i = 0;
-    for (const v of g.versterking) {
-      if (v.vanafHelden > s.players.length) continue;
+    for (const { v, leven, minder } of schaalGroep(g.versterking, s.players.length)) {
       const cel = freeCellNear(s, { x: v.cel[0], y: v.cel[1] });
       if (!cel) continue;
-      const u = makeMonster(v.monster, v.id ?? `${v.monster}_r${s.round}_${++i}`, [cel.x, cel.y]);
+      const u = makeMonster(v.monster, v.id ?? `${v.monster}_r${s.round}_${++i}`, [cel.x, cel.y], { leven, minder });
       if (v.gedrag) u.gedrag = v.gedrag;
       s.units.push(u);
       emit(ctx, { t: 'spawn', unitId: u.id });
@@ -991,11 +996,12 @@ export function damage(ctx: Ctx, target: Unit, amount: number, type: string, cri
   const voor = target.hp;
   target.hp = Math.max(0, target.hp - amount);
   emit(ctx, { t: 'damage', unitId: target.id, amount, type, hp: target.hp, crit });
-  if (m?.fase2 && voor > m.fase2.bijLeven && target.hp <= m.fase2.bijLeven && target.hp > 0) {
-    target.meervoudig = m.fase2.meervoudig;
+  const kracht = target.kracht ?? 1;
+  if (m?.fase2 && voor > m.fase2.bijLeven * kracht && target.hp <= m.fase2.bijLeven * kracht && target.hp > 0) {
+    target.meervoudig = target.minder ? Math.ceil(m.fase2.meervoudig / 2) : m.fase2.meervoudig;
     for (const l of m.fase2.tekst) emit(ctx, { t: 'narrate', spreker: l.spreker, tekst: l.tekst });
   }
-  if (m?.geeftOp && target.hp > 0 && target.hp <= m.geeftOp.bijLeven) {
+  if (m?.geeftOp && target.hp > 0 && target.hp <= m.geeftOp.bijLeven * kracht) {
     // Geeft zich over: telt als verslagen, maar leeft.
     target.dead = true;
     if (m.geeftOp.vlag) zetVlag(s, m.geeftOp.vlag);
@@ -1073,6 +1079,20 @@ export function checkEnd(ctx: Ctx) {
   const heroes = s.units.filter(u => u.side === 'held' && !u.down);
   if (foes.length && heroes.length) return;
   const won = foes.length === 0;
+  // Kleine groep: niemand kan je overeind helpen, dus je staat zelf nog één keer op.
+  if (!won && (s.opgestaan ?? 0) < opstaan(s.players.length)) {
+    const h = s.units.find(u => u.side === 'held' && u.down);
+    if (h) {
+      s.opgestaan = (s.opgestaan ?? 0) + 1;
+      h.down = false;
+      h.hp = Math.ceil(h.maxHp / 2);
+      if ((s.order ?? []).indexOf(h.id) > (s.beurt ?? -1)) h.turn.done = false;
+      emit(ctx, { t: 'revive', unitId: h.id });
+      emit(ctx, { t: 'heal', unitId: h.id, amount: h.hp, hp: h.hp });
+      emit(ctx, { t: 'toast', tekst: `${h.short} krabbelt overeind. Nog één kans.` });
+      return;
+    }
+  }
   s.phase = 'afloop';
   s.activeHeroId = null;
   s.activeId = null;

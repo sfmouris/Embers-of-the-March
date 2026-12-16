@@ -47,6 +47,10 @@ export interface Unit {
   lastRoll?: { label: string; natural: number; total: number; outcome?: string };
   /** Aantal aanvallen per beurt als het afwijkt van het monster (tweede fase) */
   meervoudig?: number;
+  /** Verzwakt voor een kleine groep: factor op leven en drempels (zie schaal.ts) */
+  kracht?: number;
+  /** Verzwakt voor een kleine groep: slaat minder vaak */
+  minder?: boolean;
   /** Gedrag als het afwijkt van het monster (versterking met eigen gedrag) */
   gedrag?: string;
 }
@@ -171,6 +175,8 @@ export interface GameState {
   };
   /** Het verhaal van de avond (data/avond-1). Ontbreekt bij alleen het taverne-gevecht. */
   verhaal?: VerhaalStand;
+  /** Zo vaak stond een held in dit gevecht al weer op (kleine groep, zie schaal.ts) */
+  opgestaan?: number;
   /** Rondes van het ritueel die al gelukt zijn in dit gevecht */
   ritueel?: number;
   /** Ooit opgeslagen met "Sla op en stop": staat in de lijst "Verder spelen". */
