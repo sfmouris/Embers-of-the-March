@@ -90,26 +90,41 @@ export function useRoom(
     }
   }, []);
 
-  const bezigRef = useRef(false);
-  const refresh = useCallback(async (initial = false) => {
-    // Eén tegelijk: het vangnet stapelt geen vragen op als het netwerk traag is.
-    if (bezigRef.current && !initial) return;
-    bezigRef.current = true;
-    try {
-      const r = await haal(`/api/rooms/${code}`, { cache: 'no-store' }, 8000);
-      const j = await r.json();
-      if (!r.ok) {
-        setError(j.error ?? 'Kan de tafel niet laden.');
-        return;
+  /** De vraag om de stand die nu loopt. Eén tegelijk: het vangnet stapelt geen vragen op als het netwerk traag is. */
+  const looptRef = useRef<Promise<boolean> | null>(null);
+  /** Haalt de stand op. Loopt er al een vraag, dan lift deze mee. Geeft terug of er een stand binnenkwam. */
+  const refresh = useCallback((initial = false): Promise<boolean> => {
+    if (looptRef.current && !initial) return looptRef.current;
+    const vraag = async (): Promise<boolean> => {
+      try {
+        const r = await haal(`/api/rooms/${code}`, { cache: 'no-store' }, 8000);
+        const j = await r.json();
+        if (!r.ok) {
+          setError(j.error ?? 'Kan de tafel niet laden.');
+          return false;
+        }
+        setError(null);
+        accept(j as StateMsg, initial);
+        return true;
+      } catch {
+        setError('Geen verbinding. Even geduld...');
+        return false;
       }
-      setError(null);
-      accept(j as StateMsg, initial);
-    } catch {
-      setError('Geen verbinding. Even geduld...');
-    } finally {
-      bezigRef.current = false;
-    }
+    };
+    const p: Promise<boolean> = vraag().finally(() => {
+      if (looptRef.current === p) looptRef.current = null;
+    });
+    looptRef.current = p;
+    return p;
   }, [code, accept]);
+  /**
+   * Haalt de stand op met een vraag die zeker pas nu vertrekt. Een vraag die al onderweg was, kan een stand
+   * van voor een net verstuurde opdracht teruggeven: die wachten we af en daarna vragen we opnieuw.
+   */
+  const vers = useCallback(async (): Promise<boolean> => {
+    if (looptRef.current) await looptRef.current;
+    return refresh();
+  }, [refresh]);
   refreshRef.current = () => void refresh();
 
   useEffect(() => {
@@ -243,18 +258,24 @@ export function useRoom(
       const j = await r.json().catch(() => ({}));
       if (!r.ok) {
         // De stand kan intussen veranderd zijn (iemand was je voor): meteen ophalen, dan klopt het scherm weer.
-        void refresh();
+        void vers();
         return { ok: false, error: (j.error as string) ?? 'Dat ging niet. Probeer het nog eens.' };
       }
       accept(j as StateMsg);
       return { ok: true };
     } catch {
       // Geen antwoord gekregen. De opdracht kan toch zijn aangekomen: kijk eerst naar de nieuwe stand.
-      await refresh();
+      const bereikt = await vers();
       if (versionRef.current > voor) return { ok: true };
+      if (bereikt) {
+        // De server leeft, maar de opdracht staat er nog niet in. Misschien is hij er nog mee bezig: kijk nog één keer.
+        await new Promise(r => setTimeout(r, 1200));
+        await vers();
+        if (versionRef.current > voor) return { ok: true };
+      }
       return { ok: false, error: 'Geen verbinding. Probeer het nog eens.' };
     }
-  }, [code, accept, refresh]);
+  }, [code, accept, vers]);
 
   const sendCursor = useCallback((m: KanaalMsg) => cursorRef.current(m), []);
 
