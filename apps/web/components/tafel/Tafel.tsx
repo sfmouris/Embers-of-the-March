@@ -11,7 +11,7 @@ import type { Stage } from './pixi/stage';
 import { VerhaalBeeld } from './VerhaalBeeld';
 import { Verteller, typeDuur, type Narration } from './Verteller';
 import { portretVoor } from '@/lib/client/tokens';
-import { questVan } from '../Quest';
+import { questVan, GevechtDoel, type DoelVorm } from '../Quest';
 import { useWakker } from '@/lib/client/wakker';
 
 
@@ -278,6 +278,8 @@ export default function Tafel({ code }: { code: string }) {
   const actief = state.activeHeroId ? heroes.find(u => u.id === state.activeHeroId) : null;
   // Tv: alles rechtop voor mensen op de bank. Tafel: beamer van boven, spelers rondom.
   const tv = state.settings.scherm === 'tv';
+  // Proefvormen van het doelblok: ?doel=lint, kaart of kaal.
+  const doelVorm: DoelVorm = typeof location !== 'undefined' && /[?&]doel=(lint|kaal)/.test(location.search) ? (RegExp.$1 as DoelVorm) : 'kaart';
   // Na hervatten: helden wachten tot hun speler ze terugneemt.
   const terug = state.phase !== 'lobby' && state.players.some(p => p.vrij);
   const nu = state.activeId ? state.units.find(u => u.id === state.activeId) : null;
@@ -365,7 +367,7 @@ export default function Tafel({ code }: { code: string }) {
               // Tv: de kaart vult het hele scherm. De stand staat in een hoek, de helden zweven onderaan.
               return (
                 <>
-                  <div className="tv-stand">{midden}</div>
+                  <GevechtDoel state={state} titel={scene.naam} vorm={doelVorm} />
                   <div className="strook onder">{CORNERS.filter(c => heroes.some(h => (state.players.find(p => p.heroId === h.id)?.corner ?? HERO_CORNERS[h.id]) === c)).map(vak)}</div>
                 </>
               );

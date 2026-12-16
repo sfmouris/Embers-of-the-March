@@ -11,17 +11,17 @@ quest:
 samenvatting: "In het Knekelhof raken graven leeg. Ysolde wilde hier de kist van Father Anselm openen, Gerda's oude leermeester."
 stappen:
   - vertel:
-      - { spreker: verteller, tekst: "Over de muur van het Knekelhof stroomt mist, kniehoog tussen de graven. Overal liggen graven open, van binnenuit opengeduwd. Alleen in de kleine kapel komt de mist niet." }
+      - { spreker: verteller, tekst: "Het hek van het Knekelhof piept, natuurlijk piept het. Mist stroomt over de muur en staat kniehoog tussen de zerken. Overal liggen graven open, en de aarde ligt aan de verkeerde kant: opengeduwd van binnenuit. Alleen de kleine kapel blijft droog. Daar durft de mist niet in." }
   - telefoon:
       gerda: "Rechts achter de kapel ligt het graf van Father Anselm. Je weet de weg blind. Je hebt hier elke week bloemen gebracht."
       bram: "Bij de muur staat een rij grijze stenen. Border Watch. Een van de namen ken je. Jorrit Klaver. Jij droeg hem van de brug. Hij stierf een jaar later aan koorts."
       aelwen: "In de kapel brandt licht. Geen kaars. Gewijde grond geeft zelf licht als er ondoden in de buurt zijn. Corvin schreef daar een verhandeling over."
       mus: "Bij de poort ligt een gildekaars, half opgebrand. Groen. Iemand van het Chandlers' Guild was hier, en niet lang geleden."
   - vertel:
-      - { spreker: verteller, tekst: "Uit een schuurtje bij de poort klinkt geschuifel. Een oude man met een lantaarn en een schop kijkt om het hoekje. Hij telt hardop." }
+      - { spreker: verteller, tekst: "Uit het schuurtje bij de poort klinkt geschuifel. Een lantaarn komt om het hoekje, dan een schop, dan een oude man die eraan vastzit. Hij wijst jullie één voor één aan en telt hardop." }
   - gesprek: g_wouter
   - vertel:
-      - { spreker: verteller, tekst: "Dan beweegt de mist. Uit de graven klimmen skeletten met roestige zwaarden. Alle schedels draaien naar jullie.", vfx: vfx.vijand.skeletten_rijzen }
+      - { spreker: verteller, tekst: "Dan komt er beweging in de mist. Uit de open graven klimmen skeletten, roestig zwaard eerst. Botten tikken tegen steen. Eén voor één draaien de schedels jullie kant op, en geen ervan kijkt vriendelijk.", vfx: vfx.vijand.skeletten_rijzen }
   - telefoon:
       gerda: "Ondoden. Dit is waar je voor bent opgeleid. Je kaart Turn Undead is vannacht je sterkste kaart. Ga in de kapel staan: daar hebben ondoden Disadvantage."
   - als: { klok_na: "03:00" }
@@ -32,16 +32,16 @@ stappen:
   - als: { vlag: knekelhof_verloren }
     dan:
       - vertel:
-          - { spreker: verteller, tekst: "Als de mist optrekt, liggen de botten stil. De doden zijn terug in hun graven. Voor nu." }
+          - { spreker: verteller, tekst: "Als de mist eindelijk optrekt, liggen de botten stil tussen de zerken. De doden zijn terug in hun graven. Voor nu. Niemand heeft zin om na te tellen." }
     anders:
       - vertel:
-          - { spreker: verteller, tekst: "Het laatste skelet zakt in elkaar. De mist trekt zich een paar meter terug, alsof hij nadenkt." }
+          - { spreker: verteller, tekst: "Het laatste skelet zakt rammelend in elkaar. De mist trekt zich een paar meter terug en blijft daar hangen, alsof hij erover na moet denken." }
   - vertel:
-      - { spreker: verteller, tekst: "Het graf van Father Anselm is leeg. Geen kist, geen lijk. Alleen grijze as." }
+      - { spreker: verteller, tekst: "Achter de kapel ligt het graf van Father Anselm. De steen staat scheef. De kuil is leeg: geen kist, geen lijk. Alleen een laagje fijne, grijze as." }
   - telefoon:
       gerda: "Leeg. Je knielt neer. Je raakt de as aan. Ze is warm. Als iets wat net uit een vuur komt."
   - vertel:
-      - { spreker: verteller, tekst: "Op het altaar staat een eikenhouten kist met een vlamslot. Alleen een priester van de Hearth krijgt hem open." }
+      - { spreker: verteller, tekst: "Op het altaar van de kapel staat een eikenhouten kist. Het slot heeft de vorm van een vlam en heeft geen sleutelgat. Alleen een priester van de Hearth krijgt zoiets open." }
   - proef:
       id: crypte_slot
       vaardigheid: religie
@@ -51,13 +51,13 @@ stappen:
       helpen: true
       gelukt:
         - vertel:
-            - { spreker: verteller, tekst: "Het slot gloeit en klikt open.", vfx: vfx.spreuk.gouden_vonkjes }
+            - { spreker: verteller, tekst: "Het slot gloeit warm op onder Gerda's hand, als een kat die een aai herkent. Klik. De kist is open.", vfx: vfx.spreuk.gouden_vonkjes }
       mislukt:
         - vertel:
-            - { spreker: verteller, tekst: "Het slot gloeit, sist en brandt in Gerda's hand. Dan klikt het toch open. Langzaam. Alsof het twijfelde." }
+            - { spreker: verteller, tekst: "Het slot gloeit, sist en bijt gemeen in Gerda's hand. Dan klikt het toch open. Langzaam. Alsof het er eerst een nachtje over wilde slapen." }
         - gevolgen: [{ leven: { wie: gerda, hoeveel: "-1d6" } }]
   - vertel:
-      - { spreker: verteller, tekst: "In de kist: een zilveren zegel met een gesloten oog, en een gebarsten dagboek." }
+      - { spreker: verteller, tekst: "In de kist liggen twee dingen op verschoten fluweel. Een zilveren zegel met een gesloten oog erop. En een dagboek, de rug gebarsten van het vele openslaan." }
   - gevolgen: [{ voorwerp: zegel_van_rust }, { vlag: zegel_gevonden }, { voorwerp: dagboek_anselm, aan: gerda }]
   - telefoon:
       gerda: "Het dagboek van Anselm. Zijn handschrift. Je slaat het open bij de laatste bladzijde. Je mag dit voorlezen aan de anderen. Of niet."
@@ -77,7 +77,7 @@ stappen:
           gevolgen: [{ vlag: zielen_waarheid_bekend }, { vlag: gerda_deelde_dagboek }]
           dan:
             - vertel:
-                - { spreker: verteller, tekst: "Niemand zegt iets. Boven de kapel buigt de mist. Even lijkt het of de vormen erin luisteren." }
+                - { spreker: verteller, tekst: "Niemand zegt iets. Boven de kapel buigt de mist zich naar binnen. Heel even lijkt het of de vormen daarin staan te luisteren." }
         - id: zwijgen
           tekst: Nee, nog niet
           uitleg: "Je houdt het voor jezelf. Voor nu."
@@ -87,8 +87,8 @@ stappen:
   # Anselm spreekt
   - vfx: vfx.groot.ziel_anselm_klein
   - vertel:
-      - { spreker: verteller, tekst: "De vlam in Walters lantaarn buigt opzij. Er klinkt een stem, ver weg." }
-      - { spreker: anselm, tekst: "“Gerda, mijn meisje. Het is zo warm en het houdt niet op. Ze neemt het hart naar beneden. Laat haar niet alles kapotmaken. Maar laat ons hier ook niet.”", toon: fluister }
+      - { spreker: verteller, tekst: "De vlam in Walters lantaarn buigt opzij, zonder wind. Dan klinkt er een stem. Ver weg en heel dichtbij tegelijk, zoals iemand die door een muur heen praat." }
+      - { spreker: anselm, tekst: "“Gerda, mijn meisje. Het is hier zo warm, en het houdt maar niet op. Ze neemt het hart mee naar beneden. Laat haar niet alles kapotmaken. Maar laat ons hier ook niet achter.”", toon: fluister }
   - telefoon:
       gerda: "Dat was hij. Echt hij. Je geheime doel is nu ook een belofte."
   - als: { vlag: bezocht_sterrentoren }
@@ -96,5 +96,5 @@ stappen:
       - telefoon:
           aelwen: "In het dagboek, als Gerda het opent, zie je een tekening die je kent. Corvins handschrift in de kantlijn. Ze werkten samen. De formule en het Zegel horen bij elkaar."
   - vertel:
-      - { spreker: wouter, tekst: "“Negentien. Jullie zijn er nog. Ga maar, ik zet de stenen terug.”" }
+      - { spreker: wouter, tekst: "“Vier. Nog steeds vier, en nog steeds levend. Mooi zo. Ga maar, ik zet de stenen wel recht. Dat ben ik gewend.”" }
   - gevolgen: [{ naar: stad }]

@@ -22,12 +22,12 @@ gebeurtenissen:
   - wanneer: "ronde 3, einde"
     regels:
       - { spreker: anselm, tekst: "“Gerda. Dank je. Het is niet meer warm.”", toon: fluister }
-      - { spreker: verteller, tekst: "Alle Ash Husks blijven staan. Ze kijken omhoog. En dan, één voor één, lossen ze op in licht.", vfx: vfx.groot.ritueel_klaar }
+      - { spreker: verteller, tekst: "Alle Ash Husks blijven staan, midden in hun stap. Ze kijken omhoog, alsof iemand hun naam roept. En dan lossen ze op in licht. Eén voor één, zonder haast.", vfx: vfx.groot.ritueel_klaar }
     wat: "Gevecht voorbij."
     gevolgen: [{ vlag: ritueel_voltooid }]
 blaf:
   asflard: ["(een vrouw) “Waar is mijn huis?”", "(een soldaat) “Houd de linie!”", "(een kind) “Mag ik nu slapen?”"]
 winst: []
 verlies:
-  - vertel: [{ spreker: verteller, tekst: "Het ritueel breekt. Het hart klopt weer rood. Ysolde schreeuwt." }]
+  - vertel: [{ spreker: verteller, tekst: "Het ritueel breekt als een draad die te strak stond. Het hart klopt weer rood, harder dan eerst. Ysolde schreeuwt een naam die niemand kent." }]
   - gevolgen: [{ wis_vlag: ysolde_helpt }, { naar: eindstemming }]

@@ -66,9 +66,9 @@ blaf:
   bandit: ["“Hier, kleintje!”", "“Wie heeft die priester uitgenodigd?”", "“Mijn oog! Mijn OOG!”"]
   cultist: ["“Het vuur gaat naar huis!”", "“Branden zal het.”"]
 winst:
-  - vertel: [{ spreker: verteller, tekst: "De laatste huurling struikelt door de voordeur de nacht in. Binnen hangt rook. En stilte." }]
+  - vertel: [{ spreker: verteller, tekst: "De laatste huurling struikelt door de voordeur de nacht in, zonder om te kijken. Binnen hangt rook onder de balken. Er ligt een stoel in drie stukken. En dan, eindelijk, is het stil." }]
 verlies:
   - vertel:
-      - { spreker: verteller, tekst: "Alles wordt zwart. Dan ruik je bier. Joss giet een emmer over je hoofd." }
-      - { spreker: joost, tekst: "“Ze zijn weg. Met The Fox. Jullie leven nog. Dat is iets.”" }
+      - { spreker: verteller, tekst: "Alles wordt zwart. Dan ruik je bier, veel bier, en iets nats loopt in je kraag. Joss staat over je heen met een lege emmer." }
+      - { spreker: joost, tekst: "“Ze zijn weg. Met The Fox. Maar jullie leven nog, en de soep is nog warm. Dat is ook wat waard.”" }
   - gevolgen: [{ vlag: vos_dood }, { vlag: weet_kaarsengilde }, { tijd: 20 }, { leven: { wie: allen, hoeveel: "+1d8" } }]

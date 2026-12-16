@@ -14,23 +14,23 @@ stappen:
   - als: { vlag: via_achterdeur }
     dan:
       - vertel:
-          - { spreker: verteller, tekst: "Het wasspoor eindigt bij de achterdeur van The Cracked Tankard. Door een kier: zes mannen bij het raam. Te stil voor Fire Night. Te veel messen." }
+          - { spreker: verteller, tekst: "Het wasspoor loopt de steeg in, druppel na druppel, en houdt op bij de achterdeur van The Cracked Tankard. Door de kier valt haardlicht. Bij het raam zitten zes mannen. Te stil voor Fire Night, en met veel te veel messen voor een avondje uit." }
       - telefoon:
           allen: "Jullie zijn binnen zonder dat iemand het zag. Als het misgaat, hebben jullie de eerste ronde Advantage."
           mus: "Het wasspoor eindigt hier. Wie het Fireheart ook heeft, kwam door deze deur. Of iemand die voor diegene werkt."
     anders:
       - vertel:
-          - { spreker: verteller, tekst: "The Cracked Tankard: scheef dak, plakvloer, een waard met een hart van goud. Bij het raam zitten zes mannen die niet drinken. Ze kijken naar jullie." }
+          - { spreker: verteller, tekst: "The Cracked Tankard. Het dak hangt scheef, de vloer plakt aan je zolen en het ruikt er naar gemorst bier en gebakken ui. De waard heeft een hart van goud. Bij het raam zitten zes mannen die niets drinken. Ze kijken naar jullie, en niet omdat ze gezelschap zoeken." }
   - vertel:
-      - { spreker: joost, tekst: "“Daar zijn jullie! Ga zitten, op het huis. Het is toch het einde van de wereld.”" }
-      - { spreker: verteller, tekst: "Een enorme, slordige hond legt zijn kop op jullie voeten en zucht." }
+      - { spreker: joost, tekst: "“Daar zijn ze! Ga zitten, ga zitten, alles is van het huis. Soep, bier, zeg het maar. Het is toch het einde van de wereld, dan ga ik niet meer op een kroes kijken.”" }
+      - { spreker: verteller, tekst: "Onder de tafel komt iets groots en harigs vandaan. Een hond, ooit door iemand slordig in elkaar gezet. Hij legt zijn kop op de dichtstbijzijnde voet en zucht alsof hij de hele avond al op jullie wacht." }
   - benoem:
       id: hond
       vraag: "Joss heeft zijn hond nooit een naam gegeven. “Hij luistert toch niet.” Hoe heet hij vanaf nu?"
       wie: aanvoerder
       voorstellen: ["Bokkepoot", "Tankard", "Meneer Worst", "Sintel"]
   - vertel:
-      - { spreker: joost, tekst: "“{naam:hond}? Hij vindt het goed. The Fox zit achterin, bij de trap. Al een uur. Bang voor die heren bij het raam, denk ik.”" }
+      - { spreker: joost, tekst: "“{naam:hond}? Kijk, hij kwispelt. Dat doet hij anders alleen voor worst. The Fox zit achterin, bij de trap, al een uur boven hetzelfde bier. Bang voor die heren bij het raam, als je het mij vraagt.”" }
   - gesprek: g_joost
   - als: { niet_vlag: via_achterdeur }
     dan:
@@ -58,9 +58,9 @@ stappen:
               uitleg: Je gaat met de groep. The Fox zal voorzichtiger praten.
   # De huurlingen staan op. Gevecht.
   - vertel:
-      - { spreker: huurling, tekst: "“The Fox. Ysolde houdt niet van kletsers. En jullie hadden thuis moeten blijven.”" }
+      - { spreker: huurling, tekst: "“The Fox. Ysolde houdt niet van kletsers. En jullie vier hadden lekker thuis moeten blijven.”" }
       - { spreker: joost, tekst: "“Niet in mijn taverne! NIET IN MIJN...”" , toon: roep }
-      - { spreker: verteller, tekst: "Een van de mannen schopt tegen een olievat. Het rolt naar de haard. Glas breekt. Er klinkt een zachte plof.", vfx: vfx.terrein.olie_vlamt_op }
+      - { spreker: verteller, tekst: "Een van de mannen geeft een trap tegen een olievat. Het rolt, heel rustig, recht op de haard af. Glas breekt. Dan klinkt er een zachte plof, het soort geluid waar nooit goed nieuws op volgt.", vfx: vfx.terrein.olie_vlamt_op }
   - gevecht: taverne
   - gevolgen: [{ naar: taverne_na }]
 ---
@@ -80,17 +80,17 @@ stappen:
   - als: { vlag: taverne_brand_geblust }
     dan:
       - vertel:
-          - { spreker: joost, tekst: "“Mijn prachtige, lelijke taverne staat nog! Jullie drinken hier de rest van je leven gratis.”" }
+          - { spreker: joost, tekst: "“Mijn prachtige, lelijke taverne staat nog! Jullie eten en drinken hier de rest van je leven gratis. De hond is het ermee eens.”" }
       - gevolgen: [{ vlag: joost_vriend }]
     anders:
       - vertel:
-          - { spreker: verteller, tekst: "Het vuur neemt de achterkamer. Joss staat op straat en kijkt naar zijn taverne." }
-          - { spreker: joost, tekst: "“Het was een krot. Het was mijn krot.”" }
+          - { spreker: verteller, tekst: "Het vuur neemt de achterkamer, dan de trap, dan het scheve dak. Joss staat op straat met een soeplepel in zijn hand die hij vergeten is neer te leggen, en kijkt hoe zijn taverne opbrandt." }
+          - { spreker: joost, tekst: "“Het was een krot. Maar het was mijn krot. En de soep stond nog op.”" }
       - gevolgen: [{ tijd: 10 }]
   - als: { vlag: vos_dood }
     dan:
       - vertel:
-          - { spreker: verteller, tekst: "The Fox ligt naast de trap. Zijn ogen staan open. In zijn hand een stukje groen gildekleed, en een wasafdruk van een sleutel." }
+          - { spreker: verteller, tekst: "The Fox ligt naast de trap, zijn ogen open, voor het eerst zonder weerwoord. In zijn vuist zit een reep groen gildekleed. En een klompje was, met daarin de afdruk van een sleutel." }
       - telefoon:
           mus: "The Fox is dood. Wat hij wist over jou, neemt hij mee. Bijna. In zijn binnenzak zit een briefje met jouw naam en 'sleutel, 20 zilver korting'. Pak je het snel weg?"
       - keuze:
@@ -115,5 +115,5 @@ stappen:
     anders:
       - gesprek: g_vos
   - vertel:
-      - { spreker: verteller, tekst: "De klok slaat één. Jullie hebben een naam: Ysolde Chandler. Nu nog vinden waar ze het hart heen bracht." }
+      - { spreker: verteller, tekst: "Buiten slaat de klok één. Jullie hebben waar je voor kwam: een naam. Ysolde Chandler. Nu nog uitvinden waar een kaarsenmaakster een gestolen hart verstopt." }
   - gevolgen: [{ naar: stad }]

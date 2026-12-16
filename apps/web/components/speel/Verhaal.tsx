@@ -91,7 +91,7 @@ export function VerhaalTel(props: {
       {ongelezenBerichten.length > 0 && (
         <section className="vt-post" aria-label="Alleen voor jou">
           <h3>Alleen voor jou</h3>
-          {[...ongelezenBerichten].reverse().map(b => <Bericht key={b.n} tekst={b.tekst} groot />)}
+          {[...ongelezenBerichten].sort((a, b) => a.n - b.n).map(b => <Bericht key={b.n} tekst={b.tekst} />)}
           <button className="keuze-knop" onClick={leesAlles}>Gelezen</button>
         </section>
       )}

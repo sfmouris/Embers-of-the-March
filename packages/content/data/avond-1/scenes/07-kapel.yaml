@@ -11,12 +11,12 @@ quest:
 samenvatting: "Het is bijna ochtend. Wat jullie nu weten neem je mee naar beneden. Rust even uit."
 stappen:
   - vertel:
-      - { spreker: verteller, tekst: "In de kapel naast de Hearth is het koud en stil. Achter het altaar loopt een trap naar de Sintelgrot. Jullie hebben een half uur. Neem het." }
+      - { spreker: verteller, tekst: "In de kapel naast de dode Hearth is het koud en stil. Het ruikt er naar kaarsvet en oude steen. Achter het altaar loopt een trap naar beneden, naar de Sintelgrot. Jullie hebben een half uur. Ga zitten. Neem het." }
   - gevolgen: [{ tijd: 30 }, { rust: kort }]
   - telefoon:
       allen: "Short Rest. Iedereen tegelijk, op je eigen telefoon. Gooi je Hit Dice om te genezen. Bram krijgt Second Wind en Action Surge terug. Aelwen krijgt Spell Slots terug met Arcane Recovery."
   - vertel:
-      - { spreker: verteller, tekst: "Het is het soort stilte waarin mensen dingen zeggen die ze anders nooit zouden zeggen." }
+      - { spreker: verteller, tekst: "Het is het soort stilte waarin mensen dingen zeggen die ze anders hun hele leven voor zich houden. De kaarsen luisteren mee, maar die vertellen niets door." }
   # Elke held krijgt tegelijk een eigen vraag. Wat ze kiezen, zien de anderen pas als ze het zeggen.
   - als: { niet_vlag: mus_ontmaskerd }
     dan:
@@ -115,15 +115,15 @@ stappen:
               tekst: Zwijgen
   - wacht: 3
   - vertel:
-      - { spreker: verteller, tekst: "De kaarsen in de kapel buigen allemaal tegelijk naar de trap. Iets beneden trekt aan het licht." }
+      - { spreker: verteller, tekst: "Dan buigen alle kaarsen in de kapel tegelijk dezelfde kant op. Naar de trap. Iets daar beneden trekt aan het licht, en het heeft geduld gehad." }
   - als: { vlag: grotsleutel }
     dan:
       - vertel:
-          - { spreker: verteller, tekst: "Onderaan de trap is een poort van zwart ijzer. De sleutel van Greta past. Hij draait zwaar, en dan open. Een warme wind waait jullie tegemoet." }
+          - { spreker: verteller, tekst: "Onderaan de trap staat een poort van zwart ijzer. De sleutel van Greta past. Hij draait zwaar, zoals ze beloofde, en dan zwaait de poort open. Een warme wind waait jullie tegemoet, als de adem van iets groots dat slaapt." }
       - gevolgen: [{ naar: grot_voorhal }]
     anders:
       - vertel:
-          - { spreker: verteller, tekst: "Onderaan de trap is een poort van zwart ijzer. Dicht. Zonder sleutel blijft er één weg over. Een rooster in de vloer, en daaronder het riool." }
+          - { spreker: verteller, tekst: "Onderaan de trap staat een poort van zwart ijzer. Dicht, en van plan het te blijven. Zonder sleutel is er nog één weg. Een rooster in de vloer. En daaronder, jullie ruiken het al, het riool." }
       - gevolgen: [{ tijd: 20 }, { naar: riool }]
 ---
 # Alleen als de groep geen grotsleutel heeft. Extra gevecht, kost tijd.
@@ -138,7 +138,7 @@ quest:
   stap: "Vind de weg naar de Sintelgrot."
 stappen:
   - vertel:
-      - { spreker: verteller, tekst: "Het riool stinkt zo erg als jullie vreesden. Verderop brandt een groene kaars. Erachter staan vier mannen met sikkels." }
+      - { spreker: verteller, tekst: "Het riool stinkt precies zo erg als jullie vreesden, en dan nog een beetje. Verderop in de tunnel brandt een groene kaars. Daarachter staan vier mannen met sikkels, en ze staan er niet om de weg te wijzen." }
   - telefoon:
       mus: "Je kent dit riool. Je bent hier als kind vaker geweest dan je lief is. Links is een zijgang. Je kunt de anderen erdoor leiden en ze in de rug vallen."
   - keuze:
@@ -154,5 +154,5 @@ stappen:
           tekst: Recht op ze af
   - gevecht: riool
   - vertel:
-      - { spreker: verteller, tekst: "Achter de laatste cultist zit een ijzeren luik. Erachter: warme lucht, rood licht, en het geluid van iets wat ademt. De Sintelgrot." }
+      - { spreker: verteller, tekst: "Achter de laatste cultist zit een ijzeren luik in de muur. Het is warm als je het aanraakt. Erachter: rood licht, hete lucht en het geluid van iets dat ademhaalt. De Sintelgrot." }
   - gevolgen: [{ naar: grot_voorhal }]

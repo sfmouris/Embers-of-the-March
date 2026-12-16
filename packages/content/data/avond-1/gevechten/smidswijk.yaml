@@ -40,9 +40,9 @@ gebeurtenissen:
 blaf:
   roet: ["“Je bent langzaam geworden.”", "“Nog steeds die schildhand te laag.”", "“Ik had je moeten ontslaan toen het kon.”"]
 winst:
-  - vertel: [{ spreker: verteller, tekst: "Het tweede harnas klettert op de stenen. Het is stil in de hal, op het pruttelen van de smeltput na." }]
+  - vertel: [{ spreker: verteller, tekst: "Het tweede harnas klettert in losse stukken op de stenen. Een helm rolt nog even door en blijft liggen. Dan is het stil in de hal, op het pruttelen van de smeltput na." }]
 verlies:
   - vertel:
-      - { spreker: verteller, tekst: "Jullie worden wakker op de stoep van het gildehuis. Iemand heeft jullie eruit gesleept. Greta Hammerstrike zit op een ton en stopt een pijp." }
-      - { spreker: grete, tekst: "“Ze zijn weg. Naar beneden, denk ik. Hier. De sleutel. Hij hing nog aan de muur. Dom van ze.”" }
+      - { spreker: verteller, tekst: "Jullie worden wakker op de stoep van het gildehuis, met de smaak van kolen in je mond. Iemand heeft jullie naar buiten gesleept. Greta Hammerstrike zit op een ton en stopt op haar gemak een pijp." }
+      - { spreker: grete, tekst: "“Ze zijn weg. Naar beneden, denk ik. Hier. De sleutel van de grot. Hij hing gewoon nog aan de muur. Dom van ze. Soldaten kijken nooit omhoog.”" }
   - gevolgen: [{ vlag: roet_gespaard }, { tijd: 30 }, { leven: { wie: allen, hoeveel: "+1d8" } }, { vlag: smidswijk_verloren }, { voorwerp: grotsleutel }, { vlag: grotsleutel }]

@@ -62,9 +62,9 @@ blaf:
   ysolde: ["“Hoor je ze niet?”", "“Ze hebben het KOUD!”", "“Ik wil alleen dat ze naar huis gaan.”", "“Jullie zijn geen helden. Jullie zijn stokers.”"]
   asflard: ["(een stem van een kind) “Mama?”", "(een soldaat) “Houd de linie!”"]
 winst:
-  - vertel: [{ spreker: verteller, tekst: "Ysolde zit op haar knieën naast het altaar. Haar kaars is uit. Het Fireheart klopt, langzaam, alsof het wacht wat jullie gaan doen." }]
+  - vertel: [{ spreker: verteller, tekst: "Ysolde zit op haar knieën naast het altaar. Haar kaars is uit en haar handen liggen open in haar schoot. Het Fireheart klopt door, langzaam, alsof het afwacht wat jullie gaan doen." }]
 verlies:
   - vertel:
-      - { spreker: verteller, tekst: "Jullie vallen. Een voor een. Het laatste wat jullie zien, is Ysolde die haar hand op het hart legt." }
-      - { spreker: ysolde, tekst: "“Het spijt me. Echt.”" }
+      - { spreker: verteller, tekst: "Jullie vallen. Eén voor één, op het warme glas. Het laatste wat jullie zien, is Ysolde die neerknielt en heel voorzichtig haar hand op het hart legt." }
+      - { spreker: ysolde, tekst: "“Het spijt me. Het spijt me echt.”" }
   - gevolgen: [{ einde: einde_breek }]

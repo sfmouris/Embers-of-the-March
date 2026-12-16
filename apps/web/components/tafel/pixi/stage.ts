@@ -810,6 +810,19 @@ export class Stage {
     for (const d of dice) this.parts.emit({ x: d.x, y: d.y + 8, n: 14, tex: this.tex.dot, colors: [0xfff2c0, 0xffd27a, look.body], speed: [1, 3.2], life: [250, 520], size: [3, 7] });
     await this.tween(260, k => dice.forEach(d => d.scale.set(1 + 0.16 * Math.sin(k * Math.PI))));
 
+    // In het verhaal is de worp het middelpunt: de steen schuift naar het midden van het beeld en groeit.
+    let schaal = 1;
+    if (this.verhaal && e.kind === 'proef') {
+      schaal = 1.7;
+      const van = dice.map(d => ({ x: d.x, y: d.y }));
+      await this.tween(420, k => dice.forEach((d, i) => {
+        d.x = van[i].x + (W / 2 + (i - (dice.length - 1) / 2) * size * 2 - van[i].x) * k;
+        d.y = van[i].y + (H * 0.42 - van[i].y) * k;
+        d.scale.set(1 + (schaal - 1) * k);
+        d.draw(e.dice[i].value);
+      }));
+    }
+
     // Kritiek of blunder
     const kept = e.dice.find(d => d.sides === 20 && !d.dropped);
     const keptDie = dice[e.dice.findIndex(d => d.sides === 20 && !d.dropped)];
@@ -831,7 +844,7 @@ export class Stage {
       keptDie.uitslag = goed ? 'goed' : 'fout';
       keptDie.draw(kept.value);
       merk = new Container();
-      const r = size * 0.27;
+      const r = size * 0.27 * schaal;
       const schijf = new Graphics().circle(0, 0, r).fill({ color: goed ? 0x2f9a2a : 0xb02a1a }).stroke({ width: 5, color: 0xfff6dc });
       const teken = new Graphics();
       if (goed) teken.moveTo(-r * 0.48, 0).lineTo(-r * 0.12, r * 0.38).lineTo(r * 0.5, -r * 0.36);
@@ -839,8 +852,8 @@ export class Stage {
       teken.stroke({ width: r * 0.26, color: 0xffffff, cap: 'round', join: 'round' });
       merk.addChild(schijf, teken);
       const kant = flip ? -1 : 1;
-      merk.x = keptDie.x + size * 0.46 * kant;
-      merk.y = keptDie.y - size * 0.46 * kant;
+      merk.x = keptDie.x + size * 0.46 * schaal * kant;
+      merk.y = keptDie.y - size * 0.46 * schaal * kant;
       merk.rotation = flip ? Math.PI : 0;
       merk.scale.set(0);
       this.textLayer.addChild(merk);
@@ -860,10 +873,10 @@ export class Stage {
     const label = this.rollLabel(e);
     const txt = new Text({
       text: label.text,
-      style: { fontFamily: 'Alegreya Sans, system-ui, sans-serif', fontWeight: '800', fontSize: 34, fill: label.color, stroke: { color: 0x1b0d05, width: 7 }, align: 'center', lineHeight: 40 },
+      style: { fontFamily: 'Alegreya Sans, system-ui, sans-serif', fontWeight: '800', fontSize: schaal > 1 ? 46 : 34, fill: label.color, stroke: { color: 0x1b0d05, width: 7 }, align: 'center', lineHeight: 40 },
     });
     txt.anchor.set(0.5);
-    const off = size * 0.95;
+    const off = size * 0.95 * schaal;
     txt.x = cx;
     txt.y = flip ? cy - off : cy + off;
     if (txt.y > H - 60) txt.y = cy - off;

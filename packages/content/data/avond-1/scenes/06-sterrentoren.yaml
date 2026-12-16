@@ -11,7 +11,7 @@ quest:
 samenvatting: "Master Corvin, Aelwens leermeester, wist meer over de Hearth. Zijn toren is open gebroken."
 stappen:
   - vertel:
-      - { spreker: verteller, tekst: "Het zegel op de Sterrentoren is gebroken. Binnen branden blauwe lampen die niemand aanstak. Bovenin ligt een vloer van koper en glas, met vier ringen vol sterrenbeelden. Ze staan allemaal scheef." }
+      - { spreker: verteller, tekst: "Het zegel op de deur van de Sterrentoren is gebroken, netjes doormidden. Binnen branden blauwe lampen die niemand heeft aangestoken, en het ruikt naar stof en oude inkt. Helemaal bovenin ligt een vloer van koper en glas, met vier ringen vol sterrenbeelden. Geen enkele staat recht." }
   - telefoon:
       aelwen: "Je bent hier honderden keren geweest. Maar nooit kreeg je deze vloer te zien. Corvin hield deze kamer op slot. Je hart bonkt."
       mus: "Dit is de toren waar je Aelwen zag binnensluipen. Ze doet alsof ze hier nooit is geweest. Ze liegt slecht."
@@ -37,8 +37,8 @@ stappen:
               tekst: Nee. Je weet het, dat is genoeg.
               gevolgen: [{ vlag: mus_heeft_iets_op_aelwen }]
   - vertel:
-      - { spreker: verteller, tekst: "Op een lessenaar ligt een briefje, in een haastig handschrift." }
-      - { spreker: corvijn, tekst: "“Voor wie dit leest. Vier draaien, vier weten. Niemand weet alles. Zo hoort het bij vuur.”" }
+      - { spreker: verteller, tekst: "Op een lessenaar ligt een briefje onder een halfvolle kop thee die allang koud is. Het handschrift is haastig, van iemand die liever dacht dan schreef." }
+      - { spreker: corvijn, tekst: "“Voor wie dit leest, en ik heb een vermoeden wie. Vier draaien, vier weten. Niemand weet alles. Zo hoort het ook, bij vuur.”" }
   - raadsel:
       id: sterrenvloer
       uitleg: "Elke speler draait één ring op de eigen telefoon. Elk krijgt een andere hint. Praat met elkaar! Als iedereen op 'Vast' tikt, controleert de vloer de stand."
@@ -66,27 +66,27 @@ stappen:
       fout:
         - vfx: vfx.terrein.rune_ontsteekt
         - vertel:
-            - { spreker: verteller, tekst: "Een rune in de vloer ontsteekt. Een steekvlam schiet omhoog." }
+            - { spreker: verteller, tekst: "Onder het glas licht een rune op, rood en beledigd. Een steekvlam schiet uit de vloer omhoog. Fout. De toren laat het graag even weten." }
         - gevolgen: [{ leven: { wie: allen, hoeveel: "-1d4" } }]
       max_fouten: 2
       seconden: 240
       te_laat:
         - vertel:
-            - { spreker: verteller, tekst: "De lampen knallen uit hun glas. Uit elke lamp springt een gloeiend wezentje. Corvin hield nooit van bezoek.", vfx: vfx.vijand.mefieten_springen }
+            - { spreker: verteller, tekst: "Eén voor één knallen de blauwe lampen uit hun glas. Uit elke lamp springt een gloeiend wezentje, niet groter dan een kat en twee keer zo vals. Master Corvin hield nooit van bezoek, en zijn lampen ook niet.", vfx: vfx.vijand.mefieten_springen }
         - telefoon:
             allen: "Mephits! Versla ze. Wie aan de beurt is en niet vecht, mag een ring draaien. Het raadsel loopt door."
         - gevecht: sterrentoren
       gelukt:
         - vfx: vfx.terrein.sterrenkaart_klikt
         - vertel:
-            - { spreker: verteller, tekst: "De vier ringen klikken vast. Het glas in de vloer gaat aan, sterren draaien. In het midden schuift een koperen plaat open." }
+            - { spreker: verteller, tekst: "Klik. Klik. Klik. Klik. Vier ringen vallen op hun plek. Het glas in de vloer licht op en een hele sterrenhemel begint traag te draaien onder jullie voeten. In het midden schuift een koperen plaat open." }
   - vertel:
-      - { spreker: verteller, tekst: "Onder de plaat ligt een spiegel. Er kijkt iemand terug: Master Corvin." }
+      - { spreker: verteller, tekst: "Onder de plaat ligt een spiegel, en die doet niet wat spiegels horen te doen. Er kijkt iemand anders terug. Een oude man met inkt in zijn baard: Master Corvin." }
   - vfx: vfx.groot.spiegel_corvijn
   - vertel:
-      - { spreker: corvijn, tekst: "“Aelwen, luister. De Hearth is geen vuur. Het is een kooi. Elke ziel die hier sterft, brandt erin. Zo houdt hij de doden buiten: met de doden. Ze schreeuwen al tweehonderd jaar.”" }
-      - { spreker: corvijn, tekst: "“Met deze formule bind je het hart weer aan de stad. Met de formule én het Zegel van Anselm laat je de zielen gaan zonder dat de muren vallen. Daar zijn twee mensen voor nodig.”" }
-      - { spreker: corvijn, tekst: "“De splinter ligt in het kistje. Neem hem, of niet. Jij was altijd de nieuwsgierigste.”", toon: fluister }
+      - { spreker: corvijn, tekst: "“Aelwen, luister, ik heb weinig tijd en jij weinig geduld. De Hearth is geen vuur. Het is een kooi. Elke ziel die hier sterft, brandt erin. Zo houdt hij de doden buiten: met de doden. Ze schreeuwen al tweehonderd jaar.”" }
+      - { spreker: corvijn, tekst: "“Met deze formule bind je het hart weer aan de stad. Met de formule én het Zegel van Anselm laat je de zielen gaan zonder dat de muren vallen. Daar zijn twee mensen voor nodig. Ik heb het uitgerekend. Twee keer.”" }
+      - { spreker: corvijn, tekst: "“De splinter ligt in het kistje. Neem hem, of niet. Jij was altijd de nieuwsgierigste. Dat was geen compliment. Meestal niet.”", toon: fluister }
   - gevolgen: [{ voorwerp: formule_haard }, { vlag: formule_gevonden }]
   - telefoon:
       aelwen: "In het kistje naast de spiegel ligt een splinter van rode steen, zo groot als een vingerkootje. Hij gloeit. Als je dichterbij komt, hoor je iets. Geen woorden. Een koor. Dit is je geheime doel."
@@ -114,5 +114,5 @@ stappen:
             - telefoon:
                 aelwen: "Je klapt het kistje dicht. Corvin zou je dom vinden. Misschien is dat goed."
   - vertel:
-      - { spreker: verteller, tekst: "Beneden slaat de klok. Weer een uur." }
+      - { spreker: verteller, tekst: "Ver beneden slaat de klok. Weer een uur minder. Achter jullie doven de blauwe lampen één voor één, alsof de toren eindelijk kan gaan slapen." }
   - gevolgen: [{ naar: stad }]

@@ -11,7 +11,7 @@ quest:
 samenvatting: "De smeden hebben de sleutel van de Sintelgrot. Ysoldes huurlingen onder kapitein Soot houden het gildehuis bezet."
 stappen:
   - vertel:
-      - { spreker: verteller, tekst: "In het gildehuis gloeit de smeltput nog. Tussen de aambeelden lopen mannen met kruisbogen. Achterin, vastgebonden aan een pilaar: Greta Hammerstrike, meester van het gilde." }
+      - { spreker: verteller, tekst: "Het gildehuis van de smeden ruikt naar kolen en heet ijzer. De smeltput gloeit nog, maar niemand smeedt. Tussen de aambeelden lopen mannen met kruisbogen. En achterin, vastgebonden aan een pilaar, zit Greta Hammerstrike, meester van het gilde. Ze ziet eruit alsof ze de touwen persoonlijk gaat terugbetalen." }
   - telefoon:
       bram: "Bij de smeltput staat een man met zijn rug naar jullie toe. Je zou die rug overal herkennen. Twaalf jaar heb je erachter gemarcheerd. Henrik Soot."
       mus: "Aan Soots riem hangt een sleutelbos. Eén sleutel is zwaarder dan de rest. Hij gloeit zacht. Dat is de jouwe."
@@ -35,12 +35,12 @@ stappen:
                 vraag: "Iedereen gooit voor Stealth. De helft moet slagen."
                 gelukt:
                   - vertel:
-                      - { spreker: verteller, tekst: "Langs de achtermuur, onder de kettingen door. Een mes door het touw. Greta wrijft haar polsen." }
-                      - { spreker: grete, tekst: "“Eindelijk. Geef me een hamer. Nee, die grote.”" }
+                      - { spreker: verteller, tekst: "Langs de achtermuur, op de tenen, onder de kettingen door. Geen schakel beweegt. Een mes glijdt door het touw en Greta wrijft over haar polsen." }
+                      - { spreker: grete, tekst: "“Eindelijk. Dat duurde. Geef me een hamer. Nee, niet die. Die grote.”" }
                   - gevolgen: [{ vlag: grete_bevrijd }, { vlag: voordeel_smidswijk }]
                 mislukt:
                   - vertel:
-                      - { spreker: verteller, tekst: "Een ketting rinkelt. Een kruisboog draait. Soot draait zich om, langzaam, en glimlacht." }
+                      - { spreker: verteller, tekst: "Eén ketting rinkelt. Meer is er niet nodig. Een kruisboog draait jullie kant op, en bij de smeltput draait een man zich om. Langzaam. Hij glimlacht alsof hij jullie verwachtte." }
         - id: voordeur
           tekst: Door de voordeur. Bram roept hem.
           uitleg: "Geen verrassing. Wel een gesprek voor het gevecht, en Bram mag het eerste woord."
@@ -87,18 +87,18 @@ stappen:
                   gevolgen: [{ vlag: sleutelkopie_bij_groep }]
                   dan:
                     - vertel:
-                        - { spreker: verteller, tekst: "Aan Soots riem gloeit een sleutel. Zwaar en warm. Hij past op geen enkel slot in dit gebouw." }
+                        - { spreker: verteller, tekst: "Aan Soots riem hangt tussen de andere sleutels één die gloeit. Zwaar en warm, als een kooltje dat niet dooft. Hij past op geen enkel slot in dit gebouw." }
                     - als: { vlag: roet_overgehaald }
                       dan:
                         - vertel:
-                            - { spreker: roet, tekst: "“Die? Die kreeg ik van Ysolde. Gemaakt door een halfling uit de haven. Shortlane. Sparrow, noemen ze haar.”" }
+                            - { spreker: roet, tekst: "“Die? Die kreeg ik van Ysolde. Gemaakt door een halfling uit de haven. Shortlane. Sparrow, noemen ze haar. Goed werk. Dat mag gezegd.”" }
                         - gevolgen: [{ vlag: mus_ontmaskerd }]
       # Beloning: de sleutel van de grot
       - als: { of: [{ vlag: grete_bevrijd }, { vlag: roet_overgehaald }, { vlag: roet_gespaard }, { vlag: roet_dood }] }
         dan:
           - vertel:
-              - { spreker: grete, tekst: "“Jullie willen de Sintelgrot in. Hier, de sleutel van de grote poort. Zwaar, dat hoort zo. En zeg die kaarsenvrouw dat ik haar huurlingen terugstuur. In stukjes.”" }
+              - { spreker: grete, tekst: "“Jullie willen de Sintelgrot in. Hier, de sleutel van de grote poort. Zwaar, dat hoort zo. En zeg tegen die kaarsenvrouw dat ik haar huurlingen terugstuur. In stukjes.”" }
           - gevolgen: [{ voorwerp: grotsleutel }, { vlag: grotsleutel }]
   - vertel:
-      - { spreker: verteller, tekst: "De klok slaat. Weer een uur." }
+      - { spreker: verteller, tekst: "Ergens boven de daken slaat de klok. Weer een uur minder. Achter jullie pakt iemand een hamer op, en het gildehuis klinkt weer zoals het hoort." }
   - gevolgen: [{ naar: stad }]

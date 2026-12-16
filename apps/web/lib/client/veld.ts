@@ -1,6 +1,6 @@
 /**
  * Waar helden en personages op het scènebeeld staan tijdens het verhaal, in procenten van het beeld
- * (x van links, y van boven). Elke plek is met de hand op vrije vloer gelegd: niet op de Hearth, een kraam,
+ * (x van links, y van boven). Onder 68% liggen de tekstrol en de heldenstrook: daar staat niemand. Elke plek is met de hand op vrije vloer gelegd: niet op de Hearth, een kraam,
  * een tafel, lava of een muur. Nieuwe kaart? Leg eerst een raster over het beeld en kies vrije plekken.
  */
 export type Plek = [number, number];
@@ -28,39 +28,38 @@ const STANDAARD: VeldPlan = {
 const PLANNEN: Record<string, VeldPlan> = {
   // Marktplein: de Hearth ligt in het midden (38-60, 36-72), kramen in de vier hoeken.
   markt: {
-    helden: [[41.5, 80], [47.5, 80], [53.5, 80], [59.5, 80]],
+    helden: [[28.5, 49], [34.5, 51], [28.5, 59], [34.5, 61]],
     npc: [[49.5, 29], [42, 31], [57, 31], [36, 36], [63, 36]],
     blikpunt: [50, 57],
     menigte: [
       [38, 27], [45.5, 24.5], [53.5, 24.5], [61, 27], [64.5, 33], [34.5, 33],
-      [31, 51], [33.5, 57.5], [29, 61], [35, 63],
+      [23.5, 46.5], [22.5, 61], [36.5, 67],
       [67, 50], [70, 56.5], [66, 61], [72.5, 61.5],
-      [24, 53], [77, 53], [13, 52], [87.5, 57],
-      [38, 89], [46, 90], [55, 90.5], [63, 88],
+      [77, 53], [13, 52], [87.5, 57],
       [14, 30], [86, 34],
     ],
   },
   // Taverne: haard in het midden, tap bovenin, tafels links en rechts, deur onderin.
   taverne: {
-    helden: [[45, 85], [48.5, 85], [52, 85], [55.5, 85]],
-    npc: [[40, 37], [58, 37], [31, 45], [66, 43]],
-    vast: { joost: [48, 21], vos: [73, 31], huurling: [75, 67] },
+    helden: [[27, 44], [33, 44], [30, 51.5], [36, 51.5]],
+    npc: [[40, 37], [58, 37], [63, 40], [47, 38]],
+    vast: { joost: [48, 21], vos: [73, 31], huurling: [75, 65] },
   },
   // Smederij: grote smeedhaard in het midden, ovens bovenin, deur onderin.
   smidswijk: {
-    helden: [[45, 85], [48.5, 85], [52, 85], [55.5, 85]],
-    npc: [[46, 33], [56, 33], [36, 48], [64, 48]],
+    helden: [[27, 53], [31.5, 55.5], [39, 51], [40.5, 57.5]],
+    npc: [[46, 33], [56, 33], [61, 35], [38, 34]],
     vast: { roet: [51.5, 32], grete: [41.5, 32] },
   },
   // Kerkhof: poort onderin, pad naar boven, open graf in het midden.
   knekelhof: {
-    helden: [[44.5, 84], [48, 84], [51.5, 84], [55, 84]],
-    npc: [[47, 68], [56, 66], [39, 69]],
+    helden: [[60.5, 50], [62, 56.5], [58.5, 64.5], [63.5, 63.5]],
+    npc: [[47, 39], [55, 36], [59, 43]],
   },
   // Torenkamer: ronde sterrenvloer in het midden, trap rechtsonder.
   sterrentoren: {
-    helden: [[45, 73], [48.5, 73], [52, 73], [55.5, 73]],
-    npc: [[50, 49], [44, 45], [56, 45]],
+    helden: [[44.5, 57], [48, 60.5], [52, 60.5], [55.5, 57]],
+    npc: [[50, 41], [45, 44], [55, 44]],
   },
   // Kapel: lange loper tussen de banken, altaar rechts.
   kapel: {

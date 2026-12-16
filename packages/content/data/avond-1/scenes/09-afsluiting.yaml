@@ -8,7 +8,7 @@ aanvoerder: rouleer
 sfeer: [vfx.sfeer.zonsopgang]
 stappen:
   - vertel:
-      - { spreker: verteller, tekst: "De zon komt op boven de Mark. Voor het eerst in lange tijd kijkt iemand in Kolvenmark ernaar zonder bang te zijn. Of juist wel. Dat hangt af van wat jullie deden." }
+      - { spreker: verteller, tekst: "De zon komt op boven de Mark, en de hanen doen alsof er niets gebeurd is. Voor het eerst in lange tijd kijkt iemand in Kolvenmark ernaar zonder bang te zijn. Of juist wel. Dat hangt er maar van af wat jullie vannacht hebben gedaan." }
   - telefoon:
       allen: "Nu mag alles op tafel. Je geheime doel staat hieronder. Lees het hardop voor, en zeg of het lukte."
   - als: { vlag: bram_doel_gehaald }
@@ -30,8 +30,8 @@ stappen:
     anders: [{ telefoon: { aelwen: "Geheim doel niet gehaald: de splinter ligt nog in de toren. Of niet meer. Wie zou hem hebben gepakt?" } }]
   - wacht: 20
   - vertel:
-      - { spreker: verteller, tekst: "Ver buiten de stad kijkt een ruiter naar Kolvenmark. Dan rijdt ze naar het oosten, waar meer steden een vuur in hun hart hebben." }
-      - { spreker: verteller, tekst: "Embers of the March. Wordt vervolgd." }
+      - { spreker: verteller, tekst: "Ver buiten de muren, op een heuvel, zit een ruiter doodstil in het zadel en kijkt naar Kolvenmark. Dan wendt ze haar paard en rijdt naar het oosten. Daar liggen meer steden met een vuur in hun hart." }
+      - { spreker: verteller, tekst: "Maar dat is een verhaal voor een andere nacht, en mijn vuur is bijna op. Embers of the March. Wordt vervolgd." }
   - vfx: vfx.groot.titelkaart
   - telefoon:
       allen: "Bedankt voor het spelen. Je held en je keuzes zijn bewaard voor avond 2. Regels: System Reference Document 5.2.1 van Wizards of the Coast, CC-BY-4.0."

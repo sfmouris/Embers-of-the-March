@@ -13,7 +13,7 @@ terrein:
 gebeurtenissen:
   - wanneer: "start"
     regels:
-      - { spreker: verteller, tekst: "Vier Ash Husks. Eén voor elk van jullie. Zo lijkt het tenminste." }
+      - { spreker: verteller, tekst: "Vier Ash Husks. Eén voor elk van jullie. Eerlijk verdeeld, zo lijkt het tenminste." }
     wat: "Telefoon toont uitleg u_beurt en u_kaart. Helden kiezen zelf de volgorde."
   - wanneer: "eerste treffer van een held"
     regels:
@@ -21,7 +21,7 @@ gebeurtenissen:
     wat: "Telefoon van die held: 'Zo! Raak is raak. Je gooide hoger dan zijn AC.'"
   - wanneer: "ronde 3, of als een held onder de helft komt"
     regels:
-      - { spreker: verteller, tekst: "Op de muur steken de wachters eindelijk fakkels aan. Pijlen zoeven over het plein. De laatste Ash Husks vallen." }
+      - { spreker: verteller, tekst: "Op de muur krijgen de wachters eindelijk hun fakkels aan. Pijlen zoeven over het plein. De laatste Ash Husks vallen uiteen." }
     wat: "Alle overgebleven Ash Husks vallen. Het gevecht is altijd na 3 rondes voorbij."
 blaf: {}
 winst:

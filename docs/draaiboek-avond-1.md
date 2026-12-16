@@ -36,19 +36,19 @@ _Oud-soldaat met een schild en een slechte naam. Staat vooraan en houdt vol._
 
 **Intro op de telefoon:**
 
-> Jij bent Bram Haverford. Twaalf jaar droeg je de grijze mantel van de Grenswacht. Nu draag je hem niet meer.
+> Jij bent Bram Haverford. Twaalf jaar droeg je de grijze mantel van de Border Watch. Nu draag je hem niet meer.
 >
-> Iedereen in Kolvenmark kent je verhaal, of denkt dat te kennen. Bij de slag om Grauwbrug liep je weg. Zo zegt men het. Je hebt het nooit tegengesproken.
+> Iedereen in Kolvenmark kent je verhaal, of denkt dat te kennen. Bij de slag om Greybridge liep je weg. Zo zegt men het. Je hebt het nooit tegengesproken.
 >
-> De waarheid ligt anders. Jij droeg zes gewonden van de brug, één voor één, terwijl je kapitein Hendrik Roet met de paarden vertrok. Toen het stof ging liggen, vertelde Roet het verhaal. Niemand vroeg naar het jouwe.
+> De waarheid ligt anders. Jij droeg zes gewonden van de brug, één voor één, terwijl je kapitein Henrik Soot met de paarden vertrok. Toen het stof ging liggen, vertelde Soot het verhaal. Niemand vroeg naar het jouwe.
 >
 > Vanavond is het Fire Night. Je bent hier voor het bier en om niet alleen te zijn. Meer verwacht je er niet van.
 >
 
 **Band met Sparrow:** Drie jaar geleden betrapte je Sparrow bij een inbraak in het tolhuis. Je liet haar lopen. Ze weet niet waarom. Jij wel. Ze deed je denken aan een van de jongens op de brug.
 
-**Geheim:** Hendrik Roet leeft. Je hoorde vanmiddag in de haven dat hij terug is in de stad, met geld van iemand anders op zak.  
-**Geheim doel:** Laat Roet hardop bekennen wat er bij Grauwbrug gebeurde, waar de anderen bij zijn.  
+**Geheim:** Henrik Soot leeft. Je hoorde vanmiddag in de haven dat hij terug is in de stad, met geld van iemand anders op zak.  
+**Geheim doel:** Laat Soot hardop bekennen wat er bij Greybridge gebeurde, waar de anderen bij zijn.  
 **Beloning:** Lukt het, dan krijg je Heroic Inspiration terug en de titel "Brugdrager" in avond 2.
 
 **Kaarten:**
@@ -108,17 +108,17 @@ _Dwergpriesteres van de Hearth. Houdt iedereen overeind en slaat ondoden plat._
 
 > Jij bent Gerda Anvil, priesteres van de Eternal Hearth. Zestig jaar oud, wat voor een dwerg jong is.
 >
-> Sinds je kind was hoor je gefluister in het vuur. Zachte woorden, nooit helemaal te verstaan. Je leermeester, Vader Anselm, zei dat het de stem van de Hearth was. Dat het een gave was.
+> Sinds je kind was hoor je gefluister in het vuur. Zachte woorden, nooit helemaal te verstaan. Je leermeester, Father Anselm, zei dat het de stem van de Hearth was. Dat het een gave was.
 >
 > Anselm stierf vorige winter. Je hebt hem zelf begraven op het Knekelhof. Sinds die dag is het gefluister luider geworden. En het klinkt bekend.
 >
 > Vanavond wijd jij de Hearth opnieuw. Het is de eerste keer dat je het alleen doet.
 >
 
-**Band met Bram:** Na Grauwbrug verzorgde jij de gewonden die Bram binnenbracht. Zes man, één voor één. Jij gelooft zijn verhaal. Je bent de enige.
+**Band met Bram:** Na Greybridge verzorgde jij de gewonden die Bram binnenbracht. Zes man, één voor één. Jij gelooft zijn verhaal. Je bent de enige.
 
 **Geheim:** Midden in het gefluister van de Hearth hoorde je vorige week je eigen naam. In de stem van Anselm.  
-**Geheim doel:** Geef Vader Anselm rust.  
+**Geheim doel:** Geef Father Anselm rust.  
 **Beloning:** Lukt het, dan spreekt Anselm een zegen uit. Je krijgt in avond 2 een extra Spell Slot van level 1.
 
 **Kaarten:**
@@ -142,9 +142,9 @@ _Elfse tovenaar. Raakt groepen met vuur en donder, maar valt snel om._
 
 **Intro op de telefoon:**
 
-> Jij bent Aelwen Thornvale. Elf jaar lang was je de leerling van Meester Corvijn, hofmagiër van Kolvenmark.
+> Jij bent Aelwen Thornvale. Elf jaar lang was je de leerling van Master Corvin, hofmagiër van Kolvenmark.
 >
-> Een maand geleden vond men Corvijn dood in zijn toren. Een ongeluk met een experiment, zei de burgemeester. De toren werd verzegeld. Zijn boeken ook.
+> Een maand geleden vond men Corvin dood in zijn toren. Een ongeluk met een experiment, zei de burgemeester. De toren werd verzegeld. Zijn boeken ook.
 >
 > Jij weet waar hij aan werkte. Hij wilde een nieuw Fireheart maken. Een tweede Hearth, sterker dan de eerste. Hij was dichtbij. Je zag het in zijn ogen in de laatste week.
 >
@@ -153,7 +153,7 @@ _Elfse tovenaar. Raakt groepen met vuur en donder, maar valt snel om._
 
 **Band met Gerda:** Je vindt Gerda's geloof kinderachtig. Een vuur is een vuur. Maar voor de formule van de Hearth heb je een priester nodig, en zij is de enige die je vertrouwt.
 
-**Geheim:** In zijn laatste brief aan jou schreef Corvijn één zin die je niet begreep. “Het oude hart heeft een splinter. Wie die draagt, hoort wat het vuur weet.”  
+**Geheim:** In zijn laatste brief aan jou schreef Corvin één zin die je niet begreep. “Het oude hart heeft een splinter. Wie die draagt, hoort wat het vuur weet.”  
 **Geheim doel:** Haal de splinter van het oude Fireheart uit de Sterrentoren.  
 **Beloning:** Draag je de splinter, dan doen je vuurspreuken 1d6 extra. Maar het vuur kent jou dan ook.
 
@@ -189,7 +189,7 @@ _Elfse tovenaar. Raakt groepen met vuur en donder, maar valt snel om._
 ✅ Je steen gloeit in jouw kleur.
 
 **Wie ben jij?** (lees)  
-📱 Lees in stilte wie jij bent. Dit is van jou. Wat je ermee doet, mag je zelf weten. Hardop vertellen mag, zwijgen ook. Tik op "Klaar" als je het hebt gelezen.  
+📱 Lees in stilte wie jij bent. Dit is van jou. Wat je ermee doet, mag je zelf weten. Hardop vertellen mag, zwijgen ook. Tik op "Gelezen" als je klaar bent. Je vindt het daarna terug in je dagboek, het boekje rechtsboven.  
 🖥️ Vier heldenvakken in de hoeken. Midden op tafel: "Lees je held. Alleen jij ziet dit."  
 ✅ Klaar. We wachten op de rest.  
 🆘 Neem je tijd. Scroll naar beneden en tik op "Klaar".
@@ -246,12 +246,12 @@ Telefoon: Dit is jouw d20, de twintigzijdige steen. Kies een kleur. Iedereen zie
 Beamer: Bij elke hoek tolt een lege d20 van glas. Zodra een speler kiest, vult hij zich met kleur.
 
 🎓 **Uitleg: Wie ben jij?**  
-Telefoon: Lees in stilte wie jij bent. Dit is van jou. Wat je ermee doet, mag je zelf weten. Hardop vertellen mag, zwijgen ook. Tik op "Klaar" als je het hebt gelezen.  
+Telefoon: Lees in stilte wie jij bent. Dit is van jou. Wat je ermee doet, mag je zelf weten. Hardop vertellen mag, zwijgen ook. Tik op "Gelezen" als je klaar bent. Je vindt het daarna terug in je dagboek, het boekje rechtsboven.  
 Beamer: Vier heldenvakken in de hoeken. Midden op tafel: "Lees je held. Alleen jij ziet dit."
 
 > 📱 **Bram**: Jouw band met een ander: Drie jaar geleden betrapte je Sparrow bij een inbraak in het tolhuis. Je liet haar lopen. Ze weet niet waarom.
 > 📱 **Sparrow**: Jouw band met een ander: Vorige week zag je Aelwen 's nachts de Sterrentoren in sluipen, met een sleutel die niet van haar was.
-> 📱 **Gerda**: Jouw band met een ander: Na Grauwbrug verzorgde jij de gewonden die Bram binnenbracht. Jij gelooft zijn verhaal. Je bent de enige.
+> 📱 **Gerda**: Jouw band met een ander: Na Greybridge verzorgde jij de gewonden die Bram binnenbracht. Jij gelooft zijn verhaal. Je bent de enige.
 > 📱 **Aelwen**: Jouw band met een ander: Je vindt Gerda's geloof kinderachtig. Maar voor wat jij wilt, heb je een priester nodig.
 
 _(stilte, 2 sec)_
@@ -266,44 +266,35 @@ _Kaart: markt. 15 minuten. Klok: 23:40. Aanvoerder: Gerda._
 
 _(stilte, 2 sec)_
 
-**De Verteller** _(fluister)_: Luister.  
-**De Verteller**: Tweehonderd jaar geleden vochten twee koningen om een vlakte waar niets groeide. Ze noemden het de Mark.  
-**De Verteller**: Ze vochten tot er geen soldaten meer waren om te sterven. En toen stonden de doden op, en vochten verder.  
-**De Verteller**: Grijs als as. Stil als sneeuw. Ze vergaten voor wie ze streden. Ze vergaten alleen niet hoe.  
-**De Verteller**: Op de plek waar de laatste koning viel, bouwden de overlevenden een stad. Kolvenmark. En in het hart van de stad staken ze een vuur aan.  
-**De Verteller**: Zolang de Hearth brandt, blijven de doden buiten de muren. Tweehonderd jaar lang heeft hij niet één nacht gedoofd.  
-**De Verteller** _(fluister)_: Vannacht wel.  
+**De Verteller**: Kom wat dichter bij het vuur, dan vertel ik het zoals het mij verteld is. Tweehonderd jaar geleden vochten twee koningen om de Mark. Ze vochten zo lang dat hun doden opstonden en gewoon doorgingen. Grijs als as. Voor wie ze vochten waren ze vergeten. Hoe het moest, dat wisten ze nog prima.  
+**De Verteller**: Op dat slagveld staat nu een stad: Kolvenmark. Midden op het marktplein brandt de Hearth, en zolang hij brandt blijven de doden netjes buiten de muren. Tweehonderd winters lang is hij niet één keer gedoofd. Jullie raden het al. Vannacht wel.  
 
 _(stilte, 1 sec)_
 
 ✨ _vfx.groot.titelkaart_
 
-**De Verteller**: Embers of the March. Deel één. De Nacht van de Doofpot.  
-
 ✨ _vfx.overgang.perkament_brandt_weg_
 
-**De Verteller**: Het is Fire Night in Kolvenmark. De nacht waarin de stad haar Hearth opnieuw wijdt.  
-**De Verteller**: Overal lantaarns. Brood met honing. Kinderen met vlaggetjes van rood papier. Op de muren lopen de wachters hun rondes, maar zelfs zij kijken vaker naar binnen dan naar buiten.  
-**De menigte** _(zang)_: “Vuur dat waakt, vuur dat blijft! Vuur dat waakt, vuur dat blijft!”  
-**De Verteller**: Tussen al die mensen staan er vier die vannacht niet zullen slapen. Ze weten het alleen nog niet.  
+**De Verteller**: Maar eerst is het feest. Fire Night! Eén nacht per jaar wijdt de stad haar Hearth opnieuw. Het plein ruikt naar honingbrood en gebrande suiker, en kinderen rennen met rode vlaggetjes tussen de benen door. Ergens in die drukte lopen er vier die vannacht geen oog dichtdoen.  
+**The Crowd** _(zang)_: “Vuur dat waakt, vuur dat blijft!”  
 
-**De Verteller**: Een oud-soldaat met een gedeukt schild. Ze noemen hem de man die wegliep bij Grauwbrug. Hij laat ze praten.  
+**De Verteller**: Bij de bierkraam staat een oud-soldaat met een gedeukt schild. De man die wegliep bij Greybridge, zo noemen ze hem, net hard genoeg dat hij het hoort. Hij laat ze praten. Daar is hij goed in geworden.  
 
-> 📱 **Bram**: Dat ben jij. Een paar mensen kijken weg als je langsloopt. Je bent het gewend.
+> 📱 **Bram**: Dat ben jij. Een paar mensen kijken weg als je langsloopt. Je bent het gewend. Dat het went, is misschien nog het ergste.
 
-**De Verteller**: Een halfling met een te grote pet. Drie beurzen lichter dan een uur geleden. Niet de hare.  
+**De Verteller**: Tussen de kramen door schiet een halfling met een pet die haar twee maten te groot is. Ze is drie beurzen rijker dan een uur geleden. Geen van de drie is van haar.  
 
 > 📱 **Sparrow**: Dat ben jij. In je zak rammelen andermans munten. En iets wat je liever niet zou voelen: de warmte van die rare sleutel, nog steeds in je vingers.
 
-**De Verteller**: Een dwergpriesteres met roet op haar wangen. Vannacht wijdt zij de Hearth. Voor het eerst alleen.  
+**De Verteller**: Vlak bij de Hearth staat een dwergpriesteres met roet op haar wangen en een gebedenboek dat ze allang uit haar hoofd kent. Vannacht wijdt zij het vuur. Voor het eerst helemaal alleen.  
 
-> 📱 **Gerda**: Dat ben jij. Het vuur fluistert vanavond harder dan ooit. Je doet alsof je het niet hoort.
+> 📱 **Gerda**: Dat ben jij. Het vuur fluistert vanavond harder dan ooit. Je doet alsof je het niet hoort. Dat lukt steeds slechter.
 
-**De Verteller**: Een elf met inkt op haar vingers. Ze kijkt niet naar het vuur. Ze kijkt naar de verzegelde toren erachter.  
+**De Verteller**: En daar, een stap buiten de kring: een elf met inkt aan haar vingers. Het hele plein kijkt naar het vuur. Zij kijkt naar de verzegelde toren erachter, alsof die haar nog iets schuldig is.  
 
-> 📱 **Aelwen**: Dat ben jij. Het zegel op de toren van Corvijn is vanavond anders. Iemand heeft eraan gezeten.
+> 📱 **Aelwen**: Dat ben jij. Het zegel op de toren van Corvin is vanavond anders. Iemand heeft eraan gezeten.
 
-**De Verteller**: Tot middernacht is er kermis. Elke kraam heeft een spel, elk spel een prijs. Laat maar zien wat je kunt.  
+**De Verteller**: Tot middernacht is het kermis, en wie nu niets durft, durft straks ook niets. Vier kramen, vier kansen. Laat maar eens zien wat jullie kunnen.  
 
 🎓 **Uitleg: Lopen**  
 Telefoon: Je telefoon is nu een touchpad. Sleep met je duim. Op tafel beweegt een stip vanaf jouw held. Groen kan, rood niet. Zet de stip in de gloeiende cirkel bij jouw kraam en tik op "Loop hierheen".  
@@ -313,25 +304,25 @@ Beamer: Bij elke held gloeit een kraam op het marktplein. Van elk token loopt ee
 Telefoon: Dit is het belangrijkste gebaar van de avond. Je d20 ligt onderaan je scherm. Veeg hem met je duim omhoog, het bord op. Hoe hard je veegt, bepaalt hoe wild hij rolt. Niet wat je gooit.  
 Beamer: Elke kraam heeft een spel. De d20 van de speler die aan de beurt is, hangt boven diens hoek.
 
-🎲 **Proef atletiek DC 12** (Bram): Kop van Jut. Sla met de hamer zo hard dat de bel gaat. Gooi je d20 omhoog.
+🎲 **Proef atletiek DC 12** (Bram): Kop van Jut! De kermisbaas duwt je een hamer in handen. Sla zo hard dat de bel gaat. Gooi je d20 omhoog.
 
 - **Gelukt:**
 
-    **De Verteller**: De bel galmt over het hele plein. Een paar mensen klappen. Een paar niet.  
+    **De Verteller**: De hamer komt neer, het blokje schiet omhoog en de bel galmt over het hele plein. Een paar mensen klappen. Een paar houden hun handen nadrukkelijk in hun zakken.  
 
     > 📱 **Bram**: Iemand bij de bierkraam knikt naar je. Een oude wachter. Hij heft zijn kroes. Niet iedereen gelooft het verhaal.
 
 - **Mislukt:**
 
-    **De Verteller**: Het blokje komt tot halverwege en zakt terug. “Weglopen kan hij wel,” roept iemand. Gelach.  
+    **De Verteller**: Het blokje klimt tot halverwege, bedenkt zich en zakt terug. “Weglopen kan hij wel!” roept iemand achteraan. Het gelach galmt harder dan de bel ooit had gedaan.  
 
     > 📱 **Bram**: Je kent die stem niet. Maar je onthoudt hem.
 
-🎲 **Proef vingervlugheid DC 12** (Sparrow): Kaarsenschieten. Doof drie kaarsjes met drie pijltjes. Gooi je d20 omhoog.
+🎲 **Proef vingervlugheid DC 12** (Sparrow): Kaarsenschieten. Drie kaarsjes, drie pijltjes en één chagrijnige kraamhouder. Gooi je d20 omhoog.
 
 - **Gelukt:**
 
-    **De Verteller**: Pff. Pff. Pff. Drie kaarsjes uit. De kraamhouder geeft met tegenzin een zakje gesuikerde noten.  
+    **De Verteller**: Pff. Pff. Pff. Drie kaarsjes uit, drie rookpluimpjes. De kraamhouder schuift een zakje gesuikerde noten over de plank met het gezicht van iemand met kiespijn.  
 
     > 📱 **Sparrow**: Terwijl je de noten pakt, zie je iets. Een man in een groen gildekleed staat bij de Hearth. Hij kijkt niet naar het feest. Onder zijn nagels zit was. Hij ziet jou kijken en loopt weg.
 
@@ -339,15 +330,15 @@ Beamer: Elke kraam heeft een spel. De d20 van de speler die aan de beurt is, han
 
 - **Mislukt:**
 
-    **De Verteller**: Twee kaarsjes uit. De derde flakkert en blijft branden. Dat is vreemd. Er staat geen wind.  
+    **De Verteller**: Twee kaarsjes uit. Het derde flakkert, buigt diep en blijft branden. Gek. Er staat geen zuchtje wind op het plein.  
 
     > 📱 **Sparrow**: Je kijkt om je heen. Bij de Hearth staat een man in een groen kleed. Hij kijkt naar het kaarsje dat bleef branden. Dan naar jou.
 
-🎲 **Proef religie DC 10** (Gerda): Zegen het Fire Night-brood voor de kinderen. Gooi je d20 omhoog.
+🎲 **Proef religie DC 10** (Gerda): De kinderen houden hun Fire Night-brood omhoog. Zegen het. Gooi je d20 omhoog.
 
 - **Gelukt:**
 
-    **De Verteller**: Gerda zegent het brood. De korst gloeit even goudgeel op. De kinderen gillen van plezier.  
+    **De Verteller**: Gerda spreekt de zegen en de korsten gloeien één tel goudgeel op, alsof het brood net uit de oven komt. De kinderen gillen van plezier en willen meteen nog een keer.  
 
     > 📱 **Gerda**: Terwijl je de zegen uitspreekt, wordt het gefluister ineens heel helder. Eén woord. “Gerda.” Het is zijn stem. Het is Anselm.
 
@@ -355,15 +346,15 @@ Beamer: Elke kraam heeft een spel. De d20 van de speler die aan de beurt is, han
 
 - **Mislukt:**
 
-    **De Verteller**: Gerda zegent het brood. Er gebeurt niets bijzonders. Het brood smaakt naar brood. De kinderen vinden het prima.  
+    **De Verteller**: Gerda spreekt de zegen. Er gebeurt niets bijzonders. Het brood blijft brood en smaakt naar brood. De kinderen vinden het prima: het is feest, en brood is ook lekker.  
 
     > 📱 **Gerda**: Je raakt de draad kwijt. Het gefluister uit de Hearth is te luid. Even dacht je je naam te horen.
 
-🎲 **Proef arcana DC 12** (Aelwen): De vuurkunstenaar laat vlammen dansen. Zie je hoe hij het doet? Gooi je d20 omhoog.
+🎲 **Proef arcana DC 12** (Aelwen): Een vuurkunstenaar laat vlammen dansen op zijn handpalm. Doorzie je zijn truc? Gooi je d20 omhoog.
 
 - **Gelukt:**
 
-    **De Verteller**: Aelwen ziet het meteen. Een goedkoop trucje met poeder. Maar achter de vuurkunstenaar ziet ze iets wat geen truc is.  
+    **De Verteller**: Eén blik en Aelwen heeft het door: poeder in de mouw, een trucje van niks. Maar achter de vuurkunstenaar, in de grote Hearth zelf, gebeurt iets wat geen trucje is.  
 
     > 📱 **Aelwen**: De vlammen van de Hearth zijn niet oranje. Ze zijn bleek, bijna wit, en ze buigen de verkeerde kant op. Naar beneden. Alsof iets eronder ze naar zich toe trekt.
 
@@ -371,12 +362,11 @@ Beamer: Elke kraam heeft een spel. De d20 van de speler die aan de beurt is, han
 
 - **Mislukt:**
 
-    **De Verteller**: De vuurkunstenaar blaast een draak van vlammen. Aelwen applaudisseert tegen haar zin.  
+    **De Verteller**: De vuurkunstenaar blaast een draak van vlammen de nacht in en het plein juicht. Hoe hij het doet? Geen idee. Hij buigt diep, en net iets te lang in de richting van Aelwen.  
 
     > 📱 **Aelwen**: Het lukt je niet het trucje te zien. Erg is dat niet. Maar het zegel op de toren blijft je bezighouden.
 
-**De Verteller**: Middernacht nadert. De klokken luiden. De menigte vormt een kring om de Hearth.  
-**Burgemeester Aldert Vrijbloed**: “Burgers van Kolvenmark! Tweehonderd jaar! Tweehonderd jaar warmte, tweehonderd jaar veiligheid! Priesteres, als u zo vriendelijk wilt zijn.”  
+**Mayor Aldric Freeblood**: “Burgers van Kolvenmark! Tweehonderd jaar! Tweehonderd jaar warmte, tweehonderd jaar veiligheid en, als ik zo vrij mag zijn, tweehonderd jaar uitstekend bestuur! Priesteres, als u zo vriendelijk wilt zijn.”  
 
 > 📱 **Gerda**: Jij wijdt de Hearth. Sta op en lees dit HARDOP voor aan tafel: “Vuur dat waakt, vuur dat blijft. Wie rust zoekt, vindt hier warmte. Wie kwaad wil, vindt hier licht.” Tik op 'Gelezen' als je klaar bent.
 > 📱 **Bram**: Gerda wijdt de Hearth. Kijk naar haar.
@@ -387,16 +377,14 @@ _(stilte, 2 sec)_
 
 ✨ _vfx.groot.haard_flakkert_
 
-**De Verteller**: De vlammen buigen naar haar toe. Even lijkt het of het vuur luistert.  
-**De Verteller**: Dan zakt het in elkaar.  
+**De Verteller**: De vlammen buigen naar Gerda toe, alsof het vuur wil horen wat ze zegt. Eén tel hangen ze doodstil. Dan zakt de hele Hearth in elkaar, als een kaars waar iemand op blaast.  
 
 ✨ _vfx.groot.haard_dooft_
 
 _(stilte, 3 sec)_
 
-**De Verteller** _(fluister)_: Geen vuur. Geen licht. Alleen de maan, en een kring van duizend mensen die tegelijk hun adem inhouden.  
-**De Verteller**: De kooi van zwart ijzer staat open. Het Fireheart is weg.  
-**De menigte** _(roep)_: “Het hart! Waar is het hart?”  
+**De Verteller** _(fluister)_: Donker. Duizend mensen houden tegelijk hun adem in. Je hoort alleen nog de vlaggetjes klapperen. De kooi van zwart ijzer boven de as staat open. Het Fireheart is weg.  
+**The Crowd** _(roep)_: “Het hart! Waar is het hart?”  
 
 > 📱 **Sparrow**: De kooi staat open. Niet opengebroken. Open. Met een sleutel. Je maag draait om.
 > 📱 **Gerda**: Het gefluister is weg. Voor het eerst in je leven is het stil in je hoofd. Het is erger dan het lawaai.
@@ -405,9 +393,8 @@ _(stilte, 3 sec)_
 
 ✨ _vfx.groot.mist_over_muur_
 
-**De Verteller**: Op de muren roept een wachter. Dan nog een. Over de kantelen kruipt mist. Grijs als as.  
-**De Verteller**: En uit de mist stappen vormen. Halfvergane soldaten, gemaakt van rook en oude woede. Ash Husks. De voorhoede van de doden.  
-**Burgemeester Aldert Vrijbloed** _(roep)_: “Wacht! Waar is de wacht?! Jullie daar, jullie hebben wapens! Doe iets!”  
+**De Verteller**: Over de stadsmuur kruipt mist, traag, alsof hij de weg kent. Uit die mist stappen soldaten van rook en oude woede, half vergaan en nog altijd keurig in het gelid. Ash Husks. De voorhoede van de doden is tweehonderd jaar te laat, en heeft haast.  
+**Mayor Aldric Freeblood** _(roep)_: “Wacht! Waar is mijn wacht?! Jullie daar, ja, jullie vier, jullie hebben wapens! Doe iets! Dat is een bevel! Een verzoek! Alstublieft!”  
 
 🎓 **Uitleg: Wie is er aan de beurt?**  
 Telefoon: In een gevecht gaan eerst alle helden, dan alle vijanden. Jullie kiezen samen wie eerst gaat. Tik op "Ik ga" als je wilt beginnen. Je telefoon trilt als jij aan de beurt bent, en je vak op tafel licht op.  
@@ -419,15 +406,12 @@ Beamer: De Ash Husks staan in rood omlijnd. De held die aan de beurt is, gloeit.
 
 ⚔️ **Gevecht: proloog_markt** (zie Gevechten). Doel: Versla de Ash Husks die over de muur komen.
 
-**De Verteller**: De laatste Ash Husk valt uiteen in een wolk stof. Op de muren hebben de wachters het overgenomen. Voor nu.  
-**De Verteller**: Burgemeester Vrijbloed komt naar jullie toe. Zijn ambtsketen hangt scheef. Zijn handen trillen.  
+**De Verteller**: De laatste Ash Husk valt uiteen in stof en de wind veegt hem het plein af. Daar komt Mayor Freeblood aangelopen. Zijn ambtsketen hangt scheef en zijn handen trillen, maar zijn stem doet het alweer uitstekend.  
 
-💬 **Gesprek met Burgemeester Aldert Vrijbloed** (aanvoerder: Gerda)
+💬 **Gesprek met Mayor Aldric Freeblood** (aanvoerder: Gerda)
 
 *[begin]*  
-**Burgemeester Aldert Vrijbloed**: “Jullie. Jullie vochten. Mijn wacht stond te kijken en jullie vochten.”  
-**Burgemeester Aldert Vrijbloed**: “Luister. Zonder het Fireheart houden de muren het tot zonsopgang. Dat zeggen de boeken. Daarna niet meer.”  
-**Burgemeester Aldert Vrijbloed**: “Ik heb niemand anders. Willen jullie het terughalen?”  
+**Mayor Aldric Freeblood**: “Mijn wacht stond te kijken en jullie vochten. Dat onthoud ik, en ik onthoud niet veel. Luister goed: zonder het Fireheart houden de muren het tot zonsopgang. Daarna niet meer. Halen jullie het voor mij terug?”  
 - "“Wie kon bij de kooi komen?”" > kooi
 - "“Wat gebeurt er precies bij zonsopgang?”" > zonsopgang
 - "“Wat levert het ons op?”" > beloning
@@ -435,8 +419,7 @@ Beamer: De Ash Husks staan in rood omlijnd. De held die aan de beurt is, gloeit.
 - "“We gaan. Waar beginnen we?”" > joost
 
 *[kooi]*  
-**Burgemeester Aldert Vrijbloed**: “Niemand! Er is één sleutel en die hangt om mijn nek. Kijk. Hier.”  
-**Burgemeester Aldert Vrijbloed**: “De kooi is niet geforceerd. Iemand had een tweede sleutel. Maar er IS geen tweede sleutel.”  
+**Mayor Aldric Freeblood**: “Niemand! De enige sleutel hangt hier, om mijn eigen nek, dag en nacht, ook in bad. De kooi is niet opengebroken, dus iemand had een tweede sleutel. En die bestaat niet. Dat heb ik zelf zo besloten.”  
 
 > 📱 **Sparrow**: Er is een tweede sleutel. Jij hebt hem gemaakt. Je voelt het zweet in je nek. Niemand kijkt naar jou. Nog niet.
 
@@ -445,16 +428,13 @@ Beamer: De Ash Husks staan in rood omlijnd. De held die aan de beurt is, gloeit.
 - "“We gaan. Waar beginnen we?”" > joost
 
 *[zonsopgang]*  
-**Burgemeester Aldert Vrijbloed**: “De Hearth houdt een wacht om de stad. Een ring van warmte die de doden niet over durven. Zonder hart dooft die ring langzaam uit.”  
-**Burgemeester Aldert Vrijbloed**: “Bij de eerste zon is hij weg. Dan komen ze. Allemaal. Tweehonderd jaar aan doden.”  
-**De Verteller**: Op de rand van de tafel kruipt de maan een fractie verder. De klok loopt.  
+**Mayor Aldric Freeblood**: “De Hearth legt een ring van warmte om de stad, en daar komen ze niet doorheen. Zonder hart dooft die ring. Bij het eerste zonlicht staan ze voor de poort. Tweehonderd jaar aan doden, en ze kloppen niet aan.”  
 - "“Wie kon bij de kooi komen?”" > kooi
 - "“Wat levert het ons op?”" > beloning
 - "“We gaan. Waar beginnen we?”" > joost
 
 *[beloning]*  
-**Burgemeester Aldert Vrijbloed**: “Opleveren? De stad staat op het spel en jullie... Goed. Goed! Vijfhonderd goud. Uit mijn eigen kist.”  
-**Burgemeester Aldert Vrijbloed**: “En een plek aan mijn tafel. Een naam in de kroniek. Wat jullie maar willen.”  
+**Mayor Aldric Freeblood**: “Opleveren? Aha, zakenlui. Goed! Vijfhonderd goud, uit mijn eigen kist en niet uit de stadskas. En jullie naam in de kroniek, op een rechterpagina.”  
 
 > 📱 **Bram**: Een naam in de kroniek. Je eigen naam heeft daar al een plek. Niet de goede.
 
@@ -464,15 +444,13 @@ _Gevolg: vlag beloning_beloofd_
 
 *[gerda_spreekt]*  
 **Gerda**: “De Hearth doofde niet zomaar. Het vuur boog naar beneden, onder de stad. Het hart is niet ver.”  
-**Burgemeester Aldert Vrijbloed**: “Onder de stad? Daar is niets. Alleen de oude Sintelgrot, en die is al honderd jaar dicht. De sleutel ligt bij het smidsgilde.”  
+**Mayor Aldric Freeblood**: “Onder de stad? Daar is niets! Alleen de oude Sintelgrot, en die zit al honderd jaar potdicht. De sleutel ligt bij het smidsgilde. In een la, neem ik aan. Ik heb er nooit naar gevraagd.”  
 _Gevolg: vlag weet_van_sintelgrot_  
 - "“We gaan. Waar beginnen we?”" > joost
 
 *[joost]*  
-**Joost Kroes** _(roep)_: “Burgemeester! Burgemeester, wacht!”  
-**De Verteller**: Een brede man met een schort vol bier baant zich een weg door de menigte. Joost Kroes, waard van The Cracked Tankard.  
-**Joost Kroes**: “The Fox. Reinout Valk. Hij zat vanmiddag aan mijn toog op te scheppen. Dat hij een klus had gedaan voor 'iemand met was onder de nagels'. Dat hij vannacht rijk zou zijn.”  
-**Joost Kroes**: “Hij zit nu in mijn taverne. Als ie nog leeft.”  
+**Joss Kroft** _(roep)_: “Burgemeester! Burgemeester, wacht even!”  
+**Joss Kroft**: “The Fox zat vanmiddag aan mijn toog op te scheppen, drie kroezen diep. Een klus voor 'iemand met was onder de nagels', en vannacht zou hij rijk zijn. Hij zit nu in mijn taverne aan zijn vierde. Als ie nog leeft.”  
 
 > 📱 **Sparrow**: The Fox. Natuurlijk. Hij weet dat jij de sleutel maakte. Als hij praat, praat hij over jou.
 
@@ -480,14 +458,14 @@ _> einde_
 
 ✍️ **Benoemen** (Aanvoerder): De burgemeester roept het al over het plein. Hoe noemt de stad jullie vanaf nu? De aanvoerder kiest, de anderen mogen voorstellen sturen. Voorstellen: De Laatste Vonk, De Nachtwacht, Het Doofpotgezelschap, De Vier van Fire Night.
 
-**Burgemeester Aldert Vrijbloed**: “{naam:groepsnaam}! Dat is wat jullie zijn. Vind dat hart. Voor de zon opkomt.”  
-**De Verteller**: Boven de muur hangt de maan op het hoogste punt. Middernacht. Nog zes uur tot zonsopgang.  
+**Mayor Aldric Freeblood**: “{naam:groepsnaam}! Prachtig. Dat komt in de kroniek, met hoofdletters. Vind dat hart. Voor de zon opkomt, als het even kan.”  
+**De Verteller**: Boven het plein slaat de klok twaalf keer. Middernacht. Nog zes uur tot de zon opkomt, en met de zon komt de rest van het leger.  
 
 🎓 **Uitleg: Samen kiezen**  
 Telefoon: Soms kiest de groep samen. Iedereen stemt op de telefoon. Je hebt 60 seconden. Bij gelijkspel beslist de aanvoerder (de held met de kroon op tafel). Je mag ook overleggen. Graag zelfs.  
 Beamer: Twee wegen gloeien op de stadskaart. Stemmen vliegen als vonkjes naar een keuze.
 
-🗳️ **Keuze (groepsstemming, 60 sec): Joost de waard zei dat The Fox iets weet. Hoe gaan jullie naar The Cracked Tankard?**
+🗳️ **Keuze (groepsstemming, 60 sec): Joss de waard zei dat The Fox iets weet. Hoe gaan jullie naar The Cracked Tankard?**
 - **Rechtstreeks door de voordeur**. Snel. Jullie zijn er binnen een kwartier. _[+15 min; naar taverne_aankomst]_
 - **Het spoor van gesmolten was volgen**. Er loopt een spoor van druppels was vanaf de Hearth de steeg in. Kost tijd, maar jullie weten niet waar het heen gaat. _[+30 min; vlag via_achterdeur; naar taverne_aankomst]_
 
@@ -501,29 +479,26 @@ _Kaart: taverne. 15 minuten. Aanvoerder: Sparrow._
 
 ❓ **Als via_achterdeur:**
 
-    **De Verteller**: Het wasspoor leidt door drie stegen, over een schutting en eindigt bij een deur die jullie kennen. De achterdeur van The Cracked Tankard.  
-    **De Verteller**: Door een kier zien jullie de gelagkamer. Zes mannen aan de tafel bij het raam. Te stil voor Fire Night. Te veel messen onder de jassen.  
+    **De Verteller**: Het wasspoor loopt de steeg in, druppel na druppel, en houdt op bij de achterdeur van The Cracked Tankard. Door de kier valt haardlicht. Bij het raam zitten zes mannen. Te stil voor Fire Night, en met veel te veel messen voor een avondje uit.  
 
     > 📱 **Iedereen**: Jullie zijn binnen zonder dat iemand het zag. Als het misgaat, hebben jullie de eerste ronde Advantage.
     > 📱 **Sparrow**: Het wasspoor eindigt hier. Wie het Fireheart ook heeft, kwam door deze deur. Of iemand die voor diegene werkt.
 
 **Anders:**
 
-    **De Verteller**: The Cracked Tankard is de oudste taverne van de stad. Het dak hangt scheef, de vloer plakt en de waard heeft een hart van goud. Vannacht is het er stiller dan anders.  
-    **De Verteller**: Bij het raam zitten zes mannen. Ze drinken niet. Ze kijken naar de deur. Naar jullie.  
+    **De Verteller**: The Cracked Tankard. Het dak hangt scheef, de vloer plakt aan je zolen en het ruikt er naar gemorst bier en gebakken ui. De waard heeft een hart van goud. Bij het raam zitten zes mannen die niets drinken. Ze kijken naar jullie, en niet omdat ze gezelschap zoeken.  
 
-**Joost Kroes**: “Daar zijn jullie! Ga zitten, ga zitten. Op het huis. Niemand betaalt vannacht, het is toch het einde van de wereld.”  
-**De Verteller**: Onder de toog snuffelt een enorme, slordige hond. Hij legt zijn kop op de voet van een van jullie en zucht diep.  
+**Joss Kroft**: “Daar zijn ze! Ga zitten, ga zitten, alles is van het huis. Soep, bier, zeg het maar. Het is toch het einde van de wereld, dan ga ik niet meer op een kroes kijken.”  
+**De Verteller**: Onder de tafel komt iets groots en harigs vandaan. Een hond, ooit door iemand slordig in elkaar gezet. Hij legt zijn kop op de dichtstbijzijnde voet en zucht alsof hij de hele avond al op jullie wacht.  
 
-✍️ **Benoemen** (Aanvoerder): Joost heeft zijn hond nooit een naam gegeven. “Hij luistert toch niet.” Hoe heet hij vanaf nu? Voorstellen: Bokkepoot, Tankard, Meneer Worst, Sintel.
+✍️ **Benoemen** (Aanvoerder): Joss heeft zijn hond nooit een naam gegeven. “Hij luistert toch niet.” Hoe heet hij vanaf nu? Voorstellen: Bokkepoot, Tankard, Meneer Worst, Sintel.
 
-**Joost Kroes**: “{naam:hond}? Hm. Ja. Hij kijkt alsof hij het goed vindt.”  
-**Joost Kroes**: “The Fox zit achterin. In het hokje bij de trap. Hij is al een uur niet naar buiten gekomen. Ik denk dat hij bang is voor die heren bij het raam.”  
+**Joss Kroft**: “{naam:hond}? Kijk, hij kwispelt. Dat doet hij anders alleen voor worst. The Fox zit achterin, bij de trap, al een uur boven hetzelfde bier. Bang voor die heren bij het raam, als je het mij vraagt.”  
 
-💬 **Gesprek met Joost Kroes** (aanvoerder: rouleert)
+💬 **Gesprek met Joss Kroft** (aanvoerder: rouleert)
 
 *[begin]*  
-**Joost Kroes**: “Vraag maar. Een waard hoort alles. Vooral wat hij niet wil horen.”  
+**Joss Kroft**: “Vraag maar raak. Een waard hoort alles. Vooral wat hij liever niet had gehoord, en meestal net als hij staat af te rekenen.”  
 - "“Wie zijn die mannen bij het raam?”" > mannen
 - "“Wat hoor je over de Smidswijk?”" > smidswijk
 - "“En het Knekelhof?”" > knekelhof
@@ -531,8 +506,7 @@ _Kaart: taverne. 15 minuten. Aanvoerder: Sparrow._
 - "“Genoeg gepraat. Naar The Fox.”" > einde
 
 *[mannen]*  
-**Joost Kroes**: “Zeggen dat ze handelaren zijn. Handelaren in wat, vraag ik. Kaarsen, zeggen ze. Kaarsen! Met handen zo groot als bierkroezen.”  
-**Joost Kroes**: “Ze kochten vanmiddag al mijn lampolie op. Zes vaten. Ze staan daar, achter de haard. Ik vind het niet fijn.”  
+**Joss Kroft**: “Kaarsenhandelaren, zeggen ze. Met handen als bierkroezen, en nog geen slok besteld. Wel kochten ze vanmiddag al mijn lampolie op. Zes vaten, ze staan achter de haard. Het zit me niet lekker.”  
 
 > 📱 **Aelwen**: Zes vaten lampolie naast een open haard. Iemand wil dat deze taverne brandt, en het moet lijken op een ongeluk.
 
@@ -542,10 +516,9 @@ _Kaart: taverne. 15 minuten. Aanvoerder: Sparrow._
 - "“Genoeg gepraat. Naar The Fox.”" > einde
 
 *[smidswijk]*  
-**Joost Kroes**: “Het smidsgilde heeft al een week huurlingen in huis. Oud-soldaten. Grete Hamerslag, de meester, laat zich niet meer zien. Dat is niets voor Grete.”  
-**Joost Kroes**: “Hun aanvoerder dronk hier vorige week. Oude kapitein van de Grenswacht. Roet, heette hij.”  
+**Joss Kroft**: “Het smidsgilde heeft al een week huurlingen over de vloer. Ze eten als wolven, zegt de bakker. Hun kapitein komt van de Border Watch. Soot, heet hij. En Greta Hammerstrike heeft niemand meer gezien.”  
 
-> 📱 **Bram**: Roet. Hij was hier. Aan deze toog. Je hand knijpt in je kroes tot je knokkels wit worden.
+> 📱 **Bram**: Soot. Hij was hier. Aan deze toog. Je hand knijpt in je kroes tot je knokkels wit worden.
 
 _Gevolg: vlag hoorde_van_roet_  
 - "“En het Knekelhof?”" > knekelhof
@@ -553,8 +526,7 @@ _Gevolg: vlag hoorde_van_roet_
 - "“Genoeg gepraat. Naar The Fox.”" > einde
 
 *[knekelhof]*  
-**Joost Kroes**: “Wouter de doodgraver zweert dat er graven leeg zijn. Leeg van binnenuit, zegt hij. Ik zeg: Wouter drinkt.”  
-**Joost Kroes**: “Maar Wouter drinkt al veertig jaar en dit zegt hij pas sinds een maand.”  
+**Joss Kroft**: “Walter de doodgraver zweert dat de graven van binnenuit leeg raken. Nu drinkt Walter al veertig jaar, dus ik schenk bij en knik. Maar dit zegt hij pas sinds een maand.”  
 
 > 📱 **Gerda**: Anselm ligt op het Knekelhof. Jij hebt hem daar zelf neergelegd.
 
@@ -563,9 +535,9 @@ _Gevolg: vlag hoorde_van_roet_
 - "“Genoeg gepraat. Naar The Fox.”" > einde
 
 *[toren]*  
-**Joost Kroes**: “De toren van die magiër? Dicht sinds hij dood is. Maar 's nachts brandt er licht. Blauw licht. Ik heb het zelf gezien, en ik drink niet zoveel als Wouter.”  
+**Joss Kroft**: “De toren van die dode magiër? Dicht sinds de begrafenis. Maar 's nachts brandt er licht. Blauw licht. Ik heb het zelf gezien, en ik drink lang niet zoveel als Walter.”  
 
-> 📱 **Aelwen**: Blauw licht. Corvijns lampen branden nog. Dat betekent dat zijn werkkamer nog werkt.
+> 📱 **Aelwen**: Blauw licht. Corvins lampen branden nog. Dat betekent dat zijn werkkamer nog werkt.
 
 - "“Wat hoor je over de Smidswijk?”" > smidswijk
 - "“En het Knekelhof?”" > knekelhof
@@ -585,11 +557,9 @@ _Gevolg: vlag hoorde_van_roet_
 
     - **Nee, samen**. Je gaat met de groep. The Fox zal voorzichtiger praten.
 
-**De Verteller**: Bij het raam schuift een stoel naar achteren. Dan nog een. Zes mannen staan op.  
-**Guild Sellsword**: “The Fox. Je had je mond moeten houden vanmiddag. Ysolde houdt niet van kletsers.”  
-**Guild Sellsword**: “En jullie. Jullie hadden thuis moeten blijven.”  
-**Joost Kroes** _(roep)_: “Niet in mijn taverne! NIET IN MIJN...”  
-**De Verteller**: Een van de mannen schopt tegen een olievat. Het rolt naar de haard. Glas breekt. Er klinkt een zachte plof.  
+**Guild Sellsword**: “The Fox. Ysolde houdt niet van kletsers. En jullie vier hadden lekker thuis moeten blijven.”  
+**Joss Kroft** _(roep)_: “Niet in mijn taverne! NIET IN MIJN...”  
+**De Verteller**: Een van de mannen geeft een trap tegen een olievat. Het rolt, heel rustig, recht op de haard af. Glas breekt. Dan klinkt er een zachte plof, het soort geluid waar nooit goed nieuws op volgt.  
 
 ⚔️ **Gevecht: taverne** (zie Gevechten). Doel: Houd The Fox in leven en versla de huurlingen.
 
@@ -601,21 +571,20 @@ _Kaart: taverne. 10 minuten. Aanvoerder: Sparrow._
 
 ❓ **Als taverne_brand_geblust:**
 
-    **De Verteller**: Waar de olie brandde, sist natte as. The Cracked Tankard staat nog. Iets schever dan eerst.  
-    **Joost Kroes**: “Mijn taverne. Mijn prachtige, lelijke taverne. Ze staat nog. Jullie drinken hier de rest van je leven gratis.”  
+    **Joss Kroft**: “Mijn prachtige, lelijke taverne staat nog! Jullie eten en drinken hier de rest van je leven gratis. De hond is het ermee eens.”  
 
     _Gevolg: vlag joost_vriend_
 
 **Anders:**
 
-    **De Verteller**: Het vuur heeft de achterkamer genomen. Rook vult de gelagkamer. Iedereen moet naar buiten. Joost staat in de straat en kijkt naar zijn taverne. Hij zegt niets.  
-    **Joost Kroes**: “Gaat wel. Het was toch een krot. Het was mijn krot.”  
+    **De Verteller**: Het vuur neemt de achterkamer, dan de trap, dan het scheve dak. Joss staat op straat met een soeplepel in zijn hand die hij vergeten is neer te leggen, en kijkt hoe zijn taverne opbrandt.  
+    **Joss Kroft**: “Het was een krot. Maar het was mijn krot. En de soep stond nog op.”  
 
     _Gevolg: +10 min_
 
 ❓ **Als vos_dood:**
 
-    **De Verteller**: The Fox ligt naast de trap. Zijn ogen staan open. In zijn hand een stukje groen gildekleed, en een wasafdruk van een sleutel.  
+    **De Verteller**: The Fox ligt naast de trap, zijn ogen open, voor het eerst zonder weerwoord. In zijn vuist zit een reep groen gildekleed. En een klompje was, met daarin de afdruk van een sleutel.  
 
     > 📱 **Sparrow**: The Fox is dood. Wat hij wist over jou, neemt hij mee. Bijna. In zijn binnenzak zit een briefje met jouw naam en 'sleutel, 20 zilver korting'. Pak je het snel weg?
 
@@ -637,36 +606,33 @@ _Kaart: taverne. 10 minuten. Aanvoerder: Sparrow._
     💬 **Gesprek met The Fox** (aanvoerder: Sparrow)
 
     *[begin]*  
-    **De Verteller**: The Fox kruipt onder de trap vandaan. Zijn mooie jas zit onder het roet. Hij klopt het af, alsof dat nu het belangrijkste is.  
-    **The Fox**: “Mijn redders. Mijn helden. Ik heb altijd gezegd dat deze stad helden nodig had. Echt, vraag het iedereen.”  
-    **The Fox**: “Jullie willen weten wat ik weet. Natuurlijk. Alles. Voor een kleine vergoeding.”  
+    **De Verteller**: Onder de trap schuift een kist opzij. The Fox kruipt tevoorschijn, klopt het roet van zijn mooie jas en telt in het voorbijgaan zijn ringen na.  
+    **The Fox**: “Mijn redders! Mijn dierbare, dure redders. Jullie willen weten wat ik weet. Natuurlijk. Alles. Tegen een kleine, schappelijke vergoeding.”  
     - "“We hebben net je leven gered. Dat is de vergoeding.”" proef overtuigen DC 10: gelukt > praat, mislukt > zeurt
     - "“Praat, of we laten je hier voor de volgende ploeg.”" proef intimideren DC 12: gelukt > praat_bang, mislukt > zeurt
     - "“Hier. Tien zilver. Praat.”" > praat _[vlag vos_betaald]_
 
     *[zeurt]*  
-    **The Fox**: “Nee, nee, zo werkt het niet. Ik ben een zakenman. Ik heb onkosten. Mijn jas, bijvoorbeeld.”  
-    **De Verteller**: Buiten roept iemand. De mist komt dichterbij. Er is geen tijd om te onderhandelen.  
+    **The Fox**: “Nee, nee, nee. Ik ben een zakenman, en een zakenman heeft onkosten. Deze jas, bijvoorbeeld. Weet je wat roet kost aan de stomerij?”  
     _Gevolg: +10 min_  
     - "“Goed. Tien zilver.”" > praat _[vlag vos_betaald]_
-    - "“Joost, mag je hond even bij hem zitten?”" > hond
+    - "“Joss, mag je hond even bij hem zitten?”" > hond
 
     *[hond]*  
-    **De Verteller**: {naam:hond} gaat naast The Fox zitten. Heel dichtbij. Hij gromt niet. Hij kijkt alleen. Lang.  
-    **The Fox**: “Goed. Goed! Haal dat beest weg. Ik praat.”  
+    **De Verteller**: {naam:hond} sjokt naar The Fox en gaat naast hem zitten. Heel dichtbij. Hij gromt niet en hij blaft niet. Hij kijkt alleen. Lang, en zonder te knipperen.  
+    **The Fox**: “Goed. Goed! Haal dat beest weg, hij kwijlt op mijn schoenen en die waren niet goedkoop. Ik praat. Gratis. Kijk mij eens gul zijn.”  
     _> praat_
 
     *[praat_bang]*  
-    **The Fox**: “Rustig. Rustig! Ik praat. Ik ben een prater. Dat is het probleem.”  
+    **The Fox**: “Rustig. Rustig! Ik praat al. Ik ben een prater. Dat is precies mijn probleem, het kost me handenvol geld.”  
     _> praat_
 
     *[praat]*  
-    **The Fox**: “Twee dagen geleden kwam er een vrouw bij mij. Mooi kleed, groen. Handen die naar honing ruiken. Ze had een wasafdruk van een sleutel.”  
-    **The Fox**: “Ik ken iemand die sloten doet. De beste van de stad. Ik heb de klus doorgegeven. De sleutel ging terug naar haar man. Een soldaat. Ik heb er een mooie korting voor gekregen.”  
-    **The Fox**: “Die vrouw was Ysolde Chandler. Meesteres van het Chandlers' Guild. En haar soldaat was die oude kapitein die bij de smeden zit.”  
+    **The Fox**: “Twee dagen geleden stond Ysolde Chandler aan mijn tafel, meesteres van het Chandlers' Guild. Ze had een wasafdruk van een sleutel bij zich en een beurs waar ik stil van werd.”  
+    **The Fox**: “Ik gaf de klus door aan de beste slotenmaker van de stad, tegen een nette commissie. De sleutel zelf ging naar haar soldaat. Die oude kapitein, bij de smeden.”  
 
-    > 📱 **Sparrow**: Hij heeft het over jou. “Iemand die sloten doet.” Hij kijkt je niet aan. Nog niet. De sleutel is bij Roet, in de Smidswijk. Als je hem daar terugpakt, weet niemand het ooit.
-    > 📱 **Bram**: Een oude kapitein bij de smeden. Dat is Roet. Hij werkt voor haar.
+    > 📱 **Sparrow**: Hij heeft het over jou. “Iemand die sloten doet.” Hij kijkt je niet aan. Nog niet. De sleutel is bij Soot, in de Smidswijk. Als je hem daar terugpakt, weet niemand het ooit.
+    > 📱 **Bram**: Een oude kapitein bij de smeden. Dat is Soot. Hij werkt voor haar.
 
     _Gevolg: vlag weet_kaarsengilde; vlag sleutel_bij_roet_  
     - "“Wie heeft de sleutel gemaakt?”" > wie_sleutel
@@ -674,8 +640,8 @@ _Kaart: taverne. 10 minuten. Aanvoerder: Sparrow._
     - "“Waar is het hart nu?”" > waar
 
     *[wie_sleutel]*  
-    **The Fox**: “Dat, mijn vrienden, is een beroepsgeheim. Een heler die zijn mensen noemt, is een dode heler.”  
-    **De Verteller**: Hij kijkt even, heel kort, naar Sparrow. Dan weer weg.  
+    **The Fox**: “Beroepsgeheim. Een heler die zijn mensen noemt, is een dode heler. En dode helers verdienen slecht.”  
+    **De Verteller**: Zijn ogen schieten heel kort naar Sparrow. Zo kort dat je het bijna zou missen.  
 
     > 📱 **Sparrow**: Hij keek naar je. Zag iemand dat? Je kunt hem nu tegenhouden voor hij meer zegt. Of niet.
     > 📱 **Gerda**: The Fox keek even naar Sparrow. Heel even.
@@ -684,7 +650,7 @@ _Kaart: taverne. 10 minuten. Aanvoerder: Sparrow._
     - "“Laat maar. Waarom wil Ysolde het hart?”" > waarom
 
     *[mus_gered]*  
-    **The Fox**: “Niks. Ik weet niks. Zij weet het.”  
+    **The Fox**: “Niks. Ik weet niks. Ik heb nooit iets geweten, dat is goedkoper. Zij weet het. Ysolde.”  
 
     > 📱 **Sparrow**: Hij snapt de hint. Voor nu ben je veilig. Hij knipoogt. Je bent hem nu iets schuldig. Weer.
 
@@ -692,8 +658,8 @@ _Kaart: taverne. 10 minuten. Aanvoerder: Sparrow._
     - "“Waar is het hart nu?”" > waar
 
     *[mus_verraden]*  
-    **The Fox**: “Kom op, Merel. Ze vinden het toch wel uit. Jij hebt die sleutel gemaakt. Ik zeg het liever nu, dan word ik niet in de rivier gegooid.”  
-    **De Verteller**: Het wordt stil aan tafel. Iedereen kijkt naar Sparrow.  
+    **The Fox**: “Kom op, Merel. Ze komen er toch achter. Jij hebt die sleutel gemaakt. Ik zeg het liever nu, voor niks, dan dat ik straks in de rivier lig.”  
+    **De Verteller**: Het wordt stil in de taverne. Zelfs het haardvuur lijkt even in te houden. Alle ogen gaan naar Sparrow.  
 
     > 📱 **Sparrow**: Het is eruit. Wat zeg je nu? Hardop, aan tafel. Jouw woorden.
 
@@ -701,23 +667,21 @@ _Kaart: taverne. 10 minuten. Aanvoerder: Sparrow._
     - "“Waarom wil Ysolde het hart?”" > waarom
 
     *[waarom]*  
-    **The Fox**: “Ik weet het niet precies. Ze zei één ding toen ze betaalde. Dat ze 'haar familie naar huis bracht'.”  
-    **The Fox**: “En dat de Hearth 'niet op hout brandt'. Wat dat ook betekent. Alles brandt op hout.”  
+    **The Fox**: “Ze zei dat ze 'haar familie naar huis bracht'. En dat de Hearth 'niet op hout brandt'. Ik heb vriendelijk geknikt en het geld geteld. Alles brandt toch op hout?”  
 
     > 📱 **Gerda**: Niet op hout. Het gefluister. De namen. Je wilt er niet aan denken waar het vuur dan wel op brandt.
-    > 📱 **Aelwen**: Corvijn zei ooit hetzelfde. “Een vuur dat tweehonderd jaar brandt, brandt niet op hout. Het brandt op iets wat niet opraakt.”
+    > 📱 **Aelwen**: Corvin zei ooit hetzelfde. “Een vuur dat tweehonderd jaar brandt, brandt niet op hout. Het brandt op iets wat niet opraakt.”
 
     _Gevolg: vlag hint_zielen_  
     - "“Waar is het hart nu?”" > waar
 
     *[waar]*  
-    **The Fox**: “Onder de stad. Waar anders? De oude Sintelgrot. Alleen de smeden hebben de sleutel van de grote poort.”  
-    **The Fox**: “Wil je daar binnen zonder sleutel, dan moet je door het riool. En in het riool woont het Guild.”  
-    **The Fox**: “Nog één ding, gratis. Ysolde heeft het niet alleen gedaan. Ze heeft iets meegenomen uit het Knekelhof. En uit de toren van die magiër. Als je haar wilt tegenhouden, zou ik daar ook kijken.”  
+    **The Fox**: “De oude Sintelgrot, onder de stad. De smeden hebben de sleutel van de poort. Zonder sleutel moet je door het riool, en daar woont het Guild. Dat raad ik je niet aan, en dat advies is gratis.”  
+    **The Fox**: “En omdat ik in een gulle bui ben: Ysolde haalde ook iets uit het Knekelhof, en iets uit de toren van die magiër. Ik zou daar ook eens kijken.”  
     _Gevolg: vlag weet_van_sintelgrot; krijgt wasafdruk_  
     _> einde_
 
-**De Verteller**: Buiten slaat de klok één keer. De mist ligt nu op de muren als een deken. Jullie hebben een naam: Ysolde Chandler. En jullie hebben een stad vol plekken waar het antwoord kan liggen.  
+**De Verteller**: Buiten slaat de klok één. Jullie hebben waar je voor kwam: een naam. Ysolde Chandler. Nu nog uitvinden waar een kaarsenmaakster een gestolen hart verstopt.  
 
 _Gevolg: naar stad_
 
@@ -729,9 +693,7 @@ _Kaart: stad. 3 minuten. Aanvoerder: rouleert._
 
 ❓ **Als niet stad_gezien:**
 
-    **De Verteller**: Kolvenmark ligt onder jullie als een kaart. Drie plekken gloeien op. Drie plekken waar Ysolde iets heeft achtergelaten, of iets heeft weggehaald.  
-    **De Verteller**: De Smidswijk, waar Roet de wacht houdt en de sleutel van de grot ligt. Het Knekelhof, waar de graven leeg zijn. De Sterrentoren, waar een dode magiër zijn geheimen bewaarde.  
-    **De Verteller**: Elke wijk kost een uur. De zon wacht niet. Kies goed.  
+    **De Verteller**: Van hierboven ligt Kolvenmark erbij als een plattegrond, en op drie plekken gloeit licht. De Smidswijk, waar de sleutel van de grot ligt. Het Knekelhof, waar de graven leeg raken. En de Sterrentoren van een magiër die dood hoort te zijn. Elke wijk kost een uur. Kies met verstand.  
 
     _Gevolg: vlag stad_gezien_
 
@@ -739,20 +701,20 @@ _Kaart: stad. 3 minuten. Aanvoerder: rouleert._
 
     ❓ **Als later dan 03:00:**
 
-        **De Verteller**: De mist ligt nu in de straten zelf. Op de markt staat de gedoofde Hearth als een zwarte tand. De maan zakt al.  
+        **De Verteller**: De mist ligt nu in de straten zelf en likt aan de deurposten. Boven de daken zakt de maan. Zelfs de katten zijn naar binnen.  
 
     **Anders:**
 
-        **De Verteller**: Jullie staan weer op het plein. De mist is over de eerste daken gekropen. Waarheen nu?  
+        **De Verteller**: Daar staan jullie weer, op het lege plein. De mist is over de eerste daken gekropen en heeft er geen haast mee. Waarheen nu?  
 
 ❓ **Als later dan 04:30:**
 
-    **De Verteller**: De klok slaat half vijf. Er is geen tijd meer voor omwegen. Gerda kent de weg naar de kapel. Vandaar is het nog maar een trap naar beneden.  
+    **De Verteller**: Half vijf. De hemel in het oosten wordt al een tint lichter, en dat is vannacht geen goed nieuws. Geen omwegen meer. In de kapel bij de Hearth gaat een trap naar beneden.  
 
     _Gevolg: naar kapel_
 
 🗳️ **Keuze (groepsstemming, 60 sec): Waar gaan jullie heen?**
-- **De Smidswijk** _(alleen als niet bezocht_smidswijk)_. Hendrik Roet en zijn huurlingen. De sleutel van de Sintelgrot. Zwaar gevecht. _[vlag bezocht_smidswijk; +60 min; mist +1; naar smidswijk]_
+- **De Smidswijk** _(alleen als niet bezocht_smidswijk)_. Henrik Soot en zijn huurlingen. De sleutel van de Sintelgrot. Zwaar gevecht. _[vlag bezocht_smidswijk; +60 min; mist +1; naar smidswijk]_
 - **Het Knekelhof** _(alleen als niet bezocht_knekelhof)_. Lege graven en ondoden. Het Zegel van Rust. Gerda's leermeester ligt hier. _[vlag bezocht_knekelhof; +60 min; mist +1; naar knekelhof]_
 - **De Sterrentoren** _(alleen als niet bezocht_sterrentoren)_. Een raadsel en de formule van de Hearth. Weinig vechten, wel gevaar. Aelwens leermeester woonde hier. _[vlag bezocht_sterrentoren; +60 min; mist +1; naar sterrentoren]_
 - **Naar de kapel, dan de grot** _(alleen als een van: bezocht_smidswijk / bezocht_knekelhof / bezocht_sterrentoren)_. Geen tijd meer verliezen. Wat jullie nog missen, maakt de finale zwaarder. _[naar kapel]_
@@ -761,48 +723,45 @@ _Kaart: stad. 3 minuten. Aanvoerder: rouleert._
 
 _Kaart: smidswijk. 35 minuten. Aanvoerder: Bram._
 
-**De Verteller**: De Smidswijk ruikt naar ijzer en kolen. Vannacht branden de ovens van het gildehuis nog, terwijl de rest van de stad donker is.  
-**De Verteller**: Door de open poort zien jullie het. Een hal vol aambeelden, een smeltput die oranje gloeit, kettingen aan het plafond. En tussen de werkbanken lopen mannen met kruisbogen.  
-**De Verteller**: Achterin, aan een pilaar, zit een vrouw vastgebonden. Brede schouders, verschroeide schort. Grete Hamerslag, meester van het gilde.  
+**De Verteller**: Het gildehuis van de smeden ruikt naar kolen en heet ijzer. De smeltput gloeit nog, maar niemand smeedt. Tussen de aambeelden lopen mannen met kruisbogen. En achterin, vastgebonden aan een pilaar, zit Greta Hammerstrike, meester van het gilde. Ze ziet eruit alsof ze de touwen persoonlijk gaat terugbetalen.  
 
-> 📱 **Bram**: Bij de smeltput staat een man met zijn rug naar jullie toe. Je zou die rug overal herkennen. Twaalf jaar heb je erachter gemarcheerd. Hendrik Roet.
-> 📱 **Sparrow**: Aan Roets riem hangt een sleutelbos. Eén sleutel is zwaarder dan de rest. Hij gloeit zacht. Dat is de jouwe.
+> 📱 **Bram**: Bij de smeltput staat een man met zijn rug naar jullie toe. Je zou die rug overal herkennen. Twaalf jaar heb je erachter gemarcheerd. Henrik Soot.
+> 📱 **Sparrow**: Aan Soots riem hangt een sleutelbos. Eén sleutel is zwaarder dan de rest. Hij gloeit zacht. Dat is de jouwe.
 > 📱 **Gerda**: Twee harnassen staan langs de muur. Leeg. Maar je voelt iets in ze. Hetzelfde gefluister als in de Hearth.
 > 📱 **Aelwen**: De harnassen langs de muur zijn bezield. Slordig werk, maar sterk. Donder en vuur doen het goed tegen ijzer.
 
 🗳️ **Keuze (groepsstemming, 45 sec): Hoe gaan jullie naar binnen?**
-- **Sluipen, en Grete eerst losmaken**. Group Check Stealth. Lukt het, dan staat Grete aan jullie kant en begint het gevecht met Advantage.
+- **Sluipen, en Greta eerst losmaken**. Group Check Stealth. Lukt het, dan staat Greta aan jullie kant en begint het gevecht met Advantage.
 
     🎲 **Proef sluipen DC 12** (groep): Iedereen gooit voor Stealth. De helft moet slagen.
 
     - **Gelukt:**
 
-        **De Verteller**: Langs de achtermuur, onder de kettingen door. Een mes door het touw. Grete wrijft haar polsen.  
-        **Grete Hamerslag**: “Eindelijk. Geef me een hamer. Nee, die grote.”  
+        **De Verteller**: Langs de achtermuur, op de tenen, onder de kettingen door. Geen schakel beweegt. Een mes glijdt door het touw en Greta wrijft over haar polsen.  
+        **Greta Hammerstrike**: “Eindelijk. Dat duurde. Geef me een hamer. Nee, niet die. Die grote.”  
 
         _Gevolg: vlag grete_bevrijd; vlag voordeel_smidswijk_
 
     - **Mislukt:**
 
-        **De Verteller**: Een ketting rinkelt. Een kruisboog draait. Roet draait zich om, langzaam, en glimlacht.  
+        **De Verteller**: Eén ketting rinkelt. Meer is er niet nodig. Een kruisboog draait jullie kant op, en bij de smeltput draait een man zich om. Langzaam. Hij glimlacht alsof hij jullie verwachtte.  
 
 - **Door de voordeur. Bram roept hem.**. Geen verrassing. Wel een gesprek voor het gevecht, en Bram mag het eerste woord. _[vlag bram_riep_roet]_
 
-💬 **Gesprek met Hendrik Roet** (aanvoerder: Bram)
+💬 **Gesprek met Henrik Soot** (aanvoerder: Bram)
 
 *[begin]*  
-**Hendrik Roet**: “Kijk eens aan. Bram Haverford. De man die wegliep.”  
-**Hendrik Roet**: “Ik had gehoopt dat je verzopen was. Twaalf jaar, en je ziet er nog steeds uit als een slechte beslissing.”  
+**Henrik Soot**: “Kijk eens aan. Bram Haverford. De man die wegliep. Twaalf jaar, en je ziet er nog altijd uit als een slechte beslissing.”  
 
 > 📱 **Bram**: Iedereen hoort wat hij zegt. Antwoord hem. Je mag je antwoord ook hardop zeggen, in je eigen woorden.
 
-- "“Ik droeg zes man van die brug, Roet. Jij reed weg.”" > brug
+- "“Ik droeg zes man van die brug, Soot. Jij reed weg.”" > brug
 - "“Waarom werk je voor haar?”" > waarom
 - "“Geef je over. Nu kan het nog.”" > overgeven
 
 *[brug]*  
-**Hendrik Roet**: “Zes man. Zes man die toch doodgingen, Haverford. Ik bracht de paarden in veiligheid. De paarden waren iets waard.”  
-**De Verteller**: Er gaat iets over zijn gezicht. Heel kort. Dan is het weg.  
+**Henrik Soot**: “Zes man. Zes man die toch doodgingen, Haverford. Ik bracht de paarden in veiligheid. De paarden waren nog iets waard.”  
+**De Verteller**: Er trekt iets over zijn gezicht, als de schaduw van een vogel. Heel kort. Dan staat het weer strak in het gelid.  
 
 > 📱 **Bram**: Dat was bijna een bekentenis. Bijna. Als hij straks verliest, krijg je een tweede kans.
 > 📱 **Gerda**: Zes man. Jij hebt er vier van verzorgd. Drie leven nog. Je zou het kunnen zeggen.
@@ -812,8 +771,7 @@ _Gevolg: vlag roet_brug_genoemd_
 - "“Genoeg.”" > gevecht
 
 *[waarom]*  
-**Hendrik Roet**: “Geld, om te beginnen. Veel geld.”  
-**Hendrik Roet**: “En omdat ze gelijk heeft. Vraag het je priesteres eens. Vraag haar waar de doden van Kolvenmark heen gaan. Niet naar de hemel, Haverford. In de kachel.”  
+**Henrik Soot**: “Geld. Veel. En omdat ze gelijk heeft. Vraag je priesteres maar waar de doden van Kolvenmark heen gaan. Niet naar de hemel, Haverford. De kachel in.”  
 
 > 📱 **Gerda**: In de kachel. Het gefluister. Het gefluister was nooit de stem van een god.
 
@@ -822,26 +780,25 @@ _Gevolg: vlag hint_zielen_
 - "“Genoeg.”" > gevecht
 
 *[overgeven]*  
-**Hendrik Roet**: “Overgeven. Aan jou.”  
-**Hendrik Roet**: “Dat is grappig. Jij bent de enige hier die weet hoe dat moet.”  
+**Henrik Soot**: “Overgeven? Aan jou? Jij bent de enige in deze zaal die weet hoe dat moet.”  
 _> gevecht_
 
 *[gevecht]*  
-**Hendrik Roet** _(roep)_: “Jongens. Wakker worden.”  
-**De Verteller**: Langs de muur bewegen de lege harnassen. Helmen draaien. In de vizieren brandt een bleek vuur.  
+**Henrik Soot** _(roep)_: “Mannen. Opstaan.”  
+**De Verteller**: Langs de muur komt beweging in de lege harnassen. Leer kraakt, ijzer schuurt. Twee helmen draaien jullie kant op, en achter de vizieren gaat een bleek vuur aan.  
 _> einde_
 
-⚔️ **Gevecht: smidswijk** (zie Gevechten). Doel: Versla Roet en de bezielde harnassen.
+⚔️ **Gevecht: smidswijk** (zie Gevechten). Doel: Versla Soot en de bezielde harnassen.
 
 ❓ **Als niet smidswijk_verloren:**
 
-    💬 **Gesprek met Hendrik Roet** (aanvoerder: Bram)
+    💬 **Gesprek met Henrik Soot** (aanvoerder: Bram)
 
     *[begin]*  
-    **De Verteller**: Roet zit op één knie. Zijn zwaard ligt naast hem. Hij ademt zwaar en lacht er tussendoor.  
-    **Hendrik Roet**: “Daar sta je dan, Haverford. Boven me. Doe wat je moet doen.”  
+    **De Verteller**: Soot zit op één knie tussen de aambeelden. Zijn zwaard ligt naast hem, net buiten bereik. Hij haalt zwaar adem en lacht er tussendoor, kort en droog.  
+    **Henrik Soot**: “Daar sta je dan, Haverford. Boven me. Voor het eerst. Doe wat je moet doen.”  
 
-    > 📱 **Bram**: Dit is jouw moment. Wat je nu kiest, draagt Roet mee naar de grot. Of niet.
+    > 📱 **Bram**: Dit is jouw moment. Wat je nu kiest, draagt Soot mee naar de grot. Of niet.
     > 📱 **Iedereen**: Bram is de aanvoerder. Stuur hem een voorstel als je iets wilt zeggen. Het licht op op zijn telefoon.
 
     - "“Vertel ze wat er op de brug gebeurde. Allemaal. Nu.”" _(alleen als niet roet_bekende)_ proef intimideren DC 13: gelukt > bekent, mislukt > weigert
@@ -850,10 +807,8 @@ _> einde_
     - "(Doden) “Dit is voor de zes op de brug.”" > dood _[vlag roet_dood]_
 
     *[bekent]*  
-    **Hendrik Roet**: “Goed. Goed dan.”  
-    **Hendrik Roet**: “Ik gaf het bevel om terug te trekken. De gewonden lieten we liggen. Haverford weigerde. Hij ging terug, zes keer. Ik reed weg met de paarden.”  
-    **Hendrik Roet**: “Toen ik in de stad kwam, vroeg de raad waar de rest was. Ik zei dat Haverford gevlucht was. Het was makkelijker dan de waarheid.”  
-    **De Verteller**: Het is stil in het gildehuis. Alleen de smeltput pruttelt.  
+    **Henrik Soot**: “Goed dan. Luister. Ik gaf het bevel: terugtrekken, gewonden laten liggen. Haverford ging terug. Zes keer. Ik reed weg met de paarden.”  
+    **Henrik Soot**: “In de stad zei ik dat Haverford gevlucht was. Dat was makkelijker dan de waarheid. Het is twaalf jaar makkelijker gebleven.”  
 
     > 📱 **Bram**: Daar is het. Twaalf jaar. Hardop, waar ze bij zijn. Je geheime doel is gehaald. Je krijgt Heroic Inspiration terug.
     > 📱 **Gerda**: Je wist het al. Nu weten ze het allemaal.
@@ -865,36 +820,35 @@ _> einde_
     - "(Doden) “Nu weten ze het. Dat is genoeg.”" > dood _[vlag roet_dood]_
 
     *[weigert]*  
-    **Hendrik Roet**: “Er valt niets te vertellen. Er was een brug, er waren doden, ik leef nog. Einde verhaal.”  
+    **Henrik Soot**: “Er valt niets te vertellen. Er was een brug. Er waren doden. Ik leef nog. Einde rapport.”  
     - "“Ga met ons mee. Maak het goed.”" > overhalen
     - "“Ga. Loop weg. Daar ben je goed in.”" > gespaard _[vlag roet_gespaard]_
     - "(Doden) “Dit is voor de zes op de brug.”" > dood _[vlag roet_dood]_
 
     *[overhalen]*  
-    **Hendrik Roet**: “Meegaan. Met jou. Naar beneden, naar haar.”  
+    **Henrik Soot**: “Meegaan. Met jou. Naar beneden. Naar haar.”  
     - "“Je bent me iets schuldig. Je weet het.”" _(alleen als roet_bekende)_ proef overtuigen DC 10: gelukt > mee, mislukt > niet_mee
     - "“Je weet wat er gebeurt als de zon opkomt. Jij hebt ook mensen hier.”" _(alleen als niet roet_bekende)_ proef overtuigen DC 15: gelukt > mee, mislukt > niet_mee
 
     *[mee]*  
-    **Hendrik Roet**: “Mijn zus woont aan de westmuur. Haar kinderen ook.”  
-    **Hendrik Roet**: “Goed. Drie rondes. Langer houden mijn knieën het niet. Dan sta ik naast je, Haverford. Deze keer wel.”  
+    **Henrik Soot**: “Mijn zus woont aan de westmuur. Met haar kinderen. Goed. Drie rondes, langer houden mijn knieën het niet. Deze keer sta ik naast je, Haverford.”  
 
-    > 📱 **Iedereen**: Roet vecht in de grot drie rondes met jullie mee. Hij doet wat Bram zegt.
+    > 📱 **Iedereen**: Soot vecht in de grot drie rondes met jullie mee. Hij doet wat Bram zegt.
 
     _Gevolg: vlag roet_overgehaald; effect vfx.held.bondgenoot_  
     _> einde_
 
     *[niet_mee]*  
-    **Hendrik Roet**: “Nee. Ik heb genoeg gekozen voor één leven. Ik ga naar huis.”  
+    **Henrik Soot**: “Nee. Ik heb genoeg gekozen voor één leven. Ik ga naar huis.”  
     _Gevolg: vlag roet_gespaard_  
     _> einde_
 
     *[gespaard]*  
-    **De Verteller**: Roet staat op. Hij pakt zijn zwaard niet. Hij kijkt Bram lang aan en loopt de nacht in.  
+    **De Verteller**: Soot komt overeind. Zijn zwaard laat hij liggen. Hij kijkt Bram lang aan, knikt één keer, zoals soldaten doen, en loopt de nacht in.  
     _> einde_
 
     *[dood]*  
-    **De Verteller**: Het is snel voorbij. Roet zegt niets meer. De smeltput pruttelt door alsof er niets gebeurd is.  
+    **De Verteller**: Het is snel voorbij. Soot zegt niets meer. De smeltput pruttelt door alsof er niets gebeurd is, en ergens tikt een afkoelend harnas.  
 
     > 📱 **Bram**: Het voelt niet zoals je dacht. Het voelt als niets.
     > 📱 **Gerda**: Je zegt een gebed voor hem. Niet omdat hij het verdient. Omdat jij priesteres bent. En omdat je nu weet waar zijn ziel heen gaat.
@@ -903,9 +857,9 @@ _> einde_
 
     ❓ **Als niet mus_heeft_sleutel:**
 
-        > 📱 **Sparrow**: Roet ligt op de grond of staat met zijn handen omhoog. De sleutelbos hangt nog aan zijn riem. Iedereen kijkt naar zijn gezicht. Niemand naar zijn riem.
+        > 📱 **Sparrow**: Soot ligt op de grond of staat met zijn handen omhoog. De sleutelbos hangt nog aan zijn riem. Iedereen kijkt naar zijn gezicht. Niemand naar zijn riem.
 
-        🗳️ **Keuze (geheime keuze van Sparrow, 20 sec): Pak je de gloeiende sleutel van Roets riem?**
+        🗳️ **Keuze (geheime keuze van Sparrow, 20 sec): Pak je de gloeiende sleutel van Soots riem?**
         - **Stil pakken**. Sleight of Hand tegen DC 13. Mislukt het, dan ziet iemand het.
 
             🎲 **Proef vingervlugheid DC 13** (Sparrow): Gooi voor Sleight of Hand. Niemand mag het zien.
@@ -921,28 +875,26 @@ _> einde_
                 _Gevolg: vlag mus_heeft_sleutel; krijgt haardsleutel_kopie; vlag mus_betrapt_sleutel_
 
                 > 📱 **Sparrow**: Je hebt hem. Maar iemand zag je.
-                > 📱 **Bram**: Je ziet Sparrow iets van Roets riem trekken en in haar mouw steken. Een sleutel. Gloeiend.
+                > 📱 **Bram**: Je ziet Sparrow iets van Soots riem trekken en in haar mouw steken. Een sleutel. Gloeiend.
 
         - **Laten hangen** _[vlag sleutelkopie_bij_groep]_
 
-            **De Verteller**: Aan Roets riem gloeit een sleutel. Zwaar en warm. Hij past op geen enkel slot in dit gebouw.  
+            **De Verteller**: Aan Soots riem hangt tussen de andere sleutels één die gloeit. Zwaar en warm, als een kooltje dat niet dooft. Hij past op geen enkel slot in dit gebouw.  
 
             ❓ **Als roet_overgehaald:**
 
-                **Hendrik Roet**: “Die? Die kreeg ik van Ysolde. Gemaakt door een halfling uit de haven. Shortlane. Sparrow, noemen ze haar.”  
+                **Henrik Soot**: “Die? Die kreeg ik van Ysolde. Gemaakt door een halfling uit de haven. Shortlane. Sparrow, noemen ze haar. Goed werk. Dat mag gezegd.”  
 
                 _Gevolg: vlag mus_ontmaskerd_
 
 
     ❓ **Als een van: grete_bevrijd / roet_overgehaald / roet_gespaard / roet_dood:**
 
-        **Grete Hamerslag**: “Jullie willen de Sintelgrot in. Dat zie ik aan jullie. Niemand kijkt zo naar mijn smeltput tenzij ze naar beneden willen.”  
-        **Grete Hamerslag**: “Hier. De sleutel van de grote poort. Honderd jaar niet gebruikt. Hij is zwaar. Dat hoort zo.”  
-        **Grete Hamerslag**: “En als je die kaarsenvrouw ziet: zeg haar dat Grete Hamerslag haar huurlingen terugstuurt. In stukjes.”  
+        **Greta Hammerstrike**: “Jullie willen de Sintelgrot in. Hier, de sleutel van de grote poort. Zwaar, dat hoort zo. En zeg tegen die kaarsenvrouw dat ik haar huurlingen terugstuur. In stukjes.”  
 
         _Gevolg: krijgt grotsleutel; vlag grotsleutel_
 
-**De Verteller**: Buiten slaat de klok. Weer een uur. De mist ligt nu op de daken van de Smidswijk.  
+**De Verteller**: Ergens boven de daken slaat de klok. Weer een uur minder. Achter jullie pakt iemand een hamer op, en het gildehuis klinkt weer zoals het hoort.  
 
 _Gevolg: naar stad_
 
@@ -950,47 +902,41 @@ _Gevolg: naar stad_
 
 _Kaart: knekelhof. 35 minuten. Aanvoerder: Gerda._
 
-**De Verteller**: Het Knekelhof ligt tegen de stadsmuur, en de muur lekt. De mist van de Asgrauwen stroomt over de rand en blijft tussen de graven hangen, kniehoog, als melk.  
-**De Verteller**: Overal staan graven open. Geen schop te zien. De aarde is van binnenuit opzij geduwd.  
-**De Verteller**: Midden op het hof staat een kleine kapel. Het enige gebouw waar de mist niet in komt.  
+**De Verteller**: Het hek van het Knekelhof piept, natuurlijk piept het. Mist stroomt over de muur en staat kniehoog tussen de zerken. Overal liggen graven open, en de aarde ligt aan de verkeerde kant: opengeduwd van binnenuit. Alleen de kleine kapel blijft droog. Daar durft de mist niet in.  
 
-> 📱 **Gerda**: Rechts achter de kapel ligt het graf van Vader Anselm. Je weet de weg blind. Je hebt hier elke week bloemen gebracht.
-> 📱 **Bram**: Bij de muur staat een rij grijze stenen. Grenswacht. Een van de namen ken je. Jorrit Klaver. Jij droeg hem van de brug. Hij stierf een jaar later aan koorts.
-> 📱 **Aelwen**: In de kapel brandt licht. Geen kaars. Gewijde grond geeft zelf licht als er ondoden in de buurt zijn. Corvijn schreef daar een verhandeling over.
+> 📱 **Gerda**: Rechts achter de kapel ligt het graf van Father Anselm. Je weet de weg blind. Je hebt hier elke week bloemen gebracht.
+> 📱 **Bram**: Bij de muur staat een rij grijze stenen. Border Watch. Een van de namen ken je. Jorrit Klaver. Jij droeg hem van de brug. Hij stierf een jaar later aan koorts.
+> 📱 **Aelwen**: In de kapel brandt licht. Geen kaars. Gewijde grond geeft zelf licht als er ondoden in de buurt zijn. Corvin schreef daar een verhandeling over.
 > 📱 **Sparrow**: Bij de poort ligt een gildekaars, half opgebrand. Groen. Iemand van het Chandlers' Guild was hier, en niet lang geleden.
 
-**De Verteller**: Uit een schuurtje bij de poort klinkt geschuifel. Een oude man met een lantaarn en een schop kijkt om het hoekje. Hij telt hardop.  
+**De Verteller**: Uit het schuurtje bij de poort klinkt geschuifel. Een lantaarn komt om het hoekje, dan een schop, dan een oude man die eraan vastzit. Hij wijst jullie één voor één aan en telt hardop.  
 
-💬 **Gesprek met Wouter Schop** (aanvoerder: Gerda)
+💬 **Gesprek met Walter Spade** (aanvoerder: Gerda)
 
 *[begin]*  
-**Wouter Schop**: “Een, twee, drie, vier. Vier levenden. Goed. Dat is goed. De rest hier telt niet meer mee.”  
-**Wouter Schop**: “Priesteres Anvil. U bent het. Ik dacht al. Uw leermeester, priesteres. Het spijt me. Ik kon er niets aan doen.”  
+**Walter Spade**: “Eén, twee, drie, vier. Vier levenden. Dat is er vier meer dan ik gewend ben. Priesteres Anvil, uw leermeester... Het spijt me. Ik kon er niets aan doen.”  
 - "“Wat is er met de graven gebeurd?”" > graven
 - "“Was hier iemand van het Chandlers' Guild?”" > gilde
-- "“Blijf binnen, Wouter. Wij doen dit.”" > einde
+- "“Blijf binnen, Walter. Wij doen dit.”" > einde
 
 *[graven]*  
-**Wouter Schop**: “Sinds een maand. Elke nacht een paar. Ik leg ze erin, en 's morgens zijn ze weg. Alleen as. Warme as.”  
-**Wouter Schop**: “En als de mist komt, klimmen de oude botten eruit. Die van de oorlog. Die zijn er altijd al geweest. Maar ze waren altijd stil.”  
+**Walter Spade**: “Sinds een maand. Ik leg ze er netjes in, en 's morgens ligt er alleen nog as. Warme as. En als de mist komt, klimmen de oude botten van de oorlog eruit. Die heb ik er niet in gelegd.”  
 
 > 📱 **Gerda**: Warme as. Zoals je zou vinden in een haard. De doden van Kolvenmark gaan niet de grond in. Ze gaan het vuur in.
 
 - "“Was hier iemand van het Chandlers' Guild?”" > gilde
-- "“Blijf binnen, Wouter. Wij doen dit.”" > einde
+- "“Blijf binnen, Walter. Wij doen dit.”" > einde
 
 *[gilde]*  
-**Wouter Schop**: “Een vrouw. Groene mantel. Vorige week. Ze wilde in de kapel, in de kist van Vader Anselm. Ze kon het slot niet open.”  
-**Wouter Schop**: “Ze huilde, priesteres. Ze stond daar bij het graf van haar familie en ze huilde. Toen ging ze weg.”  
+**Walter Spade**: “Vorige week was hier een vrouw in een groene mantel. Ze wilde de kist van Father Anselm open hebben. Het lukte haar niet. Toen heeft ze lang gehuild bij het graf van haar familie, en is ze weggegaan.”  
 
 > 📱 **Sparrow**: Ze huilde? De vrouw die een hele stad in gevaar brengt? Daar klopt iets niet. Of juist wel.
 
 _Gevolg: vlag ysolde_huilde_  
 - "“Wat is er met de graven gebeurd?”" > graven
-- "“Blijf binnen, Wouter. Wij doen dit.”" > einde
+- "“Blijf binnen, Walter. Wij doen dit.”" > einde
 
-**De Verteller**: Dan beweegt de mist. Overal tegelijk.  
-**De Verteller**: Uit de open graven klimmen ze. Botten, grijs van ouderdom, met roestige zwaarden in hun hand. Ze draaien hun schedels naar jullie toe. Allemaal tegelijk.  
+**De Verteller**: Dan komt er beweging in de mist. Uit de open graven klimmen skeletten, roestig zwaard eerst. Botten tikken tegen steen. Eén voor één draaien de schedels jullie kant op, en geen ervan kijkt vriendelijk.  
 
 > 📱 **Gerda**: Ondoden. Dit is waar je voor bent opgeleid. Je kaart Turn Undead is vannacht je sterkste kaart. Ga in de kapel staan: daar hebben ondoden Disadvantage.
 
@@ -1002,31 +948,31 @@ _Gevolg: vlag ysolde_huilde_
 
 ❓ **Als knekelhof_verloren:**
 
-    **De Verteller**: Als de mist optrekt, liggen de botten stil. De doden zijn terug in hun graven. Voor nu.  
+    **De Verteller**: Als de mist eindelijk optrekt, liggen de botten stil tussen de zerken. De doden zijn terug in hun graven. Voor nu. Niemand heeft zin om na te tellen.  
 
 **Anders:**
 
-    **De Verteller**: Het laatste skelet zakt in elkaar. De mist trekt zich een paar meter terug, alsof hij nadenkt.  
+    **De Verteller**: Het laatste skelet zakt rammelend in elkaar. De mist trekt zich een paar meter terug en blijft daar hangen, alsof hij erover na moet denken.  
 
-**De Verteller**: Achter de kapel ligt het graf van Vader Anselm. De steen is opzij geschoven. Het graf is leeg. Geen kist, geen lijk. Alleen een dun laagje grijze as.  
+**De Verteller**: Achter de kapel ligt het graf van Father Anselm. De steen staat scheef. De kuil is leeg: geen kist, geen lijk. Alleen een laagje fijne, grijze as.  
 
 > 📱 **Gerda**: Leeg. Je knielt neer. Je raakt de as aan. Ze is warm. Als iets wat net uit een vuur komt.
 
-**De Verteller**: In de kapel staat een kist van eikenhout op het altaar. Op het deksel een slot in de vorm van een vlam. Het past alleen op de hand van een priester van de Hearth.  
+**De Verteller**: Op het altaar van de kapel staat een eikenhouten kist. Het slot heeft de vorm van een vlam en heeft geen sleutelgat. Alleen een priester van de Hearth krijgt zoiets open.  
 
 🎲 **Proef religie DC 10** (Gerda): Leg je hand op het slot en spreek de wijding. Gooi voor Religion.
 
 - **Gelukt:**
 
-    **De Verteller**: Het slot gloeit en klikt open.  
+    **De Verteller**: Het slot gloeit warm op onder Gerda's hand, als een kat die een aai herkent. Klik. De kist is open.  
 
 - **Mislukt:**
 
-    **De Verteller**: Het slot gloeit, sist en brandt in Gerda's hand. Dan klikt het toch open. Langzaam. Alsof het twijfelde.  
+    **De Verteller**: Het slot gloeit, sist en bijt gemeen in Gerda's hand. Dan klikt het toch open. Langzaam. Alsof het er eerst een nachtje over wilde slapen.  
 
     _Gevolg: leven Gerda -1d6_
 
-**De Verteller**: In de kist liggen twee dingen. Een zegel van wit zilver met een gesloten oog erop. En een dagboek met een gebarsten leren kaft.  
+**De Verteller**: In de kist liggen twee dingen op verschoten fluweel. Een zilveren zegel met een gesloten oog erop. En een dagboek, de rug gebarsten van het vele openslaan.  
 
 _Gevolg: krijgt zegel_van_rust; vlag zegel_gevonden; krijgt dagboek_anselm_
 
@@ -1038,7 +984,7 @@ _Gevolg: krijgt zegel_van_rust; vlag zegel_gevonden; krijgt dagboek_anselm_
 🗳️ **Keuze (geheime keuze van Gerda, 45 sec): Lees je de laatste bladzijde voor aan de groep?**
 - **Ja, hardop voorlezen**. Lees de tekst van je telefoon hardop voor aan tafel. Iedereen weet dan wat jij weet. _[vlag zielen_waarheid_bekend; vlag gerda_deelde_dagboek]_
 
-    **De Verteller**: Niemand zegt iets. Boven de kapel buigt de mist. Even lijkt het of de vormen erin luisteren.  
+    **De Verteller**: Niemand zegt iets. Boven de kapel buigt de mist zich naar binnen. Heel even lijkt het of de vormen daarin staan te luisteren.  
 
 - **Nee, nog niet**. Je houdt het voor jezelf. Voor nu. _[vlag gerda_zwijgt_dagboek]_
 
@@ -1047,17 +993,16 @@ _Gevolg: krijgt zegel_van_rust; vlag zegel_gevonden; krijgt dagboek_anselm_
 
 ✨ _vfx.groot.ziel_anselm_klein_
 
-**De Verteller**: In de lantaarn van Wouter buigt de vlam opzij. Er klinkt een stem. Zacht, ver weg, alsof iemand door een schoorsteen praat.  
-**Vader Anselm** _(fluister)_: “Gerda. Mijn meisje. Het is zo warm, Gerda. Het is zo warm en het houdt niet op.”  
-**Vader Anselm** _(fluister)_: “Ze neemt het hart naar beneden. Laat haar niet alles kapot maken. Maar laat ons hier ook niet. Alsjeblieft.”  
+**De Verteller**: De vlam in Walters lantaarn buigt opzij, zonder wind. Dan klinkt er een stem. Ver weg en heel dichtbij tegelijk, zoals iemand die door een muur heen praat.  
+**Father Anselm** _(fluister)_: “Gerda, mijn meisje. Het is hier zo warm, en het houdt maar niet op. Ze neemt het hart mee naar beneden. Laat haar niet alles kapotmaken. Maar laat ons hier ook niet achter.”  
 
 > 📱 **Gerda**: Dat was hij. Echt hij. Je geheime doel is nu ook een belofte.
 
 ❓ **Als bezocht_sterrentoren:**
 
-    > 📱 **Aelwen**: In het dagboek, als Gerda het opent, zie je een tekening die je kent. Corvijns handschrift in de kantlijn. Ze werkten samen. De formule en het Zegel horen bij elkaar.
+    > 📱 **Aelwen**: In het dagboek, als Gerda het opent, zie je een tekening die je kent. Corvins handschrift in de kantlijn. Ze werkten samen. De formule en het Zegel horen bij elkaar.
 
-**Wouter Schop**: “Zeventien, achttien, negentien. Jullie zijn er nog. Goed. Goed. Ga maar. Ik zet de stenen terug. Iemand moet het doen.”  
+**Walter Spade**: “Vier. Nog steeds vier, en nog steeds levend. Mooi zo. Ga maar, ik zet de stenen wel recht. Dat ben ik gewend.”  
 
 _Gevolg: naar stad_
 
@@ -1065,11 +1010,9 @@ _Gevolg: naar stad_
 
 _Kaart: sterrentoren. 35 minuten. Aanvoerder: Aelwen._
 
-**De Verteller**: De Sterrentoren staat scheef tegen de nacht, zoals een oude man tegen een muur. Op de deur hangt het zegel van de burgemeester. Het is gebroken.  
-**De Verteller**: Binnen branden blauwe lampen die niemand heeft aangestoken. Een wenteltrap. Boeken op elke tree. En helemaal bovenin een ronde kamer met een vloer van koper en glas.  
-**De Verteller**: In de vloer zitten vier ringen, in elkaar, als de jaarringen van een boom. Op elke ring een sterrenbeeld. Ze staan allemaal scheef.  
+**De Verteller**: Het zegel op de deur van de Sterrentoren is gebroken, netjes doormidden. Binnen branden blauwe lampen die niemand heeft aangestoken, en het ruikt naar stof en oude inkt. Helemaal bovenin ligt een vloer van koper en glas, met vier ringen vol sterrenbeelden. Geen enkele staat recht.  
 
-> 📱 **Aelwen**: Je bent hier honderden keren geweest. Maar nooit kreeg je deze vloer te zien. Corvijn hield deze kamer op slot. Je hart bonkt.
+> 📱 **Aelwen**: Je bent hier honderden keren geweest. Maar nooit kreeg je deze vloer te zien. Corvin hield deze kamer op slot. Je hart bonkt.
 > 📱 **Sparrow**: Dit is de toren waar je Aelwen zag binnensluipen. Ze doet alsof ze hier nooit is geweest. Ze liegt slecht.
 > 📱 **Gerda**: Op de muur staan namen gekrast. Tientallen. Je herkent er een paar uit het register van de Hearth. Mensen die stierven en verbrand werden.
 > 📱 **Bram**: Op de vensterbank ligt een kruisboogbout met groene veren. Chandlers' Guild. Ze zijn hier geweest. Ze vonden niet wat ze zochten, of wel.
@@ -1085,8 +1028,8 @@ _Kaart: sterrentoren. 35 minuten. Aanvoerder: Aelwen._
 
     - **Nee. Je weet het, dat is genoeg.** _[vlag mus_heeft_iets_op_aelwen]_
 
-**De Verteller**: Op een lessenaar ligt een briefje, in een haastig handschrift.  
-**Meester Corvijn**: “Voor wie dit leest. Vier draaien, vier weten. Niemand weet alles. Zo hoort het bij vuur.”  
+**De Verteller**: Op een lessenaar ligt een briefje onder een halfvolle kop thee die allang koud is. Het handschrift is haastig, van iemand die liever dacht dan schreef.  
+**Master Corvin**: “Voor wie dit leest, en ik heb een vermoeden wie. Vier draaien, vier weten. Niemand weet alles. Zo hoort het ook, bij vuur.”  
 
 🧩 **Raadsel: sterrenvloer**. Elke speler draait één ring op de eigen telefoon. Elk krijgt een andere hint. Praat met elkaar! Als iedereen op 'Vast' tikt, controleert de vloer de stand. (max 2 fouten, 240 sec)
 
@@ -1099,14 +1042,13 @@ Bij een fout:
 
     ✨ _vfx.terrein.rune_ontsteekt_
 
-    **De Verteller**: Een rune in de vloer ontsteekt. Een steekvlam schiet omhoog.  
+    **De Verteller**: Onder het glas licht een rune op, rood en beledigd. Een steekvlam schiet uit de vloer omhoog. Fout. De toren laat het graag even weten.  
 
     _Gevolg: leven Iedereen -1d4_
 
 Te laat of te veel fouten:
 
-    **De Verteller**: De blauwe lampen knallen een voor een uit hun glas. Uit elke lamp springt iets. Klein, gloeiend, met armen van druipende steen.  
-    **De Verteller**: Corvijns huisdieren. Hij hield nooit van bezoek.  
+    **De Verteller**: Eén voor één knallen de blauwe lampen uit hun glas. Uit elke lamp springt een gloeiend wezentje, niet groter dan een kat en twee keer zo vals. Master Corvin hield nooit van bezoek, en zijn lampen ook niet.  
 
     > 📱 **Iedereen**: Mephits! Versla ze. Wie aan de beurt is en niet vecht, mag een ring draaien. Het raadsel loopt door.
 
@@ -1116,23 +1058,20 @@ Opgelost:
 
     ✨ _vfx.terrein.sterrenkaart_klikt_
 
-    **De Verteller**: De vier ringen klikken vast. Het glas in de vloer gaat aan, sterren draaien. In het midden schuift een koperen plaat open.  
+    **De Verteller**: Klik. Klik. Klik. Klik. Vier ringen vallen op hun plek. Het glas in de vloer licht op en een hele sterrenhemel begint traag te draaien onder jullie voeten. In het midden schuift een koperen plaat open.  
 
-**De Verteller**: Onder de plaat ligt een spiegel. Als Aelwen erin kijkt, kijkt er iemand anders terug. Mager, scherp, met een hoest die hij probeert in te houden.  
+**De Verteller**: Onder de plaat ligt een spiegel, en die doet niet wat spiegels horen te doen. Er kijkt iemand anders terug. Een oude man met inkt in zijn baard: Master Corvin.  
 
 ✨ _vfx.groot.spiegel_corvijn_
 
-**Meester Corvijn**: “Aelwen. Natuurlijk ben jij het. Wie anders.”  
-**Meester Corvijn**: “Luister goed, ik neem dit maar één keer op. De Hearth is geen vuur. Het is een kooi. Elke ziel die in Kolvenmark sterft, wordt erin getrokken en brandt er. Zo houdt hij de doden buiten. Met de doden.”  
-**Meester Corvijn**: “Ik dacht dat ik een beter hart kon bouwen. Ik had een splinter van het oude. Ik heb geluisterd naar wat erin zat.”  
-**Meester Corvijn**: “Ze schreeuwen, Aelwen. Ze schreeuwen al tweehonderd jaar.”  
-**Meester Corvijn**: “Hier is de formule. Met de formule bind je het hart weer aan de stad. Met de formule en het Zegel van Anselm kun je ze laten gaan, één voor één, zonder dat de muren vallen. Maar het ritueel vraagt twee mensen en een lange adem.”  
-**Meester Corvijn** _(fluister)_: “De splinter ligt in het kistje. Neem hem niet. Of neem hem wel. Jij was altijd de nieuwsgierigste. Dat was het mooiste aan je.”  
+**Master Corvin**: “Aelwen, luister, ik heb weinig tijd en jij weinig geduld. De Hearth is geen vuur. Het is een kooi. Elke ziel die hier sterft, brandt erin. Zo houdt hij de doden buiten: met de doden. Ze schreeuwen al tweehonderd jaar.”  
+**Master Corvin**: “Met deze formule bind je het hart weer aan de stad. Met de formule én het Zegel van Anselm laat je de zielen gaan zonder dat de muren vallen. Daar zijn twee mensen voor nodig. Ik heb het uitgerekend. Twee keer.”  
+**Master Corvin** _(fluister)_: “De splinter ligt in het kistje. Neem hem, of niet. Jij was altijd de nieuwsgierigste. Dat was geen compliment. Meestal niet.”  
 
 _Gevolg: krijgt formule_haard; vlag formule_gevonden_
 
 > 📱 **Aelwen**: In het kistje naast de spiegel ligt een splinter van rode steen, zo groot als een vingerkootje. Hij gloeit. Als je dichterbij komt, hoor je iets. Geen woorden. Een koor. Dit is je geheime doel.
-> 📱 **Gerda**: Twee mensen en een lange adem. Corvijn en Anselm werkten aan hetzelfde. Als jullie de zielen willen bevrijden, heb jij een rol.
+> 📱 **Gerda**: Twee mensen en een lange adem. Corvin en Anselm werkten aan hetzelfde. Als jullie de zielen willen bevrijden, heb jij een rol.
 
 🗳️ **Keuze (geheime keuze van Aelwen, 45 sec): Neem je de splinter van het oude Fireheart?**
 - **Nemen**. Je vuurspreuken doen 1d6 extra. Het ritueel in de grot wordt makkelijker. Maar Ysolde kan aan de splinter trekken, en het vuur kent jou dan. _[vlag aelwen_splinter; krijgt splinter; vlag aelwen_doel_gehaald; effect vfx.held.splinter_opgenomen]_
@@ -1142,10 +1081,10 @@ _Gevolg: krijgt formule_haard; vlag formule_gevonden_
 
 - **Laten liggen**. Je blijft wie je bent. Het ritueel wordt zwaarder, maar het vuur heeft geen grip op je. _[vlag aelwen_liet_splinter]_
 
-    > 📱 **Aelwen**: Je klapt het kistje dicht. Corvijn zou je dom vinden. Misschien is dat goed.
+    > 📱 **Aelwen**: Je klapt het kistje dicht. Corvin zou je dom vinden. Misschien is dat goed.
 
 
-**De Verteller**: Beneden in de stad slaat de klok. Door het raam van de toren zien jullie de mist. Hij ligt nu in de straten.  
+**De Verteller**: Ver beneden slaat de klok. Weer een uur minder. Achter jullie doven de blauwe lampen één voor één, alsof de toren eindelijk kan gaan slapen.  
 
 _Gevolg: naar stad_
 
@@ -1153,15 +1092,13 @@ _Gevolg: naar stad_
 
 _Kaart: stad. 12 minuten. Aanvoerder: Gerda._
 
-**De Verteller**: Naast de gedoofde Hearth staat een kleine kapel. Gerda heeft de sleutel. Binnen is het koud en stil. Het ruikt naar was en oude rook.  
-**De Verteller**: Achter het altaar loopt een trap naar beneden. Naar de oude gangen onder de markt, en verder, naar de Sintelgrot.  
-**De Verteller**: Jullie hebben een half uur. Neem het. Wat beneden wacht, wacht wel even.  
+**De Verteller**: In de kapel naast de dode Hearth is het koud en stil. Het ruikt er naar kaarsvet en oude steen. Achter het altaar loopt een trap naar beneden, naar de Sintelgrot. Jullie hebben een half uur. Ga zitten. Neem het.  
 
 _Gevolg: +30 min; korte rust_
 
 > 📱 **Iedereen**: Short Rest. Iedereen tegelijk, op je eigen telefoon. Gooi je Hit Dice om te genezen. Bram krijgt Second Wind en Action Surge terug. Aelwen krijgt Spell Slots terug met Arcane Recovery.
 
-**De Verteller**: Het is het soort stilte waarin mensen dingen zeggen die ze anders nooit zouden zeggen.  
+**De Verteller**: Het is het soort stilte waarin mensen dingen zeggen die ze anders hun hele leven voor zich houden. De kaarsen luisteren mee, maar die vertellen niets door.  
 
 ❓ **Als niet mus_ontmaskerd:**
 
@@ -1177,8 +1114,8 @@ _Gevolg: +30 min; korte rust_
 
 ❓ **Als niet roet_bekende:**
 
-    🗳️ **Keuze (geheime keuze van Bram, 60 sec): Vertel je wat er echt gebeurde op de brug van Grauwbrug?**
-    - **Vertellen**. Zeg het hardop. Het is niet je geheime doel, dat moest Roet zeggen. Maar het is wel de waarheid. _[vlag bram_vertelde]_
+    🗳️ **Keuze (geheime keuze van Bram, 60 sec): Vertel je wat er echt gebeurde op de brug van Greybridge?**
+    - **Vertellen**. Zeg het hardop. Het is niet je geheime doel, dat moest Soot zeggen. Maar het is wel de waarheid. _[vlag bram_vertelde]_
     - **Zwijgen**. Twaalf jaar ging het ook.
 
 ❓ **Als gerda_zwijgt_dagboek:**
@@ -1197,23 +1134,23 @@ _Gevolg: +30 min; korte rust_
 
 **Anders:**
 
-    🗳️ **Keuze (geheime keuze van Aelwen, 60 sec): Vertel je dat je Corvijns aantekeningen wilde hebben voor jezelf?**
+    🗳️ **Keuze (geheime keuze van Aelwen, 60 sec): Vertel je dat je Corvins aantekeningen wilde hebben voor jezelf?**
     - **Zeggen**. Hardop. Het ritueel in de grot wordt makkelijker als jullie elkaar vertrouwen. _[vlag aelwen_gerda_band]_
     - **Zwijgen**
 
 _(stilte, 3 sec)_
 
-**De Verteller**: De kaarsen in de kapel buigen allemaal tegelijk naar de trap. Iets beneden trekt aan het licht.  
+**De Verteller**: Dan buigen alle kaarsen in de kapel tegelijk dezelfde kant op. Naar de trap. Iets daar beneden trekt aan het licht, en het heeft geduld gehad.  
 
 ❓ **Als grotsleutel:**
 
-    **De Verteller**: Onderaan de trap is een poort van zwart ijzer. De sleutel van Grete past. Hij draait zwaar, en dan open. Een warme wind waait jullie tegemoet.  
+    **De Verteller**: Onderaan de trap staat een poort van zwart ijzer. De sleutel van Greta past. Hij draait zwaar, zoals ze beloofde, en dan zwaait de poort open. Een warme wind waait jullie tegemoet, als de adem van iets groots dat slaapt.  
 
     _Gevolg: naar grot_voorhal_
 
 **Anders:**
 
-    **De Verteller**: Onderaan de trap is een poort van zwart ijzer. Dicht. Zonder sleutel blijft er één weg over. Een rooster in de vloer, en daaronder het riool.  
+    **De Verteller**: Onderaan de trap staat een poort van zwart ijzer. Dicht, en van plan het te blijven. Zonder sleutel is er nog één weg. Een rooster in de vloer. En daaronder, jullie ruiken het al, het riool.  
 
     _Gevolg: +20 min; naar riool_
 
@@ -1221,8 +1158,7 @@ _(stilte, 3 sec)_
 
 _Kaart: riool. 15 minuten. Aanvoerder: Sparrow._
 
-**De Verteller**: Het riool van Kolvenmark stinkt precies zo erg als jullie hoopten dat het niet zou stinken.  
-**De Verteller**: Verderop brandt een kaars op een richel. Groen. En achter de kaars staan vier mannen met sikkels.  
+**De Verteller**: Het riool stinkt precies zo erg als jullie vreesden, en dan nog een beetje. Verderop in de tunnel brandt een groene kaars. Daarachter staan vier mannen met sikkels, en ze staan er niet om de weg te wijzen.  
 
 > 📱 **Sparrow**: Je kent dit riool. Je bent hier als kind vaker geweest dan je lief is. Links is een zijgang. Je kunt de anderen erdoor leiden en ze in de rug vallen.
 
@@ -1232,7 +1168,7 @@ _Kaart: riool. 15 minuten. Aanvoerder: Sparrow._
 
 ⚔️ **Gevecht: riool** (zie Gevechten). Doel: Versla de wachters van het Guild.
 
-**De Verteller**: Achter de laatste cultist zit een ijzeren luik. Erachter: warme lucht, rood licht, en het geluid van iets wat ademt. De Sintelgrot.  
+**De Verteller**: Achter de laatste cultist zit een ijzeren luik in de muur. Het is warm als je het aanraakt. Erachter: rood licht, hete lucht en het geluid van iets dat ademhaalt. De Sintelgrot.  
 
 _Gevolg: naar grot_voorhal_
 
@@ -1242,24 +1178,22 @@ _Kaart: sintelgrot. 20 minuten. Aanvoerder: rouleert._
 
 ✨ _vfx.overgang.perkament_brandt_weg_
 
-**De Verteller**: De Sintelgrot. Honderd jaar heeft hier niemand gestaan. Het is er heet als in een oven.  
-**De Verteller**: Door de wanden lopen aderen van gloeiende steen. Smalle richels hangen boven een meer van lava. En in het midden, op een eiland van zwart glas, staat een altaar.  
-**De Verteller**: Op het altaar ligt het Fireheart. Het klopt. Langzaam. Als een hart.  
+**De Verteller**: De Sintelgrot is heet als een bakkersoven. De lucht trilt en smaakt naar as. Smalle richels hangen boven een meer van lava. Op een eiland van zwart glas staat een altaar, en daarop ligt het Fireheart. Het klopt. Langzaam. Als een hart dat alle tijd heeft.  
 
 > 📱 **Gerda**: Het gefluister is terug. Honderd keer harder. Het zijn er duizenden. En één ervan roept jou.
-> 📱 **Aelwen**: Het hart trekt aan alles: aan het licht, aan de hitte, aan jou. Corvijn had gelijk. Het is geen vuur. Het is een kooi.
+> 📱 **Aelwen**: Het hart trekt aan alles: aan het licht, aan de hitte, aan jou. Corvin had gelijk. Het is geen vuur. Het is een kooi.
 > 📱 **Bram**: Bij de ingang van de grot staan twee mannen in groene kleden met sikkels. Achter hen bewegen schaduwen die geen schaduw zijn. Je trekt je zwaard.
 > 📱 **Sparrow**: Bij het altaar staat een vrouw in een groene mantel. Ze heeft jullie al gezien. Ze zwaait. Naar jou.
 
 ❓ **Als later dan 05:00:**
 
-    **De Verteller**: Jullie zijn laat. De mist van de Asgrauwen is jullie de grot in gevolgd. Er zijn meer schaduwen dan er hadden moeten zijn.  
+    **De Verteller**: Jullie zijn laat, en de grot weet het. De mist van de Asgrauwen is achter jullie aan de trap af gekropen. Tussen de rotsen bewegen meer schaduwen dan er hadden moeten zijn.  
 
     _Gevolg: vlag grot_laat_
 
 ❓ **Als roet_overgehaald:**
 
-    **Hendrik Roet**: “Haverford. Voorhoede. Zoals vroeger. Alleen nu blijf ik staan.”  
+    **Henrik Soot**: “Haverford. Voorhoede. Zoals vroeger. Alleen blijf ik deze keer staan.”  
 
 ⚔️ **Gevecht: grot_voorhal** (zie Gevechten). Doel: Kom langs de wachters en de schaduwen naar de brug.
 
@@ -1269,14 +1203,13 @@ _Gevolg: naar grot_ysolde_
 
 _Kaart: sintelgrot. 40 minuten. Aanvoerder: rouleert._
 
-**De Verteller**: De laatste schaduw verwaait. Over een smalle brug van zwart glas lopen jullie naar het eiland. Ysolde Chandler wacht. Ze heeft geen wapen in haar handen. Alleen een kaars.  
+**De Verteller**: Een brug van zwart glas leidt naar het eiland. Elke stap tinkelt. Aan het eind wacht Ysolde Chandler, rechtop, in haar groene mantel. Ze draagt geen wapen. Alleen een kaars, en die houdt ze vast alsof het een kind is.  
 
 💬 **Gesprek met Ysolde Chandler** (aanvoerder: rouleert)
 
 *[begin]*  
-**Ysolde Chandler**: “Jullie zijn gekomen. Goed. Ik wilde dat iemand het zag.”  
-**Ysolde Chandler**: “Weten jullie wat dit is? Ze noemen het het Fireheart. Het is een graf. Het grootste graf van de Mark.”  
-**Ysolde Chandler**: “Mijn grootmoeder zit erin. Mijn vader. Mijn broer, sinds vorig jaar. Ik hoor ze, als ik dichtbij genoeg kom. Ze hebben het koud. Is dat niet grappig? In een vuur. Ze hebben het koud.”  
+**Ysolde Chandler**: “Wat goed dat jullie er zijn. Ik hoopte al dat er iemand zou komen. Ze noemen dit het Fireheart. Het is een graf. Het grootste graf van de hele Mark.”  
+**Ysolde Chandler**: “Mijn grootmoeder zit erin. Mijn vader. Mijn kleine broer. Ik hoor hen, weet je, elke nacht. Ze hebben het koud. In een vuur. Vind je dat niet wreed?”  
 
 > 📱 **Gerda**: Ze heeft gelijk. Je weet dat ze gelijk heeft. Anselm zit er ook in.
 
@@ -1285,13 +1218,11 @@ _Kaart: sintelgrot. 40 minuten. Aanvoerder: rouleert._
 - "“Je hebt huurlingen op ons afgestuurd. Een taverne in brand gestoken.”" > huurlingen
 
 *[stad]*  
-**Ysolde Chandler**: “De stad. Ja. De stad die tweehonderd jaar warm bleef door haar eigen doden te verbranden. Die stad.”  
-**Ysolde Chandler**: “Laat ze maar eens zelf op de muren staan. Zoals ieder ander dorp in de Mark. Zoals mensen.”  
+**Ysolde Chandler**: “De stad die tweehonderd jaar warm bleef door haar eigen doden op te stoken? Laat de mensen dan zelf op hun muren gaan staan. Zoals mensen dat doen.”  
 _> keuzepunt_
 
 *[raad]*  
-**Ysolde Chandler**: “Dat heb ik gedaan. Drie keer. De burgemeester bedankte me voor mijn zorgen en liet me de trap af brengen.”  
-**Ysolde Chandler**: “Vrijbloed weet het, kinderen. Alle burgemeesters weten het. Het staat in de ambtsketen gegraveerd. Aan de binnenkant.”  
+**Ysolde Chandler**: “Drie keer ben ik naar de raad gegaan. Drie keer bedankte Freeblood me heel vriendelijk en liet hij me de trap af brengen. Hij weet het. Het staat aan de binnenkant van zijn ambtsketen gegraveerd.”  
 
 > 📱 **Bram**: De burgemeester. Zijn trillende handen. Je dacht dat het angst was. Misschien was het schuld.
 
@@ -1299,12 +1230,11 @@ _Gevolg: vlag aldert_wist_het_
 _> keuzepunt_
 
 *[huurlingen]*  
-**Ysolde Chandler**: “Ik heb mensen betaald om The Fox stil te houden. Niet om hem te doden. Het vuur was een ongeluk.”  
-**Ysolde Chandler**: “Nee. Dat is gelogen. Ik wist dat het kon gebeuren. Ik vond het niet erg genoeg. Zo ver ben ik al.”  
+**Ysolde Chandler**: “Ze moesten The Fox alleen stilhouden. Het vuur was een ongeluk. Nee. Dat is gelogen, en ik wil niet meer liegen. Ik vond het niet erg genoeg. Zo ver ben ik al.”  
 _> keuzepunt_
 
 *[keuzepunt]*  
-**De Verteller**: Ysolde houdt haar kaars boven het hart. De vlam buigt naar beneden, naar de steen, alsof hij naar huis wil.  
+**De Verteller**: Ysolde houdt haar kaars boven het hart. De vlam buigt diep naar beneden, naar de steen, zoals een kind dat naar huis wil.  
 - "“Als je het hart breekt, sterft de stad.”" > stad
 - "“Waarom heb je het niet gewoon gezegd? Aan de raad, aan iemand?”" > raad
 - "“Je hebt huurlingen op ons afgestuurd. Een taverne in brand gestoken.”" > huurlingen
@@ -1315,18 +1245,17 @@ _> keuzepunt_
     💬 **Gesprek met Ysolde Chandler** (aanvoerder: Sparrow)
 
     *[mus_moment]*  
-    **Ysolde Chandler**: “En jij. Kleine Sparrow. Ik heb je nooit bedankt. Zonder jouw sleutel was ik hier niet.”  
-    **De Verteller**: Het wordt stil op het eiland. Iedereen kijkt naar Sparrow.  
+    **Ysolde Chandler**: “En jij, kleine Sparrow. Zonder jouw sleutel had ik hier niet gestaan. Dank je wel. Dat meen ik.”  
     _Gevolg: vlag mus_ontmaskerd_  
     - "Luisteren naar wat ze nog meer zegt." _(alleen als groep heeft zegel_van_rust)_ > aanbod
     - "Ze kijken naar je. Zeg iets." _(alleen als niet zegel_gevonden)_ > mus_kiest
 
     *[aanbod]*  
-    **Ysolde Chandler**: “Ik weet van je schuld bij The Fox. Ik betaal hem. Alles. Geef mij alleen dat zilveren Zegel uit de tas van jullie priesteres. Jij kunt dat. Niemand ziet het.”  
+    **Ysolde Chandler**: “Ik weet van je schuld bij The Fox. Ik betaal hem, tot de laatste munt. Geef mij alleen dat zilveren Zegel uit de tas van jullie priesteres. Jij kunt dat zo. Niemand hoeft het te zien.”  
     _> mus_kiest_
 
     *[mus_kiest]*  
-    **De Verteller**: Sparrow moet kiezen. Op haar telefoon staat de vraag. Niemand anders ziet wat ze kiest.  
+    **De Verteller**: Alle ogen in de grot rusten op Sparrow. De vraag staat op haar telefoon, en wat ze daar kiest, ziet niemand anders. Het hart klopt rustig door.  
 
     > 📱 **Sparrow**: Liegen: zeg dat Ysolde liegt (Deception DC 14). Bekennen: zeg de waarheid, hardop. Heeft de groep het Zegel, dan kun je ook verraden: pak het en geef het haar. Je schuld is dan weg.
 
@@ -1335,8 +1264,8 @@ _> keuzepunt_
     - "(Sparrow verraadt) Pak het Zegel." _(alleen als Sparrow is aanvoerder, groep heeft zegel_van_rust)_ > verraad _[vlag mus_verraadde; kwijt: zegel_van_rust; vlag zegel_bij_ysolde]_
 
     *[leugen_lukt]*  
-    **De Verteller**: Sparrow kijkt Ysolde recht aan en haalt haar schouders op. Zo overtuigend dat zelfs Ysolde twijfelt.  
-    **Ysolde Chandler**: “Hm. Dan heb ik me vergist. Het is donker hier.”  
+    **De Verteller**: Sparrow kijkt Ysolde recht aan en haalt haar schouders op. Geen spier beweegt. Het is zo overtuigend dat zelfs Ysolde begint te twijfelen.  
+    **Ysolde Chandler**: “Hm. Dan heb ik me vergist. Neem me niet kwalijk. Het is donker hier, en ik heb weinig geslapen.”  
 
     > 📱 **Sparrow**: Je bent er weer mee weg. Je bent er altijd mee weg. Waarom voelt het dit keer niet zo?
 
@@ -1344,16 +1273,16 @@ _> keuzepunt_
     _> keuzepunt_na_mus_
 
     *[leugen_faalt]*  
-    **Ysolde Chandler**: “Ach, kind. Ik heb je gezien in de werkplaats van The Fox. Je had wasresten op je mouw. Net als ik.”  
+    **Ysolde Chandler**: “Ach, kind. Ik heb je gezien in de werkplaats van The Fox. Je had wasresten op je mouw. Net als ik. Wij herkennen elkaar.”  
     _> keuzepunt_na_mus_
 
     *[bekend]*  
-    **Ysolde Chandler**: “Eerlijk. Wat jammer. Eerlijke mensen zijn zo moeilijk om te kopen.”  
+    **Ysolde Chandler**: “Eerlijk. Wat jammer nou. Eerlijke mensen zijn zo moeilijk te kopen.”  
     _> keuzepunt_na_mus_
 
     *[verraad]*  
-    **De Verteller**: Sparrow is snel. Zo snel dat Gerda het pas merkt als het Zegel al in Ysoldes hand ligt.  
-    **Ysolde Chandler**: “Dank je. Je schuld is betaald. Je bent nu net zo schuldig als ik. Welkom.”  
+    **De Verteller**: Sparrow is snel. Zo snel dat Gerda het pas merkt als haar tas al lichter is en het Zegel zilver glanst in de hand van Ysolde.  
+    **Ysolde Chandler**: “Dank je wel. Je schuld is betaald, dat beloof ik. Je bent nu wel net zo schuldig als ik. Welkom.”  
 
     > 📱 **Sparrow**: Het Zegel is weg. Je schuld ook. Je kunt het terughalen: sta naast Ysolde in het gevecht en speel Fast Hands.
     > 📱 **Gerda**: Je tas is lichter. Het Zegel. Sparrow.
@@ -1361,34 +1290,30 @@ _> keuzepunt_
     _> keuzepunt_na_mus_
 
     *[keuzepunt_na_mus]*  
-    **De Verteller**: Ysolde draait zich weer naar het hart.  
+    **De Verteller**: Ysolde draait zich langzaam terug naar het hart, alsof de rest van de grot er niet meer toe doet.  
     _> einde_
 
 💬 **Gesprek met Ysolde Chandler** (aanvoerder: rouleert)
 
 *[keuze]*  
-**Ysolde Chandler**: “Nou? Ga je me tegenhouden? Of kijk je toe?”  
-- "“Er is een derde weg. Het Zegel van Anselm en de formule van Corvijn. Help ons.”" _(alleen als zegel_gevonden + formule_gevonden + ysolde_huilde, niet zegel_bij_ysolde)_ proef overtuigen DC 12: gelukt > overtuigd, mislukt > niet_overtuigd
-- "“Er is een derde weg. Het Zegel van Anselm en de formule van Corvijn. Help ons.”" _(alleen als zegel_gevonden + formule_gevonden, niet ysolde_huilde, niet zegel_bij_ysolde)_ proef overtuigen DC 16: gelukt > overtuigd, mislukt > niet_overtuigd
+**Ysolde Chandler**: “Nou? Gaan jullie me tegenhouden? Of kijken jullie toe? Ik zou het allebei begrijpen.”  
+- "“Er is een derde weg. Het Zegel van Anselm en de formule van Corvin. Help ons.”" _(alleen als zegel_gevonden + formule_gevonden + ysolde_huilde, niet zegel_bij_ysolde)_ proef overtuigen DC 12: gelukt > overtuigd, mislukt > niet_overtuigd
+- "“Er is een derde weg. Het Zegel van Anselm en de formule van Corvin. Help ons.”" _(alleen als zegel_gevonden + formule_gevonden, niet ysolde_huilde, niet zegel_bij_ysolde)_ proef overtuigen DC 16: gelukt > overtuigd, mislukt > niet_overtuigd
 - "“Stap weg van het hart, Ysolde. Laatste kans.”" > gevecht
 
 *[overtuigd]*  
-**Ysolde Chandler**: “Eén voor één. Zonder dat de muren vallen.”  
-**Ysolde Chandler**: “Daar heb ik tien jaar naar gezocht. En jullie vonden het in één nacht.”  
-**De Verteller**: Ze laat de kaars zakken. Ze huilt niet. Ze lacht, heel kort, alsof iemand haar een grap vertelde die ze al lang kende.  
-**Ysolde Chandler**: “Goed. Maar ze zullen niet blij zijn dat we komen. Ze weten niet meer wat helpen is.”  
+**Ysolde Chandler**: “Eén voor één. Zonder dat de muren vallen. Tien jaar heb ik daarnaar gezocht, en jullie vinden het in één nacht.”  
+**Ysolde Chandler**: “Goed. Ik help jullie. Maar zij weten niet meer wat helpen is. Ze zullen niet blij zijn dat we komen.”  
 _Gevolg: vlag ysolde_helpt; effect vfx.groot.ysolde_kaars_zakt_  
 _> einde_
 
 *[niet_overtuigd]*  
-**Ysolde Chandler**: “Een zegel. Een formule. Mooie woorden van dode mannen die zelf nooit iets durfden.”  
-**Ysolde Chandler**: “Nee. Ik heb lang genoeg gewacht op mannen met formules.”  
+**Ysolde Chandler**: “Mooie woorden, van dode mannen die zelf nooit iets durfden. Nee. Het spijt me. Ik heb lang genoeg gewacht.”  
 _> gevecht_
 
 *[gevecht]*  
-**Ysolde Chandler**: “Ik wilde dat het niet zo hoefde.”  
-**Ysolde Chandler** _(roep)_: “Grootmoeder. Vader. Kom maar.”  
-**De Verteller**: Ysolde blaast haar kaars uit. Elke vlam in de grot buigt naar haar toe.  
+**Ysolde Chandler** _(roep)_: “Ik wilde zo graag dat het niet zo hoefde. Grootmoeder. Vader. Kom maar. Kom maar bij mij.”  
+**De Verteller**: Ysolde blaast haar kaars uit. Eén tel is het donker. Dan buigt elke vlam in de grot, elke vonk, elke gloed in de lava, naar haar toe.  
 _> einde_
 
 ❓ **Als ysolde_helpt:**
@@ -1403,8 +1328,8 @@ _Gevolg: naar eindstemming_
 
 _Kaart: sintelgrot. 25 minuten. Aanvoerder: Gerda._
 
-**Ysolde Chandler**: “Twee aan het altaar. Ik houd het hart stil. Jullie anderen: houd ze weg. Ze weten niet dat we ze willen helpen. Ze weten alleen honger.”  
-**De Verteller**: Uit de wanden stappen ze. Asgrauwen. Soldaten van tweehonderd jaar geleden, en daartussen nieuwere gezichten. Burgers. Een bakker. Een kind.  
+**Ysolde Chandler**: “Twee van jullie aan het altaar, alsjeblieft. Ik houd het hart stil. De anderen: houd hen bij ons weg. Ze weten niet dat we hen willen helpen. Ze weten alleen nog honger.”  
+**De Verteller**: Uit de wanden van de grot stappen ze naar voren. Asgrauwen. Soldaten van tweehonderd jaar geleden, en daartussen gezichten die nog niet zo lang weg zijn. Een bakker met meel op zijn schort. Een kind.  
 
 > 📱 **Gerda**: Jij en Aelwen moeten op het altaar staan en elke beurt je actie aan het ritueel geven. De anderen beschermen jullie.
 > 📱 **Aelwen**: Jij en Gerda moeten op het altaar staan en elke beurt je actie aan het ritueel geven. De anderen beschermen jullie.
@@ -1419,16 +1344,15 @@ _Gevolg: vlag ritueel_voltooid; naar eindstemming_
 
 _Kaart: sintelgrot. 8 minuten. Aanvoerder: rouleert._
 
-**De Verteller**: Het is stil in de grot. Alleen het hart klopt nog. Langzamer nu. Het wacht.  
-**De Verteller**: Boven jullie hoofd, ver weg, door honderd meter steen, begint de nacht dunner te worden. Nog een half uur. Misschien minder.  
+**De Verteller**: Stilte. Alleen het hart klopt nog, langzaam, op het altaar. Hoog boven jullie wordt de nacht dunner. Nog een half uur tot de zon. Dit is het moment waar de hele nacht naartoe liep.  
 
 ❓ **Als ysolde_verslagen:**
 
-    **Ysolde Chandler**: “Doe wat je moet doen. Maar kijk ze aan als je het doet. Kijk naar hun gezichten.”  
+    **Ysolde Chandler**: “Doe wat je denkt dat je moet doen. Maar kijk hen aan als je het doet. Kijk alsjeblieft naar hun gezichten.”  
 
 ❓ **Als zielen_waarheid_bekend:**
 
-    **De Verteller**: Jullie weten wat erin zit. Anselm. Ysoldes familie. Tweehonderd jaar aan Kolvenmarkers. Het is geen steen meer. Het is een stad onder de stad.  
+    **De Verteller**: Jullie weten nu wat erin zit. Father Anselm. De familie van Ysolde. Tweehonderd jaar aan Kolvenmarkers, bakkers en burgemeesters door elkaar. Het is geen steen meer. Het is een stad onder de stad.  
 
 > 📱 **Iedereen**: Dit is de laatste keuze van de nacht. Bespreek het eerst. Dan stemt iedereen. Bij gelijkspel kiest de aanvoerder.
 > 📱 **Gerda**: Anselm is ergens in dat hart. Wat jij stemt, kiest ook voor hem.
@@ -1445,17 +1369,17 @@ _Kaart: sintelgrot. 8 minuten. Aanvoerder: rouleert._
 
 _Kaart: stad. 6 minuten. Aanvoerder: rouleert._
 
-**De Verteller**: De zon komt op boven de Mark. Voor het eerst in lange tijd kijkt iemand in Kolvenmark ernaar zonder bang te zijn. Of juist wel. Dat hangt af van wat jullie deden.  
+**De Verteller**: De zon komt op boven de Mark, en de hanen doen alsof er niets gebeurd is. Voor het eerst in lange tijd kijkt iemand in Kolvenmark ernaar zonder bang te zijn. Of juist wel. Dat hangt er maar van af wat jullie vannacht hebben gedaan.  
 
 > 📱 **Iedereen**: Nu mag alles op tafel. Je geheime doel staat hieronder. Lees het hardop voor, en zeg of het lukte.
 
 ❓ **Als bram_doel_gehaald:**
 
-    > 📱 **Bram**: Geheim doel gehaald: Roet bekende, waar iedereen bij was. Titel voor avond 2: Brugdrager.
+    > 📱 **Bram**: Geheim doel gehaald: Soot bekende, waar iedereen bij was. Titel voor avond 2: Brugdrager.
 
 **Anders:**
 
-    > 📱 **Bram**: Geheim doel niet gehaald: Roet heeft nooit bekend. Het verhaal van de brug is nog steeds het zijne. Avond 2 geeft misschien een nieuwe kans.
+    > 📱 **Bram**: Geheim doel niet gehaald: Soot heeft nooit bekend. Het verhaal van de brug is nog steeds het zijne. Avond 2 geeft misschien een nieuwe kans.
 
 ❓ **Als mus_heeft_sleutel, niet mus_ontmaskerd:**
 
@@ -1491,9 +1415,8 @@ _Kaart: stad. 6 minuten. Aanvoerder: rouleert._
 
 _(stilte, 20 sec)_
 
-**De Verteller**: Ver buiten de stad, op de vlakte van de Mark, staat een ruiter op een heuvel. Ze kijkt naar Kolvenmark. Ze kijkt naar de rook, of naar het licht.  
-**De Verteller**: Dan draait ze haar paard en rijdt naar het oosten. Daar liggen nog meer steden met een vuur in hun hart.  
-**De Verteller**: Embers of the March. Wordt vervolgd.  
+**De Verteller**: Ver buiten de muren, op een heuvel, zit een ruiter doodstil in het zadel en kijkt naar Kolvenmark. Dan wendt ze haar paard en rijdt naar het oosten. Daar liggen meer steden met een vuur in hun hart.  
+**De Verteller**: Maar dat is een verhaal voor een andere nacht, en mijn vuur is bijna op. Embers of the March. Wordt vervolgd.  
 
 ✨ _vfx.groot.titelkaart_
 
@@ -1523,8 +1446,8 @@ _(stilte, 20 sec)_
 
 - _ronde 3, einde_: Gevecht voorbij.
 
-    **Vader Anselm** _(fluister)_: “Gerda. Dank je. Het is niet meer warm.”  
-    **De Verteller**: Alle Ash Husks blijven staan. Ze kijken omhoog. En dan, één voor één, lossen ze op in licht.  
+    **Father Anselm** _(fluister)_: “Gerda. Dank je. Het is niet meer warm.”  
+    **De Verteller**: Alle Ash Husks blijven staan, midden in hun stap. Ze kijken omhoog, alsof iemand hun naam roept. En dan lossen ze op in licht. Eén voor één, zonder haast.  
 
 **Kreten:** asflard: "(een vrouw) “Waar is mijn huis?”", "(een soldaat) “Houd de linie!”", "(een kind) “Mag ik nu slapen?”"
 
@@ -1532,7 +1455,7 @@ _(stilte, 20 sec)_
 
 **Verlies:**
 
-    **De Verteller**: Het ritueel breekt. Het hart klopt weer rood. Ysolde schreeuwt.  
+    **De Verteller**: Het ritueel breekt als een draad die te strak stond. Het hart klopt weer rood, harder dan eerst. Ysolde schreeuwt een naam die niemand kent.  
 
     _Gevolg: wis ysolde_helpt; naar eindstemming_
 
@@ -1563,23 +1486,23 @@ _(stilte, 20 sec)_
 
     **De Verteller**: Ze wisten dat jullie kwamen. Bij de brug staat een extra wachter klaar.  
 
-- _start, alleen als roet_overgehaald_: Roet vecht mee als bondgenoot, 3 rondes. Hij doet wat Bram op de telefoon kiest: aanvallen of een held dekken (aanvallen op die held nadeel).
+- _start, alleen als roet_overgehaald_: Soot vecht mee als bondgenoot, 3 rondes. Hij doet wat Bram op de telefoon kiest: aanvallen of een held dekken (aanvallen op die held nadeel).
 
-    **Hendrik Roet**: “Linkerflank, Haverford. Ik neem rechts.”  
+    **Henrik Soot**: “Linkerflank, Haverford. Ik neem rechts.”  
 
-- _ronde 3, einde, alleen als roet_overgehaald_: Roet stapt uit het gevecht en blijft bij de ingang.
+- _ronde 3, einde, alleen als roet_overgehaald_: Soot stapt uit het gevecht en blijft bij de ingang.
 
-    **Hendrik Roet**: “Mijn knieën. Ik zei het toch. Ga. Ik houd de ingang.”  
+    **Henrik Soot**: “Mijn knieën. Ik zei het toch. Ga. Ik houd de ingang.”  
 
 **Kreten:** cultist: "“Ze is bijna klaar!”", "“Laat haar met rust!”". schaduw: "(een zucht van heel ver weg)", "“Koud... zo koud...”"
 
 **Winst:**
 
-    **De Verteller**: De brug van zwart glas ligt open. Aan de overkant wacht ze.  
+    **De Verteller**: De laatste schaduw lost op tegen de rotswand. De brug van zwart glas ligt open. Aan de overkant, bij het altaar, staat iemand met een kaars. Ze wacht al een tijdje.  
 
 **Verlies:**
 
-    **De Verteller**: Jullie worden wakker naast de brug. De schaduwen zijn weg. Ysolde heeft ze teruggeroepen. Ze wil jullie zien.  
+    **De Verteller**: Jullie worden wakker naast de brug, met as in je mond. De schaduwen zijn weg. Ysolde heeft ze teruggeroepen, zoals je een hond terugfluit. Ze wil jullie zien.  
 
     _Gevolg: leven Iedereen +1d8_
 
@@ -1625,7 +1548,7 @@ _(stilte, 20 sec)_
 
 - _ritueel ronde 2 gedaan_: Ziel van Anselm verschijnt boven het altaar.
 
-    **Vader Anselm** _(fluister)_: “Gerda. Ik ben er. Ik ben hier.”  
+    **Father Anselm** _(fluister)_: “Gerda. Ik ben er. Ik ben hier.”  
 
 - _ritueel voltooid_: Gevecht stopt. Ysolde valt op haar knieën.
 
@@ -1639,12 +1562,12 @@ _(stilte, 20 sec)_
 
 **Winst:**
 
-    **De Verteller**: Ysolde zit op haar knieën naast het altaar. Haar kaars is uit. Het Fireheart klopt, langzaam, alsof het wacht wat jullie gaan doen.  
+    **De Verteller**: Ysolde zit op haar knieën naast het altaar. Haar kaars is uit en haar handen liggen open in haar schoot. Het Fireheart klopt door, langzaam, alsof het afwacht wat jullie gaan doen.  
 
 **Verlies:**
 
-    **De Verteller**: Jullie vallen. Een voor een. Het laatste wat jullie zien, is Ysolde die haar hand op het hart legt.  
-    **Ysolde Chandler**: “Het spijt me. Echt.”  
+    **De Verteller**: Jullie vallen. Eén voor één, op het warme glas. Het laatste wat jullie zien, is Ysolde die neerknielt en heel voorzichtig haar hand op het hart legt.  
+    **Ysolde Chandler**: “Het spijt me. Het spijt me echt.”  
 
     _Gevolg: einde: einde_breek_
 
@@ -1684,12 +1607,12 @@ _(stilte, 20 sec)_
 
 **Winst:**
 
-    **De Verteller**: De botten liggen weer stil. Wouter komt uit zijn schuurtje en begint te tellen.  
+    **De Verteller**: De botten liggen weer stil tussen de zerken. De deur van het schuurtje gaat op een kier, dan helemaal open. Walter komt naar buiten en begint meteen te tellen.  
 
 **Verlies:**
 
-    **De Verteller**: Jullie worden wakker in de kapel. Wouter heeft jullie naar binnen gesleept, één voor één. De ondoden staan buiten. Ze komen niet binnen.  
-    **Wouter Schop**: “Achttien, negentien. Het licht. Ze haten het licht. Wacht hier maar tot het rustiger wordt.”  
+    **De Verteller**: Jullie worden wakker op de koude vloer van de kapel. Walter heeft jullie naar binnen gesleept, één voor één, aan je enkels. Buiten staan de ondoden. Ze komen de drempel niet over.  
+    **Walter Spade**: “Eén, twee, drie, vier. Alle vier nog warm. Het licht, ze haten het licht. Blijf maar liggen tot het rustiger wordt. Ik heb thee.”  
 
     _Gevolg: +30 min; leven Iedereen +1d8; vlag knekelhof_verloren_
 
@@ -1710,7 +1633,7 @@ _(stilte, 20 sec)_
 
 - _start_: Telefoon toont uitleg u_beurt en u_kaart. Helden kiezen zelf de volgorde.
 
-    **De Verteller**: Vier Ash Husks. Eén voor elk van jullie. Zo lijkt het tenminste.  
+    **De Verteller**: Vier Ash Husks. Eén voor elk van jullie. Eerlijk verdeeld, zo lijkt het tenminste.  
 
 - _eerste treffer van een held_: Telefoon van die held: 'Zo! Raak is raak. Je gooide hoger dan zijn AC.'
 
@@ -1718,7 +1641,7 @@ _(stilte, 20 sec)_
 
 - _ronde 3, of als een held onder de helft komt_: Alle overgebleven Ash Husks vallen. Het gevecht is altijd na 3 rondes voorbij.
 
-    **De Verteller**: Op de muur steken de wachters eindelijk fakkels aan. Pijlen zoeven over het plein. De laatste Ash Husks vallen.  
+    **De Verteller**: Op de muur krijgen de wachters eindelijk hun fakkels aan. Pijlen zoeven over het plein. De laatste Ash Husks vallen uiteen.  
 
 **Winst:**
 
@@ -1752,22 +1675,22 @@ _(stilte, 20 sec)_
 
 **Winst:**
 
-    **De Verteller**: Het luik gaat open met een zucht van warme lucht.  
+    **De Verteller**: De laatste wachter plonst in het water. Het ijzeren luik gaat open met een zucht van warme lucht, en na het riool ruikt zelfs zwavel naar bloemen.  
 
 **Verlies:**
 
-    **De Verteller**: Jullie spoelen een gang verder aan. Het luik staat open. De wachters zijn naar beneden gerend om Ysolde te waarschuwen.  
+    **De Verteller**: Jullie spoelen een gang verder aan, nat tot op het bot en ruikend naar dingen waar niemand over wil praten. Het luik staat open. De wachters zijn naar beneden gerend om Ysolde te waarschuwen.  
 
     _Gevolg: +20 min; leven Iedereen +1d8; vlag ysolde_gewaarschuwd_
 
 ### smidswijk
 
-**Doel:** Versla Roet en de bezielde harnassen.  
-**Nevendoel:** Laat Roet leven. Op 26 leven geeft hij zich over.
+**Doel:** Versla Soot en de bezielde harnassen.  
+**Nevendoel:** Laat Soot leven. Op 26 leven geeft hij zich over.
 
 **Vijanden:**
 
-- 1x Hendrik Roet (leven 52, pantser 17). Bij de smeltput, midden in de hal. Gedrag: Val Bram aan als die binnen 9 m is. Anders de held met het meeste leven. Op 26 leven of minder: geef op (zie gebeurtenissen).
+- 1x Henrik Soot (leven 52, pantser 17). Bij de smeltput, midden in de hal. Gedrag: Val Bram aan als die binnen 9 m is. Anders de held met het meeste leven. Op 26 leven of minder: geef op (zie gebeurtenissen).
 - 2x Bezield harnas (leven 33, pantser 18). Langs de muur, links en rechts van de poort. Gedrag: Loop naar de dichtstbijzijnde held. Duw een held richting de smeltput als die ernaast staat (Kracht 12 of 1,5 m geduwd).
 
 **Terrein:**
@@ -1780,17 +1703,17 @@ _(stilte, 20 sec)_
 
 **Gebeurtenissen:**
 
-- _start, alleen als grete_bevrijd_: Grete vecht mee als bondgenoot: elke ronde 1d8+2 stomp op een harnas naast haar. Ze kan niet neergaan.
+- _start, alleen als grete_bevrijd_: Greta vecht mee als bondgenoot: elke ronde 1d8+2 stomp op een harnas naast haar. Ze kan niet neergaan.
 
-    **Grete Hamerslag** _(roep)_: “Die harnassen zijn van mij! Ik heb ze zelf gesmeed! Sla ze op de naden!”  
+    **Greta Hammerstrike** _(roep)_: “Die harnassen zijn van mij! Ik heb ze zelf gesmeed! Sla ze op de naden!”  
 
-- _ronde 2, start_: Roet probeert Bram te omsingelen. Telefoon van Bram: 'Hij doet het oude manoeuvre. Je weet wat er komt. Je hebt voordeel op je volgende aanval op Roet.'
+- _ronde 2, start_: Soot probeert Bram te omsingelen. Telefoon van Bram: 'Hij doet het oude manoeuvre. Je weet wat er komt. Je hebt voordeel op je volgende aanval op Soot.'
 
-    **Hendrik Roet**: “Weet je nog, Haverford? Linkerflank. Altijd de linkerflank.”  
+    **Henrik Soot**: “Weet je nog, Haverford? Linkerflank. Altijd de linkerflank.”  
 
-- _Roet op 26 leven of minder_: Roet legt zijn zwaard neer en stapt uit het gevecht. De harnassen vechten door.
+- _Soot op 26 leven of minder_: Soot legt zijn zwaard neer en stapt uit het gevecht. De harnassen vechten door.
 
-    **Hendrik Roet**: “Genoeg. Genoeg! Ik ben te oud om te sterven voor een kaarsenmaakster.”  
+    **Henrik Soot**: “Genoeg. Genoeg! Ik ben te oud om te sterven voor een kaarsenmaakster.”  
 
 - _harnas valt_: Telefoon van Gerda: 'Een ziel. Dat was een ziel. Op weg terug naar haar kooi.'
 
@@ -1800,12 +1723,12 @@ _(stilte, 20 sec)_
 
 **Winst:**
 
-    **De Verteller**: Het tweede harnas klettert op de stenen. Het is stil in de hal, op het pruttelen van de smeltput na.  
+    **De Verteller**: Het tweede harnas klettert in losse stukken op de stenen. Een helm rolt nog even door en blijft liggen. Dan is het stil in de hal, op het pruttelen van de smeltput na.  
 
 **Verlies:**
 
-    **De Verteller**: Jullie worden wakker op de stoep van het gildehuis. Iemand heeft jullie eruit gesleept. Grete Hamerslag zit op een ton en stopt een pijp.  
-    **Grete Hamerslag**: “Ze zijn weg. Naar beneden, denk ik. Hier. De sleutel. Hij hing nog aan de muur. Dom van ze.”  
+    **De Verteller**: Jullie worden wakker op de stoep van het gildehuis, met de smaak van kolen in je mond. Iemand heeft jullie naar buiten gesleept. Greta Hammerstrike zit op een ton en stopt op haar gemak een pijp.  
+    **Greta Hammerstrike**: “Ze zijn weg. Naar beneden, denk ik. Hier. De sleutel van de grot. Hij hing gewoon nog aan de muur. Dom van ze. Soldaten kijken nooit omhoog.”  
 
     _Gevolg: vlag roet_gespaard; +30 min; leven Iedereen +1d8; vlag smidswijk_verloren; krijgt grotsleutel; vlag grotsleutel_
 
@@ -1829,17 +1752,17 @@ _(stilte, 20 sec)_
 
 - _raadsel opgelost_: Alle Mephits sterven zonder Doodsknal. Gevecht voorbij.
 
-    **De Verteller**: De sterren in de vloer gaan aan. De Mephits krijsen, worden grijs en vallen als stenen op de grond.  
+    **De Verteller**: De sterren in de vloer gaan aan. De Mephits krijsen, worden grijs als koude as en ploffen als stenen op de grond.  
 
 **Kreten:** magma_mefiet: "“Hihihi! Warm!”", "“Meester is dood! Meester is DOOD!”", "“Niet de boeken! Wel de boeken!”"
 
 **Winst:**
 
-    **De Verteller**: Het ruikt naar verbrand papier. Corvijn zou woedend zijn.  
+    **De Verteller**: Het laatste wezentje dooft met een pufje. De kamer ruikt naar verbrand papier en geschroeid tapijt. Master Corvin zou woedend zijn geweest. Of trots. Bij hem wist je dat nooit.  
 
 **Verlies:**
 
-    **De Verteller**: Jullie strompelen de trap af, rokend. Boven giechelen de Mephits. Na een kwartier zijn ze in slaap gevallen. Jullie proberen het opnieuw.  
+    **De Verteller**: Jullie strompelen de wenteltrap af, rokend aan de randen. Boven giechelen de Mephits nog een kwartier na. Dan wordt het stil: ze zijn in slaap gevallen. Tijd voor een tweede poging.  
 
     _Gevolg: +20 min; leven Iedereen +1d8_
 
@@ -1871,7 +1794,7 @@ _(stilte, 20 sec)_
 
 - _ronde 1, start_: Telefoon van iedereen: 'Nevendoel: blus de brand. Emmers staan bij de pomp achter de toog.'
 
-    **Joost Kroes** _(roep)_: “Water! Er staan emmers bij de pomp! Iemand moet blussen!”  
+    **Joss Kroft** _(roep)_: “Water! Er staan emmers bij de pomp! Iemand moet blussen!”  
 
 - _ronde 2, einde_: Telefoon van de held die het dichtst bij het touw staat: 'Het touw van de kroonluchter is bijna door. Eén klap en hij valt.'
 
@@ -1887,9 +1810,9 @@ _(stilte, 20 sec)_
 
 - _4 of minder brandvakken aan het einde van het gevecht_: Brand onder controle.
 
-- _Joost gered (geen vijand naast hem in ronde 2)_: Joost gooit een bierkroes naar de dichtstbijzijnde vijand: 1d4 stomp, en die vijand heeft nadeel op zijn volgende aanval.
+- _Joss gered (geen vijand naast hem in ronde 2)_: Joss gooit een bierkroes naar de dichtstbijzijnde vijand: 1d4 stomp, en die vijand heeft nadeel op zijn volgende aanval.
 
-    **Joost Kroes** _(roep)_: “Dit is voor mijn tafels!”  
+    **Joss Kroft** _(roep)_: “Dit is voor mijn tafels!”  
 
 - _de laatste messentrekker valt of vlucht_: Gevecht voorbij.
 
@@ -1899,12 +1822,12 @@ _(stilte, 20 sec)_
 
 **Winst:**
 
-    **De Verteller**: De laatste huurling struikelt door de voordeur de nacht in. Binnen hangt rook. En stilte.  
+    **De Verteller**: De laatste huurling struikelt door de voordeur de nacht in, zonder om te kijken. Binnen hangt rook onder de balken. Er ligt een stoel in drie stukken. En dan, eindelijk, is het stil.  
 
 **Verlies:**
 
-    **De Verteller**: Alles wordt zwart. Dan ruik je bier. Joost giet een emmer over je hoofd.  
-    **Joost Kroes**: “Ze zijn weg. Met The Fox. Jullie leven nog. Dat is iets.”  
+    **De Verteller**: Alles wordt zwart. Dan ruik je bier, veel bier, en iets nats loopt in je kraag. Joss staat over je heen met een lege emmer.  
+    **Joss Kroft**: “Ze zijn weg. Met The Fox. Maar jullie leven nog, en de soep is nog warm. Dat is ook wat waard.”  
 
     _Gevolg: vlag vos_dood; vlag weet_kaarsengilde; +20 min; leven Iedereen +1d8_
 
@@ -1913,7 +1836,7 @@ _(stilte, 20 sec)_
 | Vijand | Bron | Leven | Pantser | Snelheid | Aanvallen | XP |
 |---|---|---|---|---|---|---|
 | Ash Husk | Zombie (SRD 5.2.1), sterk afgezwakt | 4 | 8 | 6 m | Asgreep +3, 1d4+1 necrotisch | 10 |
-| Hendrik Roet | Warrior Veteran (SRD 5.2.1) | 52 | 17 | 9 m | 2x: Slagzwaard +5, 2d6+1 snijdend; Zware kruisboog +3, 1d10+1 stekend | 700 |
+| Henrik Soot | Warrior Veteran (SRD 5.2.1) | 52 | 17 | 9 m | 2x: Slagzwaard +5, 2d6+1 snijdend; Zware kruisboog +3, 1d10+1 stekend | 700 |
 | Bezield harnas | Animated Armor (SRD 5.2.1) | 33 | 18 | 7.5 m | 2x: Klap +4, 1d6+2 stomp | 200 |
 | Skelet van de Mark | Skeleton (SRD 5.2.1) | 13 | 14 | 9 m | Kort zwaard +5, 1d6+3 stekend; Korte boog +5, 1d6+3 stekend | 50 |
 | Grafeter | Ghoul (SRD 5.2.1) | 22 | 12 | 9 m | 2x: Beet +4, 1d6+2 stekend plus 1d6 necrotisch; Klauw +4, 1d4+2 snijdend | 200 |
@@ -1923,7 +1846,7 @@ _(stilte, 20 sec)_
 
 **Ash Husk.** Oefenvijand voor de proloog. Valt bij elke treffer om. Leven 4 (*), geen Undead Fortitude. 
 
-**Hendrik Roet.** Leven 65 naar 52, schade 2d6+3 naar 2d6+1 (*). Geeft zich over op 26 leven of minder. Pareren (reactie): +2 pantser tegen één aanval van dichtbij als hij een wapen vasthoudt. Overgave: op 26 leven of minder legt hij zijn zwaard neer. Het gevecht gaat door tot de harnassen vallen.
+**Henrik Soot.** Leven 65 naar 52, schade 2d6+3 naar 2d6+1 (*). Geeft zich over op 26 leven of minder. Pareren (reactie): +2 pantser tegen één aanval van dichtbij als hij een wapen vasthoudt. Overgave: op 26 leven of minder legt hij zijn zwaard neer. Het gevecht gaat door tot de harnassen vallen.
 
 **Grafeter.**  Aanvalsregel: twee keer Beet, of Klauw op een held die nog niet verlamd is.
 
@@ -1943,33 +1866,31 @@ _Alleen als een van: groep heeft formule_haard / aelwen_splinter._
 
 ✨ _vfx.groot.haard_ontsteekt_
 
-**De Verteller**: Jullie dragen het Fireheart de trap op. Het is zwaar en het is warm en het klopt tegen jullie handen.  
-**De Verteller**: Op de markt staat de halve stad te wachten. Als het hart in de kooi zakt, vlamt de Hearth zo hoog op dat de mensen achteruit deinzen.  
-**De Verteller**: Buiten de muren trekt de mist zich terug. Langzaam. De Asgrauwen gaan niet weg. Ze wachten. Zoals altijd.  
+**De Verteller**: Jullie dragen het kloppende Fireheart de trap op, door de kapel, het plein over. Het is zwaarder dan het eruitziet. Als het in de kooi zakt, vlamt de Hearth hoog en oranje op. Buiten de muren trekt de mist zich terug. De doden wachten. Zoals altijd.  
 
 ❓ **Als groep heeft formule_haard:**
 
 **Anders:**
 
-    **De Verteller**: Zonder formule bindt Aelwen het hart met de splinter. Het lukt. Maar als de vlammen opslaan, gloeien haar ogen even mee. Rood. En ze blijven heel even te lang gloeien.  
+    **De Verteller**: Zonder formule bindt Aelwen het hart met de splinter. Het lukt. Maar als de vlammen opslaan, gloeien haar ogen even mee. Rood. En ze blijven nét iets te lang gloeien.  
 
     _Gevolg: vlag aelwen_gebonden_
 
 ❓ **Als ysolde_verslagen:**
 
-    **Ysolde Chandler**: “Jullie horen ze niet. Nog niet. Maar ooit wel. Dan denk je aan mij.”  
-    **De Verteller**: De wacht voert haar weg. Ze kijkt niet om.  
+    **Ysolde Chandler**: “Jullie horen hen niet. Nog niet. Maar ooit wel, op een stille avond bij het vuur. Denk dan maar aan mij.”  
+    **De Verteller**: De wacht voert haar weg over het plein, tussen de juichende mensen door. Ze kijkt niet één keer om.  
 
 ❓ **Als aldert_wist_het:**
 
-    **Burgemeester Aldert Vrijbloed**: “Helden! Helden van Kolvenmark! Vijfhonderd goud, en een plek in de kroniek!”  
-    **De Verteller**: Zijn ambtsketen glimt in het licht van het vuur. Aan de binnenkant staat iets gegraveerd. Jullie weten wat.  
+    **Mayor Aldric Freeblood**: “Helden! Helden van Kolvenmark! Vijfhonderd goud, zoals beloofd, en een plek in de kroniek! Op een rechterpagina!”  
+    **De Verteller**: Zijn ambtsketen glimt in het licht van het vuur. Aan de binnenkant staat iets gegraveerd. Jullie weten wat. Hij weet dat jullie het weten, en lacht net iets te breed.  
 
 **Anders:**
 
-    **Burgemeester Aldert Vrijbloed**: “Helden! Helden van Kolvenmark! Vijfhonderd goud, en een plek in de kroniek!”  
+    **Mayor Aldric Freeblood**: “Helden! Helden van Kolvenmark! Vijfhonderd goud, zoals beloofd, en een plek in de kroniek! Op een rechterpagina!”  
 
-**De Verteller**: {naam:groepsnaam}. De stad zal die naam lang onthouden. De doden ook.  
+**De Verteller**: {naam:groepsnaam}. Die naam gaat de stad nog lang onthouden. De doden buiten de muren trouwens ook.  
 
 **Laatste scherm per held:**
 
@@ -1979,7 +1900,7 @@ _Alleen als een van: groep heeft formule_haard / aelwen_splinter._
 >
 > 📱 **Gerda**: Je wijdt de Hearth opnieuw. Het gefluister is terug, en je weet nu wie het zijn. Elke ochtend zeg je zijn naam. Anselm. Het is het minste wat je kunt doen.
 >
-> 📱 **Aelwen**: Corvijns formule werkte. Natuurlijk werkte die. In je boek schrijf je een nieuwe zin: 'Er moet een betere manier zijn.' Je onderstreept hem twee keer.
+> 📱 **Aelwen**: Corvins formule werkte. Natuurlijk werkte die. In je boek schrijf je een nieuwe zin: 'Er moet een betere manier zijn.' Je onderstreept hem twee keer.
 >
 
 _Vlaggen voor avond 2: einde_herstel, haard_brandt, zielen_gevangen_
@@ -1990,21 +1911,17 @@ _Vlaggen voor avond 2: einde_herstel, haard_brandt, zielen_gevangen_
 
 ✨ _vfx.groot.hart_breekt_
 
-**De Verteller**: Het hart breekt met het geluid van een klok die valt. Licht spuit omhoog, door honderd meter steen, en verder.  
-**De Verteller**: Boven de stad, in de mist, stijgen ze op. Duizenden. Tweehonderd jaar aan doden. Ze zijn eindelijk vrij.  
-**De Verteller**: En de wacht om Kolvenmark valt.  
+**De Verteller**: Het hart breekt met het geluid van een vallende klok. Uit de scherven stijgen lichtjes op, eerst tien, dan duizenden, dwars door de rots heen de ochtend in. Eindelijk vrij. En op hetzelfde moment valt de wacht om Kolvenmark.  
 
 ❓ **Als niet ysolde_verslagen:**
 
-    **Ysolde Chandler**: “Grootmoeder. Vader. Ga maar. Ga maar.”  
+    **Ysolde Chandler**: “Grootmoeder. Vader. Ga maar. Ga maar, het is goed. Ik kom later.”  
 
-**De Verteller**: Bij zonsopgang komen de Asgrauwen. Niet allemaal: alleen de oudsten, de soldaten zonder naam, die nergens heen willen. Maar het zijn er genoeg.  
-**De Verteller**: Kolvenmark vecht. Smeden, waarden, doodgravers. Zij aan zij met de wacht. Voor het eerst in tweehonderd jaar beschermt de stad zichzelf.  
-**De Verteller**: Ze houden het. Deze ochtend wel.  
+**De Verteller**: Bij zonsopgang komen de oudste doden, de soldaten zonder naam. Maar op de muren staan smeden met hamers, een waard met een koekenpan en een doodgraver met een schop, schouder aan schouder met de wacht. Voor het eerst beschermt de stad zichzelf. Ze houden het. Deze ochtend wel.  
 
 ❓ **Als joost_vriend:**
 
-    **Joost Kroes** _(roep)_: “{naam:hond}! Hier! HIER! Bijten, jongen!”  
+    **Joss Kroft** _(roep)_: “{naam:hond}! Hier! HIER! Bijten, jongen!”  
 
 **Laatste scherm per held:**
 
@@ -2027,25 +1944,24 @@ _Alleen als ritueel_voltooid._
 
 ✨ _vfx.groot.zielen_rust_
 
-**De Verteller**: Het hart wordt wit. Het klopt niet meer als een gevangen ding. Het klopt als een kaars die rustig brandt.  
-**De Verteller**: Eén voor één verlaten de zielen het vuur. Niet allemaal tegelijk. Eén per uur, zegt het Zegel. Honderd jaar lang. En elke ziel die gaat, maakt de wacht een beetje zwakker, zo langzaam dat de stad kan leren zichzelf te beschermen.  
-**Vader Anselm**: “Gerda. Je was niet bang. Ik wel. Dank je, mijn meisje.”  
-**De Verteller**: En dan is hij weg. Als eerste.  
+**De Verteller**: Het hart wordt wit en gaat rustig kloppen, zacht als een kaars in een slaapkamer. Eén ziel per uur mag gaan, honderd jaar lang. Langzaam genoeg voor de stad om te leren zichzelf te beschermen.  
+**Father Anselm**: “Gerda. Jij was niet bang. Ik wel, veertig jaar lang. Dank je, mijn meisje.”  
+**De Verteller**: En dan is hij weg. Als eerste. De vlam op het altaar wuift nog even na.  
 
 ❓ **Als ysolde_helpt:**
 
-    **Ysolde Chandler**: “Mijn grootmoeder gaat over dertig jaar. Ik heb het uitgerekend. Ik zal hier zijn als ze gaat.”  
-    **De Verteller**: Ysolde Chandler blijft in de grot. Iemand moet het hart bewaken. Ze heeft geen haast meer.  
+    **Ysolde Chandler**: “Mijn grootmoeder gaat over dertig jaar. Ik heb het uitgerekend. Ik zal hier zijn als ze gaat, met een kaars.”  
+    **De Verteller**: Ysolde Chandler blijft in de grot. Iemand moet het hart bewaken, en zij kent iedereen die erin zit bij naam. Ze heeft geen haast meer.  
 
 **Anders:**
 
-    **Ysolde Chandler**: “Jullie... hebben het gedaan. Wat ik wilde. Alleen beter.”  
+    **Ysolde Chandler**: “Jullie... hebben het gedaan. Precies wat ik wilde. Alleen beter.”  
     **De Verteller**: Ze huilt. Voor het eerst vannacht laat ze het iemand zien.  
 
 ❓ **Als aelwen_splinter:**
 
-    **De Verteller**: De splinter onder Aelwens huid wordt ook wit. Het koor zwijgt. Er blijft één stem over, scherp en snel, die hoest tussen de woorden.  
-    **Meester Corvijn** _(fluister)_: “Niet slecht, leerling. Helemaal niet slecht.”  
+    **De Verteller**: De splinter onder Aelwens huid wordt ook wit. Het koor zwijgt. Er blijft één stem over, scherp en snel, een stem die hoest tussen de woorden door.  
+    **Master Corvin** _(fluister)_: “Niet slecht, leerling. Helemaal niet slecht. Dat was wél een compliment.”  
 
 **Laatste scherm per held:**
 
@@ -2055,7 +1971,7 @@ _Alleen als ritueel_voltooid._
 >
 > 📱 **Gerda**: Je bent de priesteres van een vuur dat niemand meer gevangen houdt. De Hearth fluistert niet meer. Hij zingt. Zacht. Je zingt mee.
 >
-> 📱 **Aelwen**: De formule werkte. Jouw versie, niet die van Corvijn. Je schrijft het op in je eigen boek, met je eigen naam erboven. Voor het eerst.
+> 📱 **Aelwen**: De formule werkte. Jouw versie, niet die van Corvin. Je schrijft het op in je eigen boek, met je eigen naam erboven. Voor het eerst.
 >
 
 _Vlaggen voor avond 2: einde_rust, haard_wit, zielen_vrij_langzaam_
@@ -2075,33 +1991,33 @@ _Vlaggen voor avond 2: einde_rust, haard_wit, zielen_vrij_langzaam_
 - `mus_briefje_weg`: Sparrow moffelde het briefje met haar naam weg. Logboek.
 - `briefje_gevonden`: Het briefje met Sparrow's naam bleef zichtbaar; Bram zag het. Logboek.
 - `taverne_brand_geblust`: De brand in de taverne is op tijd geblust.
-- `joost_vriend`: Joost is de groep dankbaar en helpt later. Bewaren voor avond 2.
-- `sleutel_bij_roet`: Groep weet dat Roet de nagemaakte sleutel heeft. Logboek.
+- `joost_vriend`: Joss is de groep dankbaar en helpt later. Bewaren voor avond 2.
+- `sleutel_bij_roet`: Groep weet dat Soot de nagemaakte sleutel heeft. Logboek.
 - `hint_zielen`: Groep kreeg een hint dat de Hearth op zielen brandt. Logboek.
-- `hoorde_van_roet`: Joost noemde Roet. Logboek.
+- `hoorde_van_roet`: Joss noemde Soot. Logboek.
 - `stad_gezien`: De stadskaart is één keer uitgelegd.
 - `bezocht_smidswijk`: Smidswijk is bezocht.
 - `bezocht_knekelhof`: Knekelhof is bezocht.
 - `bezocht_sterrentoren`: Sterrentoren is bezocht.
-- `grete_bevrijd`: Grete werd voor het gevecht bevrijd en vecht mee.
-- `bram_riep_roet`: Bram riep Roet bij de voordeur. Logboek.
-- `roet_brug_genoemd`: Roet gaf bijna toe wat er op de brug gebeurde. Logboek.
-- `roet_gaf_op`: Roet legde in het gevecht zijn zwaard neer. Voor de regelmotor.
-- `roet_bekende`: Roet bekende de waarheid over Grauwbrug waar de groep bij was.
+- `grete_bevrijd`: Greta werd voor het gevecht bevrijd en vecht mee.
+- `bram_riep_roet`: Bram riep Soot bij de voordeur. Logboek.
+- `roet_brug_genoemd`: Soot gaf bijna toe wat er op de brug gebeurde. Logboek.
+- `roet_gaf_op`: Soot legde in het gevecht zijn zwaard neer. Voor de regelmotor.
+- `roet_bekende`: Soot bekende de waarheid over Greybridge waar de groep bij was.
 - `bram_doel_gehaald`: Bram haalde zijn geheime doel. Avond 2: titel Brugdrager.
-- `roet_overgehaald`: Roet vecht in de grot drie rondes mee.
-- `roet_gespaard`: Roet leeft en ging naar huis. Bewaren voor avond 2.
-- `roet_dood`: Bram of de groep doodde Roet. Bewaren voor avond 2.
+- `roet_overgehaald`: Soot vecht in de grot drie rondes mee.
+- `roet_gespaard`: Soot leeft en ging naar huis. Bewaren voor avond 2.
+- `roet_dood`: Bram of de groep doodde Soot. Bewaren voor avond 2.
 - `mus_heeft_sleutel`: Sparrow pakte haar nagemaakte sleutel terug.
 - `mus_betrapt_sleutel`: Bram zag Sparrow de sleutel pakken. Logboek.
-- `sleutelkopie_bij_groep`: De sleutel bleef aan Roets riem en de groep zag hem. Logboek.
+- `sleutelkopie_bij_groep`: De sleutel bleef aan Soots riem en de groep zag hem. Logboek.
 - `mus_ontmaskerd`: De groep weet dat Sparrow de sleutel maakte (niet door haar eigen bekentenis).
 - `grotsleutel`: Groep heeft de sleutel van de grote poort van de Sintelgrot.
 - `zegel_gevonden`: Groep vond het Zegel van Rust in het Knekelhof.
 - `zielen_waarheid_bekend`: Gerda las het dagboek van Anselm voor. Iedereen weet dat de Hearth op zielen brandt.
 - `gerda_deelde_dagboek`: Gerda deelde het dagboek. Logboek.
 - `gerda_zwijgt_dagboek`: Gerda hield het dagboek voor zich.
-- `ysolde_huilde`: Wouter vertelde dat Ysolde huilde bij het graf. Maakt overtuigen makkelijker.
+- `ysolde_huilde`: Walter vertelde dat Ysolde huilde bij het graf. Maakt overtuigen makkelijker.
 - `aelwen_ontmaskerd`: Sparrow vertelde dat Aelwen in de toren inbrak. Logboek.
 - `mus_heeft_iets_op_aelwen`: Sparrow hield voor zich wat ze over Aelwen weet. Avond 2.
 - `formule_gevonden`: Groep heeft de formule van de Hearth uit de Sterrentoren.
@@ -2123,8 +2039,8 @@ _Vlaggen voor avond 2: einde_rust, haard_wit, zielen_vrij_langzaam_
 - `ritueel_voltooid`: Het ritueel is gelukt. Einde 3 kan gekozen worden.
 - `gerda_doel_gehaald`: Anselm rust. Avond 2: Gerda één extra Spell Slot van level 1.
 - `aelwen_gebonden`: Aelwen bond het hart met de splinter. Ze is nu deel van de Hearth. Avond 2.
-- `smidswijk_verloren`: Gevecht in de Smidswijk verloren. Roet is weg, Grete gaf de sleutel.
-- `knekelhof_verloren`: Gevecht op het Knekelhof verloren. Wouter sleepte de groep de kapel in.
+- `smidswijk_verloren`: Gevecht in de Smidswijk verloren. Soot is weg, Greta gaf de sleutel.
+- `knekelhof_verloren`: Gevecht op het Knekelhof verloren. Walter sleepte de groep de kapel in.
 - `knekelhof_laat`: Groep kwam na 03:00 op het Knekelhof. Extra schaduw. Voor de regelmotor.
 - `voordeel_smidswijk`: Advantage in ronde 1 in de Smidswijk. Voor de regelmotor.
 - `voordeel_riool`: Advantage in ronde 1 in het riool. Voor de regelmotor.

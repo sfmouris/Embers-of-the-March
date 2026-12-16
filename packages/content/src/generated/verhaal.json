@@ -71,12 +71,12 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Tweehonderd jaar geleden vochten twee koningen om de Mark, tot de doden opstonden en verder vochten. Grijs als as. Ze vergaten voor wie, maar niet hoe.",
+       "tekst": "Kom wat dichter bij het vuur, dan vertel ik het zoals het mij verteld is. Tweehonderd jaar geleden vochten twee koningen om de Mark. Ze vochten zo lang dat hun doden opstonden en gewoon doorgingen. Grijs als as. Voor wie ze vochten waren ze vergeten. Hoe het moest, dat wisten ze nog prima.",
        "vfx": "vfx.groot.asgrauwen_silhouetten"
       },
       {
        "spreker": "verteller",
-       "tekst": "Op die plek staat nu Kolvenmark. In het hart brandt de Hearth. Zolang hij brandt, blijven de doden buiten de muren. Hij doofde nooit. Vannacht wel.",
+       "tekst": "Op dat slagveld staat nu een stad: Kolvenmark. Midden op het marktplein brandt de Hearth, en zolang hij brandt blijven de doden netjes buiten de muren. Tweehonderd winters lang is hij niet één keer gedoofd. Jullie raden het al. Vannacht wel.",
        "vfx": "vfx.groot.haard_ontsteekt"
       }
      ]
@@ -94,7 +94,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Fire Night: de stad wijdt haar Hearth opnieuw. Lantaarns, honingbrood, kinderen met rode vlaggetjes. Tussen al die mensen staan er vier die vannacht niet zullen slapen."
+       "tekst": "Maar eerst is het feest. Fire Night! Eén nacht per jaar wijdt de stad haar Hearth opnieuw. Het plein ruikt naar honingbrood en gebrande suiker, en kinderen rennen met rode vlaggetjes tussen de benen door. Ergens in die drukte lopen er vier die vannacht geen oog dichtdoen."
       },
       {
        "spreker": "menigte",
@@ -107,21 +107,21 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Een oud-soldaat met een gedeukt schild. Ze noemen hem de man die wegliep bij Greybridge. Hij laat ze praten.",
+       "tekst": "Bij de bierkraam staat een oud-soldaat met een gedeukt schild. De man die wegliep bij Greybridge, zo noemen ze hem, net hard genoeg dat hij het hoort. Hij laat ze praten. Daar is hij goed in geworden.",
        "vfx": "vfx.held.lichtbundel_bram"
       }
      ]
     },
     {
      "telefoon": {
-      "bram": "Dat ben jij. Een paar mensen kijken weg als je langsloopt. Je bent het gewend."
+      "bram": "Dat ben jij. Een paar mensen kijken weg als je langsloopt. Je bent het gewend. Dat het went, is misschien nog het ergste."
      }
     },
     {
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Een halfling met een te grote pet. Drie beurzen lichter dan een uur geleden. Niet de hare.",
+       "tekst": "Tussen de kramen door schiet een halfling met een pet die haar twee maten te groot is. Ze is drie beurzen rijker dan een uur geleden. Geen van de drie is van haar.",
        "vfx": "vfx.held.lichtbundel_mus"
       }
      ]
@@ -135,21 +135,21 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Een dwergpriesteres met roet op haar wangen. Vannacht wijdt zij de Hearth. Voor het eerst alleen.",
+       "tekst": "Vlak bij de Hearth staat een dwergpriesteres met roet op haar wangen en een gebedenboek dat ze allang uit haar hoofd kent. Vannacht wijdt zij het vuur. Voor het eerst helemaal alleen.",
        "vfx": "vfx.held.lichtbundel_gerda"
       }
      ]
     },
     {
      "telefoon": {
-      "gerda": "Dat ben jij. Het vuur fluistert vanavond harder dan ooit. Je doet alsof je het niet hoort."
+      "gerda": "Dat ben jij. Het vuur fluistert vanavond harder dan ooit. Je doet alsof je het niet hoort. Dat lukt steeds slechter."
      }
     },
     {
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Een elf met inkt op haar vingers. Ze kijkt niet naar het vuur. Ze kijkt naar de verzegelde toren erachter.",
+       "tekst": "En daar, een stap buiten de kring: een elf met inkt aan haar vingers. Het hele plein kijkt naar het vuur. Zij kijkt naar de verzegelde toren erachter, alsof die haar nog iets schuldig is.",
        "vfx": "vfx.held.lichtbundel_aelwen"
       }
      ]
@@ -163,7 +163,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Tot middernacht is er kermis. Laat zien wat je kunt."
+       "tekst": "Tot middernacht is het kermis, en wie nu niets durft, durft straks ook niets. Vier kramen, vier kansen. Laat maar eens zien wat jullie kunnen."
       }
      ]
     },
@@ -179,14 +179,14 @@
       "vaardigheid": "atletiek",
       "dc": 12,
       "vorm": "bram",
-      "vraag": "Kop van Jut. Sla met de hamer zo hard dat de bel gaat. Gooi je d20 omhoog.",
+      "vraag": "Kop van Jut! De kermisbaas duwt je een hamer in handen. Sla zo hard dat de bel gaat. Gooi je d20 omhoog.",
       "helpen": false,
       "gelukt": [
        {
         "vertel": [
          {
           "spreker": "verteller",
-          "tekst": "De bel galmt over het hele plein. Een paar mensen klappen. Een paar niet.",
+          "tekst": "De hamer komt neer, het blokje schiet omhoog en de bel galmt over het hele plein. Een paar mensen klappen. Een paar houden hun handen nadrukkelijk in hun zakken.",
           "vfx": "vfx.kermis.bel"
          }
         ]
@@ -202,7 +202,7 @@
         "vertel": [
          {
           "spreker": "verteller",
-          "tekst": "Het blokje komt tot halverwege en zakt terug. “Weglopen kan hij wel,” roept iemand. Gelach."
+          "tekst": "Het blokje klimt tot halverwege, bedenkt zich en zakt terug. “Weglopen kan hij wel!” roept iemand achteraan. Het gelach galmt harder dan de bel ooit had gedaan."
          }
         ]
        },
@@ -220,14 +220,14 @@
       "vaardigheid": "vingervlugheid",
       "dc": 12,
       "vorm": "mus",
-      "vraag": "Kaarsenschieten. Doof drie kaarsjes met drie pijltjes. Gooi je d20 omhoog.",
+      "vraag": "Kaarsenschieten. Drie kaarsjes, drie pijltjes en één chagrijnige kraamhouder. Gooi je d20 omhoog.",
       "helpen": false,
       "gelukt": [
        {
         "vertel": [
          {
           "spreker": "verteller",
-          "tekst": "Pff. Pff. Pff. Drie kaarsjes uit. De kraamhouder geeft met tegenzin een zakje gesuikerde noten.",
+          "tekst": "Pff. Pff. Pff. Drie kaarsjes uit, drie rookpluimpjes. De kraamhouder schuift een zakje gesuikerde noten over de plank met het gezicht van iemand met kiespijn.",
           "vfx": "vfx.kermis.kaarsjes_uit"
          }
         ]
@@ -250,7 +250,7 @@
         "vertel": [
          {
           "spreker": "verteller",
-          "tekst": "Twee kaarsjes uit. De derde flakkert en blijft branden. Dat is vreemd. Er staat geen wind."
+          "tekst": "Twee kaarsjes uit. Het derde flakkert, buigt diep en blijft branden. Gek. Er staat geen zuchtje wind op het plein."
          }
         ]
        },
@@ -268,14 +268,14 @@
       "vaardigheid": "religie",
       "dc": 10,
       "vorm": "gerda",
-      "vraag": "Zegen het Fire Night-brood voor de kinderen. Gooi je d20 omhoog.",
+      "vraag": "De kinderen houden hun Fire Night-brood omhoog. Zegen het. Gooi je d20 omhoog.",
       "helpen": false,
       "gelukt": [
        {
         "vertel": [
          {
           "spreker": "verteller",
-          "tekst": "Gerda zegent het brood. De korst gloeit even goudgeel op. De kinderen gillen van plezier.",
+          "tekst": "Gerda spreekt de zegen en de korsten gloeien één tel goudgeel op, alsof het brood net uit de oven komt. De kinderen gillen van plezier en willen meteen nog een keer.",
           "vfx": "vfx.spreuk.gouden_vonkjes"
          }
         ]
@@ -298,7 +298,7 @@
         "vertel": [
          {
           "spreker": "verteller",
-          "tekst": "Gerda zegent het brood. Er gebeurt niets bijzonders. Het brood smaakt naar brood. De kinderen vinden het prima."
+          "tekst": "Gerda spreekt de zegen. Er gebeurt niets bijzonders. Het brood blijft brood en smaakt naar brood. De kinderen vinden het prima: het is feest, en brood is ook lekker."
          }
         ]
        },
@@ -316,14 +316,14 @@
       "vaardigheid": "arcana",
       "dc": 12,
       "vorm": "aelwen",
-      "vraag": "De vuurkunstenaar laat vlammen dansen. Zie je hoe hij het doet? Gooi je d20 omhoog.",
+      "vraag": "Een vuurkunstenaar laat vlammen dansen op zijn handpalm. Doorzie je zijn truc? Gooi je d20 omhoog.",
       "helpen": false,
       "gelukt": [
        {
         "vertel": [
          {
           "spreker": "verteller",
-          "tekst": "Aelwen ziet het meteen. Een goedkoop trucje met poeder. Maar achter de vuurkunstenaar ziet ze iets wat geen truc is."
+          "tekst": "Eén blik en Aelwen heeft het door: poeder in de mouw, een trucje van niks. Maar achter de vuurkunstenaar, in de grote Hearth zelf, gebeurt iets wat geen trucje is."
          }
         ]
        },
@@ -345,7 +345,7 @@
         "vertel": [
          {
           "spreker": "verteller",
-          "tekst": "De vuurkunstenaar blaast een draak van vlammen. Aelwen applaudisseert tegen haar zin."
+          "tekst": "De vuurkunstenaar blaast een draak van vlammen de nacht in en het plein juicht. Hoe hij het doet? Geen idee. Hij buigt diep, en net iets te lang in de richting van Aelwen."
          }
         ]
        },
@@ -361,7 +361,7 @@
      "vertel": [
       {
        "spreker": "aldert",
-       "tekst": "“Burgers van Kolvenmark! Tweehonderd jaar! Tweehonderd jaar warmte, tweehonderd jaar veiligheid! Priesteres, als u zo vriendelijk wilt zijn.”"
+       "tekst": "“Burgers van Kolvenmark! Tweehonderd jaar! Tweehonderd jaar warmte, tweehonderd jaar veiligheid en, als ik zo vrij mag zijn, tweehonderd jaar uitstekend bestuur! Priesteres, als u zo vriendelijk wilt zijn.”"
       }
      ]
     },
@@ -383,7 +383,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "De vlammen buigen naar Gerda toe, alsof het vuur luistert. Dan zakt het in elkaar."
+       "tekst": "De vlammen buigen naar Gerda toe, alsof het vuur wil horen wat ze zegt. Eén tel hangen ze doodstil. Dan zakt de hele Hearth in elkaar, als een kaars waar iemand op blaast."
       }
      ]
     },
@@ -397,7 +397,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Duister. Duizend mensen houden hun adem in. De kooi van zwart ijzer staat open. Het Fireheart is weg.",
+       "tekst": "Donker. Duizend mensen houden tegelijk hun adem in. Je hoort alleen nog de vlaggetjes klapperen. De kooi van zwart ijzer boven de as staat open. Het Fireheart is weg.",
        "toon": "fluister"
       },
       {
@@ -422,11 +422,11 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Over de muur kruipt mist. Daaruit stappen halfvergane soldaten van rook en oude woede: Ash Husks, de voorhoede van de doden."
+       "tekst": "Over de stadsmuur kruipt mist, traag, alsof hij de weg kent. Uit die mist stappen soldaten van rook en oude woede, half vergaan en nog altijd keurig in het gelid. Ash Husks. De voorhoede van de doden is tweehonderd jaar te laat, en heeft haast."
       },
       {
        "spreker": "aldert",
-       "tekst": "“Wacht! Waar is de wacht?! Jullie daar, jullie hebben wapens! Doe iets!”",
+       "tekst": "“Wacht! Waar is mijn wacht?! Jullie daar, ja, jullie vier, jullie hebben wapens! Doe iets! Dat is een bevel! Een verzoek! Alstublieft!”",
        "toon": "roep"
       }
      ]
@@ -444,7 +444,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "De laatste Ash Husk valt uiteen in stof. Burgemeester Freeblood komt op jullie af, zijn ambtsketen scheef, zijn handen trillend."
+       "tekst": "De laatste Ash Husk valt uiteen in stof en de wind veegt hem het plein af. Daar komt Mayor Freeblood aangelopen. Zijn ambtsketen hangt scheef en zijn handen trillen, maar zijn stem doet het alweer uitstekend."
       }
      ]
     },
@@ -468,11 +468,11 @@
      "vertel": [
       {
        "spreker": "aldert",
-       "tekst": "“{naam:groepsnaam}! Dat is wat jullie zijn. Vind dat hart. Voor de zon opkomt.”"
+       "tekst": "“{naam:groepsnaam}! Prachtig. Dat komt in de kroniek, met hoofdletters. Vind dat hart. Voor de zon opkomt, als het even kan.”"
       },
       {
        "spreker": "verteller",
-       "tekst": "Middernacht. Nog zes uur tot zonsopgang.",
+       "tekst": "Boven het plein slaat de klok twaalf keer. Middernacht. Nog zes uur tot de zon opkomt, en met de zon komt de rest van het leger.",
        "vfx": "vfx.sfeer.maan_middernacht"
       }
      ]
@@ -551,7 +551,7 @@
        "vertel": [
         {
          "spreker": "verteller",
-         "tekst": "Het wasspoor eindigt bij de achterdeur van The Cracked Tankard. Door een kier: zes mannen bij het raam. Te stil voor Fire Night. Te veel messen."
+         "tekst": "Het wasspoor loopt de steeg in, druppel na druppel, en houdt op bij de achterdeur van The Cracked Tankard. Door de kier valt haardlicht. Bij het raam zitten zes mannen. Te stil voor Fire Night, en met veel te veel messen voor een avondje uit."
         }
        ]
       },
@@ -567,7 +567,7 @@
        "vertel": [
         {
          "spreker": "verteller",
-         "tekst": "The Cracked Tankard: scheef dak, plakvloer, een waard met een hart van goud. Bij het raam zitten zes mannen die niet drinken. Ze kijken naar jullie."
+         "tekst": "The Cracked Tankard. Het dak hangt scheef, de vloer plakt aan je zolen en het ruikt er naar gemorst bier en gebakken ui. De waard heeft een hart van goud. Bij het raam zitten zes mannen die niets drinken. Ze kijken naar jullie, en niet omdat ze gezelschap zoeken."
         }
        ]
       }
@@ -577,11 +577,11 @@
      "vertel": [
       {
        "spreker": "joost",
-       "tekst": "“Daar zijn jullie! Ga zitten, op het huis. Het is toch het einde van de wereld.”"
+       "tekst": "“Daar zijn ze! Ga zitten, ga zitten, alles is van het huis. Soep, bier, zeg het maar. Het is toch het einde van de wereld, dan ga ik niet meer op een kroes kijken.”"
       },
       {
        "spreker": "verteller",
-       "tekst": "Een enorme, slordige hond legt zijn kop op jullie voeten en zucht."
+       "tekst": "Onder de tafel komt iets groots en harigs vandaan. Een hond, ooit door iemand slordig in elkaar gezet. Hij legt zijn kop op de dichtstbijzijnde voet en zucht alsof hij de hele avond al op jullie wacht."
       }
      ]
     },
@@ -602,7 +602,7 @@
      "vertel": [
       {
        "spreker": "joost",
-       "tekst": "“{naam:hond}? Hij vindt het goed. The Fox zit achterin, bij de trap. Al een uur. Bang voor die heren bij het raam, denk ik.”"
+       "tekst": "“{naam:hond}? Kijk, hij kwispelt. Dat doet hij anders alleen voor worst. The Fox zit achterin, bij de trap, al een uur boven hetzelfde bier. Bang voor die heren bij het raam, als je het mij vraagt.”"
       }
      ]
     },
@@ -661,7 +661,7 @@
      "vertel": [
       {
        "spreker": "huurling",
-       "tekst": "“The Fox. Ysolde houdt niet van kletsers. En jullie hadden thuis moeten blijven.”"
+       "tekst": "“The Fox. Ysolde houdt niet van kletsers. En jullie vier hadden lekker thuis moeten blijven.”"
       },
       {
        "spreker": "joost",
@@ -670,7 +670,7 @@
       },
       {
        "spreker": "verteller",
-       "tekst": "Een van de mannen schopt tegen een olievat. Het rolt naar de haard. Glas breekt. Er klinkt een zachte plof.",
+       "tekst": "Een van de mannen geeft een trap tegen een olievat. Het rolt, heel rustig, recht op de haard af. Glas breekt. Dan klinkt er een zachte plof, het soort geluid waar nooit goed nieuws op volgt.",
        "vfx": "vfx.terrein.olie_vlamt_op"
       }
      ]
@@ -713,7 +713,7 @@
        "vertel": [
         {
          "spreker": "joost",
-         "tekst": "“Mijn prachtige, lelijke taverne staat nog! Jullie drinken hier de rest van je leven gratis.”"
+         "tekst": "“Mijn prachtige, lelijke taverne staat nog! Jullie eten en drinken hier de rest van je leven gratis. De hond is het ermee eens.”"
         }
        ]
       },
@@ -730,11 +730,11 @@
        "vertel": [
         {
          "spreker": "verteller",
-         "tekst": "Het vuur neemt de achterkamer. Joss staat op straat en kijkt naar zijn taverne."
+         "tekst": "Het vuur neemt de achterkamer, dan de trap, dan het scheve dak. Joss staat op straat met een soeplepel in zijn hand die hij vergeten is neer te leggen, en kijkt hoe zijn taverne opbrandt."
         },
         {
          "spreker": "joost",
-         "tekst": "“Het was een krot. Het was mijn krot.”"
+         "tekst": "“Het was een krot. Maar het was mijn krot. En de soep stond nog op.”"
         }
        ]
       },
@@ -756,7 +756,7 @@
        "vertel": [
         {
          "spreker": "verteller",
-         "tekst": "The Fox ligt naast de trap. Zijn ogen staan open. In zijn hand een stukje groen gildekleed, en een wasafdruk van een sleutel."
+         "tekst": "The Fox ligt naast de trap, zijn ogen open, voor het eerst zonder weerwoord. In zijn vuist zit een reep groen gildekleed. En een klompje was, met daarin de afdruk van een sleutel."
         }
        ]
       },
@@ -831,7 +831,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "De klok slaat één. Jullie hebben een naam: Ysolde Chandler. Nu nog vinden waar ze het hart heen bracht."
+       "tekst": "Buiten slaat de klok één. Jullie hebben waar je voor kwam: een naam. Ysolde Chandler. Nu nog uitvinden waar een kaarsenmaakster een gestolen hart verstopt."
       }
      ]
     },
@@ -873,7 +873,7 @@
        "vertel": [
         {
          "spreker": "verteller",
-         "tekst": "Drie plekken gloeien op. De Smidswijk, met de sleutel van de grot. Het Knekelhof, waar de graven leeg zijn. De Sterrentoren van de dode magiër. Elke wijk kost een uur. Kies goed."
+         "tekst": "Van hierboven ligt Kolvenmark erbij als een plattegrond, en op drie plekken gloeit licht. De Smidswijk, waar de sleutel van de grot ligt. Het Knekelhof, waar de graven leeg raken. En de Sterrentoren van een magiër die dood hoort te zijn. Elke wijk kost een uur. Kies met verstand."
         }
        ]
       },
@@ -895,7 +895,7 @@
          "vertel": [
           {
            "spreker": "verteller",
-           "tekst": "De mist ligt in de straten. De maan zakt al."
+           "tekst": "De mist ligt nu in de straten zelf en likt aan de deurposten. Boven de daken zakt de maan. Zelfs de katten zijn naar binnen."
           }
          ]
         }
@@ -905,7 +905,7 @@
          "vertel": [
           {
            "spreker": "verteller",
-           "tekst": "Jullie staan weer op het plein. De mist is over de eerste daken gekropen. Waarheen nu?"
+           "tekst": "Daar staan jullie weer, op het lege plein. De mist is over de eerste daken gekropen en heeft er geen haast mee. Waarheen nu?"
           }
          ]
         }
@@ -922,7 +922,7 @@
        "vertel": [
         {
          "spreker": "verteller",
-         "tekst": "Half vijf. Geen tijd meer voor omwegen. Via de kapel gaat een trap naar beneden."
+         "tekst": "Half vijf. De hemel in het oosten wordt al een tint lichter, en dat is vannacht geen goed nieuws. Geen omwegen meer. In de kapel bij de Hearth gaat een trap naar beneden."
         }
        ]
       },
@@ -1057,7 +1057,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "In het gildehuis gloeit de smeltput nog. Tussen de aambeelden lopen mannen met kruisbogen. Achterin, vastgebonden aan een pilaar: Greta Hammerstrike, meester van het gilde."
+       "tekst": "Het gildehuis van de smeden ruikt naar kolen en heet ijzer. De smeltput gloeit nog, maar niemand smeedt. Tussen de aambeelden lopen mannen met kruisbogen. En achterin, vastgebonden aan een pilaar, zit Greta Hammerstrike, meester van het gilde. Ze ziet eruit alsof ze de touwen persoonlijk gaat terugbetalen."
       }
      ]
     },
@@ -1094,11 +1094,11 @@
              "vertel": [
               {
                "spreker": "verteller",
-               "tekst": "Langs de achtermuur, onder de kettingen door. Een mes door het touw. Greta wrijft haar polsen."
+               "tekst": "Langs de achtermuur, op de tenen, onder de kettingen door. Geen schakel beweegt. Een mes glijdt door het touw en Greta wrijft over haar polsen."
               },
               {
                "spreker": "grete",
-               "tekst": "“Eindelijk. Geef me een hamer. Nee, die grote.”"
+               "tekst": "“Eindelijk. Dat duurde. Geef me een hamer. Nee, niet die. Die grote.”"
               }
              ]
             },
@@ -1118,7 +1118,7 @@
              "vertel": [
               {
                "spreker": "verteller",
-               "tekst": "Een ketting rinkelt. Een kruisboog draait. Soot draait zich om, langzaam, en glimlacht."
+               "tekst": "Eén ketting rinkelt. Meer is er niet nodig. Een kruisboog draait jullie kant op, en bij de smeltput draait een man zich om. Langzaam. Hij glimlacht alsof hij jullie verwachtte."
               }
              ]
             }
@@ -1242,7 +1242,7 @@
               "vertel": [
                {
                 "spreker": "verteller",
-                "tekst": "Aan Soots riem gloeit een sleutel. Zwaar en warm. Hij past op geen enkel slot in dit gebouw."
+                "tekst": "Aan Soots riem hangt tussen de andere sleutels één die gloeit. Zwaar en warm, als een kooltje dat niet dooft. Hij past op geen enkel slot in dit gebouw."
                }
               ]
              },
@@ -1255,7 +1255,7 @@
                 "vertel": [
                  {
                   "spreker": "roet",
-                  "tekst": "“Die? Die kreeg ik van Ysolde. Gemaakt door een halfling uit de haven. Shortlane. Sparrow, noemen ze haar.”"
+                  "tekst": "“Die? Die kreeg ik van Ysolde. Gemaakt door een halfling uit de haven. Shortlane. Sparrow, noemen ze haar. Goed werk. Dat mag gezegd.”"
                  }
                 ]
                },
@@ -1297,7 +1297,7 @@
          "vertel": [
           {
            "spreker": "grete",
-           "tekst": "“Jullie willen de Sintelgrot in. Hier, de sleutel van de grote poort. Zwaar, dat hoort zo. En zeg die kaarsenvrouw dat ik haar huurlingen terugstuur. In stukjes.”"
+           "tekst": "“Jullie willen de Sintelgrot in. Hier, de sleutel van de grote poort. Zwaar, dat hoort zo. En zeg tegen die kaarsenvrouw dat ik haar huurlingen terugstuur. In stukjes.”"
           }
          ]
         },
@@ -1320,7 +1320,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "De klok slaat. Weer een uur."
+       "tekst": "Ergens boven de daken slaat de klok. Weer een uur minder. Achter jullie pakt iemand een hamer op, en het gildehuis klinkt weer zoals het hoort."
       }
      ]
     },
@@ -1354,7 +1354,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Over de muur van het Knekelhof stroomt mist, kniehoog tussen de graven. Overal liggen graven open, van binnenuit opengeduwd. Alleen in de kleine kapel komt de mist niet."
+       "tekst": "Het hek van het Knekelhof piept, natuurlijk piept het. Mist stroomt over de muur en staat kniehoog tussen de zerken. Overal liggen graven open, en de aarde ligt aan de verkeerde kant: opengeduwd van binnenuit. Alleen de kleine kapel blijft droog. Daar durft de mist niet in."
       }
      ]
     },
@@ -1370,7 +1370,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Uit een schuurtje bij de poort klinkt geschuifel. Een oude man met een lantaarn en een schop kijkt om het hoekje. Hij telt hardop."
+       "tekst": "Uit het schuurtje bij de poort klinkt geschuifel. Een lantaarn komt om het hoekje, dan een schop, dan een oude man die eraan vastzit. Hij wijst jullie één voor één aan en telt hardop."
       }
      ]
     },
@@ -1381,7 +1381,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Dan beweegt de mist. Uit de graven klimmen skeletten met roestige zwaarden. Alle schedels draaien naar jullie.",
+       "tekst": "Dan komt er beweging in de mist. Uit de open graven klimmen skeletten, roestig zwaard eerst. Botten tikken tegen steen. Eén voor één draaien de schedels jullie kant op, en geen ervan kijkt vriendelijk.",
        "vfx": "vfx.vijand.skeletten_rijzen"
       }
      ]
@@ -1417,7 +1417,7 @@
        "vertel": [
         {
          "spreker": "verteller",
-         "tekst": "Als de mist optrekt, liggen de botten stil. De doden zijn terug in hun graven. Voor nu."
+         "tekst": "Als de mist eindelijk optrekt, liggen de botten stil tussen de zerken. De doden zijn terug in hun graven. Voor nu. Niemand heeft zin om na te tellen."
         }
        ]
       }
@@ -1427,7 +1427,7 @@
        "vertel": [
         {
          "spreker": "verteller",
-         "tekst": "Het laatste skelet zakt in elkaar. De mist trekt zich een paar meter terug, alsof hij nadenkt."
+         "tekst": "Het laatste skelet zakt rammelend in elkaar. De mist trekt zich een paar meter terug en blijft daar hangen, alsof hij erover na moet denken."
         }
        ]
       }
@@ -1437,7 +1437,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Het graf van Father Anselm is leeg. Geen kist, geen lijk. Alleen grijze as."
+       "tekst": "Achter de kapel ligt het graf van Father Anselm. De steen staat scheef. De kuil is leeg: geen kist, geen lijk. Alleen een laagje fijne, grijze as."
       }
      ]
     },
@@ -1450,7 +1450,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Op het altaar staat een eikenhouten kist met een vlamslot. Alleen een priester van de Hearth krijgt hem open."
+       "tekst": "Op het altaar van de kapel staat een eikenhouten kist. Het slot heeft de vorm van een vlam en heeft geen sleutelgat. Alleen een priester van de Hearth krijgt zoiets open."
       }
      ]
     },
@@ -1467,7 +1467,7 @@
         "vertel": [
          {
           "spreker": "verteller",
-          "tekst": "Het slot gloeit en klikt open.",
+          "tekst": "Het slot gloeit warm op onder Gerda's hand, als een kat die een aai herkent. Klik. De kist is open.",
           "vfx": "vfx.spreuk.gouden_vonkjes"
          }
         ]
@@ -1478,7 +1478,7 @@
         "vertel": [
          {
           "spreker": "verteller",
-          "tekst": "Het slot gloeit, sist en brandt in Gerda's hand. Dan klikt het toch open. Langzaam. Alsof het twijfelde."
+          "tekst": "Het slot gloeit, sist en bijt gemeen in Gerda's hand. Dan klikt het toch open. Langzaam. Alsof het er eerst een nachtje over wilde slapen."
          }
         ]
        },
@@ -1499,7 +1499,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "In de kist: een zilveren zegel met een gesloten oog, en een gebarsten dagboek."
+       "tekst": "In de kist liggen twee dingen op verschoten fluweel. Een zilveren zegel met een gesloten oog erop. En een dagboek, de rug gebarsten van het vele openslaan."
       }
      ]
     },
@@ -1554,7 +1554,7 @@
           "vertel": [
            {
             "spreker": "verteller",
-            "tekst": "Niemand zegt iets. Boven de kapel buigt de mist. Even lijkt het of de vormen erin luisteren."
+            "tekst": "Niemand zegt iets. Boven de kapel buigt de mist zich naar binnen. Heel even lijkt het of de vormen daarin staan te luisteren."
            }
           ]
          }
@@ -1587,11 +1587,11 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "De vlam in Walters lantaarn buigt opzij. Er klinkt een stem, ver weg."
+       "tekst": "De vlam in Walters lantaarn buigt opzij, zonder wind. Dan klinkt er een stem. Ver weg en heel dichtbij tegelijk, zoals iemand die door een muur heen praat."
       },
       {
        "spreker": "anselm",
-       "tekst": "“Gerda, mijn meisje. Het is zo warm en het houdt niet op. Ze neemt het hart naar beneden. Laat haar niet alles kapotmaken. Maar laat ons hier ook niet.”",
+       "tekst": "“Gerda, mijn meisje. Het is hier zo warm, en het houdt maar niet op. Ze neemt het hart mee naar beneden. Laat haar niet alles kapotmaken. Maar laat ons hier ook niet achter.”",
        "toon": "fluister"
       }
      ]
@@ -1617,7 +1617,7 @@
      "vertel": [
       {
        "spreker": "wouter",
-       "tekst": "“Negentien. Jullie zijn er nog. Ga maar, ik zet de stenen terug.”"
+       "tekst": "“Vier. Nog steeds vier, en nog steeds levend. Mooi zo. Ga maar, ik zet de stenen wel recht. Dat ben ik gewend.”"
       }
      ]
     },
@@ -1651,7 +1651,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Het zegel op de Sterrentoren is gebroken. Binnen branden blauwe lampen die niemand aanstak. Bovenin ligt een vloer van koper en glas, met vier ringen vol sterrenbeelden. Ze staan allemaal scheef."
+       "tekst": "Het zegel op de deur van de Sterrentoren is gebroken, netjes doormidden. Binnen branden blauwe lampen die niemand heeft aangestoken, en het ruikt naar stof en oude inkt. Helemaal bovenin ligt een vloer van koper en glas, met vier ringen vol sterrenbeelden. Geen enkele staat recht."
       }
      ]
     },
@@ -1712,11 +1712,11 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Op een lessenaar ligt een briefje, in een haastig handschrift."
+       "tekst": "Op een lessenaar ligt een briefje onder een halfvolle kop thee die allang koud is. Het handschrift is haastig, van iemand die liever dacht dan schreef."
       },
       {
        "spreker": "corvijn",
-       "tekst": "“Voor wie dit leest. Vier draaien, vier weten. Niemand weet alles. Zo hoort het bij vuur.”"
+       "tekst": "“Voor wie dit leest, en ik heb een vermoeden wie. Vier draaien, vier weten. Niemand weet alles. Zo hoort het ook, bij vuur.”"
       }
      ]
     },
@@ -1782,7 +1782,7 @@
         "vertel": [
          {
           "spreker": "verteller",
-          "tekst": "Een rune in de vloer ontsteekt. Een steekvlam schiet omhoog."
+          "tekst": "Onder het glas licht een rune op, rood en beledigd. Een steekvlam schiet uit de vloer omhoog. Fout. De toren laat het graag even weten."
          }
         ]
        },
@@ -1804,7 +1804,7 @@
         "vertel": [
          {
           "spreker": "verteller",
-          "tekst": "De lampen knallen uit hun glas. Uit elke lamp springt een gloeiend wezentje. Corvin hield nooit van bezoek.",
+          "tekst": "Eén voor één knallen de blauwe lampen uit hun glas. Uit elke lamp springt een gloeiend wezentje, niet groter dan een kat en twee keer zo vals. Master Corvin hield nooit van bezoek, en zijn lampen ook niet.",
           "vfx": "vfx.vijand.mefieten_springen"
          }
         ]
@@ -1826,7 +1826,7 @@
         "vertel": [
          {
           "spreker": "verteller",
-          "tekst": "De vier ringen klikken vast. Het glas in de vloer gaat aan, sterren draaien. In het midden schuift een koperen plaat open."
+          "tekst": "Klik. Klik. Klik. Klik. Vier ringen vallen op hun plek. Het glas in de vloer licht op en een hele sterrenhemel begint traag te draaien onder jullie voeten. In het midden schuift een koperen plaat open."
          }
         ]
        }
@@ -1837,7 +1837,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Onder de plaat ligt een spiegel. Er kijkt iemand terug: Master Corvin."
+       "tekst": "Onder de plaat ligt een spiegel, en die doet niet wat spiegels horen te doen. Er kijkt iemand anders terug. Een oude man met inkt in zijn baard: Master Corvin."
       }
      ]
     },
@@ -1848,15 +1848,15 @@
      "vertel": [
       {
        "spreker": "corvijn",
-       "tekst": "“Aelwen, luister. De Hearth is geen vuur. Het is een kooi. Elke ziel die hier sterft, brandt erin. Zo houdt hij de doden buiten: met de doden. Ze schreeuwen al tweehonderd jaar.”"
+       "tekst": "“Aelwen, luister, ik heb weinig tijd en jij weinig geduld. De Hearth is geen vuur. Het is een kooi. Elke ziel die hier sterft, brandt erin. Zo houdt hij de doden buiten: met de doden. Ze schreeuwen al tweehonderd jaar.”"
       },
       {
        "spreker": "corvijn",
-       "tekst": "“Met deze formule bind je het hart weer aan de stad. Met de formule én het Zegel van Anselm laat je de zielen gaan zonder dat de muren vallen. Daar zijn twee mensen voor nodig.”"
+       "tekst": "“Met deze formule bind je het hart weer aan de stad. Met de formule én het Zegel van Anselm laat je de zielen gaan zonder dat de muren vallen. Daar zijn twee mensen voor nodig. Ik heb het uitgerekend. Twee keer.”"
       },
       {
        "spreker": "corvijn",
-       "tekst": "“De splinter ligt in het kistje. Neem hem, of niet. Jij was altijd de nieuwsgierigste.”",
+       "tekst": "“De splinter ligt in het kistje. Neem hem, of niet. Jij was altijd de nieuwsgierigste. Dat was geen compliment. Meestal niet.”",
        "toon": "fluister"
       }
      ]
@@ -1938,7 +1938,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Beneden slaat de klok. Weer een uur."
+       "tekst": "Ver beneden slaat de klok. Weer een uur minder. Achter jullie doven de blauwe lampen één voor één, alsof de toren eindelijk kan gaan slapen."
       }
      ]
     },
@@ -1971,7 +1971,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "In de kapel naast de Hearth is het koud en stil. Achter het altaar loopt een trap naar de Sintelgrot. Jullie hebben een half uur. Neem het."
+       "tekst": "In de kapel naast de dode Hearth is het koud en stil. Het ruikt er naar kaarsvet en oude steen. Achter het altaar loopt een trap naar beneden, naar de Sintelgrot. Jullie hebben een half uur. Ga zitten. Neem het."
       }
      ]
     },
@@ -1994,7 +1994,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Het is het soort stilte waarin mensen dingen zeggen die ze anders nooit zouden zeggen."
+       "tekst": "Het is het soort stilte waarin mensen dingen zeggen die ze anders hun hele leven voor zich houden. De kaarsen luisteren mee, maar die vertellen niets door."
       }
      ]
     },
@@ -2210,7 +2210,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "De kaarsen in de kapel buigen allemaal tegelijk naar de trap. Iets beneden trekt aan het licht."
+       "tekst": "Dan buigen alle kaarsen in de kapel tegelijk dezelfde kant op. Naar de trap. Iets daar beneden trekt aan het licht, en het heeft geduld gehad."
       }
      ]
     },
@@ -2223,7 +2223,7 @@
        "vertel": [
         {
          "spreker": "verteller",
-         "tekst": "Onderaan de trap is een poort van zwart ijzer. De sleutel van Greta past. Hij draait zwaar, en dan open. Een warme wind waait jullie tegemoet."
+         "tekst": "Onderaan de trap staat een poort van zwart ijzer. De sleutel van Greta past. Hij draait zwaar, zoals ze beloofde, en dan zwaait de poort open. Een warme wind waait jullie tegemoet, als de adem van iets groots dat slaapt."
         }
        ]
       },
@@ -2240,7 +2240,7 @@
        "vertel": [
         {
          "spreker": "verteller",
-         "tekst": "Onderaan de trap is een poort van zwart ijzer. Dicht. Zonder sleutel blijft er één weg over. Een rooster in de vloer, en daaronder het riool."
+         "tekst": "Onderaan de trap staat een poort van zwart ijzer. Dicht, en van plan het te blijven. Zonder sleutel is er nog één weg. Een rooster in de vloer. En daaronder, jullie ruiken het al, het riool."
         }
        ]
       },
@@ -2277,7 +2277,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Het riool stinkt zo erg als jullie vreesden. Verderop brandt een groene kaars. Erachter staan vier mannen met sikkels."
+       "tekst": "Het riool stinkt precies zo erg als jullie vreesden, en dan nog een beetje. Verderop in de tunnel brandt een groene kaars. Daarachter staan vier mannen met sikkels, en ze staan er niet om de weg te wijzen."
       }
      ]
     },
@@ -2316,7 +2316,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Achter de laatste cultist zit een ijzeren luik. Erachter: warme lucht, rood licht, en het geluid van iets wat ademt. De Sintelgrot."
+       "tekst": "Achter de laatste cultist zit een ijzeren luik in de muur. Het is warm als je het aanraakt. Erachter: rood licht, hete lucht en het geluid van iets dat ademhaalt. De Sintelgrot."
       }
      ]
     },
@@ -2353,7 +2353,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "De Sintelgrot is heet als een oven. Richels boven een meer van lava. Op een eiland van zwart glas staat een altaar, en daarop klopt het Fireheart. Langzaam. Als een hart."
+       "tekst": "De Sintelgrot is heet als een bakkersoven. De lucht trilt en smaakt naar as. Smalle richels hangen boven een meer van lava. Op een eiland van zwart glas staat een altaar, en daarop ligt het Fireheart. Het klopt. Langzaam. Als een hart dat alle tijd heeft."
       }
      ]
     },
@@ -2374,7 +2374,7 @@
        "vertel": [
         {
          "spreker": "verteller",
-         "tekst": "Jullie zijn laat. De mist van de Asgrauwen is jullie de grot in gevolgd. Er zijn meer schaduwen dan er hadden moeten zijn."
+         "tekst": "Jullie zijn laat, en de grot weet het. De mist van de Asgrauwen is achter jullie aan de trap af gekropen. Tussen de rotsen bewegen meer schaduwen dan er hadden moeten zijn."
         }
        ]
       },
@@ -2396,7 +2396,7 @@
        "vertel": [
         {
          "spreker": "roet",
-         "tekst": "“Haverford. Voorhoede. Zoals vroeger. Alleen nu blijf ik staan.”"
+         "tekst": "“Haverford. Voorhoede. Zoals vroeger. Alleen blijf ik deze keer staan.”"
         }
        ]
       }
@@ -2435,7 +2435,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Over een brug van zwart glas lopen jullie naar het eiland. Ysolde Chandler wacht, zonder wapen. Alleen een kaars."
+       "tekst": "Een brug van zwart glas leidt naar het eiland. Elke stap tinkelt. Aan het eind wacht Ysolde Chandler, rechtop, in haar groene mantel. Ze draagt geen wapen. Alleen een kaars, en die houdt ze vast alsof het een kind is."
       }
      ]
     },
@@ -2502,11 +2502,11 @@
      "vertel": [
       {
        "spreker": "ysolde",
-       "tekst": "“Twee aan het altaar. Ik houd het hart stil. Jullie anderen: houd ze weg. Ze weten niet dat we ze willen helpen. Ze weten alleen honger.”"
+       "tekst": "“Twee van jullie aan het altaar, alsjeblieft. Ik houd het hart stil. De anderen: houd hen bij ons weg. Ze weten niet dat we hen willen helpen. Ze weten alleen nog honger.”"
       },
       {
        "spreker": "verteller",
-       "tekst": "Uit de wanden stappen ze. Asgrauwen. Soldaten van tweehonderd jaar geleden, en daartussen nieuwere gezichten. Burgers. Een bakker. Een kind."
+       "tekst": "Uit de wanden van de grot stappen ze naar voren. Asgrauwen. Soldaten van tweehonderd jaar geleden, en daartussen gezichten die nog niet zo lang weg zijn. Een bakker met meel op zijn schort. Een kind."
       }
      ]
     },
@@ -2552,7 +2552,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Stilte. Alleen het hart klopt nog, langzaam. Boven begint de nacht dunner te worden. Nog een half uur."
+       "tekst": "Stilte. Alleen het hart klopt nog, langzaam, op het altaar. Hoog boven jullie wordt de nacht dunner. Nog een half uur tot de zon. Dit is het moment waar de hele nacht naartoe liep."
       }
      ]
     },
@@ -2565,7 +2565,7 @@
        "vertel": [
         {
          "spreker": "ysolde",
-         "tekst": "“Doe wat je moet doen. Maar kijk ze aan als je het doet. Kijk naar hun gezichten.”"
+         "tekst": "“Doe wat je denkt dat je moet doen. Maar kijk hen aan als je het doet. Kijk alsjeblieft naar hun gezichten.”"
         }
        ]
       }
@@ -2580,7 +2580,7 @@
        "vertel": [
         {
          "spreker": "verteller",
-         "tekst": "Jullie weten wat erin zit. Anselm. Ysoldes familie. Tweehonderd jaar aan Kolvenmarkers. Het is geen steen meer. Het is een stad onder de stad."
+         "tekst": "Jullie weten nu wat erin zit. Father Anselm. De familie van Ysolde. Tweehonderd jaar aan Kolvenmarkers, bakkers en burgemeesters door elkaar. Het is geen steen meer. Het is een stad onder de stad."
         }
        ]
       }
@@ -2665,7 +2665,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "De zon komt op boven de Mark. Voor het eerst in lange tijd kijkt iemand in Kolvenmark ernaar zonder bang te zijn. Of juist wel. Dat hangt af van wat jullie deden."
+       "tekst": "De zon komt op boven de Mark, en de hanen doen alsof er niets gebeurd is. Voor het eerst in lange tijd kijkt iemand in Kolvenmark ernaar zonder bang te zijn. Of juist wel. Dat hangt er maar van af wat jullie vannacht hebben gedaan."
       }
      ]
     },
@@ -2779,11 +2779,11 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Ver buiten de stad kijkt een ruiter naar Kolvenmark. Dan rijdt ze naar het oosten, waar meer steden een vuur in hun hart hebben."
+       "tekst": "Ver buiten de muren, op een heuvel, zit een ruiter doodstil in het zadel en kijkt naar Kolvenmark. Dan wendt ze haar paard en rijdt naar het oosten. Daar liggen meer steden met een vuur in hun hart."
       },
       {
        "spreker": "verteller",
-       "tekst": "Embers of the March. Wordt vervolgd."
+       "tekst": "Maar dat is een verhaal voor een andere nacht, en mijn vuur is bijna op. Embers of the March. Wordt vervolgd."
       }
      ]
     },
@@ -2809,7 +2809,7 @@
      "regels": [
       {
        "spreker": "aldert",
-       "tekst": "“Mijn wacht stond te kijken en jullie vochten. Zonder het Fireheart houden de muren het tot zonsopgang, daarna niet meer. Halen jullie het terug?”"
+       "tekst": "“Mijn wacht stond te kijken en jullie vochten. Dat onthoud ik, en ik onthoud niet veel. Luister goed: zonder het Fireheart houden de muren het tot zonsopgang. Daarna niet meer. Halen jullie het voor mij terug?”"
       }
      ],
      "antwoorden": [
@@ -2842,7 +2842,7 @@
      "regels": [
       {
        "spreker": "aldert",
-       "tekst": "“Niemand! De enige sleutel hangt om mijn nek. De kooi is niet geforceerd, dus iemand had een tweede sleutel. Maar die bestaat niet.”"
+       "tekst": "“Niemand! De enige sleutel hangt hier, om mijn eigen nek, dag en nacht, ook in bad. De kooi is niet opengebroken, dus iemand had een tweede sleutel. En die bestaat niet. Dat heb ik zelf zo besloten.”"
       }
      ],
      "telefoon": {
@@ -2867,7 +2867,7 @@
      "regels": [
       {
        "spreker": "aldert",
-       "tekst": "“De Hearth legt een ring van warmte om de stad. Zonder hart dooft die ring. Bij de eerste zon komen ze. Tweehonderd jaar aan doden.”"
+       "tekst": "“De Hearth legt een ring van warmte om de stad, en daar komen ze niet doorheen. Zonder hart dooft die ring. Bij het eerste zonlicht staan ze voor de poort. Tweehonderd jaar aan doden, en ze kloppen niet aan.”"
       }
      ],
      "antwoorden": [
@@ -2889,7 +2889,7 @@
      "regels": [
       {
        "spreker": "aldert",
-       "tekst": "“Opleveren? Goed! Vijfhonderd goud uit mijn eigen kist. En een naam in de kroniek.”"
+       "tekst": "“Opleveren? Aha, zakenlui. Goed! Vijfhonderd goud, uit mijn eigen kist en niet uit de stadskas. En jullie naam in de kroniek, op een rechterpagina.”"
       }
      ],
      "telefoon": {
@@ -2919,7 +2919,7 @@
       },
       {
        "spreker": "aldert",
-       "tekst": "“Onder de stad? Daar is niets. Alleen de oude Sintelgrot, en die is al honderd jaar dicht. De sleutel ligt bij het smidsgilde.”"
+       "tekst": "“Onder de stad? Daar is niets! Alleen de oude Sintelgrot, en die zit al honderd jaar potdicht. De sleutel ligt bij het smidsgilde. In een la, neem ik aan. Ik heb er nooit naar gevraagd.”"
       }
      ],
      "gevolgen": [
@@ -2938,12 +2938,12 @@
      "regels": [
       {
        "spreker": "joost",
-       "tekst": "“Burgemeester! Burgemeester, wacht!”",
+       "tekst": "“Burgemeester! Burgemeester, wacht even!”",
        "toon": "roep"
       },
       {
        "spreker": "joost",
-       "tekst": "“The Fox schepte vanmiddag op aan mijn toog. Een klus voor 'iemand met was onder de nagels', en vannacht zou hij rijk zijn. Hij zit nu in mijn taverne. Als ie nog leeft.”"
+       "tekst": "“The Fox zat vanmiddag aan mijn toog op te scheppen, drie kroezen diep. Een klus voor 'iemand met was onder de nagels', en vannacht zou hij rijk zijn. Hij zit nu in mijn taverne aan zijn vierde. Als ie nog leeft.”"
       }
      ],
      "telefoon": {
@@ -2963,7 +2963,7 @@
      "regels": [
       {
        "spreker": "joost",
-       "tekst": "“Vraag maar. Een waard hoort alles. Vooral wat hij niet wil horen.”"
+       "tekst": "“Vraag maar raak. Een waard hoort alles. Vooral wat hij liever niet had gehoord, en meestal net als hij staat af te rekenen.”"
       }
      ],
      "antwoorden": [
@@ -2993,7 +2993,7 @@
      "regels": [
       {
        "spreker": "joost",
-       "tekst": "“Kaarsenhandelaren, zeggen ze. Met handen als bierkroezen. Ze kochten vanmiddag al mijn lampolie op. Zes vaten, achter de haard. Ik vind het niet fijn.”"
+       "tekst": "“Kaarsenhandelaren, zeggen ze. Met handen als bierkroezen, en nog geen slok besteld. Wel kochten ze vanmiddag al mijn lampolie op. Zes vaten, ze staan achter de haard. Het zit me niet lekker.”"
       }
      ],
      "telefoon": {
@@ -3022,7 +3022,7 @@
      "regels": [
       {
        "spreker": "joost",
-       "tekst": "“Het smidsgilde heeft al een week huurlingen in huis, onder een oude kapitein van de Border Watch. Soot. En Greta Hammerstrike laat zich niet meer zien.”"
+       "tekst": "“Het smidsgilde heeft al een week huurlingen over de vloer. Ze eten als wolven, zegt de bakker. Hun kapitein komt van de Border Watch. Soot, heet hij. En Greta Hammerstrike heeft niemand meer gezien.”"
       }
      ],
      "telefoon": {
@@ -3052,7 +3052,7 @@
      "regels": [
       {
        "spreker": "joost",
-       "tekst": "“Walter de doodgraver zweert dat graven van binnenuit leeg raken. Walter drinkt al veertig jaar, maar dit zegt hij pas sinds een maand.”"
+       "tekst": "“Walter de doodgraver zweert dat de graven van binnenuit leeg raken. Nu drinkt Walter al veertig jaar, dus ik schenk bij en knik. Maar dit zegt hij pas sinds een maand.”"
       }
      ],
      "telefoon": {
@@ -3077,7 +3077,7 @@
      "regels": [
       {
        "spreker": "joost",
-       "tekst": "“De toren van die magiër? Dicht sinds hij dood is. Maar 's nachts brandt er licht. Blauw licht. Ik heb het zelf gezien, en ik drink niet zoveel als Walter.”"
+       "tekst": "“De toren van die dode magiër? Dicht sinds de begrafenis. Maar 's nachts brandt er licht. Blauw licht. Ik heb het zelf gezien, en ik drink lang niet zoveel als Walter.”"
       }
      ],
      "telefoon": {
@@ -3110,7 +3110,7 @@
      "regels": [
       {
        "spreker": "roet",
-       "tekst": "“Kijk eens aan. Bram Haverford, de man die wegliep. Twaalf jaar, en je ziet er nog steeds uit als een slechte beslissing.”"
+       "tekst": "“Kijk eens aan. Bram Haverford. De man die wegliep. Twaalf jaar, en je ziet er nog altijd uit als een slechte beslissing.”"
       }
      ],
      "telefoon": {
@@ -3135,11 +3135,11 @@
      "regels": [
       {
        "spreker": "roet",
-       "tekst": "“Zes man. Zes man die toch doodgingen, Haverford. Ik bracht de paarden in veiligheid. De paarden waren iets waard.”"
+       "tekst": "“Zes man. Zes man die toch doodgingen, Haverford. Ik bracht de paarden in veiligheid. De paarden waren nog iets waard.”"
       },
       {
        "spreker": "verteller",
-       "tekst": "Er gaat iets over zijn gezicht. Heel kort. Dan is het weg."
+       "tekst": "Er trekt iets over zijn gezicht, als de schaduw van een vogel. Heel kort. Dan staat het weer strak in het gelid."
       }
      ],
      "telefoon": {
@@ -3166,7 +3166,7 @@
      "regels": [
       {
        "spreker": "roet",
-       "tekst": "“Veel geld. En omdat ze gelijk heeft. Vraag je priesteres waar de doden van Kolvenmark heen gaan. Niet naar de hemel, Haverford. In de kachel.”"
+       "tekst": "“Geld. Veel. En omdat ze gelijk heeft. Vraag je priesteres maar waar de doden van Kolvenmark heen gaan. Niet naar de hemel, Haverford. De kachel in.”"
       }
      ],
      "telefoon": {
@@ -3192,7 +3192,7 @@
      "regels": [
       {
        "spreker": "roet",
-       "tekst": "“Overgeven? Aan jou? Jij bent de enige hier die weet hoe dat moet.”"
+       "tekst": "“Overgeven? Aan jou? Jij bent de enige in deze zaal die weet hoe dat moet.”"
       }
      ],
      "naar": "gevecht"
@@ -3201,12 +3201,12 @@
      "regels": [
       {
        "spreker": "roet",
-       "tekst": "“Jongens. Wakker worden.”",
+       "tekst": "“Mannen. Opstaan.”",
        "toon": "roep"
       },
       {
        "spreker": "verteller",
-       "tekst": "Langs de muur bewegen de lege harnassen. Helmen draaien. In de vizieren brandt een bleek vuur.",
+       "tekst": "Langs de muur komt beweging in de lege harnassen. Leer kraakt, ijzer schuurt. Twee helmen draaien jullie kant op, en achter de vizieren gaat een bleek vuur aan.",
        "vfx": "vfx.vijand.harnas_ontwaakt"
       }
      ],
@@ -3224,11 +3224,11 @@
      "regels": [
       {
        "spreker": "verteller",
-       "tekst": "Soot zit op één knie. Zijn zwaard ligt naast hem. Hij ademt zwaar en lacht er tussendoor."
+       "tekst": "Soot zit op één knie tussen de aambeelden. Zijn zwaard ligt naast hem, net buiten bereik. Hij haalt zwaar adem en lacht er tussendoor, kort en droog."
       },
       {
        "spreker": "roet",
-       "tekst": "“Daar sta je dan, Haverford. Boven me. Doe wat je moet doen.”"
+       "tekst": "“Daar sta je dan, Haverford. Boven me. Voor het eerst. Doe wat je moet doen.”"
       }
      ],
      "telefoon": {
@@ -3277,11 +3277,11 @@
      "regels": [
       {
        "spreker": "roet",
-       "tekst": "“Goed dan. Ik gaf het bevel om terug te trekken en de gewonden te laten liggen. Haverford ging terug, zes keer. Ik reed weg met de paarden.”"
+       "tekst": "“Goed dan. Luister. Ik gaf het bevel: terugtrekken, gewonden laten liggen. Haverford ging terug. Zes keer. Ik reed weg met de paarden.”"
       },
       {
        "spreker": "roet",
-       "tekst": "“In de stad zei ik dat Haverford gevlucht was. Dat was makkelijker dan de waarheid.”"
+       "tekst": "“In de stad zei ik dat Haverford gevlucht was. Dat was makkelijker dan de waarheid. Het is twaalf jaar makkelijker gebleven.”"
       }
      ],
      "telefoon": {
@@ -3329,7 +3329,7 @@
      "regels": [
       {
        "spreker": "roet",
-       "tekst": "“Er valt niets te vertellen. Er was een brug, er waren doden, ik leef nog. Einde verhaal.”"
+       "tekst": "“Er valt niets te vertellen. Er was een brug. Er waren doden. Ik leef nog. Einde rapport.”"
       }
      ],
      "antwoorden": [
@@ -3361,7 +3361,7 @@
      "regels": [
       {
        "spreker": "roet",
-       "tekst": "“Meegaan. Met jou. Naar beneden, naar haar.”"
+       "tekst": "“Meegaan. Met jou. Naar beneden. Naar haar.”"
       }
      ],
      "antwoorden": [
@@ -3397,7 +3397,7 @@
      "regels": [
       {
        "spreker": "roet",
-       "tekst": "“Mijn zus woont aan de westmuur, met haar kinderen. Goed. Drie rondes, langer houden mijn knieën het niet. Deze keer sta ik naast je, Haverford.”"
+       "tekst": "“Mijn zus woont aan de westmuur. Met haar kinderen. Goed. Drie rondes, langer houden mijn knieën het niet. Deze keer sta ik naast je, Haverford.”"
       }
      ],
      "telefoon": {
@@ -3431,7 +3431,7 @@
      "regels": [
       {
        "spreker": "verteller",
-       "tekst": "Soot staat op. Hij pakt zijn zwaard niet. Hij kijkt Bram lang aan en loopt de nacht in."
+       "tekst": "Soot komt overeind. Zijn zwaard laat hij liggen. Hij kijkt Bram lang aan, knikt één keer, zoals soldaten doen, en loopt de nacht in."
       }
      ],
      "naar": "einde"
@@ -3440,7 +3440,7 @@
      "regels": [
       {
        "spreker": "verteller",
-       "tekst": "Het is snel voorbij. Soot zegt niets meer. De smeltput pruttelt door alsof er niets gebeurd is."
+       "tekst": "Het is snel voorbij. Soot zegt niets meer. De smeltput pruttelt door alsof er niets gebeurd is, en ergens tikt een afkoelend harnas."
       }
      ],
      "telefoon": {
@@ -3461,11 +3461,11 @@
      "regels": [
       {
        "spreker": "verteller",
-       "tekst": "The Fox kruipt onder de trap vandaan en klopt het roet van zijn mooie jas."
+       "tekst": "Onder de trap schuift een kist opzij. The Fox kruipt tevoorschijn, klopt het roet van zijn mooie jas en telt in het voorbijgaan zijn ringen na."
       },
       {
        "spreker": "vos",
-       "tekst": "“Mijn redders! Jullie willen weten wat ik weet. Natuurlijk. Alles. Voor een kleine vergoeding.”"
+       "tekst": "“Mijn redders! Mijn dierbare, dure redders. Jullie willen weten wat ik weet. Natuurlijk. Alles. Tegen een kleine, schappelijke vergoeding.”"
       }
      ],
      "antwoorden": [
@@ -3504,7 +3504,7 @@
      "regels": [
       {
        "spreker": "vos",
-       "tekst": "“Nee, nee. Ik ben een zakenman. Ik heb onkosten. Mijn jas, bijvoorbeeld.”"
+       "tekst": "“Nee, nee, nee. Ik ben een zakenman, en een zakenman heeft onkosten. Deze jas, bijvoorbeeld. Weet je wat roet kost aan de stomerij?”"
       }
      ],
      "gevolgen": [
@@ -3532,11 +3532,11 @@
      "regels": [
       {
        "spreker": "verteller",
-       "tekst": "{naam:hond} gaat naast The Fox zitten. Heel dichtbij. Hij gromt niet. Hij kijkt alleen. Lang."
+       "tekst": "{naam:hond} sjokt naar The Fox en gaat naast hem zitten. Heel dichtbij. Hij gromt niet en hij blaft niet. Hij kijkt alleen. Lang, en zonder te knipperen."
       },
       {
        "spreker": "vos",
-       "tekst": "“Goed. Goed! Haal dat beest weg. Ik praat.”"
+       "tekst": "“Goed. Goed! Haal dat beest weg, hij kwijlt op mijn schoenen en die waren niet goedkoop. Ik praat. Gratis. Kijk mij eens gul zijn.”"
       }
      ],
      "naar": "praat"
@@ -3545,7 +3545,7 @@
      "regels": [
       {
        "spreker": "vos",
-       "tekst": "“Rustig. Rustig! Ik praat. Ik ben een prater. Dat is het probleem.”"
+       "tekst": "“Rustig. Rustig! Ik praat al. Ik ben een prater. Dat is precies mijn probleem, het kost me handenvol geld.”"
       }
      ],
      "naar": "praat"
@@ -3554,11 +3554,11 @@
      "regels": [
       {
        "spreker": "vos",
-       "tekst": "“Twee dagen geleden kwam Ysolde Chandler bij mij, meesteres van het Chandlers' Guild. Met een wasafdruk van een sleutel.”"
+       "tekst": "“Twee dagen geleden stond Ysolde Chandler aan mijn tafel, meesteres van het Chandlers' Guild. Ze had een wasafdruk van een sleutel bij zich en een beurs waar ik stil van werd.”"
       },
       {
        "spreker": "vos",
-       "tekst": "“Ik gaf de klus door aan de beste slotenmaker van de stad. De sleutel ging naar haar soldaat, die oude kapitein bij de smeden.”"
+       "tekst": "“Ik gaf de klus door aan de beste slotenmaker van de stad, tegen een nette commissie. De sleutel zelf ging naar haar soldaat. Die oude kapitein, bij de smeden.”"
       }
      ],
      "telefoon": {
@@ -3592,11 +3592,11 @@
      "regels": [
       {
        "spreker": "vos",
-       "tekst": "“Beroepsgeheim. Een heler die zijn mensen noemt, is een dode heler.”"
+       "tekst": "“Beroepsgeheim. Een heler die zijn mensen noemt, is een dode heler. En dode helers verdienen slecht.”"
       },
       {
        "spreker": "verteller",
-       "tekst": "Hij kijkt heel kort naar Sparrow."
+       "tekst": "Zijn ogen schieten heel kort naar Sparrow. Zo kort dat je het bijna zou missen."
       }
      ],
      "telefoon": {
@@ -3627,7 +3627,7 @@
      "regels": [
       {
        "spreker": "vos",
-       "tekst": "“Niks. Ik weet niks. Zij weet het.”"
+       "tekst": "“Niks. Ik weet niks. Ik heb nooit iets geweten, dat is goedkoper. Zij weet het. Ysolde.”"
       }
      ],
      "telefoon": {
@@ -3648,11 +3648,11 @@
      "regels": [
       {
        "spreker": "vos",
-       "tekst": "“Kom op, Merel. Ze vinden het toch wel uit. Jij hebt die sleutel gemaakt. Ik zeg het liever nu, dan word ik niet in de rivier gegooid.”"
+       "tekst": "“Kom op, Merel. Ze komen er toch achter. Jij hebt die sleutel gemaakt. Ik zeg het liever nu, voor niks, dan dat ik straks in de rivier lig.”"
       },
       {
        "spreker": "verteller",
-       "tekst": "Het wordt stil aan tafel. Iedereen kijkt naar Sparrow."
+       "tekst": "Het wordt stil in de taverne. Zelfs het haardvuur lijkt even in te houden. Alle ogen gaan naar Sparrow."
       }
      ],
      "telefoon": {
@@ -3674,7 +3674,7 @@
      "regels": [
       {
        "spreker": "vos",
-       "tekst": "“Ze zei dat ze 'haar familie naar huis bracht'. En dat de Hearth 'niet op hout brandt'. Alles brandt op hout, toch?”"
+       "tekst": "“Ze zei dat ze 'haar familie naar huis bracht'. En dat de Hearth 'niet op hout brandt'. Ik heb vriendelijk geknikt en het geld geteld. Alles brandt toch op hout?”"
       }
      ],
      "telefoon": {
@@ -3697,11 +3697,11 @@
      "regels": [
       {
        "spreker": "vos",
-       "tekst": "“De oude Sintelgrot, onder de stad. De smeden hebben de sleutel. Zonder sleutel moet je door het riool, en daar woont het Guild.”"
+       "tekst": "“De oude Sintelgrot, onder de stad. De smeden hebben de sleutel van de poort. Zonder sleutel moet je door het riool, en daar woont het Guild. Dat raad ik je niet aan, en dat advies is gratis.”"
       },
       {
        "spreker": "vos",
-       "tekst": "“En gratis: Ysolde haalde ook iets uit het Knekelhof en uit de toren van die magiër. Kijk daar ook.”"
+       "tekst": "“En omdat ik in een gulle bui ben: Ysolde haalde ook iets uit het Knekelhof, en iets uit de toren van die magiër. Ik zou daar ook eens kijken.”"
       }
      ],
      "gevolgen": [
@@ -3727,7 +3727,7 @@
      "regels": [
       {
        "spreker": "wouter",
-       "tekst": "“Vier levenden. Goed. Priesteres Anvil, uw leermeester... Het spijt me. Ik kon er niets aan doen.”"
+       "tekst": "“Eén, twee, drie, vier. Vier levenden. Dat is er vier meer dan ik gewend ben. Priesteres Anvil, uw leermeester... Het spijt me. Ik kon er niets aan doen.”"
       }
      ],
      "antwoorden": [
@@ -3749,7 +3749,7 @@
      "regels": [
       {
        "spreker": "wouter",
-       "tekst": "“Sinds een maand. Ik leg ze erin, 's morgens is er alleen warme as. En als de mist komt, klimmen de oude botten van de oorlog eruit.”"
+       "tekst": "“Sinds een maand. Ik leg ze er netjes in, en 's morgens ligt er alleen nog as. Warme as. En als de mist komt, klimmen de oude botten van de oorlog eruit. Die heb ik er niet in gelegd.”"
       }
      ],
      "telefoon": {
@@ -3770,7 +3770,7 @@
      "regels": [
       {
        "spreker": "wouter",
-       "tekst": "“Een vrouw in een groene mantel wilde vorige week de kist van Father Anselm openen. Het lukte niet. Ze huilde bij het graf van haar familie en ging weg.”"
+       "tekst": "“Vorige week was hier een vrouw in een groene mantel. Ze wilde de kist van Father Anselm open hebben. Het lukte haar niet. Toen heeft ze lang gehuild bij het graf van haar familie, en is ze weggegaan.”"
       }
      ],
      "telefoon": {
@@ -3804,11 +3804,11 @@
      "regels": [
       {
        "spreker": "ysolde",
-       "tekst": "“Goed dat jullie er zijn. Ze noemen dit het Fireheart. Het is een graf, het grootste van de Mark.”"
+       "tekst": "“Wat goed dat jullie er zijn. Ik hoopte al dat er iemand zou komen. Ze noemen dit het Fireheart. Het is een graf. Het grootste graf van de hele Mark.”"
       },
       {
        "spreker": "ysolde",
-       "tekst": "“Mijn grootmoeder zit erin. Mijn vader. Mijn broer. Ik hoor ze. Ze hebben het koud. In een vuur.”"
+       "tekst": "“Mijn grootmoeder zit erin. Mijn vader. Mijn kleine broer. Ik hoor hen, weet je, elke nacht. Ze hebben het koud. In een vuur. Vind je dat niet wreed?”"
       }
      ],
      "telefoon": {
@@ -3833,7 +3833,7 @@
      "regels": [
       {
        "spreker": "ysolde",
-       "tekst": "“De stad die tweehonderd jaar warm bleef door haar eigen doden te verbranden? Laat ze zelf op de muren staan. Zoals mensen.”"
+       "tekst": "“De stad die tweehonderd jaar warm bleef door haar eigen doden op te stoken? Laat de mensen dan zelf op hun muren gaan staan. Zoals mensen dat doen.”"
       }
      ],
      "naar": "keuzepunt"
@@ -3842,7 +3842,7 @@
      "regels": [
       {
        "spreker": "ysolde",
-       "tekst": "“Drie keer. Freeblood bedankte me en liet me de trap af brengen. Hij weet het. Het staat aan de binnenkant van zijn ambtsketen.”"
+       "tekst": "“Drie keer ben ik naar de raad gegaan. Drie keer bedankte Freeblood me heel vriendelijk en liet hij me de trap af brengen. Hij weet het. Het staat aan de binnenkant van zijn ambtsketen gegraveerd.”"
       }
      ],
      "telefoon": {
@@ -3859,7 +3859,7 @@
      "regels": [
       {
        "spreker": "ysolde",
-       "tekst": "“Ze moesten The Fox stilhouden. Het vuur was een ongeluk. Nee, dat is gelogen. Ik vond het niet erg genoeg. Zo ver ben ik al.”"
+       "tekst": "“Ze moesten The Fox alleen stilhouden. Het vuur was een ongeluk. Nee. Dat is gelogen, en ik wil niet meer liegen. Ik vond het niet erg genoeg. Zo ver ben ik al.”"
       }
      ],
      "naar": "keuzepunt"
@@ -3868,7 +3868,7 @@
      "regels": [
       {
        "spreker": "verteller",
-       "tekst": "Ysolde houdt haar kaars boven het hart. De vlam buigt naar beneden, naar de steen, alsof hij naar huis wil."
+       "tekst": "Ysolde houdt haar kaars boven het hart. De vlam buigt diep naar beneden, naar de steen, zoals een kind dat naar huis wil."
       }
      ],
      "antwoorden": [
@@ -3902,7 +3902,7 @@
      "regels": [
       {
        "spreker": "ysolde",
-       "tekst": "“En jij, kleine Sparrow. Zonder jouw sleutel was ik hier niet. Dank je.”"
+       "tekst": "“En jij, kleine Sparrow. Zonder jouw sleutel had ik hier niet gestaan. Dank je wel. Dat meen ik.”"
       }
      ],
      "gevolgen": [
@@ -3931,7 +3931,7 @@
      "regels": [
       {
        "spreker": "ysolde",
-       "tekst": "“Ik weet van je schuld bij The Fox. Ik betaal hem. Alles. Geef mij alleen dat zilveren Zegel uit de tas van jullie priesteres. Jij kunt dat. Niemand ziet het.”"
+       "tekst": "“Ik weet van je schuld bij The Fox. Ik betaal hem, tot de laatste munt. Geef mij alleen dat zilveren Zegel uit de tas van jullie priesteres. Jij kunt dat zo. Niemand hoeft het te zien.”"
       }
      ],
      "naar": "mus_kiest"
@@ -3940,7 +3940,7 @@
      "regels": [
       {
        "spreker": "verteller",
-       "tekst": "Sparrow moet kiezen. Op haar telefoon staat de vraag. Niemand anders ziet wat ze kiest."
+       "tekst": "Alle ogen in de grot rusten op Sparrow. De vraag staat op haar telefoon, en wat ze daar kiest, ziet niemand anders. Het hart klopt rustig door."
       }
      ],
      "telefoon": {
@@ -4000,11 +4000,11 @@
      "regels": [
       {
        "spreker": "verteller",
-       "tekst": "Sparrow kijkt Ysolde recht aan en haalt haar schouders op. Zo overtuigend dat zelfs Ysolde twijfelt."
+       "tekst": "Sparrow kijkt Ysolde recht aan en haalt haar schouders op. Geen spier beweegt. Het is zo overtuigend dat zelfs Ysolde begint te twijfelen."
       },
       {
        "spreker": "ysolde",
-       "tekst": "“Hm. Dan heb ik me vergist. Het is donker hier.”"
+       "tekst": "“Hm. Dan heb ik me vergist. Neem me niet kwalijk. Het is donker hier, en ik heb weinig geslapen.”"
       }
      ],
      "telefoon": {
@@ -4024,7 +4024,7 @@
      "regels": [
       {
        "spreker": "ysolde",
-       "tekst": "“Ach, kind. Ik heb je gezien in de werkplaats van The Fox. Je had wasresten op je mouw. Net als ik.”"
+       "tekst": "“Ach, kind. Ik heb je gezien in de werkplaats van The Fox. Je had wasresten op je mouw. Net als ik. Wij herkennen elkaar.”"
       }
      ],
      "naar": "keuzepunt_na_mus"
@@ -4033,7 +4033,7 @@
      "regels": [
       {
        "spreker": "ysolde",
-       "tekst": "“Eerlijk. Wat jammer. Eerlijke mensen zijn zo moeilijk om te kopen.”"
+       "tekst": "“Eerlijk. Wat jammer nou. Eerlijke mensen zijn zo moeilijk te kopen.”"
       }
      ],
      "naar": "keuzepunt_na_mus"
@@ -4042,11 +4042,11 @@
      "regels": [
       {
        "spreker": "verteller",
-       "tekst": "Sparrow is snel. Zo snel dat Gerda het pas merkt als het Zegel al in Ysoldes hand ligt."
+       "tekst": "Sparrow is snel. Zo snel dat Gerda het pas merkt als haar tas al lichter is en het Zegel zilver glanst in de hand van Ysolde."
       },
       {
        "spreker": "ysolde",
-       "tekst": "“Dank je. Je schuld is betaald. Je bent nu net zo schuldig als ik. Welkom.”"
+       "tekst": "“Dank je wel. Je schuld is betaald, dat beloof ik. Je bent nu wel net zo schuldig als ik. Welkom.”"
       }
      ],
      "telefoon": {
@@ -4059,7 +4059,7 @@
      "regels": [
       {
        "spreker": "verteller",
-       "tekst": "Ysolde draait zich weer naar het hart."
+       "tekst": "Ysolde draait zich langzaam terug naar het hart, alsof de rest van de grot er niet meer toe doet."
       }
      ],
      "naar": "einde"
@@ -4076,7 +4076,7 @@
      "regels": [
       {
        "spreker": "ysolde",
-       "tekst": "“Nou? Ga je me tegenhouden? Of kijk je toe?”"
+       "tekst": "“Nou? Gaan jullie me tegenhouden? Of kijken jullie toe? Ik zou het allebei begrijpen.”"
       }
      ],
      "antwoorden": [
@@ -4128,11 +4128,11 @@
      "regels": [
       {
        "spreker": "ysolde",
-       "tekst": "“Eén voor één, zonder dat de muren vallen. Tien jaar zocht ik, en jullie vonden het in één nacht.”"
+       "tekst": "“Eén voor één. Zonder dat de muren vallen. Tien jaar heb ik daarnaar gezocht, en jullie vinden het in één nacht.”"
       },
       {
        "spreker": "ysolde",
-       "tekst": "“Goed. Maar ze weten niet meer wat helpen is. Ze zullen niet blij zijn dat we komen.”"
+       "tekst": "“Goed. Ik help jullie. Maar zij weten niet meer wat helpen is. Ze zullen niet blij zijn dat we komen.”"
       }
      ],
      "gevolgen": [
@@ -4149,7 +4149,7 @@
      "regels": [
       {
        "spreker": "ysolde",
-       "tekst": "“Mooie woorden van dode mannen die zelf nooit iets durfden. Nee. Ik heb lang genoeg gewacht.”"
+       "tekst": "“Mooie woorden, van dode mannen die zelf nooit iets durfden. Nee. Het spijt me. Ik heb lang genoeg gewacht.”"
       }
      ],
      "naar": "gevecht"
@@ -4158,12 +4158,12 @@
      "regels": [
       {
        "spreker": "ysolde",
-       "tekst": "“Ik wilde dat het niet zo hoefde. Grootmoeder. Vader. Kom maar.”",
+       "tekst": "“Ik wilde zo graag dat het niet zo hoefde. Grootmoeder. Vader. Kom maar. Kom maar bij mij.”",
        "toon": "roep"
       },
       {
        "spreker": "verteller",
-       "tekst": "Ysolde blaast haar kaars uit. Elke vlam in de grot buigt naar haar toe.",
+       "tekst": "Ysolde blaast haar kaars uit. Eén tel is het donker. Dan buigt elke vlam in de grot, elke vonk, elke gloed in de lava, naar haar toe.",
        "vfx": "vfx.groot.ysolde_fase_1"
       }
      ],
@@ -4231,7 +4231,7 @@
       },
       {
        "spreker": "verteller",
-       "tekst": "Alle Ash Husks blijven staan. Ze kijken omhoog. En dan, één voor één, lossen ze op in licht.",
+       "tekst": "Alle Ash Husks blijven staan, midden in hun stap. Ze kijken omhoog, alsof iemand hun naam roept. En dan lossen ze op in licht. Eén voor één, zonder haast.",
        "vfx": "vfx.groot.ritueel_klaar"
       }
      ],
@@ -4256,7 +4256,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Het ritueel breekt. Het hart klopt weer rood. Ysolde schreeuwt."
+       "tekst": "Het ritueel breekt als een draad die te strak stond. Het hart klopt weer rood, harder dan eerst. Ysolde schreeuwt een naam die niemand kent."
       }
      ]
     },
@@ -4404,7 +4404,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "De brug van zwart glas ligt open. Aan de overkant wacht ze."
+       "tekst": "De laatste schaduw lost op tegen de rotswand. De brug van zwart glas ligt open. Aan de overkant, bij het altaar, staat iemand met een kaars. Ze wacht al een tijdje."
       }
      ]
     }
@@ -4414,7 +4414,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Jullie worden wakker naast de brug. De schaduwen zijn weg. Ysolde heeft ze teruggeroepen. Ze wil jullie zien."
+       "tekst": "Jullie worden wakker naast de brug, met as in je mond. De schaduwen zijn weg. Ysolde heeft ze teruggeroepen, zoals je een hond terugfluit. Ze wil jullie zien."
       }
      ]
     },
@@ -4620,7 +4620,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Ysolde zit op haar knieën naast het altaar. Haar kaars is uit. Het Fireheart klopt, langzaam, alsof het wacht wat jullie gaan doen."
+       "tekst": "Ysolde zit op haar knieën naast het altaar. Haar kaars is uit en haar handen liggen open in haar schoot. Het Fireheart klopt door, langzaam, alsof het afwacht wat jullie gaan doen."
       }
      ]
     }
@@ -4630,11 +4630,11 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Jullie vallen. Een voor een. Het laatste wat jullie zien, is Ysolde die haar hand op het hart legt."
+       "tekst": "Jullie vallen. Eén voor één, op het warme glas. Het laatste wat jullie zien, is Ysolde die neerknielt en heel voorzichtig haar hand op het hart legt."
       },
       {
        "spreker": "ysolde",
-       "tekst": "“Het spijt me. Echt.”"
+       "tekst": "“Het spijt me. Het spijt me echt.”"
       }
      ]
     },
@@ -4762,7 +4762,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "De botten liggen weer stil. Walter komt uit zijn schuurtje en begint te tellen."
+       "tekst": "De botten liggen weer stil tussen de zerken. De deur van het schuurtje gaat op een kier, dan helemaal open. Walter komt naar buiten en begint meteen te tellen."
       }
      ]
     }
@@ -4772,11 +4772,11 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Jullie worden wakker in de kapel. Walter heeft jullie naar binnen gesleept, één voor één. De ondoden staan buiten. Ze komen niet binnen."
+       "tekst": "Jullie worden wakker op de koude vloer van de kapel. Walter heeft jullie naar binnen gesleept, één voor één, aan je enkels. Buiten staan de ondoden. Ze komen de drempel niet over."
       },
       {
        "spreker": "wouter",
-       "tekst": "“Achttien, negentien. Het licht. Ze haten het licht. Wacht hier maar tot het rustiger wordt.”"
+       "tekst": "“Eén, twee, drie, vier. Alle vier nog warm. Het licht, ze haten het licht. Blijf maar liggen tot het rustiger wordt. Ik heb thee.”"
       }
      ]
     },
@@ -4832,7 +4832,7 @@
      "regels": [
       {
        "spreker": "verteller",
-       "tekst": "Vier Ash Husks. Eén voor elk van jullie. Zo lijkt het tenminste."
+       "tekst": "Vier Ash Husks. Eén voor elk van jullie. Eerlijk verdeeld, zo lijkt het tenminste."
       }
      ],
      "wat": "Telefoon toont uitleg u_beurt en u_kaart. Helden kiezen zelf de volgorde.",
@@ -4855,7 +4855,7 @@
      "regels": [
       {
        "spreker": "verteller",
-       "tekst": "Op de muur steken de wachters eindelijk fakkels aan. Pijlen zoeven over het plein. De laatste Ash Husks vallen."
+       "tekst": "Op de muur krijgen de wachters eindelijk hun fakkels aan. Pijlen zoeven over het plein. De laatste Ash Husks vallen uiteen."
       }
      ],
      "wat": "Alle overgebleven Ash Husks vallen. Het gevecht is altijd na 3 rondes voorbij.",
@@ -4947,7 +4947,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Het luik gaat open met een zucht van warme lucht."
+       "tekst": "De laatste wachter plonst in het water. Het ijzeren luik gaat open met een zucht van warme lucht, en na het riool ruikt zelfs zwavel naar bloemen."
       }
      ]
     }
@@ -4957,7 +4957,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Jullie spoelen een gang verder aan. Het luik staat open. De wachters zijn naar beneden gerend om Ysolde te waarschuwen."
+       "tekst": "Jullie spoelen een gang verder aan, nat tot op het bot en ruikend naar dingen waar niemand over wil praten. Het luik staat open. De wachters zijn naar beneden gerend om Ysolde te waarschuwen."
       }
      ]
     },
@@ -5101,7 +5101,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Het tweede harnas klettert op de stenen. Het is stil in de hal, op het pruttelen van de smeltput na."
+       "tekst": "Het tweede harnas klettert in losse stukken op de stenen. Een helm rolt nog even door en blijft liggen. Dan is het stil in de hal, op het pruttelen van de smeltput na."
       }
      ]
     }
@@ -5111,11 +5111,11 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Jullie worden wakker op de stoep van het gildehuis. Iemand heeft jullie eruit gesleept. Greta Hammerstrike zit op een ton en stopt een pijp."
+       "tekst": "Jullie worden wakker op de stoep van het gildehuis, met de smaak van kolen in je mond. Iemand heeft jullie naar buiten gesleept. Greta Hammerstrike zit op een ton en stopt op haar gemak een pijp."
       },
       {
        "spreker": "grete",
-       "tekst": "“Ze zijn weg. Naar beneden, denk ik. Hier. De sleutel. Hij hing nog aan de muur. Dom van ze.”"
+       "tekst": "“Ze zijn weg. Naar beneden, denk ik. Hier. De sleutel van de grot. Hij hing gewoon nog aan de muur. Dom van ze. Soldaten kijken nooit omhoog.”"
       }
      ]
     },
@@ -5193,7 +5193,7 @@
      "regels": [
       {
        "spreker": "verteller",
-       "tekst": "De sterren in de vloer gaan aan. De Mephits krijsen, worden grijs en vallen als stenen op de grond.",
+       "tekst": "De sterren in de vloer gaan aan. De Mephits krijsen, worden grijs als koude as en ploffen als stenen op de grond.",
        "vfx": "vfx.terrein.sterrenkaart_klikt"
       }
      ],
@@ -5213,7 +5213,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Het ruikt naar verbrand papier. Corvin zou woedend zijn."
+       "tekst": "Het laatste wezentje dooft met een pufje. De kamer ruikt naar verbrand papier en geschroeid tapijt. Master Corvin zou woedend zijn geweest. Of trots. Bij hem wist je dat nooit."
       }
      ]
     }
@@ -5223,7 +5223,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Jullie strompelen de trap af, rokend. Boven giechelen de Mephits. Na een kwartier zijn ze in slaap gevallen. Jullie proberen het opnieuw."
+       "tekst": "Jullie strompelen de wenteltrap af, rokend aan de randen. Boven giechelen de Mephits nog een kwartier na. Dan wordt het stil: ze zijn in slaap gevallen. Tijd voor een tweede poging."
       }
      ]
     },
@@ -5439,7 +5439,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "De laatste huurling struikelt door de voordeur de nacht in. Binnen hangt rook. En stilte."
+       "tekst": "De laatste huurling struikelt door de voordeur de nacht in, zonder om te kijken. Binnen hangt rook onder de balken. Er ligt een stoel in drie stukken. En dan, eindelijk, is het stil."
       }
      ]
     }
@@ -5449,11 +5449,11 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Alles wordt zwart. Dan ruik je bier. Joss giet een emmer over je hoofd."
+       "tekst": "Alles wordt zwart. Dan ruik je bier, veel bier, en iets nats loopt in je kraag. Joss staat over je heen met een lege emmer."
       },
       {
        "spreker": "joost",
-       "tekst": "“Ze zijn weg. Met The Fox. Jullie leven nog. Dat is iets.”"
+       "tekst": "“Ze zijn weg. Met The Fox. Maar jullie leven nog, en de soep is nog warm. Dat is ook wat waard.”"
       }
      ]
     },
@@ -5509,7 +5509,7 @@
   {
    "id": "u_lees",
    "titel": "Wie ben jij?",
-   "telefoon": "Lees in stilte wie jij bent. Dit is van jou. Wat je ermee doet, mag je zelf weten. Hardop vertellen mag, zwijgen ook. Tik op \"Klaar\" als je het hebt gelezen.",
+   "telefoon": "Lees in stilte wie jij bent. Dit is van jou. Wat je ermee doet, mag je zelf weten. Hardop vertellen mag, zwijgen ook. Tik op \"Gelezen\" als je klaar bent. Je vindt het daarna terug in je dagboek, het boekje rechtsboven.",
    "beamer": "Vier heldenvakken in de hoeken. Midden op tafel: \"Lees je held. Alleen jij ziet dit.\"",
    "actie": "lees",
    "gelukt": "Klaar. We wachten op de rest.",
@@ -5593,7 +5593,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Jullie dragen het kloppende Fireheart naar de markt. Als het in de kooi zakt, vlamt de Hearth hoog op. Buiten de muren trekt de mist terug. De doden wachten. Zoals altijd."
+       "tekst": "Jullie dragen het kloppende Fireheart de trap op, door de kapel, het plein over. Het is zwaarder dan het eruitziet. Als het in de kooi zakt, vlamt de Hearth hoog en oranje op. Buiten de muren trekt de mist zich terug. De doden wachten. Zoals altijd."
       }
      ]
     },
@@ -5607,7 +5607,7 @@
        "vertel": [
         {
          "spreker": "verteller",
-         "tekst": "Zonder formule bindt Aelwen het hart met de splinter. Het lukt. Maar als de vlammen opslaan, gloeien haar ogen even mee. Rood. En ze blijven heel even te lang gloeien."
+         "tekst": "Zonder formule bindt Aelwen het hart met de splinter. Het lukt. Maar als de vlammen opslaan, gloeien haar ogen even mee. Rood. En ze blijven nét iets te lang gloeien."
         }
        ]
       },
@@ -5629,11 +5629,11 @@
        "vertel": [
         {
          "spreker": "ysolde",
-         "tekst": "“Jullie horen ze niet. Nog niet. Maar ooit wel. Dan denk je aan mij.”"
+         "tekst": "“Jullie horen hen niet. Nog niet. Maar ooit wel, op een stille avond bij het vuur. Denk dan maar aan mij.”"
         },
         {
          "spreker": "verteller",
-         "tekst": "De wacht voert haar weg. Ze kijkt niet om."
+         "tekst": "De wacht voert haar weg over het plein, tussen de juichende mensen door. Ze kijkt niet één keer om."
         }
        ]
       }
@@ -5648,11 +5648,11 @@
        "vertel": [
         {
          "spreker": "aldert",
-         "tekst": "“Helden! Helden van Kolvenmark! Vijfhonderd goud, en een plek in de kroniek!”"
+         "tekst": "“Helden! Helden van Kolvenmark! Vijfhonderd goud, zoals beloofd, en een plek in de kroniek! Op een rechterpagina!”"
         },
         {
          "spreker": "verteller",
-         "tekst": "Zijn ambtsketen glimt in het licht van het vuur. Aan de binnenkant staat iets gegraveerd. Jullie weten wat."
+         "tekst": "Zijn ambtsketen glimt in het licht van het vuur. Aan de binnenkant staat iets gegraveerd. Jullie weten wat. Hij weet dat jullie het weten, en lacht net iets te breed."
         }
        ]
       }
@@ -5662,7 +5662,7 @@
        "vertel": [
         {
          "spreker": "aldert",
-         "tekst": "“Helden! Helden van Kolvenmark! Vijfhonderd goud, en een plek in de kroniek!”"
+         "tekst": "“Helden! Helden van Kolvenmark! Vijfhonderd goud, zoals beloofd, en een plek in de kroniek! Op een rechterpagina!”"
         }
        ]
       }
@@ -5672,7 +5672,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "{naam:groepsnaam}. De stad zal die naam lang onthouden. De doden ook."
+       "tekst": "{naam:groepsnaam}. Die naam gaat de stad nog lang onthouden. De doden buiten de muren trouwens ook."
       }
      ]
     }
@@ -5701,7 +5701,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Het hart breekt als een vallende klok. Boven de stad stijgen duizenden doden op, eindelijk vrij. En de wacht om Kolvenmark valt."
+       "tekst": "Het hart breekt met het geluid van een vallende klok. Uit de scherven stijgen lichtjes op, eerst tien, dan duizenden, dwars door de rots heen de ochtend in. Eindelijk vrij. En op hetzelfde moment valt de wacht om Kolvenmark."
       }
      ]
     },
@@ -5714,7 +5714,7 @@
        "vertel": [
         {
          "spreker": "ysolde",
-         "tekst": "“Grootmoeder. Vader. Ga maar. Ga maar.”"
+         "tekst": "“Grootmoeder. Vader. Ga maar. Ga maar, het is goed. Ik kom later.”"
         }
        ]
       }
@@ -5724,7 +5724,7 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Bij zonsopgang komen de oudste doden, de soldaten zonder naam. Smeden, waarden en doodgravers vechten naast de wacht. Voor het eerst beschermt de stad zichzelf. Ze houden het. Deze ochtend wel."
+       "tekst": "Bij zonsopgang komen de oudste doden, de soldaten zonder naam. Maar op de muren staan smeden met hamers, een waard met een koekenpan en een doodgraver met een schop, schouder aan schouder met de wacht. Voor het eerst beschermt de stad zichzelf. Ze houden het. Deze ochtend wel."
       }
      ]
     },
@@ -5773,15 +5773,15 @@
      "vertel": [
       {
        "spreker": "verteller",
-       "tekst": "Het hart wordt wit en klopt rustig, als een kaars. Eén ziel per uur mag gaan, honderd jaar lang. Langzaam genoeg voor de stad om zichzelf te leren beschermen."
+       "tekst": "Het hart wordt wit en gaat rustig kloppen, zacht als een kaars in een slaapkamer. Eén ziel per uur mag gaan, honderd jaar lang. Langzaam genoeg voor de stad om te leren zichzelf te beschermen."
       },
       {
        "spreker": "anselm",
-       "tekst": "“Gerda. Je was niet bang. Ik wel. Dank je, mijn meisje.”"
+       "tekst": "“Gerda. Jij was niet bang. Ik wel, veertig jaar lang. Dank je, mijn meisje.”"
       },
       {
        "spreker": "verteller",
-       "tekst": "En dan is hij weg. Als eerste."
+       "tekst": "En dan is hij weg. Als eerste. De vlam op het altaar wuift nog even na."
       }
      ]
     },
@@ -5794,11 +5794,11 @@
        "vertel": [
         {
          "spreker": "ysolde",
-         "tekst": "“Mijn grootmoeder gaat over dertig jaar. Ik heb het uitgerekend. Ik zal hier zijn als ze gaat.”"
+         "tekst": "“Mijn grootmoeder gaat over dertig jaar. Ik heb het uitgerekend. Ik zal hier zijn als ze gaat, met een kaars.”"
         },
         {
          "spreker": "verteller",
-         "tekst": "Ysolde Chandler blijft in de grot. Iemand moet het hart bewaken. Ze heeft geen haast meer."
+         "tekst": "Ysolde Chandler blijft in de grot. Iemand moet het hart bewaken, en zij kent iedereen die erin zit bij naam. Ze heeft geen haast meer."
         }
        ]
       }
@@ -5808,7 +5808,7 @@
        "vertel": [
         {
          "spreker": "ysolde",
-         "tekst": "“Jullie... hebben het gedaan. Wat ik wilde. Alleen beter.”"
+         "tekst": "“Jullie... hebben het gedaan. Precies wat ik wilde. Alleen beter.”"
         },
         {
          "spreker": "verteller",
@@ -5827,11 +5827,11 @@
        "vertel": [
         {
          "spreker": "verteller",
-         "tekst": "De splinter onder Aelwens huid wordt ook wit. Het koor zwijgt. Er blijft één stem over, scherp en snel, die hoest tussen de woorden."
+         "tekst": "De splinter onder Aelwens huid wordt ook wit. Het koor zwijgt. Er blijft één stem over, scherp en snel, een stem die hoest tussen de woorden door."
         },
         {
          "spreker": "corvijn",
-         "tekst": "“Niet slecht, leerling. Helemaal niet slecht.”",
+         "tekst": "“Niet slecht, leerling. Helemaal niet slecht. Dat was wél een compliment.”",
          "toon": "fluister"
         }
        ]
