@@ -303,7 +303,7 @@ export default function Tafel({ code }: { code: string }) {
                 <div>
                   <b>{held.naam}</b>
                   <span>{held.klasse}</span>
-                  <em>{p?.vrij ? `Wacht op ${p.name}` : p ? `${p.name}${p.host ? ' (gastheer)' : ''}${p.klaar ? ' ✓' : ' · leest zijn held'}` : 'Nog vrij'}</em>
+                  <em>{p?.vrij ? `Wacht op ${p.name}` : p ? `${p.name}${p.host ? ' (gastheer)' : ''}${p.klaar ? ' ✓' : ' · leest nog'}` : 'Nog vrij'}</em>
                 </div>
               </div>
             );
