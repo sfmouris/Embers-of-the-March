@@ -234,7 +234,7 @@
        },
        {
         "telefoon": {
-         "mus": "Terwijl je de noten pakt, zie je iets. Een man in een groen gildekleed staat bij de Hearth. Hij kijkt niet naar het feest. Onder zijn nagels zit was. Hij ziet jou kijken en loopt weg."
+         "mus": "Terwijl je de noten pakt, zie je iets. Een man in een groen gildekleed staat bij de Hearth. Hij kijkt niet naar het feest. Onder zijn nagels zit was. Hij ziet jou kijken en loopt weg. >> Man in groen gildekleed bij de Hearth. Was onder zijn nagels."
         }
        },
        {
@@ -256,7 +256,7 @@
        },
        {
         "telefoon": {
-         "mus": "Je kijkt om je heen. Bij de Hearth staat een man in een groen kleed. Hij kijkt naar het kaarsje dat bleef branden. Dan naar jou."
+         "mus": "Je kijkt om je heen. Bij de Hearth staat een man in een groen kleed. Hij kijkt naar het kaarsje dat bleef branden. Dan naar jou. >> Man in groen kleed bij de Hearth keek naar jou."
         }
        }
       ]
@@ -282,7 +282,7 @@
        },
        {
         "telefoon": {
-         "gerda": "Terwijl je de zegen uitspreekt, wordt het gefluister ineens heel helder. Eén woord. “Gerda.” Het is zijn stem. Het is Anselm."
+         "gerda": "Terwijl je de zegen uitspreekt, wordt het gefluister ineens heel helder. Eén woord. “Gerda.” Het is zijn stem. Het is Anselm. >> De Hearth fluisterde je naam. De stem van Anselm."
         }
        },
        {
@@ -329,7 +329,7 @@
        },
        {
         "telefoon": {
-         "aelwen": "De vlammen van de Hearth zijn niet oranje. Ze zijn bleek, bijna wit, en ze buigen de verkeerde kant op. Naar beneden. Alsof iets eronder ze naar zich toe trekt."
+         "aelwen": "De vlammen van de Hearth zijn niet oranje. Ze zijn bleek, bijna wit, en ze buigen de verkeerde kant op. Naar beneden. Alsof iets eronder ze naar zich toe trekt. >> De vlammen van de Hearth buigen naar beneden."
         }
        },
        {
@@ -369,7 +369,7 @@
      "telefoon": {
       "gerda": "Jij wijdt de Hearth. Sta op en lees dit HARDOP voor aan tafel: “Vuur dat waakt, vuur dat blijft. Wie rust zoekt, vindt hier warmte. Wie kwaad wil, vindt hier licht.” Tik op 'Gelezen' als je klaar bent.",
       "bram": "Gerda wijdt de Hearth. Kijk naar haar.",
-      "mus": "Gerda wijdt de Hearth. Je kijkt naar de kooi van zwart ijzer om het Fireheart. Het slot. Daar ken je de vorm van.",
+      "mus": "Gerda wijdt de Hearth. Je kijkt naar de kooi van zwart ijzer om het Fireheart. Het slot. Daar ken je de vorm van. >> Het slot van de kooi: die vorm ken je.",
       "aelwen": "Gerda wijdt de Hearth. Je let op het vuur. Het buigt nog steeds naar beneden."
      }
     },
@@ -409,9 +409,9 @@
     },
     {
      "telefoon": {
-      "mus": "De kooi staat open. Niet opengebroken. Open. Met een sleutel. Je maag draait om.",
+      "mus": "De kooi staat open. Niet opengebroken. Open. Met een sleutel. Je maag draait om. >> De kooi ging open met een sleutel.",
       "gerda": "Het gefluister is weg. Voor het eerst in je leven is het stil in je hoofd. Het is erger dan het lawaai.",
-      "aelwen": "Je voelt het. Een trek in de lucht, naar beneden, onder de stad. Wat het hart ook is, het is nog dichtbij.",
+      "aelwen": "Je voelt het. Een trek in de lucht, naar beneden, onder de stad. Wat het hart ook is, het is nog dichtbij. >> Het hart is dichtbij: onder de stad.",
       "bram": "Je hand ligt al op je zwaard. Twaalf jaar wacht doet dat met je. Kijk naar de muren."
      }
     },
@@ -540,7 +540,7 @@
     "hoofd": "Steek de Hearth weer aan voor zonsopgang.",
     "stap": "Volg het wasspoor en vind wie de Hearth doofde."
    },
-   "samenvatting": "Iemand stal het Fireheart en de Hearth is gedoofd. Bij zonsopgang komen de doden over de muur. Joss Kroft zegt dat The Fox meer weet. Hij zit in The Cracked Tankard.",
+   "samenvatting": "Iemand stal het Fireheart en de Hearth is gedoofd. Bij zonsopgang komen de doden over de muur. Joss Kroft zegt dat The Fox meer weet. Hij zit in The Cracked Tankard. >> Fireheart gestolen. The Fox weet meer: The Cracked Tankard.",
    "stappen": [
     {
      "als": {
@@ -557,7 +557,7 @@
       },
       {
        "telefoon": {
-        "allen": "Jullie zijn binnen zonder dat iemand het zag. Als het misgaat, hebben jullie de eerste ronde Advantage.",
+        "allen": "Jullie zijn binnen zonder dat iemand het zag. Als het misgaat, hebben jullie de eerste ronde Advantage. >> Ongezien binnen: eerste ronde Advantage.",
         "mus": "Het wasspoor eindigt hier. Wie het Fireheart ook heeft, kwam door deze deur. Of iemand die voor diegene werkt."
        }
       }
@@ -639,8 +639,8 @@
           "dan": [
            {
             "telefoon": {
-             "mus": "The Fox grijpt je pols. “Merel. Ze weten het. Die heren bij het raam zijn van het Chandlers' Guild. Ze komen voor mij, en dan voor jou. Die sleutel, Merel. Ik dacht dat het een kluis was.” Dan kijkt hij langs je heen. Naar het raam. De stoelen schuiven.",
-             "bram": "Sparrow loopt in haar eentje naar het hokje van The Fox. Ze fluisteren. Ze kennen elkaar.",
+             "mus": "The Fox grijpt je pols. “Merel. Ze weten het. Die heren bij het raam zijn van het Chandlers' Guild. Ze komen voor mij, en dan voor jou. Die sleutel, Merel. Ik dacht dat het een kluis was.” Dan kijkt hij langs je heen. Naar het raam. De stoelen schuiven. >> The Fox: het Chandlers' Guild weet van jouw sleutel.",
+             "bram": "Sparrow loopt in haar eentje naar het hokje van The Fox. Ze fluisteren. Ze kennen elkaar. >> Sparrow en The Fox kennen elkaar.",
              "gerda": "Sparrow zit bij The Fox in het hokje. Haar gezicht wordt wit.",
              "aelwen": "Sparrow fluistert met de heler. Interessant."
             }
@@ -702,7 +702,7 @@
     "hoofd": "Steek de Hearth weer aan voor zonsopgang.",
     "stap": "Hoor van The Fox wie de dader is."
    },
-   "samenvatting": "Huurlingen van het Chandlers' Guild wilden The Fox het zwijgen opleggen. Hij weet wie het hart stal.",
+   "samenvatting": "Huurlingen van het Chandlers' Guild wilden The Fox het zwijgen opleggen. Hij weet wie het hart stal. >> The Fox weet wie het hart stal.",
    "stappen": [
     {
      "als": {
@@ -801,7 +801,7 @@
            {
             "telefoon": {
              "mus": "Je laat het zitten. Als iemand het vindt, vindt iemand het.",
-             "bram": "In de binnenzak van The Fox zit een briefje: 'Merel S. Sleutel. 20 zilver korting.' Merel. Dat is Sparrow."
+             "bram": "In de binnenzak van The Fox zit een briefje: 'Merel S. Sleutel. 20 zilver korting.' Merel. Dat is Sparrow. >> Briefje bij The Fox: Merel S. is Sparrow. Sleutel."
             }
            }
           ]
@@ -859,7 +859,7 @@
    "quest": {
     "stap": "Kies een wijk. Elke wijk kost een uur."
    },
-   "samenvatting": "De dader is Ysolde Chandler van het Chandlers' Guild. Het hart ligt in de Sintelgrot onder de stad. De poort heeft een sleutel nodig, en Ysolde haalde ook iets uit het Knekelhof en de Sterrentoren.",
+   "samenvatting": "De dader is Ysolde Chandler van het Chandlers' Guild. Het hart ligt in de Sintelgrot onder de stad. De poort heeft een sleutel nodig, en Ysolde haalde ook iets uit het Knekelhof en de Sterrentoren. >> Dader: Ysolde Chandler. Het hart ligt in de Sintelgrot. De poort vraagt een sleutel.",
    "stappen": [
     {
      "vfx": "vfx.stad.mist_stap"
@@ -1051,7 +1051,7 @@
    "quest": {
     "stap": "Bevrijd Greta en vind de sleutel van de grot."
    },
-   "samenvatting": "De smeden hebben de sleutel van de Sintelgrot. Ysoldes huurlingen onder kapitein Soot houden het gildehuis bezet.",
+   "samenvatting": "De smeden hebben de sleutel van de Sintelgrot. Ysoldes huurlingen onder kapitein Soot houden het gildehuis bezet. >> Sleutel van de grot: bij de smeden. Soot houdt het gildehuis bezet.",
    "stappen": [
     {
      "vertel": [
@@ -1063,10 +1063,10 @@
     },
     {
      "telefoon": {
-      "bram": "Bij de smeltput staat een man met zijn rug naar jullie toe. Je zou die rug overal herkennen. Twaalf jaar heb je erachter gemarcheerd. Henrik Soot.",
-      "mus": "Aan Soots riem hangt een sleutelbos. Eén sleutel is zwaarder dan de rest. Hij gloeit zacht. Dat is de jouwe.",
+      "bram": "Bij de smeltput staat een man met zijn rug naar jullie toe. Je zou die rug overal herkennen. Twaalf jaar heb je erachter gemarcheerd. Henrik Soot. >> Henrik Soot is hier.",
+      "mus": "Aan Soots riem hangt een sleutelbos. Eén sleutel is zwaarder dan de rest. Hij gloeit zacht. Dat is de jouwe. >> Jouw sleutel hangt aan Soots riem.",
       "gerda": "Twee harnassen staan langs de muur. Leeg. Maar je voelt iets in ze. Hetzelfde gefluister als in de Hearth.",
-      "aelwen": "De harnassen langs de muur zijn bezield. Slordig werk, maar sterk. Donder en vuur doen het goed tegen ijzer."
+      "aelwen": "De harnassen langs de muur zijn bezield. Slordig werk, maar sterk. Donder en vuur doen het goed tegen ijzer. >> Bezielde harnassen: donder en vuur werken goed."
      }
     },
     {
@@ -1221,7 +1221,7 @@
                 {
                  "telefoon": {
                   "mus": "Je hebt hem. Maar iemand zag je.",
-                  "bram": "Je ziet Sparrow iets van Soots riem trekken en in haar mouw steken. Een sleutel. Gloeiend."
+                  "bram": "Je ziet Sparrow iets van Soots riem trekken en in haar mouw steken. Een sleutel. Gloeiend. >> Sparrow pakte een gloeiende sleutel van Soot."
                  }
                 }
                ]
@@ -1348,7 +1348,7 @@
    "quest": {
     "stap": "Zoek uit waarom de graven leeg zijn."
    },
-   "samenvatting": "In het Knekelhof raken graven leeg. Ysolde wilde hier de kist van Father Anselm openen, Gerda's oude leermeester.",
+   "samenvatting": "In het Knekelhof raken graven leeg. Ysolde wilde hier de kist van Father Anselm openen, Gerda's oude leermeester. >> Knekelhof: Ysolde wilde de kist van Father Anselm.",
    "stappen": [
     {
      "vertel": [
@@ -1363,7 +1363,7 @@
       "gerda": "Rechts achter de kapel ligt het graf van Father Anselm. Je weet de weg blind. Je hebt hier elke week bloemen gebracht.",
       "bram": "Bij de muur staat een rij grijze stenen. Border Watch. Een van de namen ken je. Jorrit Klaver. Jij droeg hem van de brug. Hij stierf een jaar later aan koorts.",
       "aelwen": "In de kapel brandt licht. Geen kaars. Gewijde grond geeft zelf licht als er ondoden in de buurt zijn. Corvin schreef daar een verhandeling over.",
-      "mus": "Bij de poort ligt een gildekaars, half opgebrand. Groen. Iemand van het Chandlers' Guild was hier, en niet lang geleden."
+      "mus": "Bij de poort ligt een gildekaars, half opgebrand. Groen. Iemand van het Chandlers' Guild was hier, en niet lang geleden. >> Het Chandlers' Guild was op het Knekelhof."
      }
     },
     {
@@ -1388,7 +1388,7 @@
     },
     {
      "telefoon": {
-      "gerda": "Ondoden. Dit is waar je voor bent opgeleid. Je kaart Turn Undead is vannacht je sterkste kaart. Ga in de kapel staan: daar hebben ondoden Disadvantage."
+      "gerda": "Ondoden. Dit is waar je voor bent opgeleid. Je kaart Turn Undead is vannacht je sterkste kaart. Ga in de kapel staan: daar hebben ondoden Disadvantage. >> Turn Undead. In de kapel hebben ondoden Disadvantage."
      }
     },
     {
@@ -1443,7 +1443,7 @@
     },
     {
      "telefoon": {
-      "gerda": "Leeg. Je knielt neer. Je raakt de as aan. Ze is warm. Als iets wat net uit een vuur komt."
+      "gerda": "Leeg. Je knielt neer. Je raakt de as aan. Ze is warm. Als iets wat net uit een vuur komt. >> De kist van Anselm is leeg. De as is warm."
      }
     },
     {
@@ -1526,7 +1526,7 @@
     },
     {
      "telefoon": {
-      "gerda": "“Gerda, als je dit leest, ben ik in het vuur. Ik heb het geweten. Ik heb het veertig jaar geweten. De Hearth brandt niet op hout. Hij brandt op wie er sterft in Kolvenmark. Op mij, nu. Op de soldaten van de Mark. De Asgrauwen zijn geen vijanden. Het zijn de zielen die het vuur niet kan vasthouden. Ik heb het Zegel gemaakt om ze ooit vrij te laten zonder de stad te verliezen. Ik was te bang om het te gebruiken. Wees jij niet bang.”"
+      "gerda": "“Gerda, als je dit leest, ben ik in het vuur. Ik heb het geweten. Ik heb het veertig jaar geweten. De Hearth brandt niet op hout. Hij brandt op wie er sterft in Kolvenmark. Op mij, nu. Op de soldaten van de Mark. De Asgrauwen zijn geen vijanden. Het zijn de zielen die het vuur niet kan vasthouden. Ik heb het Zegel gemaakt om ze ooit vrij te laten zonder de stad te verliezen. Ik was te bang om het te gebruiken. Wees jij niet bang.” >> Dagboek Anselm: de Hearth brandt op de doden. Het Zegel kan ze vrijlaten."
      }
     },
     {
@@ -1608,7 +1608,7 @@
      "dan": [
       {
        "telefoon": {
-        "aelwen": "In het dagboek, als Gerda het opent, zie je een tekening die je kent. Corvins handschrift in de kantlijn. Ze werkten samen. De formule en het Zegel horen bij elkaar."
+        "aelwen": "In het dagboek, als Gerda het opent, zie je een tekening die je kent. Corvins handschrift in de kantlijn. Ze werkten samen. De formule en het Zegel horen bij elkaar. >> Corvin en Anselm werkten samen. Formule en Zegel horen bij elkaar."
        }
       }
      ]
@@ -1645,7 +1645,7 @@
    "quest": {
     "stap": "Zet de sterrenringen goed."
    },
-   "samenvatting": "Master Corvin, Aelwens leermeester, wist meer over de Hearth. Zijn toren is open gebroken.",
+   "samenvatting": "Master Corvin, Aelwens leermeester, wist meer over de Hearth. Zijn toren is open gebroken. >> Sterrentoren: Corvin wist meer over de Hearth.",
    "stappen": [
     {
      "vertel": [
@@ -1659,8 +1659,8 @@
      "telefoon": {
       "aelwen": "Je bent hier honderden keren geweest. Maar nooit kreeg je deze vloer te zien. Corvin hield deze kamer op slot. Je hart bonkt.",
       "mus": "Dit is de toren waar je Aelwen zag binnensluipen. Ze doet alsof ze hier nooit is geweest. Ze liegt slecht.",
-      "gerda": "Op de muur staan namen gekrast. Tientallen. Je herkent er een paar uit het register van de Hearth. Mensen die stierven en verbrand werden.",
-      "bram": "Op de vensterbank ligt een kruisboogbout met groene veren. Chandlers' Guild. Ze zijn hier geweest. Ze vonden niet wat ze zochten, of wel."
+      "gerda": "Op de muur staan namen gekrast. Tientallen. Je herkent er een paar uit het register van de Hearth. Mensen die stierven en verbrand werden. >> Namen op de torenmuur: doden die in de Hearth verbrandden.",
+      "bram": "Op de vensterbank ligt een kruisboogbout met groene veren. Chandlers' Guild. Ze zijn hier geweest. Ze vonden niet wat ze zochten, of wel. >> Het Chandlers' Guild was al in de toren."
      }
     },
     {
@@ -1874,8 +1874,8 @@
     },
     {
      "telefoon": {
-      "aelwen": "In het kistje naast de spiegel ligt een splinter van rode steen, zo groot als een vingerkootje. Hij gloeit. Als je dichterbij komt, hoor je iets. Geen woorden. Een koor. Dit is je geheime doel.",
-      "gerda": "Twee mensen en een lange adem. Corvin en Anselm werkten aan hetzelfde. Als jullie de zielen willen bevrijden, heb jij een rol."
+      "aelwen": "In het kistje naast de spiegel ligt een splinter van rode steen, zo groot als een vingerkootje. Hij gloeit. Als je dichterbij komt, hoor je iets. Geen woorden. Een koor. Dit is je geheime doel. >> De splinter ligt in het kistje naast de spiegel.",
+      "gerda": "Twee mensen en een lange adem. Corvin en Anselm werkten aan hetzelfde. Als jullie de zielen willen bevrijden, heb jij een rol. >> Zielen bevrijden: daar ben jij voor nodig."
      }
     },
     {
@@ -2145,7 +2145,7 @@
      "dan": [
       {
        "telefoon": {
-        "aelwen": "De splinter onder je huid klopt. In de stilte van de kapel hoor je het koor weer. Eén stem valt op. Een oude man. Hij zegt een naam. “Gerda.”"
+        "aelwen": "De splinter onder je huid klopt. In de stilte van de kapel hoor je het koor weer. Eén stem valt op. Een oude man. Hij zegt een naam. “Gerda.” >> In het koor van de splinter zegt een oude man “Gerda”."
        }
       },
       {
@@ -2283,7 +2283,7 @@
     },
     {
      "telefoon": {
-      "mus": "Je kent dit riool. Je bent hier als kind vaker geweest dan je lief is. Links is een zijgang. Je kunt de anderen erdoor leiden en ze in de rug vallen."
+      "mus": "Je kent dit riool. Je bent hier als kind vaker geweest dan je lief is. Links is een zijgang. Je kunt de anderen erdoor leiden en ze in de rug vallen. >> Riool: zijgang links, val de vijand in de rug."
      }
     },
     {
@@ -2344,7 +2344,7 @@
    "quest": {
     "stap": "Bereik het altaar met het Fireheart."
    },
-   "samenvatting": "Jullie zijn in de Sintelgrot. Op het eiland ligt het Fireheart. Ysolde wacht.",
+   "samenvatting": "Jullie zijn in de Sintelgrot. Op het eiland ligt het Fireheart. Ysolde wacht. >> Het Fireheart ligt op het eiland. Ysolde wacht.",
    "stappen": [
     {
      "vfx": "vfx.overgang.perkament_brandt_weg"
@@ -2512,10 +2512,10 @@
     },
     {
      "telefoon": {
-      "gerda": "Jij en Aelwen moeten op het altaar staan en elke beurt je actie aan het ritueel geven. De anderen beschermen jullie.",
-      "aelwen": "Jij en Gerda moeten op het altaar staan en elke beurt je actie aan het ritueel geven. De anderen beschermen jullie.",
-      "bram": "Houd de doden van het altaar weg. Gebruik Dodge. Je bent de muur.",
-      "mus": "Houd de doden van het altaar weg. Of zorg dat ze jou willen in plaats van hen."
+      "gerda": "Jij en Aelwen moeten op het altaar staan en elke beurt je actie aan het ritueel geven. De anderen beschermen jullie. >> Ritueel: sta op het altaar en geef elke beurt je Action.",
+      "aelwen": "Jij en Gerda moeten op het altaar staan en elke beurt je actie aan het ritueel geven. De anderen beschermen jullie. >> Ritueel: sta op het altaar en geef elke beurt je Action.",
+      "bram": "Houd de doden van het altaar weg. Gebruik Dodge. Je bent de muur. >> Houd de doden weg van het altaar.",
+      "mus": "Houd de doden van het altaar weg. Of zorg dat ze jou willen in plaats van hen. >> Houd de doden weg van het altaar."
      }
     },
     {
@@ -2997,7 +2997,7 @@
       }
      ],
      "telefoon": {
-      "aelwen": "Zes vaten lampolie naast een open haard. Iemand wil dat deze taverne brandt, en het moet lijken op een ongeluk."
+      "aelwen": "Zes vaten lampolie naast een open haard. Iemand wil dat deze taverne brandt, en het moet lijken op een ongeluk. >> Zes vaten lampolie: iemand wil de taverne laten branden."
      },
      "antwoorden": [
       {
@@ -3143,7 +3143,7 @@
       }
      ],
      "telefoon": {
-      "bram": "Dat was bijna een bekentenis. Bijna. Als hij straks verliest, krijg je een tweede kans.",
+      "bram": "Dat was bijna een bekentenis. Bijna. Als hij straks verliest, krijg je een tweede kans. >> Soot bekende bijna. Verliest hij, dan krijg je een tweede kans.",
       "gerda": "Zes man. Jij hebt er vier van verzorgd. Drie leven nog. Je zou het kunnen zeggen."
      },
      "gevolgen": [
@@ -3285,7 +3285,7 @@
       }
      ],
      "telefoon": {
-      "bram": "Daar is het. Twaalf jaar. Hardop, waar ze bij zijn. Je geheime doel is gehaald. Je krijgt Heroic Inspiration terug.",
+      "bram": "Daar is het. Twaalf jaar. Hardop, waar ze bij zijn. Je geheime doel is gehaald. Je krijgt Heroic Inspiration.",
       "gerda": "Je wist het al. Nu weten ze het allemaal.",
       "mus": "De man die wegliep, liep dus niet weg. Je kijkt anders naar Bram nu. Misschien liet hij jou daarom lopen."
      },
@@ -3295,6 +3295,9 @@
       },
       {
        "vlag": "bram_doel_gehaald"
+      },
+      {
+       "inspiratie": "bram"
       },
       {
        "vfx": "vfx.held.doel_gehaald"
@@ -3401,7 +3404,7 @@
       }
      ],
      "telefoon": {
-      "allen": "Soot vecht in de grot drie rondes met jullie mee. Hij doet wat Bram zegt."
+      "allen": "Soot vecht in de grot drie rondes met jullie mee. Hij doet wat Bram zegt. >> Soot vecht drie rondes mee in de grot."
      },
      "gevolgen": [
       {
@@ -3753,7 +3756,7 @@
       }
      ],
      "telefoon": {
-      "gerda": "Warme as. Zoals je zou vinden in een haard. De doden van Kolvenmark gaan niet de grond in. Ze gaan het vuur in."
+      "gerda": "Warme as. Zoals je zou vinden in een haard. De doden van Kolvenmark gaan niet de grond in. Ze gaan het vuur in. >> De doden van Kolvenmark gaan het vuur in, niet de grond."
      },
      "antwoorden": [
       {
@@ -4050,8 +4053,8 @@
       }
      ],
      "telefoon": {
-      "mus": "Het Zegel is weg. Je schuld ook. Je kunt het terughalen: sta naast Ysolde in het gevecht en speel Fast Hands.",
-      "gerda": "Je tas is lichter. Het Zegel. Sparrow."
+      "mus": "Het Zegel is weg. Je schuld ook. Je kunt het terughalen: sta naast Ysolde in het gevecht en speel Fast Hands. >> Zegel terughalen: sta naast Ysolde en speel Fast Hands.",
+      "gerda": "Je tas is lichter. Het Zegel. Sparrow. >> Sparrow nam het Zegel."
      },
      "naar": "keuzepunt_na_mus"
     },
@@ -5509,7 +5512,7 @@
   {
    "id": "u_lees",
    "titel": "Wie ben jij?",
-   "telefoon": "Lees in stilte wie jij bent. Dit is van jou. Wat je ermee doet, mag je zelf weten. Hardop vertellen mag, zwijgen ook. Tik op \"Gelezen\" als je klaar bent. Je vindt het daarna terug in je dagboek, het boekje rechtsboven.",
+   "telefoon": "Lees in stilte wie jij bent. Dit is van jou. Wat je ermee doet, mag je zelf weten. Hardop vertellen mag, zwijgen ook. Tik op \"Gelezen\" als je klaar bent. Je vindt het daarna terug in je notities, het boekje rechtsboven.",
    "beamer": "Vier heldenvakken in de hoeken. Midden op tafel: \"Lees je held. Alleen jij ziet dit.\"",
    "actie": "lees",
    "gelukt": "Klaar. We wachten op de rest.",
@@ -5538,7 +5541,7 @@
   {
    "id": "u_kaart",
    "titel": "Je kaarten",
-   "telefoon": "Je acties zijn kaarten. Tik op een kaart voor uitleg. Veeg een kaart omhoog om hem te spelen. Alleen kaarten die nu kunnen, zijn helder. Je mag per beurt lopen, één actie doen en soms een bonus. Kies een aanvalskaart en wijs een Ash Husk aan met het touchpad.",
+   "telefoon": "Je acties zijn kaarten. Tik op een kaart voor uitleg en speel hem met de knop eronder. Alleen kaarten die nu kunnen, zijn helder. Per beurt mag je lopen (Move), één Action doen en soms een Bonus Action. Klaar? Tik op Eindig beurt.",
    "beamer": "De Ash Husks staan in rood omlijnd. De held die aan de beurt is, gloeit.",
    "actie": "speel_kaart",
    "doel": "Speel een aanvalskaart op een Ash Husk.",
@@ -5548,7 +5551,7 @@
   {
    "id": "u_beurt",
    "titel": "Wie is er aan de beurt?",
-   "telefoon": "In een gevecht gaan eerst alle helden, dan alle vijanden. Jullie kiezen samen wie eerst gaat. Tik op \"Ik ga\" als je wilt beginnen. Je telefoon trilt als jij aan de beurt bent, en je vak op tafel licht op.",
+   "telefoon": "Een gevecht begint met Initiative. Iedereen gooit tegelijk een d20. Wie hoog gooit, is eerder aan de beurt. De volgorde staat bovenaan het grote scherm. Je telefoon trilt als jij aan de beurt bent.",
    "beamer": "Alle vier heldenvakken gloeien zacht. Bovenaan: \"Ronde van de helden. Jullie kiezen de volgorde.\"",
    "actie": "lees",
    "gelukt": "Duidelijk."
@@ -5556,7 +5559,7 @@
   {
    "id": "u_stem",
    "titel": "Samen kiezen",
-   "telefoon": "Soms kiest de groep samen. Iedereen stemt op de telefoon. Je hebt 60 seconden. Bij gelijkspel beslist de aanvoerder (de held met de kroon op tafel). Je mag ook overleggen. Graag zelfs.",
+   "telefoon": "Soms kiest de groep samen. Iedereen stemt op de eigen telefoon. Bij gelijkspel beslist de aanvoerder. Overleggen mag. Graag zelfs.",
    "beamer": "Twee wegen gloeien op de stadskaart. Stemmen vliegen als vonkjes naar een keuze.",
    "actie": "stem",
    "gelukt": "Gestemd. Kijk naar de tafel."

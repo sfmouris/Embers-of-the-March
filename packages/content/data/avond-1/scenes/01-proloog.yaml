@@ -68,11 +68,11 @@ stappen:
       helpen: false
       gelukt:
         - vertel: [{ spreker: verteller, tekst: "Pff. Pff. Pff. Drie kaarsjes uit, drie rookpluimpjes. De kraamhouder schuift een zakje gesuikerde noten over de plank met het gezicht van iemand met kiespijn.", vfx: vfx.kermis.kaarsjes_uit }]
-        - telefoon: { mus: "Terwijl je de noten pakt, zie je iets. Een man in een groen gildekleed staat bij de Hearth. Hij kijkt niet naar het feest. Onder zijn nagels zit was. Hij ziet jou kijken en loopt weg." }
+        - telefoon: { mus: "Terwijl je de noten pakt, zie je iets. Een man in een groen gildekleed staat bij de Hearth. Hij kijkt niet naar het feest. Onder zijn nagels zit was. Hij ziet jou kijken en loopt weg. >> Man in groen gildekleed bij de Hearth. Was onder zijn nagels." }
         - gevolgen: [{ vlag: mus_zag_gildeman }]
       mislukt:
         - vertel: [{ spreker: verteller, tekst: "Twee kaarsjes uit. Het derde flakkert, buigt diep en blijft branden. Gek. Er staat geen zuchtje wind op het plein." }]
-        - telefoon: { mus: "Je kijkt om je heen. Bij de Hearth staat een man in een groen kleed. Hij kijkt naar het kaarsje dat bleef branden. Dan naar jou." }
+        - telefoon: { mus: "Je kijkt om je heen. Bij de Hearth staat een man in een groen kleed. Hij kijkt naar het kaarsje dat bleef branden. Dan naar jou. >> Man in groen kleed bij de Hearth keek naar jou." }
   - proef:
       id: kermis_gerda
       vaardigheid: religie
@@ -82,7 +82,7 @@ stappen:
       helpen: false
       gelukt:
         - vertel: [{ spreker: verteller, tekst: "Gerda spreekt de zegen en de korsten gloeien één tel goudgeel op, alsof het brood net uit de oven komt. De kinderen gillen van plezier en willen meteen nog een keer.", vfx: vfx.spreuk.gouden_vonkjes }]
-        - telefoon: { gerda: "Terwijl je de zegen uitspreekt, wordt het gefluister ineens heel helder. Eén woord. “Gerda.” Het is zijn stem. Het is Anselm." }
+        - telefoon: { gerda: "Terwijl je de zegen uitspreekt, wordt het gefluister ineens heel helder. Eén woord. “Gerda.” Het is zijn stem. Het is Anselm. >> De Hearth fluisterde je naam. De stem van Anselm." }
         - gevolgen: [{ vlag: gerda_hoorde_anselm }]
       mislukt:
         - vertel: [{ spreker: verteller, tekst: "Gerda spreekt de zegen. Er gebeurt niets bijzonders. Het brood blijft brood en smaakt naar brood. De kinderen vinden het prima: het is feest, en brood is ook lekker." }]
@@ -96,7 +96,7 @@ stappen:
       helpen: false
       gelukt:
         - vertel: [{ spreker: verteller, tekst: "Eén blik en Aelwen heeft het door: poeder in de mouw, een trucje van niks. Maar achter de vuurkunstenaar, in de grote Hearth zelf, gebeurt iets wat geen trucje is." }]
-        - telefoon: { aelwen: "De vlammen van de Hearth zijn niet oranje. Ze zijn bleek, bijna wit, en ze buigen de verkeerde kant op. Naar beneden. Alsof iets eronder ze naar zich toe trekt." }
+        - telefoon: { aelwen: "De vlammen van de Hearth zijn niet oranje. Ze zijn bleek, bijna wit, en ze buigen de verkeerde kant op. Naar beneden. Alsof iets eronder ze naar zich toe trekt. >> De vlammen van de Hearth buigen naar beneden." }
         - gevolgen: [{ vlag: aelwen_zag_haard }]
       mislukt:
         - vertel: [{ spreker: verteller, tekst: "De vuurkunstenaar blaast een draak van vlammen de nacht in en het plein juicht. Hoe hij het doet? Geen idee. Hij buigt diep, en net iets te lang in de richting van Aelwen." }]
@@ -108,7 +108,7 @@ stappen:
   - telefoon:
       gerda: "Jij wijdt de Hearth. Sta op en lees dit HARDOP voor aan tafel: “Vuur dat waakt, vuur dat blijft. Wie rust zoekt, vindt hier warmte. Wie kwaad wil, vindt hier licht.” Tik op 'Gelezen' als je klaar bent."
       bram: "Gerda wijdt de Hearth. Kijk naar haar."
-      mus: "Gerda wijdt de Hearth. Je kijkt naar de kooi van zwart ijzer om het Fireheart. Het slot. Daar ken je de vorm van."
+      mus: "Gerda wijdt de Hearth. Je kijkt naar de kooi van zwart ijzer om het Fireheart. Het slot. Daar ken je de vorm van. >> Het slot van de kooi: die vorm ken je."
       aelwen: "Gerda wijdt de Hearth. Je let op het vuur. Het buigt nog steeds naar beneden."
   - wacht: 2
   - vfx: vfx.groot.haard_flakkert
@@ -120,9 +120,9 @@ stappen:
       - { spreker: verteller, tekst: "Donker. Duizend mensen houden tegelijk hun adem in. Je hoort alleen nog de vlaggetjes klapperen. De kooi van zwart ijzer boven de as staat open. Het Fireheart is weg.", toon: fluister }
       - { spreker: menigte, tekst: "“Het hart! Waar is het hart?”", toon: roep }
   - telefoon:
-      mus: "De kooi staat open. Niet opengebroken. Open. Met een sleutel. Je maag draait om."
+      mus: "De kooi staat open. Niet opengebroken. Open. Met een sleutel. Je maag draait om. >> De kooi ging open met een sleutel."
       gerda: "Het gefluister is weg. Voor het eerst in je leven is het stil in je hoofd. Het is erger dan het lawaai."
-      aelwen: "Je voelt het. Een trek in de lucht, naar beneden, onder de stad. Wat het hart ook is, het is nog dichtbij."
+      aelwen: "Je voelt het. Een trek in de lucht, naar beneden, onder de stad. Wat het hart ook is, het is nog dichtbij. >> Het hart is dichtbij: onder de stad."
       bram: "Je hand ligt al op je zwaard. Twaalf jaar wacht doet dat met je. Kijk naar de muren."
   - vfx: vfx.groot.mist_over_muur
   - vertel:

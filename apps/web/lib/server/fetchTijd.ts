@@ -1,7 +1,7 @@
 /**
  * fetch met tijdslimiet voor de database. Zonder limiet kan één haperende vraag aan Supabase
  * een serverfunctie 300 seconden laten hangen (gezien op 15 dec tijdens het spelen).
- * Na de limiet faalt de vraag snel; de telefoons halen de stand toch elke 8 seconden opnieuw op.
+ * Na de limiet faalt de vraag snel; de telefoons halen de stand toch elke paar seconden opnieuw op.
  */
 export const DB_LIMIET_MS = 10_000;
 

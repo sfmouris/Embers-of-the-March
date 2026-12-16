@@ -112,7 +112,7 @@ export type GameEventKern =
   | { t: 'spawn'; unitId: string }
   | { t: 'condition'; unitIds: string[]; naam: string }
   | { t: 'end'; result: 'gewonnen' | 'verloren' }
-  | { t: 'toast'; tekst: string; heroId?: string };
+  | { t: 'toast'; tekst: string; heroId?: string; /** Ook groot in beeld op het grote scherm, met deze kop */ kop?: string };
 
 export type GameEvent = GameEventBody & { seq: number };
 
@@ -151,6 +151,11 @@ export interface GameState {
   /** Laatste verteltekst (seq) die de gastheer heeft doorgeklikt. Tekst erna staat te wachten op "Verder". */
   gelezen?: number;
   afloop?: { result: 'gewonnen' | 'verloren'; tekst: { spreker?: string; tekst: string }[] };
+  /**
+   * Helden met Heroic Inspiration (SRD 5.2.1). Verdiend met een 20 op de d20;
+   * de eerstvolgende mislukte d20-worp van die held gaat één keer over.
+   */
+  inspiratie?: string[];
   /** scherm: 'tafel' = beamer plat boven tafel (spelers rondom), 'tv' = scherm rechtop voor de bank. Ontbreekt in oude standen = 'tafel'. */
   settings: {
     stem: boolean;
@@ -241,6 +246,8 @@ export interface VerhaalStand {
   hp: Record<string, number>;
   /** Berichten per held op de telefoon, nieuwste laatst */
   telefoon: Record<string, { n: number; tekst: string }[]>;
+  /** Notitieboekje per held: alleen wat je moet onthouden, in een paar woorden. Oudste eerst. */
+  notities?: Record<string, string[]>;
   berichtNr: number;
   raadsels: Record<string, { fouten: number; teLaat: boolean; opgelost: boolean }>;
   gevecht?: string;

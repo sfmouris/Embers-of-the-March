@@ -24,9 +24,13 @@ intro:
   - "Vanavond is het Fire Night. Je bent hier voor het bier en om niet alleen te zijn. Meer verwacht je er niet van."
 uiterlijk: "Brede mens van in de veertig, grijze stoppels, een deuk in zijn schild in de vorm van een hoefijzer."
 doel: "Laat Soot hardop bekennen wat er bij Greybridge gebeurde, waar de anderen bij zijn."
-beloning: "Lukt het, dan krijg je Heroic Inspiration terug en de titel \"Brugdrager\" in avond 2."
+beloning: "Lukt het, dan krijg je Heroic Inspiration en de titel \"Brugdrager\" in avond 2."
 citaten:
   - "“Achter mij blijven.”"
   - "“Ik ben niet weggelopen. Niet die dag.”"
   - "“Nog één. Altijd nog één.”"
 proeven: { atletiek: 5, vingervlugheid: 1, sluipen: 1, religie: 0, arcana: 0, overtuigen: 1, intimideren: 3, misleiden: 0 }
+onthoud:
+  - "Doel: laat Soot hardop bekennen wat er bij Greybridge gebeurde."
+  - "Geheim: Henrik Soot leeft en is terug in de stad."
+  - "Band: jij liet Sparrow ooit lopen na een inbraak."

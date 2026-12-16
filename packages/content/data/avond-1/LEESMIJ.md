@@ -31,3 +31,10 @@ npx tsx packages/content/scripts/controleer-verhaal.ts
 ```
 
 Controleert schema, verwijzingen, doodlopende gesprekken, vlaggen die gelezen maar nooit gezet worden, en of elke scène bereikbaar is.
+
+## Notitieboekje op de telefoon
+
+Een telefoonbericht of samenvatting mag eindigen op ` >> korte notitie`. Het bericht zelf komt één keer voorbij;
+alleen de notitie blijft in het boekje van de held staan (knop met het boekje, rechtsboven). Houd een notitie onder
+de tien woorden en schrijf alleen op wat de speler later nodig heeft. Geen notitie = niets in het boekje.
+De drie vaste regels per held (doel, geheim, band) staan in `data/helden/<held>.yaml` onder `onthoud`.

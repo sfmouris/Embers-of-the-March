@@ -23,6 +23,8 @@ export default function Tafel({ code }: { code: string }) {
   const [stageReady, setStageReady] = useState(false);
   const [narr, setNarr] = useState<Narration | null>(null);
   const [banner, setBanner] = useState<{ id: number; text: string; sub?: string } | null>(null);
+  /** Wie Heroic Inspiration heeft, zoals het grote scherm het al heeft laten zien (loopt niet voor op de worp). */
+  const [insp, setInsp] = useState<string[]>([]);
   const [hpOverride, setHpOverride] = useState<Record<string, number>>({});
   const [flashes, setFlashes] = useState<Record<string, 'schade' | 'genezing'>>({});
   const [lastRolls, setLastRolls] = useState<Record<string, string>>({});
@@ -82,6 +84,7 @@ export default function Tafel({ code }: { code: string }) {
       st.onEvent = e => handleEvent(e);
       st.leesTot = () => stateRef.current?.gelezen ?? Infinity;
       st.onIdle = () => {
+        setInsp(stateRef.current?.inspiratie ?? []);
         setHpOverride({});
         setKomtNog([]);
         if (stateRef.current?.phase === 'afloop') setShowEnd(true);
@@ -109,7 +112,8 @@ export default function Tafel({ code }: { code: string }) {
   }, [inVerhaal, stageReady]);
 
   useEffect(() => {
-    if (state && stageRef.current && !stageRef.current.busy) stageRef.current.sync(state);
+    if (state && stageRef.current) stageRef.current.sync(state);
+    if (state && !stageRef.current?.busy) setInsp(state.inspiratie ?? []);
     if (state?.phase !== 'afloop') setShowEnd(false);
     else if (stageRef.current && !stageRef.current.busy) setShowEnd(true);
     if (state?.phase !== 'gevecht') setGevechtLoopt(false);
@@ -171,6 +175,12 @@ export default function Tafel({ code }: { code: string }) {
         }
         // Brabbelstem zolang de tekst uittypt.
         if (stateRef.current?.settings.stem !== false) geluid.brabbel(e.wie ?? e.spreker, e.tekst.length, typeDuur(e.tekst));
+        break;
+      case 'toast':
+        if (e.kop) {
+          setBanner({ id: e.seq, text: e.kop, sub: e.tekst });
+          setInsp(stateRef.current?.inspiratie ?? []);
+        }
         break;
       case 'phase':
         setGevechtLoopt(true);
@@ -340,7 +350,7 @@ export default function Tafel({ code }: { code: string }) {
         </div>
       )}
 
-      {state.phase === 'verhaal' && state.verhaal && !state.gestopt && !terug && <VerhaalBeeld state={state} spreekt={narr?.wie} verborgen={komtNog} rolt={initRolt} />}
+      {state.phase === 'verhaal' && state.verhaal && !state.gestopt && !terug && <VerhaalBeeld state={state} spreekt={narr?.wie} verborgen={komtNog} rolt={initRolt} insp={insp} />}
 
       {(state.phase === 'gevecht' || state.phase === 'afloop') && (
         <>
@@ -348,7 +358,7 @@ export default function Tafel({ code }: { code: string }) {
             const vak = (c: Corner) => {
               const u = heroes.find(h => (state.players.find(p => p.heroId === h.id)?.corner ?? HERO_CORNERS[h.id]) === c);
               return u ? (
-                <HeldenVak key={c} unit={u} hp={hpOverride[u.id] ?? u.hp} active={state.activeHeroId === u.id} flash={flashes[u.id]} side={state.side} />
+                <HeldenVak key={c} unit={u} hp={hpOverride[u.id] ?? u.hp} active={state.activeHeroId === u.id} flash={flashes[u.id]} side={state.side} insp={insp.includes(u.id)} />
               ) : <div key={c} className="strook-held leeg" />;
             };
             const midden = (
@@ -368,7 +378,7 @@ export default function Tafel({ code }: { code: string }) {
               return (
                 <>
                   <GevechtDoel state={state} titel={scene.naam} vorm={doelVorm} />
-                  <div className="strook onder">{CORNERS.filter(c => heroes.some(h => (state.players.find(p => p.heroId === h.id)?.corner ?? HERO_CORNERS[h.id]) === c)).map(vak)}</div>
+                  <div className="strook onder" data-dek>{CORNERS.filter(c => heroes.some(h => (state.players.find(p => p.heroId === h.id)?.corner ?? HERO_CORNERS[h.id]) === c)).map(vak)}</div>
                 </>
               );
             }
@@ -376,7 +386,7 @@ export default function Tafel({ code }: { code: string }) {
               // Boven zit je aan de overkant: de strook staat 180° gedraaid, dus rechts komt eerst.
               const hoeken: Corner[] = kant === 'boven' ? ['rechtsboven', 'linksboven'] : ['linksonder', 'rechtsonder'];
               return (
-                <div key={kant} className={`strook ${kant}`}>
+                <div key={kant} className={`strook ${kant}`} data-dek>
                   {vak(hoeken[0])}
                   {midden}
                   {vak(hoeken[1])}
@@ -417,7 +427,7 @@ export default function Tafel({ code }: { code: string }) {
 }
 
 /** Heldenzone in de strook: portret, roepnaam, leven en één status. De rest staat op de telefoon. */
-function HeldenVak(props: { unit: Unit; hp: number; active: boolean; flash?: string; side: string }) {
+function HeldenVak(props: { unit: Unit; hp: number; active: boolean; flash?: string; side: string; insp?: boolean }) {
   const { unit: u, hp } = props;
   const h = getHeld(u.id);
   const pct = Math.max(0, Math.min(100, (100 * hp) / u.maxHp));
@@ -428,10 +438,10 @@ function HeldenVak(props: { unit: Unit; hp: number; active: boolean; flash?: str
       <img className="sh-portret" src={`/tokens/${u.id}-groot.webp`} alt="" />
       <div className="sh-inhoud">
         <div className="sh-rij">
-          <b className="sh-naam">{h.roepnaam}</b>
+          <b className="sh-naam">{h.roepnaam}{props.insp && <i className="insp" title="Heroic Inspiration" aria-label="Heroic Inspiration" />}</b>
           {status && <span className={`sh-status ${u.down ? 'neer' : props.active ? 'aan' : ''}`}>{status}</span>}
         </div>
-        <div className="sh-hp"><i style={{ width: `${pct}%` }} /><span>{hp}/{u.maxHp}</span></div>
+        <div className="sh-hp"><i className={pct > 50 ? 'ruim' : pct > 25 ? 'krap' : 'laag'} style={{ width: `${pct}%` }} /><span>{hp}/{u.maxHp}</span></div>
       </div>
     </div>
   );
@@ -465,7 +475,7 @@ function Volgorde({ state }: { state: PublicState }) {
   // Draai de lijst zodat wie aan zet is vooraan staat.
   const rij = [...order.slice(i), ...order.slice(0, i)];
   return (
-    <ol className={`volgorde ${rij.length > 7 ? 'veel' : ''}`} aria-label="Beurtvolgorde">
+    <ol className={`volgorde ${rij.length > 7 ? 'veel' : ''}`} data-dek aria-label="Beurtvolgorde">
       {rij.map((u, n) => {
         const portret = u.side === 'held' ? `/tokens/${u.id}-groot.webp` : portretVoor(u.defId);
         const geweest = n > 0 && n >= order.length - i;

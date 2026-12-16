@@ -7,7 +7,7 @@ export * from './schema';
 export const content = data as unknown as Omit<Content, 'helden' | 'verhaal'> & { helden: PubliekeHeld[] };
 
 /** Held zonder geheim en band: die haalt de server los op (@embers/content/geheim). */
-export type PubliekeHeld = Omit<Held, 'geheim' | 'band' | 'doel' | 'beloning'>;
+export type PubliekeHeld = Omit<Held, 'geheim' | 'band' | 'doel' | 'beloning' | 'onthoud'>;
 
 export function getHeld(id: string): PubliekeHeld {
   const h = content.helden.find(x => x.id === id);

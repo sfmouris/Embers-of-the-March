@@ -6,6 +6,9 @@ import type { PublicState } from '@/lib/shared/net';
 import { QuestBord } from '../Quest';
 import { portretSpreker } from '@/lib/client/tokens';
 
+/** Zelfde volgorde als de heldenstrook in een gevecht, zodat iedereen op zijn plek blijft. */
+const HOEKEN = ['linksboven', 'rechtsboven', 'linksonder', 'rechtsonder'];
+
 /** Achtergrond per verhaalscène of kaart-id uit het draaiboek. */
 const BEELD: Record<string, string> = {
   kapel: '/kaarten/kapel-bij-de-haard.jpg',
@@ -28,7 +31,7 @@ const klok = (min: number) => {
 const roep = (h: string) => getHeld(h).roepnaam;
 
 /** Groot scherm tijdens het verhaal: de plek, de klok, de helden en waar de groep nu over beslist. */
-export function VerhaalBeeld({ state, spreekt, verborgen = [], rolt = [] }: { state: PublicState; spreekt?: string; verborgen?: string[]; rolt?: string[] }) {
+export function VerhaalBeeld({ state, spreekt, verborgen = [], rolt = [], insp = [] }: { state: PublicState; spreekt?: string; verborgen?: string[]; rolt?: string[]; insp?: string[] }) {
   const st = state.verhaal as VerhaalStand;
   const beeld = beeldVoor(st);
   return (
@@ -42,16 +45,17 @@ export function VerhaalBeeld({ state, spreekt, verborgen = [], rolt = [] }: { st
       <Veld state={state} spreekt={spreekt} verborgen={verborgen} />
       {st.wacht && !ongelezen(state).length && <WachtBord w={st.wacht} st={st} rolt={rolt} />}
       <div className="vb-helden">
-        {state.players.map(p => {
+        {[...state.players].sort((a, b) => HOEKEN.indexOf(a.corner) - HOEKEN.indexOf(b.corner)).map(p => {
           const h = getHeld(p.heroId);
           const hp = st.hp[p.heroId] ?? h.leven;
+          const pct = (100 * hp) / h.leven;
           const aan = st.aanvoerder === p.heroId;
           return (
             <div key={p.heroId} className={`vb-held ${aan ? 'aanvoerder' : ''}`} style={{ ['--kleur' as string]: h.kleur }}>
               <img src={`/tokens/${p.heroId}-groot.webp`} alt="" />
               <div>
-                <b>{h.roepnaam}</b>
-                <span className="vb-hp"><i style={{ width: `${(100 * hp) / h.leven}%` }} /><em>{hp}/{h.leven}</em></span>
+                <b>{h.roepnaam}{insp.includes(p.heroId) && <i className="insp" title="Heroic Inspiration" aria-label="Heroic Inspiration" />}</b>
+                <span className="vb-hp"><i className={pct > 50 ? 'ruim' : pct > 25 ? 'krap' : 'laag'} style={{ width: `${pct}%` }} /><em>{hp}/{h.leven}</em></span>
                 {aan && <small>Aanvoerder</small>}
               </div>
             </div>

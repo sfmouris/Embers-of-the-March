@@ -54,10 +54,17 @@ export function VerhaalTel(props: {
       if ('vibrate' in navigator) navigator.vibrate?.([80, 50, 80]);
     }
   }, [laatste]);
-  const leesAlles = () => {
-    opslag.set(sleutel, String(laatste));
-    setGelezenNr(laatste);
+  /** Eén bericht tegelijk: het oudste ongelezen bericht staat in beeld, "Gelezen" haalt het volgende op. */
+  const volgende = [...ongelezenBerichten].sort((a, b) => a.n - b.n)[0];
+  const leesTot = (n: number) => {
+    opslag.set(sleutel, String(n));
+    setGelezenNr(n);
   };
+  const notities = [...(st.notities?.[heroId] ?? [])].reverse();
+  // De tafel wacht op jouw worp: die staat bovenaan, een bericht voor jou komt eronder.
+  const w0 = st.wacht;
+  const moetGooien = !!w0 && w0.t === 'proef' && !ongelezen(state).length
+    && (w0.wie === 'iemand' ? Object.keys(w0.worpen).length === 0 : w0.wie.includes(heroId) && !w0.worpen[heroId]);
 
   const doe = async (actie: VerhaalActie, alsGastheer = false) => {
     if (bezig) return false;
@@ -75,11 +82,11 @@ export function VerhaalTel(props: {
         <span className="kop2-portret"><img src={`/tokens/${heroId}-groot.webp`} alt="" /></span>
         <div className="kop2-tekst">
           <div className="kop2-rij">
-            <b>{held.roepnaam}</b>
+            <b>{held.roepnaam}{state.inspiratie?.includes(heroId) && <i className="insp" title="Heroic Inspiration" aria-label="Heroic Inspiration" />}</b>
           </div>
-          <div className="kop2-hp" role="meter" aria-valuemin={0} aria-valuemax={held.leven} aria-valuenow={hp} aria-label="Hit Points"><i style={{ width: `${(100 * hp) / held.leven}%` }} /><span>{hp}/{held.leven} HP</span></div>
+          <div className="kop2-hp" role="meter" aria-valuemin={0} aria-valuemax={held.leven} aria-valuenow={hp} aria-label="Hit Points"><i className={hp * 2 > held.leven ? 'ruim' : hp * 4 > held.leven ? 'krap' : 'laag'} style={{ width: `${(100 * hp) / held.leven}%` }} /><span>{hp}/{held.leven} HP</span></div>
         </div>
-        <button className="regie-knop boek-knop" onClick={() => setBoek(true)} aria-label="Dagboek" aria-haspopup="dialog">
+        <button className="regie-knop boek-knop" onClick={() => setBoek(true)} aria-label="Notities" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" aria-hidden><path d="M4 5.5C6.5 4.3 9.5 4.3 12 6c2.5-1.7 5.5-1.7 8-.5v13c-2.5-1.2-5.5-1.2-8 .5-2.5-1.7-5.5-1.7-8-.5z M12 6v13" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
         </button>
         <UitlegKnop />
@@ -88,28 +95,35 @@ export function VerhaalTel(props: {
 
       <QuestBalk state={state} />
 
-      {ongelezenBerichten.length > 0 && (
-        <section className="vt-post" aria-label="Alleen voor jou">
-          <h3>Alleen voor jou</h3>
-          {[...ongelezenBerichten].sort((a, b) => a.n - b.n).map(b => <Bericht key={b.n} tekst={b.tekst} />)}
-          <button className="keuze-knop" onClick={leesAlles}>Gelezen</button>
+      {moetGooien && (
+        <section className="vt-nu">
+          <WachtKaart w={st.wacht!} st={st} heroId={heroId} isHost={isHost} bezig={bezig} doe={doe} tafelBezig={tafelBezig} />
         </section>
       )}
 
-      <section className="vt-nu">
+      {volgende && (
+        <section className="vt-post" aria-label="Alleen voor jou">
+          <h3>Alleen voor jou{ongelezenBerichten.length > 1 && <small>nog {ongelezenBerichten.length - 1}</small>}</h3>
+          <Bericht key={volgende.n} tekst={volgende.tekst} />
+          <button className="keuze-knop" onClick={() => leesTot(volgende.n)}>{ongelezenBerichten.length > 1 ? 'Volgende' : 'Gelezen'}</button>
+        </section>
+      )}
+
+      {!moetGooien && <section className="vt-nu">
         {st.wacht && !ongelezen(state).length
           ? <WachtKaart w={st.wacht} st={st} heroId={heroId} isHost={isHost} bezig={bezig} doe={doe} tafelBezig={tafelBezig} />
           : ongelezenBerichten.length === 0 && <p className="vt-luister">Kijk en luister naar het grote scherm.</p>}
-      </section>
+      </section>}
 
       {boek && (
         <div className="regie boek" onClick={() => setBoek(false)}>
           <div className="regie-paneel" role="dialog" aria-modal="true" aria-labelledby="boek-titel" onClick={e => e.stopPropagation()}>
-            <h2 id="boek-titel">Dagboek van {held.roepnaam}</h2>
-            <Geheim key={heroId} code={state.code} token={token} />
-            <h3>Berichten voor jou</h3>
-            {berichten.length === 0 && <p className="vt-leeg">Nog geen berichten.</p>}
-            <div className="boek-lijst">{berichten.map(b => <Bericht key={b.n} tekst={b.tekst} />)}</div>
+            <h2 id="boek-titel">Notities van {held.roepnaam}</h2>
+            <Geheim key={heroId} code={state.code} token={token} kort />
+            <h3>Onthoud</h3>
+            {notities.length === 0
+              ? <p className="vt-leeg">Nog niets om te onthouden.</p>
+              : <ul className="boek-notities">{notities.map(n => <li key={n}>{n}</li>)}</ul>}
             {(st.ontmoet?.length ?? 0) > 0 && (
               <>
                 <h3>Wie je ontmoette</h3>
@@ -122,6 +136,12 @@ export function VerhaalTel(props: {
                   ))}
                 </ul>
               </>
+            )}
+            {berichten.length > 0 && (
+              <details className="boek-alles">
+                <summary>Alle berichten teruglezen ({berichten.length})</summary>
+                <div className="boek-lijst">{berichten.map(b => <Bericht key={b.n} tekst={b.tekst} />)}</div>
+              </details>
             )}
             <button className="link" onClick={() => setBoek(false)}>Sluiten</button>
           </div>

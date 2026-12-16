@@ -49,7 +49,7 @@ function basisMs(e: GameEventBody): number {
     case 'move':
       return e.teleport ? 900 : 200 + Math.max(1, e.path.length - 1) * 170;
     case 'roll':
-      return e.dice.some(d => d.sides === 20) ? (e.throw ? 2600 : 1700) : 1000;
+      return e.dice.some(d => d.sides === 20) ? (e.throw ? 2600 : 1700) : 2200;
     case 'vfx':
       return VFX_MS[e.name] ?? 900;
     case 'damage':
@@ -71,6 +71,7 @@ function basisMs(e: GameEventBody): number {
     case 'end':
       return 1500;
     case 'toast':
-      return 0;
+      // Een melding met kop staat ook groot op het scherm: die krijgt leestijd.
+      return e.kop ? 1600 : 0;
   }
 }

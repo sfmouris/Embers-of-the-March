@@ -60,6 +60,7 @@ export const Gevolg = z.union([
   z.object({ telefoon: z.object({ aan: Ontvanger, tekst: z.string() }).strict() }).strict(), // geheim of persoonlijk bericht
   z.object({ voordeel: z.object({ wie: z.union([HeldId, z.literal("allen")]), wanneer: z.string() }).strict() }).strict(),
   z.object({ rust: z.enum(["kort", "lang"]) }).strict(),
+  z.object({ inspiratie: HeldId }).strict(), // Heroic Inspiration: één mislukte d20-worp overdoen
   z.object({ einde: Id }).strict(),
 ]);
 export type Gevolg = z.infer<typeof Gevolg>;

@@ -14,7 +14,7 @@ knopen:
     regels:
       - { spreker: wouter, tekst: "“Sinds een maand. Ik leg ze er netjes in, en 's morgens ligt er alleen nog as. Warme as. En als de mist komt, klimmen de oude botten van de oorlog eruit. Die heb ik er niet in gelegd.”" }
     telefoon:
-      gerda: "Warme as. Zoals je zou vinden in een haard. De doden van Kolvenmark gaan niet de grond in. Ze gaan het vuur in."
+      gerda: "Warme as. Zoals je zou vinden in een haard. De doden van Kolvenmark gaan niet de grond in. Ze gaan het vuur in. >> De doden van Kolvenmark gaan het vuur in, niet de grond."
     antwoorden:
       - { tekst: "“Was hier iemand van het Chandlers' Guild?”", naar: gilde }
       - { tekst: "“Blijf binnen, Walter. Wij doen dit.”", naar: einde }

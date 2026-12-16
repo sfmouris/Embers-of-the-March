@@ -29,7 +29,7 @@
   titel: Wie ben jij?
   actie: lees
   beamer: 'Vier heldenvakken in de hoeken. Midden op tafel: "Lees je held. Alleen jij ziet dit."'
-  telefoon: Lees in stilte wie jij bent. Dit is van jou. Wat je ermee doet, mag je zelf weten. Hardop vertellen mag, zwijgen ook. Tik op "Gelezen" als je klaar bent. Je vindt het daarna terug in je dagboek, het boekje rechtsboven.
+  telefoon: Lees in stilte wie jij bent. Dit is van jou. Wat je ermee doet, mag je zelf weten. Hardop vertellen mag, zwijgen ook. Tik op "Gelezen" als je klaar bent. Je vindt het daarna terug in je notities, het boekje rechtsboven.
   gelukt: Klaar. We wachten op de rest.
   hulp: Neem je tijd. Scroll naar beneden en tik op "Klaar".
 
@@ -56,7 +56,7 @@
   actie: speel_kaart
   doel: Speel een aanvalskaart op een Ash Husk.
   beamer: De Ash Husks staan in rood omlijnd. De held die aan de beurt is, gloeit.
-  telefoon: Je acties zijn kaarten. Tik op een kaart voor uitleg. Veeg een kaart omhoog om hem te spelen. Alleen kaarten die nu kunnen, zijn helder. Je mag per beurt lopen, één actie doen en soms een bonus. Kies een aanvalskaart en wijs een Ash Husk aan met het touchpad.
+  telefoon: Je acties zijn kaarten. Tik op een kaart voor uitleg en speel hem met de knop eronder. Alleen kaarten die nu kunnen, zijn helder. Per beurt mag je lopen (Move), één Action doen en soms een Bonus Action. Klaar? Tik op Eindig beurt.
   gelukt: Zo vecht je. De rest van je kaarten ontdek je onderweg.
   hulp: Veeg omhoog op een heldere kaart, sleep de stip naar een rode vijand en tik op "Doe het".
 
@@ -64,14 +64,14 @@
   titel: Wie is er aan de beurt?
   actie: lees
   beamer: 'Alle vier heldenvakken gloeien zacht. Bovenaan: "Ronde van de helden. Jullie kiezen de volgorde."'
-  telefoon: In een gevecht gaan eerst alle helden, dan alle vijanden. Jullie kiezen samen wie eerst gaat. Tik op "Ik ga" als je wilt beginnen. Je telefoon trilt als jij aan de beurt bent, en je vak op tafel licht op.
+  telefoon: Een gevecht begint met Initiative. Iedereen gooit tegelijk een d20. Wie hoog gooit, is eerder aan de beurt. De volgorde staat bovenaan het grote scherm. Je telefoon trilt als jij aan de beurt bent.
   gelukt: Duidelijk.
 
 - id: u_stem
   titel: Samen kiezen
   actie: stem
   beamer: Twee wegen gloeien op de stadskaart. Stemmen vliegen als vonkjes naar een keuze.
-  telefoon: Soms kiest de groep samen. Iedereen stemt op de telefoon. Je hebt 60 seconden. Bij gelijkspel beslist de aanvoerder (de held met de kroon op tafel). Je mag ook overleggen. Graag zelfs.
+  telefoon: Soms kiest de groep samen. Iedereen stemt op de eigen telefoon. Bij gelijkspel beslist de aanvoerder. Overleggen mag. Graag zelfs.
   gelukt: Gestemd. Kijk naar de tafel.
 
 - id: u_klaar

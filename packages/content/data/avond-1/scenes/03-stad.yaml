@@ -9,7 +9,7 @@ aanvoerder: rouleer
 sfeer: [vfx.sfeer.maan_rand, vfx.sfeer.mist_muur, vfx.sfeer.lantaarns_stad]
 quest:
   stap: "Kies een wijk. Elke wijk kost een uur."
-samenvatting: "De dader is Ysolde Chandler van het Chandlers' Guild. Het hart ligt in de Sintelgrot onder de stad. De poort heeft een sleutel nodig, en Ysolde haalde ook iets uit het Knekelhof en de Sterrentoren."
+samenvatting: "De dader is Ysolde Chandler van het Chandlers' Guild. Het hart ligt in de Sintelgrot onder de stad. De poort heeft een sleutel nodig, en Ysolde haalde ook iets uit het Knekelhof en de Sterrentoren. >> Dader: Ysolde Chandler. Het hart ligt in de Sintelgrot. De poort vraagt een sleutel."
 stappen:
   - vfx: vfx.stad.mist_stap
   # Teksten per bezoek. De eerste keer uitleg, daarna de klok.

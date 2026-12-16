@@ -16,7 +16,7 @@ knopen:
     regels:
       - { spreker: joost, tekst: "“Kaarsenhandelaren, zeggen ze. Met handen als bierkroezen, en nog geen slok besteld. Wel kochten ze vanmiddag al mijn lampolie op. Zes vaten, ze staan achter de haard. Het zit me niet lekker.”" }
     telefoon:
-      aelwen: "Zes vaten lampolie naast een open haard. Iemand wil dat deze taverne brandt, en het moet lijken op een ongeluk."
+      aelwen: "Zes vaten lampolie naast een open haard. Iemand wil dat deze taverne brandt, en het moet lijken op een ongeluk. >> Zes vaten lampolie: iemand wil de taverne laten branden."
     antwoorden:
       - { tekst: "“Wat hoor je over de Smidswijk?”", naar: smidswijk }
       - { tekst: "“En het Knekelhof?”", naar: knekelhof }

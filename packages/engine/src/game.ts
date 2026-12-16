@@ -86,6 +86,38 @@ export function emit(ctx: Ctx, e: GameEventBody) {
   ctx.out.push(e);
 }
 
+/**
+ * Een 20 op de d20 geeft Heroic Inspiration (SRD 5.2.1). Je kunt er maar één hebben:
+ * heb je het al, dan gaat het naar een maat die het nog niet heeft.
+ */
+export function verdienInspiratie(ctx: Ctx, heroId: string, door20 = true) {
+  const s = ctx.s;
+  const lijst = (s.inspiratie ??= []);
+  const mee = s.players.map(p => p.heroId);
+  if (!mee.includes(heroId)) return;
+  const naar = !lijst.includes(heroId) ? heroId : mee.find(h => !lijst.includes(h));
+  if (!naar) return;
+  lijst.push(naar);
+  const naam = getHeld(heroId).roepnaam;
+  emit(ctx, {
+    t: 'toast',
+    kop: 'Heroic Inspiration',
+    tekst: naar === heroId
+      ? `${naam} ${door20 ? 'gooit 20 en ' : ''}mag de volgende mislukte worp overdoen.`
+      : `${naam} ${door20 ? 'gooit 20 en ' : ''}heeft het al: ${getHeld(naar).roepnaam} mag de volgende mislukte worp overdoen.`,
+  });
+}
+
+/** Mislukte d20-worp van een held: Heroic Inspiration gaat op aan één nieuwe worp. Geeft terug of dat kon. */
+export function gebruikInspiratie(ctx: Ctx, heroId: string): boolean {
+  const lijst = ctx.s.inspiratie ?? [];
+  const i = lijst.indexOf(heroId);
+  if (i < 0) return false;
+  lijst.splice(i, 1);
+  emit(ctx, { t: 'toast', kop: 'Heroic Inspiration', tekst: `${getHeld(heroId).roepnaam} gooit opnieuw.` });
+  return true;
+}
+
 export function createGame(code: string, seed: number, sceneId = 'taverne', owner?: string, scherm: Scherm = 'tafel'): GameState {
   getScene(sceneId);
   return {
@@ -463,6 +495,7 @@ function rolHeld(ctx: Ctx, u: Unit, thr?: Throw) {
   const bonus = initBonus(u);
   ctx.s.init![u.id] = d.total + bonus;
   emit(ctx, { t: 'roll', unitId: u.id, kind: 'initiatief', label: `${u.short}: Initiative`, dice: d.dice, bonus, total: d.total + bonus, throw: thr });
+  if (d.total === 20) verdienInspiratie(ctx, u.id);
 }
 
 /** Alle worpen binnen: volgorde maken en de eerste ronde beginnen. */
@@ -910,15 +943,23 @@ function heroAttack(ctx: Ctx, u: Unit, target: Unit, v: Vaardigheid, thr?: Throw
   for (let r = 0; r < rays; r++) {
     if (target.dead) break;
     const bless = u.conditions.gezegend !== undefined ? rollDice('1d4', rand) : null;
-    const a = attackRoll(rand, v.aanval!.bonus, target.ac + cover, {
+    const worp = () => attackRoll(rand, v.aanval!.bonus, target.ac + cover, {
       edge,
       critFrom: held.kritiekVanaf,
       luckyOnes: held.geluk,
       extraBonus: bless?.total ?? 0,
     });
-    const dice: DieResult[] = [...a.dice, ...(bless?.dice ?? [])];
     const label = `${v.naam} tegen ${target.short}${cover ? ' (cover +2)' : ''}${edge ? `, ${EDGE_EN[edge]}` : ''}`;
-    emit(ctx, { t: 'roll', unitId: u.id, kind: 'aanval', label, dice, bonus: a.bonus, total: a.total, vs: a.ac, outcome: a.outcome, throw: r === 0 ? thr : undefined, targetId: target.id });
+    const toon = (x: ReturnType<typeof worp>, t?: Throw) =>
+      emit(ctx, { t: 'roll', unitId: u.id, kind: 'aanval', label, dice: [...x.dice, ...(bless?.dice ?? [])] as DieResult[], bonus: x.bonus, total: x.total, vs: x.ac, outcome: x.outcome, throw: t, targetId: target.id });
+    let a = worp();
+    toon(a, r === 0 ? thr : undefined);
+    // Mis met Heroic Inspiration op zak: de worp gaat één keer over en de nieuwe uitslag telt.
+    if ((a.outcome === 'mis' || a.outcome === 'blunder') && gebruikInspiratie(ctx, u.id)) {
+      a = worp();
+      toon(a);
+    }
+    if (a.natural === 20) verdienInspiratie(ctx, u.id);
     u.lastRoll = { label: v.naam, natural: a.natural, total: a.total, outcome: a.outcome };
     const hit = a.outcome === 'raak' || a.outcome === 'kritiek';
     const crit = a.outcome === 'kritiek';

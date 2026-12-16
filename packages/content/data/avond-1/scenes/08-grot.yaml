@@ -8,7 +8,7 @@ aanvoerder: rouleer
 sfeer: [vfx.sfeer.lava_gloed, vfx.sfeer.sintelregen, vfx.sfeer.hitte_trilling]
 quest:
   stap: "Bereik het altaar met het Fireheart."
-samenvatting: "Jullie zijn in de Sintelgrot. Op het eiland ligt het Fireheart. Ysolde wacht."
+samenvatting: "Jullie zijn in de Sintelgrot. Op het eiland ligt het Fireheart. Ysolde wacht. >> Het Fireheart ligt op het eiland. Ysolde wacht."
 stappen:
   - vfx: vfx.overgang.perkament_brandt_weg
   - vertel:
@@ -68,10 +68,10 @@ stappen:
       - { spreker: ysolde, tekst: "“Twee van jullie aan het altaar, alsjeblieft. Ik houd het hart stil. De anderen: houd hen bij ons weg. Ze weten niet dat we hen willen helpen. Ze weten alleen nog honger.”" }
       - { spreker: verteller, tekst: "Uit de wanden van de grot stappen ze naar voren. Asgrauwen. Soldaten van tweehonderd jaar geleden, en daartussen gezichten die nog niet zo lang weg zijn. Een bakker met meel op zijn schort. Een kind." }
   - telefoon:
-      gerda: "Jij en Aelwen moeten op het altaar staan en elke beurt je actie aan het ritueel geven. De anderen beschermen jullie."
-      aelwen: "Jij en Gerda moeten op het altaar staan en elke beurt je actie aan het ritueel geven. De anderen beschermen jullie."
-      bram: "Houd de doden van het altaar weg. Gebruik Dodge. Je bent de muur."
-      mus: "Houd de doden van het altaar weg. Of zorg dat ze jou willen in plaats van hen."
+      gerda: "Jij en Aelwen moeten op het altaar staan en elke beurt je actie aan het ritueel geven. De anderen beschermen jullie. >> Ritueel: sta op het altaar en geef elke beurt je Action."
+      aelwen: "Jij en Gerda moeten op het altaar staan en elke beurt je actie aan het ritueel geven. De anderen beschermen jullie. >> Ritueel: sta op het altaar en geef elke beurt je Action."
+      bram: "Houd de doden van het altaar weg. Gebruik Dodge. Je bent de muur. >> Houd de doden weg van het altaar."
+      mus: "Houd de doden van het altaar weg. Of zorg dat ze jou willen in plaats van hen. >> Houd de doden weg van het altaar."
   - gevecht: grot_ritueel
   - gevolgen: [{ vlag: ritueel_voltooid }, { naar: eindstemming }]
 ---

@@ -18,7 +18,7 @@ knopen:
       - { spreker: verteller, tekst: "Er trekt iets over zijn gezicht, als de schaduw van een vogel. Heel kort. Dan staat het weer strak in het gelid." }
     gevolgen: [{ vlag: roet_brug_genoemd }]
     telefoon:
-      bram: "Dat was bijna een bekentenis. Bijna. Als hij straks verliest, krijg je een tweede kans."
+      bram: "Dat was bijna een bekentenis. Bijna. Als hij straks verliest, krijg je een tweede kans. >> Soot bekende bijna. Verliest hij, dan krijg je een tweede kans."
       gerda: "Zes man. Jij hebt er vier van verzorgd. Drie leven nog. Je zou het kunnen zeggen."
     antwoorden:
       - { tekst: "“Waarom werk je voor haar?”", naar: waarom }
@@ -65,9 +65,9 @@ knopen:
     regels:
       - { spreker: roet, tekst: "“Goed dan. Luister. Ik gaf het bevel: terugtrekken, gewonden laten liggen. Haverford ging terug. Zes keer. Ik reed weg met de paarden.”" }
       - { spreker: roet, tekst: "“In de stad zei ik dat Haverford gevlucht was. Dat was makkelijker dan de waarheid. Het is twaalf jaar makkelijker gebleven.”" }
-    gevolgen: [{ vlag: roet_bekende }, { vlag: bram_doel_gehaald }, { vfx: vfx.held.doel_gehaald }]
+    gevolgen: [{ vlag: roet_bekende }, { vlag: bram_doel_gehaald }, { inspiratie: bram }, { vfx: vfx.held.doel_gehaald }]
     telefoon:
-      bram: "Daar is het. Twaalf jaar. Hardop, waar ze bij zijn. Je geheime doel is gehaald. Je krijgt Heroic Inspiration terug."
+      bram: "Daar is het. Twaalf jaar. Hardop, waar ze bij zijn. Je geheime doel is gehaald. Je krijgt Heroic Inspiration."
       gerda: "Je wist het al. Nu weten ze het allemaal."
       mus: "De man die wegliep, liep dus niet weg. Je kijkt anders naar Bram nu. Misschien liet hij jou daarom lopen."
     antwoorden:
@@ -96,7 +96,7 @@ knopen:
       - { spreker: roet, tekst: "“Mijn zus woont aan de westmuur. Met haar kinderen. Goed. Drie rondes, langer houden mijn knieën het niet. Deze keer sta ik naast je, Haverford.”" }
     gevolgen: [{ vlag: roet_overgehaald }, { vfx: vfx.held.bondgenoot }]
     telefoon:
-      allen: "Soot vecht in de grot drie rondes met jullie mee. Hij doet wat Bram zegt."
+      allen: "Soot vecht in de grot drie rondes met jullie mee. Hij doet wat Bram zegt. >> Soot vecht drie rondes mee in de grot."
     naar: einde
   niet_mee:
     regels:

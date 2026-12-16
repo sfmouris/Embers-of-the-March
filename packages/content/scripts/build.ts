@@ -139,12 +139,12 @@ if (errors.length) {
 }
 
 const parsed = Content.parse(content);
-const geheimen: Record<string, { geheim: string; band: string; doel?: string; beloning?: string }> = {};
+const geheimen: Record<string, { geheim: string; band: string; doel?: string; beloning?: string; onthoud?: string[] }> = {};
 const { verhaal, ...rest } = parsed;
 const publiek = {
   ...rest,
-  helden: parsed.helden.map(({ geheim, band, doel, beloning, ...h }) => {
-    geheimen[h.id] = { geheim, band, ...(doel ? { doel } : {}), ...(beloning ? { beloning } : {}) };
+  helden: parsed.helden.map(({ geheim, band, doel, beloning, onthoud, ...h }) => {
+    geheimen[h.id] = { geheim, band, ...(doel ? { doel } : {}), ...(beloning ? { beloning } : {}), ...(onthoud.length ? { onthoud } : {}) };
     return h;
   }),
 };

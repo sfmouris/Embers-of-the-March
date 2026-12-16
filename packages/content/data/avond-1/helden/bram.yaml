@@ -14,7 +14,7 @@ band:
 geheim:
   tekst: Henrik Soot leeft. Je hoorde vanmiddag in de haven dat hij terug is in de stad, met geld van iemand anders op zak.
   doel: Laat Soot hardop bekennen wat er bij Greybridge gebeurde, waar de anderen bij zijn.
-  beloning: Lukt het, dan krijg je Heroic Inspiration terug en de titel "Brugdrager" in avond 2.
+  beloning: Lukt het, dan krijg je Heroic Inspiration en de titel "Brugdrager" in avond 2.
 kaarten:
   - id: aanval_langzwaard
     naam: Langzwaard

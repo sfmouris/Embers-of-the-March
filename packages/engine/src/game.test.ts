@@ -325,3 +325,47 @@ function adjacentFoe(s: GameState) {
   const m = s.units.find(u => u.id === 'mus')!;
   return s.units.some(u => u.side === 'vijand' && !u.dead && Math.max(Math.abs(u.x - m.x), Math.abs(u.y - m.y)) === 1);
 }
+
+describe('Heroic Inspiration', () => {
+  const schiet = (s: GameState, seed: number) => {
+    const t = structuredClone(s);
+    t.rng = seed;
+    return applyCommand(t, { t: 'ability', token: 'tok-aelwen', abilityId: 'vuurschicht', targetId: 'kleerkast_1' });
+  };
+  const worpen = (r: ReturnType<typeof applyCommand>) => r.events.filter(e => e.t === 'roll' && e.kind === 'aanval').map(e => (e.t === 'roll' ? e : null)!);
+  const zoek = (s: GameState, past: (r: ReturnType<typeof applyCommand>) => boolean) => {
+    for (let seed = 1; seed < 4000; seed++) {
+      const r = schiet(s, seed);
+      if (past(r)) return r;
+    }
+    throw new Error('geen passende worp gevonden');
+  };
+
+  it('een 20 op de d20 geeft Heroic Inspiration', () => {
+    const s = aanZet(vechtHeldenEerst(), 'aelwen');
+    const r = zoek(s, x => worpen(x)[0].dice[0].value === 20);
+    expect(r.state.inspiratie).toEqual(['aelwen']);
+    expect(r.events.some(e => e.t === 'toast' && e.kop === 'Heroic Inspiration')).toBe(true);
+  });
+  it('heb je het al, dan gaat het naar een maat', () => {
+    const s = aanZet(vechtHeldenEerst(), 'aelwen');
+    s.inspiratie = ['aelwen'];
+    const r = zoek(s, x => worpen(x)[0].dice[0].value === 20);
+    expect(r.state.inspiratie).toEqual(['aelwen', 'bram']);
+  });
+  it('een misser gaat één keer over en dan is het op', () => {
+    const s = aanZet(vechtHeldenEerst(), 'aelwen');
+    s.inspiratie = ['aelwen'];
+    const r = zoek(s, x => ['mis', 'blunder'].includes(worpen(x)[0].outcome ?? ''));
+    const w = worpen(r);
+    expect(w).toHaveLength(2);
+    // Alleen de tweede worp telt: de held houdt het niet over, tenzij die tweede worp zelf een 20 is.
+    expect(r.state.inspiratie).toEqual(w[1].dice[0].value === 20 ? ['aelwen'] : []);
+    expect(r.state.units.find(u => u.id === 'aelwen')!.lastRoll?.outcome).toBe(w[1].outcome);
+  });
+  it('zonder Heroic Inspiration blijft een misser een misser', () => {
+    const s = aanZet(vechtHeldenEerst(), 'aelwen');
+    const r = zoek(s, x => ['mis', 'blunder'].includes(worpen(x)[0].outcome ?? ''));
+    expect(worpen(r)).toHaveLength(1);
+  });
+});

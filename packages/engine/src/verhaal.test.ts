@@ -142,3 +142,17 @@ describe('gastheer kiest een scène', () => {
     expect(s.verhaal!.hp.bram).toBe(3);
   });
 });
+
+describe('notitieboekje', () => {
+  it('een bericht met een korte notitie komt zonder die notitie op de telefoon en de notitie in het boekje', () => {
+    let s = createGame('TEST', 7);
+    for (const h of ['bram', 'mus', 'gerda', 'aelwen']) s = applyCommand(s, { t: 'join', heroId: h, name: '', token: `tok-${h}` }).state;
+    s = applyCommand(s, { t: 'start', token: 'tok-bram' }).state;
+    s = applyCommand(s, { t: 'regie', token: 'tok-bram', actie: 'naar:scene:taverne_aankomst' }).state;
+    const st = s.verhaal!;
+    const alle = Object.values(st.telefoon).flat();
+    expect(alle.length).toBeGreaterThan(0);
+    expect(alle.every(b => !b.tekst.includes('>>'))).toBe(true);
+    expect(st.notities?.bram).toContain('Fireheart gestolen. The Fox weet meer: The Cracked Tankard.');
+  });
+});
