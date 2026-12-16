@@ -4,6 +4,8 @@ import { accountsAan, betaCode } from '@/lib/server/auth';
 import type { InfoMsg } from '@/lib/shared/net';
 
 export const dynamic = 'force-dynamic';
+// Een haperende database mag een functie niet 300 seconden vasthouden.
+export const maxDuration = 60;
 
 function lanIp(): string | null {
   for (const list of Object.values(networkInterfaces())) {

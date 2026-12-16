@@ -4,6 +4,8 @@ import { normCode } from '@/lib/server/rooms';
 import { accountsAan, NIET_INGELOGD, spelerUit, tokenHoortBij } from '@/lib/server/auth';
 
 export const dynamic = 'force-dynamic';
+// Een haperende database mag een functie niet 300 seconden vasthouden.
+export const maxDuration = 60;
 
 /** Geeft alleen het geheim van de held die bij dit token hoort. */
 export async function POST(req: Request, { params }: { params: Promise<{ code: string }> }) {
