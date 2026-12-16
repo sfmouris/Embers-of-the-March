@@ -101,3 +101,44 @@ describe('verhaal avond 1', () => {
     expect(JSON.parse(JSON.stringify(r.s))).toEqual(r.s);
   });
 });
+
+describe('gastheer kiest een scène', () => {
+  it('springt naar een gevecht en daarna verder met het verhaal', () => {
+    let s = lobby();
+    s = run(s, { t: 'start', token: host(s) });
+    s = run(s, { t: 'regie', token: host(s), actie: 'naar:gevecht:smidswijk' });
+    expect(s.phase).toBe('gevecht');
+    expect(s.sceneId).toBe('smidswijk');
+    s = run(s, { t: 'regie', token: host(s), actie: 'winnen' });
+    s = run(s, { t: 'verhaal', token: host(s), actie: { soort: 'verder' } });
+    expect(s.phase).toBe('verhaal');
+    expect(s.verhaal!.scene).not.toBe('lobby');
+  });
+  it('springt naar een verhaalscène', () => {
+    let s = lobby();
+    s = run(s, { t: 'start', token: host(s) });
+    s = run(s, { t: 'regie', token: host(s), actie: 'naar:scene:knekelhof' });
+    expect(s.phase).toBe('verhaal');
+    expect(s.verhaal!.scene).toBe('knekelhof');
+  });
+  it('gevecht diep in een tak (sterrentoren): daarna niet opnieuw vanaf het begin', () => {
+    let s = lobby();
+    s = run(s, { t: 'start', token: host(s) });
+    s = run(s, { t: 'regie', token: host(s), actie: 'naar:gevecht:sterrentoren' });
+    expect(s.phase).toBe('gevecht');
+    expect(s.verhaal!.stack[0].i).toBeGreaterThan(0);
+  });
+  it('weg uit een lopend gevecht: speelveld leeg, leven blijft zoals het was', () => {
+    let s = lobby();
+    s = run(s, { t: 'start', token: host(s) });
+    s = run(s, { t: 'regie', token: host(s), actie: 'naar:gevecht:smidswijk' });
+    const bram = s.units.find(u => u.id === 'bram')!;
+    bram.hp = 3;
+    s = run(s, { t: 'regie', token: host(s), actie: 'naar:scene:knekelhof' });
+    expect(s.phase).toBe('verhaal');
+    expect(s.units).toEqual([]);
+    expect(s.fire).toEqual([]);
+    expect(s.activeHeroId).toBeNull();
+    expect(s.verhaal!.hp.bram).toBe(3);
+  });
+});

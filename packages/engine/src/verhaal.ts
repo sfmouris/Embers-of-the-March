@@ -107,6 +107,7 @@ function vertel(ctx: Ctx, regels: Any[]) {
     let nieuw: { rol: string } | undefined;
     if (p) {
       const st = v(ctx.s);
+      inBeeld(ctx.s, p.id);
       const ontmoet = (st.ontmoet ??= []);
       if (!ontmoet.some(o => o.id === p.id)) {
         ontmoet.push({ id: p.id, naam: p.naam, rol: p.rol });
@@ -115,6 +116,13 @@ function vertel(ctx: Ctx, regels: Any[]) {
     }
     emit(ctx, { t: 'narrate', spreker: naamVan(ctx.s, r.spreker), wie, nieuw, tekst: tekst(ctx.s, r.tekst) });
   }
+}
+
+/** Zet een personage in beeld op het grote scherm (tot de volgende scène). */
+function inBeeld(s: GameState, id: string) {
+  const st = v(s);
+  const lijst = (st.aanwezig ??= []);
+  if (!lijst.includes(id)) lijst.push(id);
 }
 
 function maxHp(h: string) {
@@ -130,7 +138,7 @@ function pasLevenAan(ctx: Ctx, wie: string, hoeveel: string) {
     const nu = st.hp[h] ?? maxHp(h);
     st.hp[h] = Math.max(1, Math.min(maxHp(h), nu + (neg ? -worp : worp)));
   }
-  emit(ctx, { t: 'toast', tekst: neg ? `${worp} damage. Au.` : `${worp} HP terug.` });
+  emit(ctx, { t: 'toast', tekst: neg ? `${worp} schade. Au.` : `${worp} HP terug.` });
 }
 
 // ---------------------------------------------------------------- scènes en stappen
@@ -145,8 +153,10 @@ function naarScene(s: GameState, id: string) {
   st.aanvoerder = kiesAanvoerder(s, sc.aanvoerder);
   st.stack = [{ ref: `scene:${id}/stappen`, i: 0 }];
   st.wacht = null;
+  st.aanwezig = [];
   // Scène zonder eigen stap (zoals het einde): de oude stap verdwijnt, de hoofdopdracht ook.
   st.quest = sc.quest ? { hoofd: sc.quest.hoofd ?? st.quest?.hoofd, stap: sc.quest.stap } : undefined;
+  if (sc.samenvatting) bericht(s, 'allen', `Waar staan we? ${sc.samenvatting}`);
 }
 
 /** Eerste zin: het nevendoel in het draaiboek bevat ook regeluitleg. */
@@ -207,6 +217,9 @@ function spring(ctx: Ctx, sp: Sprong): boolean {
   return false;
 }
 
+/** Gevecht en de verhaalscène waar het in zit (voor "Ga naar gevecht" in het gastheermenu). */
+const GEVECHT_SCENE: Record<string, string> = { proloog_markt: 'proloog', taverne: 'taverne_aankomst' };
+
 function begin(ctx: Ctx, id: string) {
   const s = ctx.s;
   const st = v(s);
@@ -228,7 +241,7 @@ function voerUit(ctx: Ctx, stap: Any, pad: string, frame: Frame): void {
     if (UITLEG_OVERSLAAN.has(stap.uitleg)) return;
     const u = data.uitleg.find(x => x.id === stap.uitleg);
     if (!u) return;
-    emit(ctx, { t: 'narrate', tekst: tekst(s, u.beamer) });
+    // De beamer-regel in het draaiboek beschrijft het beeld, het is geen verteltekst. Alleen de telefoon krijgt uitleg.
     bericht(s, 'allen', `${u.titel}: ${u.telefoon}`);
   } else if (stap.gesprek) {
     const g = data.gesprekken.find(x => x.id === stap.gesprek)!;
@@ -389,6 +402,7 @@ function knoop(ctx: Ctx, gesprekId: string, knoopId: string, wie: string) {
       .filter(x => voorwaarde(s, x.a.voorwaarde));
     if (antwoorden.length) {
       const met = data.personages.find(x => x.id === g.met)?.naam ?? g.met;
+      if (data.personages.some(x => x.id === g.met)) inBeeld(s, g.met);
       st.wacht = {
         t: 'gesprek', id: g.id, met, knoop: knoopId, wie,
         antwoorden: antwoorden.map(x => ({ i: x.i, tekst: tekst(s, x.a.tekst), ...(x.a.proef ? { proef: `${x.a.proef.vaardigheid} DC ${x.a.proef.dc}` } : {}) })),
@@ -463,21 +477,8 @@ function raadselCheck(ctx: Ctx, w: Extract<Wacht, { t: 'raadsel' }>, forceer = f
 
 // ---------------------------------------------------------------- na een gevecht
 
-function naGevecht(ctx: Ctx) {
-  const s = ctx.s;
-  const st = v(s);
-  const id = st.gevecht!;
-  const gewonnen = s.afloop?.result === 'gewonnen';
-  for (const u of s.units) if (u.side === 'held') st.hp[u.id] = Math.max(1, u.hp);
-  // Uitkomst van het gevecht naar verhaalvlaggen.
-  for (const [f, aan] of Object.entries(s.flags)) if (aan && f !== 'voordeel_r1') st.vlaggen[f] = true;
-  if (id === 'taverne') {
-    if (s.flags.brand_geblust) st.vlaggen.taverne_brand_geblust = true;
-    if (!s.flags.devos_leeft) st.vlaggen.vos_dood = true;
-    st.vlaggen.weet_kaarsengilde = true;
-  }
-  st.gevecht = undefined;
-  if (st.quest) { delete st.quest.doel; delete st.quest.neven; }
+/** Speelveld leeg na een gevecht (of als de gastheer er middenin weggaat). */
+function ruimGevechtOp(s: GameState) {
   s.phase = 'verhaal';
   s.afloop = undefined;
   s.units = [];
@@ -487,6 +488,32 @@ function naGevecht(ctx: Ctx) {
   s.activeId = null;
   s.order = [];
   s.initWacht = false;
+}
+
+/** Zit gevecht `id` ergens in deze stap, ook diep in een keuze of tak? */
+function bevatGevecht(x: unknown, id: string): boolean {
+  if (Array.isArray(x)) return x.some(y => bevatGevecht(y, id));
+  if (x && typeof x === 'object') return (x as Any).gevecht === id || Object.values(x).some(y => bevatGevecht(y, id));
+  return false;
+}
+
+function naGevecht(ctx: Ctx) {
+  const s = ctx.s;
+  const st = v(s);
+  const id = st.gevecht!;
+  const gewonnen = s.afloop?.result === 'gewonnen';
+  // Leven gaat mee naar het volgende gevecht, maar na een gevecht heb je altijd minstens de helft terug.
+  for (const u of s.units) if (u.side === 'held') st.hp[u.id] = Math.max(Math.ceil(u.maxHp / 2), u.hp);
+  // Uitkomst van het gevecht naar verhaalvlaggen.
+  for (const [f, aan] of Object.entries(s.flags)) if (aan && f !== 'voordeel_r1') st.vlaggen[f] = true;
+  if (id === 'taverne') {
+    if (s.flags.brand_geblust) st.vlaggen.taverne_brand_geblust = true;
+    if (!s.flags.devos_leeft) st.vlaggen.vos_dood = true;
+    st.vlaggen.weet_kaarsengilde = true;
+  }
+  st.gevecht = undefined;
+  if (st.quest) { delete st.quest.doel; delete st.quest.neven; }
+  ruimGevechtOp(s);
   // Tekst na afloop kwam al uit het gevecht; uit het draaiboek alleen de rest.
   st.stack.push({ ref: `gevecht:${id}/${gewonnen ? 'winst' : 'verlies'}`, i: 0, zonderVertel: true });
   loop(ctx);
@@ -590,6 +617,33 @@ export function installeerVerhaal() {
           break;
         }
       }
+      loop(ctx);
+    },
+    naar(ctx, id, gevecht) {
+      const s = ctx.s;
+      s.verhaal ??= nieuwVerhaal(s);
+      const st = v(s);
+      // Weg uit een lopend gevecht: leven blijft zoals het nu is (minstens 1), het speelveld gaat leeg.
+      for (const u of s.units) if (u.side === 'held') st.hp[u.id] = Math.max(1, u.hp);
+      st.klaar = false;
+      st.gevecht = undefined;
+      ruimGevechtOp(s);
+      if (gevecht) {
+        if (!data.gevechten.some(g => g.id === id)) throw new GameError('Dat gevecht bestaat niet.');
+        const sc = GEVECHT_SCENE[id] ?? id;
+        if (data.scenes.some(x => x.id === sc)) {
+          naarScene(s, sc);
+          // Na het gevecht gaat het verhaal verder met de stap erna, niet opnieuw vanaf het begin van de scène.
+          const i = (root('scene', sc).stappen as Any[]).findIndex(x => bevatGevecht(x, id));
+          if (i >= 0) st.stack[0].i = i + 1;
+        }
+        s.phase = 'verhaal';
+        begin(ctx, id);
+        return;
+      }
+      if (!data.scenes.some(x => x.id === id)) throw new GameError('Die scène bestaat niet.');
+      naarScene(s, id);
+      emit(ctx, { t: 'toast', tekst: `Naar ${st.titel}.` });
       loop(ctx);
     },
     overslaan(ctx) {

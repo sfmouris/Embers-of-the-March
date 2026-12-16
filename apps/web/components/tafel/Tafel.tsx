@@ -9,19 +9,10 @@ import { useRoom } from '@/lib/client/useRoom';
 import type { CursorMsg, PublicState } from '@/lib/shared/net';
 import type { Stage } from './pixi/stage';
 import { VerhaalBeeld } from './VerhaalBeeld';
-import { portretSpreker, portretVoor } from '@/lib/client/tokens';
+import { Verteller, typeDuur, type Narration } from './Verteller';
+import { portretVoor } from '@/lib/client/tokens';
 import { questVan } from '../Quest';
 
-interface Narration {
-  id: number;
-  spreker?: string;
-  wie?: string;
-  nieuw?: { rol: string };
-  tekst: string;
-  shown: number;
-  /** Hoe lang deze tekst in beeld blijft (gelijk aan de tijd die de server rekent) */
-  ms: number;
-}
 
 const CORNERS: Corner[] = ['linksboven', 'rechtsboven', 'linksonder', 'rechtsonder'];
 
@@ -43,14 +34,31 @@ export default function Tafel({ code }: { code: string }) {
   const [geluidAan, setGeluidAan] = useState(false);
   /** Initiative-worpen die nog over het scherm rollen: het getal pas tonen als de steen ligt */
   const [initRolt, setInitRolt] = useState<string[]>([]);
+  /** Personages die nog gaan spreken maar nog niet op het scherm aan de beurt waren: die staan nog niet op de kaart. */
+  const [komtNog, setKomtNog] = useState<string[]>([]);
 
   const onEvents = useCallback((events: GameEvent[], state: PublicState) => {
     const rollen = events.filter(e => e.t === 'roll' && e.kind === 'initiatief').map(e => (e as Extract<GameEvent, { t: 'roll' }>).unitId);
     if (rollen.length) setInitRolt(r => [...r, ...rollen]);
+    const sprekers = events.flatMap(e => (e.t === 'narrate' && e.wie ? [e.wie] : []));
+    if (sprekers.length) setKomtNog(k => [...k, ...sprekers]);
+    // HP-balken houden de oude waarde tot de treffer echt te zien is (damage/heal-event), daarna volgt de stand.
+    const oud = stateRef.current;
+    if (oud && events.some(e => e.t === 'damage' || e.t === 'heal')) {
+      setHpOverride(o => {
+        const n = { ...o };
+        for (const u of oud.units) if (n[u.id] === undefined) n[u.id] = u.hp;
+        return n;
+      });
+    }
     if (stageRef.current) stageRef.current.play(events, state);
     else pendingRef.current.push({ events, state });
   }, []);
-  const onCursor = useCallback((c: CursorMsg) => stageRef.current?.cursor(c), []);
+  const onCursor = useCallback((c: CursorMsg) => {
+    // De gastheer test vanaf zijn telefoon of het geluid via de tv/Chromecast komt.
+    if (c.mode === 'geluidtest') return void geluid.speel('natuurlijk-20');
+    stageRef.current?.cursor(c);
+  }, []);
   const room = useRoom(code, { onEvents, onCursor });
   const { state, info } = room;
   stateRef.current = state;
@@ -67,10 +75,12 @@ export default function Tafel({ code }: { code: string }) {
       await st.init(hostRef.current!, sceneId);
       if (!alive) return st.destroy();
       stageRef.current = st;
+      st.setCasten(!!stateRef.current?.settings.casten);
       st.onEvent = e => handleEvent(e);
       st.leesTot = () => stateRef.current?.gelezen ?? Infinity;
       st.onIdle = () => {
         setHpOverride({});
+        setKomtNog([]);
         if (stateRef.current?.phase === 'afloop') setShowEnd(true);
       };
       if (stateRef.current) st.sync(stateRef.current);
@@ -84,6 +94,11 @@ export default function Tafel({ code }: { code: string }) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sceneId]);
+
+  const casten = !!state?.settings.casten;
+  useEffect(() => {
+    if (stageReady) stageRef.current?.setCasten(casten);
+  }, [casten, stageReady]);
 
   useEffect(() => {
     if (state && stageRef.current && !stageRef.current.busy) stageRef.current.sync(state);
@@ -139,16 +154,17 @@ export default function Tafel({ code }: { code: string }) {
         }
         break;
       case 'narrate':
-        setNarr({ id: e.seq, spreker: e.spreker, wie: e.wie, nieuw: e.nieuw, tekst: e.tekst, shown: 0, ms: eventMs(e) });
-        // Brabbelstem zolang de tekst uittypt (zelfde tempo als het uittypen hieronder).
-        if (stateRef.current?.settings.stem !== false) {
-          const stap = Math.max(12, Math.min(40, (eventMs(e) * 0.55) / e.tekst.length));
-          geluid.brabbel(e.wie ?? e.spreker, e.tekst.length, stap * e.tekst.length);
+        setNarr({ id: e.seq, spreker: e.spreker, wie: e.wie, nieuw: e.nieuw, tekst: e.tekst });
+        if (e.wie) {
+          const wie = e.wie;
+          setKomtNog(k => { const i = k.indexOf(wie); return i < 0 ? k : [...k.slice(0, i), ...k.slice(i + 1)]; });
         }
+        // Brabbelstem zolang de tekst uittypt.
+        if (stateRef.current?.settings.stem !== false) geluid.brabbel(e.wie ?? e.spreker, e.tekst.length, typeDuur(e.tekst));
         break;
       case 'phase':
         setGevechtLoopt(true);
-        setBanner({ id: e.seq, text: `Round ${e.round}`, sub: 'Volg de volgorde bovenaan.' });
+        setBanner({ id: e.seq, text: `Ronde ${e.round}`, sub: 'Volg de volgorde bovenaan.' });
         break;
       case 'damage':
       case 'heal':
@@ -171,19 +187,35 @@ export default function Tafel({ code }: { code: string }) {
     }
   };
 
-  // Typemachine voor de verteller
-  useEffect(() => {
-    if (!narr || narr.shown >= narr.tekst.length) return;
-    const step = Math.max(12, Math.min(40, (narr.ms * 0.55) / narr.tekst.length));
-    const t = setTimeout(() => setNarr(n => (n && n.id === narr.id ? { ...n, shown: Math.min(n.tekst.length, n.shown + 1) } : n)), step);
-    return () => clearTimeout(t);
-  }, [narr]);
   // Tafel net geopend of herladen: toon de verteltekst die nog op de gastheer wacht.
   const eersteOngelezen = state ? ongelezen(state)[0] : undefined;
   useEffect(() => {
     if (!eersteOngelezen || stageRef.current?.busy) return;
-    setNarr(n => (n && n.id >= eersteOngelezen.seq ? n : { id: eersteOngelezen.seq, spreker: eersteOngelezen.spreker, wie: eersteOngelezen.wie, nieuw: eersteOngelezen.nieuw, tekst: eersteOngelezen.tekst, shown: eersteOngelezen.tekst.length, ms: 0 }));
+    setNarr(n => (n && n.id >= eersteOngelezen.seq ? n : { id: eersteOngelezen.seq, spreker: eersteOngelezen.spreker, wie: eersteOngelezen.wie, nieuw: eersteOngelezen.nieuw, tekst: eersteOngelezen.tekst, direct: true }));
   }, [eersteOngelezen]);
+
+  // Seintje aan de telefoons: welke verteltekst staat helemaal in beeld en speelt de tafel nog.
+  // Verder op de telefoon van de gastheer werkt pas als de tv zover is.
+  const getoondRef = useRef(0);
+  const narrKlaar = useCallback((id: number) => { getoondRef.current = Math.max(getoondRef.current, id); }, []);
+  const sendSein = room.sendCursor;
+  useEffect(() => {
+    let vorige = '';
+    let laatst = 0;
+    const t = setInterval(() => {
+      // Zonder speelveld (laden, of WebGL werkt niet) houdt de tafel niemand tegen.
+      const bezig = !!stageRef.current?.busy;
+      const msg = { heroId: '@tafel' as const, mode: 'tafel' as const, getoond: getoondRef.current, bezig };
+      const sleutel = `${msg.getoond}:${msg.bezig}`;
+      const nu = performance.now();
+      if (sleutel !== vorige || nu - laatst > 2000) {
+        vorige = sleutel;
+        laatst = nu;
+        sendSein(msg);
+      }
+    }, 200);
+    return () => clearInterval(t);
+  }, [sendSein]);
 
   // Verteltekst verdwijnt pas als de gastheer verder klikt (of als er nieuwe tekst komt).
   const gelezen = state?.gelezen;
@@ -227,7 +259,7 @@ export default function Tafel({ code }: { code: string }) {
   const beurtTekst = state.phase !== 'gevecht' ? '' : state.initWacht ? 'Gooi Initiative' : nu ? `${nu.short} aan zet` : actief ? `${actief.short} aan zet` : '';
 
   return (
-    <div className={`tafel ${tv ? 'tv' : 'beamer'} ${state.phase === 'gevecht' || state.phase === 'afloop' ? 'met-stroken' : ''}`}>
+    <div className={`tafel ${tv ? 'tv' : 'beamer'} ${state.settings.casten ? 'casten' : ''} ${state.phase === 'gevecht' || state.phase === 'afloop' ? 'met-stroken' : ''}`}>
       <div ref={hostRef} className="tafel-canvas" />
       {!stageReady && <div className="tafel-laden">De taverne wordt opgebouwd...</div>}
 
@@ -271,7 +303,7 @@ export default function Tafel({ code }: { code: string }) {
                 <div>
                   <b>{held.naam}</b>
                   <span>{held.klasse}</span>
-                  <em>{p?.vrij ? `Wacht op ${p.name}` : p ? `${p.name}${p.host ? ' (gastheer)' : ''}` : 'Nog vrij'}</em>
+                  <em>{p?.vrij ? `Wacht op ${p.name}` : p ? `${p.name}${p.host ? ' (gastheer)' : ''}${p.klaar ? ' ✓' : ' · leest zijn held'}` : 'Nog vrij'}</em>
                 </div>
               </div>
             );
@@ -279,7 +311,7 @@ export default function Tafel({ code }: { code: string }) {
         </div>
       )}
 
-      {state.phase === 'verhaal' && state.verhaal && !state.gestopt && !terug && <VerhaalBeeld state={state} />}
+      {state.phase === 'verhaal' && state.verhaal && !state.gestopt && !terug && <VerhaalBeeld state={state} spreekt={narr?.wie} verborgen={komtNog} />}
 
       {(state.phase === 'gevecht' || state.phase === 'afloop') && (
         <>
@@ -292,7 +324,7 @@ export default function Tafel({ code }: { code: string }) {
             };
             const midden = (
               <div className="strook-midden">
-                <span className="strook-ronde">{state.phase === 'gevecht' && state.round > 0 ? `Round ${state.round}` : scene.naam}</span>
+                <span className="strook-ronde">{state.phase === 'gevecht' && state.round > 0 ? `Ronde ${state.round}` : scene.naam}</span>
                 <span className="strook-beurt">{beurtTekst}</span>
                 {quest?.doel && <span className="strook-quest">{quest.doel}</span>}
                 <span className="strook-doelen">
@@ -335,19 +367,7 @@ export default function Tafel({ code }: { code: string }) {
         </div>
       )}
 
-      {narr && (
-        <div key={narr.id} className={`verteller ${narr.nieuw ? 'onthul' : ''} ${portretSpreker(narr.wie, narr.spreker) ? 'met-portret' : ''}`}>
-          {portretSpreker(narr.wie, narr.spreker) && (
-            <div className="vt-portret">
-              <img src={portretSpreker(narr.wie, narr.spreker)!} alt="" />
-              {narr.nieuw && <div className="vt-onthul"><b>{narr.spreker}</b><span>{narr.nieuw.rol}</span></div>}
-            </div>
-          )}
-          {narr.spreker && <div className="spreker">{narr.spreker}</div>}
-          <div className="verteller-tekst">{narr.tekst.slice(0, narr.shown)}<span className="rest">{narr.tekst.slice(narr.shown)}</span></div>
-          {narr.shown >= narr.tekst.length && (state.gelezen ?? Infinity) < narr.id && <div className="verteller-verder" aria-hidden>▼</div>}
-        </div>
-      )}
+      {narr && <Verteller key={narr.id} narr={narr} wachtOpVerder={(state.gelezen ?? Infinity) < narr.id} onKlaar={narrKlaar} />}
 
       {showEnd && state.afloop && (
         <div className={`afloop ${state.afloop.result}`}>

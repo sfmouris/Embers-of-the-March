@@ -44,6 +44,8 @@ export interface VerhaalHook {
   start(ctx: Ctx): void;
   command(ctx: Ctx, heroId: string, actie: VerhaalActie, host: boolean): void;
   overslaan(ctx: Ctx): void;
+  /** Gastheer springt naar een scène (verhaal) of meteen naar een gevecht. */
+  naar(ctx: Ctx, id: string, gevecht: boolean): void;
 }
 let verhaalHook: VerhaalHook | null = null;
 export function setVerhaalHook(h: VerhaalHook | null) {
@@ -187,6 +189,11 @@ function handle(ctx: Ctx, cmd: Command) {
   const { s } = ctx;
   if (s.gestopt) throw new GameError('Deze avond is opgeslagen. Ga verder via "Verder spelen" bij het maken van een tafel.');
   switch (cmd.t) {
+    case 'klaar': {
+      const p = s.players.find(x => x.heroId === heroOf(s, cmd.token));
+      if (p) p.klaar = cmd.klaar !== false;
+      return;
+    }
     case 'join': {
       const known = s.secret.tokens[cmd.token];
       const vrij = s.players.find(p => p.heroId === cmd.heroId && p.vrij);
@@ -399,6 +406,9 @@ function startScene(ctx: Ctx) {
   s.init = {};
   s.initWacht = true;
   for (const t of scene.intro) emit(ctx, { t: 'narrate', spreker: t.spreker, tekst: t.tekst });
+  // Gewond uit een eerder gevecht of een val: zeg het hardop, zodat niemand denkt dat het een fout is.
+  const gewond = s.units.filter(u => u.side === 'held' && u.hp < u.maxHp);
+  if (gewond.length) emit(ctx, { t: 'toast', tekst: `Nog gewond van eerder: ${gewond.map(u => `${u.short} ${u.hp}/${u.maxHp} HP`).join(', ')}.` });
   if (s.fire.length) emit(ctx, { t: 'fire', add: s.fire.map(unkey), remove: [] });
   // Vijanden gooien meteen, één worp per soort (SRD 5.2.1). De helden gooien zelf op hun telefoon.
   rolVijanden(ctx);
@@ -642,6 +652,14 @@ function winNu(ctx: Ctx) {
 
 function regie(ctx: Ctx, actie: RegieActie) {
   const { s } = ctx;
+  if (actie.startsWith('naar:')) {
+    if (!verhaalHook) throw new GameError('Scène kiezen kan alleen met het verhaal.');
+    const [, soort, id] = actie.split(':');
+    // Wat nog op Verder wachtte, vervalt.
+    s.gelezen = s.seq;
+    verhaalHook.naar(ctx, id, soort === 'gevecht');
+    return;
+  }
   if (actie === 'overslaan') {
     if (!verhaalHook || !s.verhaal) throw new GameError('Er is niets om over te slaan.');
     verhaalHook.overslaan(ctx);
@@ -651,6 +669,11 @@ function regie(ctx: Ctx, actie: RegieActie) {
     s.bewaard = true;
     s.gestopt = true;
     emit(ctx, { t: 'toast', tekst: 'De avond is opgeslagen. Tot de volgende keer!' });
+    return;
+  }
+  if (actie === 'casten') {
+    s.settings.casten = !s.settings.casten;
+    emit(ctx, { t: 'toast', tekst: s.settings.casten ? 'Casten aan: het grote scherm tekent lichter.' : 'Casten uit: volle kwaliteit.' });
     return;
   }
   if (actie === 'scherm') {
@@ -902,7 +925,7 @@ function heroAttack(ctx: Ctx, u: Unit, target: Unit, v: Vaardigheid, thr?: Throw
       if (extra.length) u.turn.sneak = true;
       const d = rollDice(v.schade.dobbel, rand, { crit, extra });
       let amount = d.total;
-      let label2 = `${v.naam}: damage${extra.length ? ' + Sneak Attack' : ''}${crit ? ' (critical hit)' : ''}`;
+      let label2 = `${v.naam}: schade${extra.length ? ' + Sneak Attack' : ''}${crit ? ' (Critical hit)' : ''}`;
       if (!hit) {
         amount = Math.floor(d.total / 2);
         label2 = `${v.naam}: miss, toch de helft`;
@@ -924,7 +947,7 @@ function heroSaveSpell(ctx: Ctx, u: Unit, targets: Unit[], v: Vaardigheid, thr: 
   }
   // Eén schadeworp voor iedereen, zoals in 5e. De speler gooit die.
   const d = rollDice(v.schade.dobbel, rand);
-  emit(ctx, { t: 'roll', unitId: u.id, kind: 'schade', label: `${v.naam}: damage`, dice: d.dice, bonus: d.bonus, total: d.total, throw: thr });
+  emit(ctx, { t: 'roll', unitId: u.id, kind: 'schade', label: `${v.naam}: schade`, dice: d.dice, bonus: d.bonus, total: d.total, throw: thr });
   u.lastRoll = { label: v.naam, natural: d.total, total: d.total };
   for (const target of targets) {
     const bonus = saveBonus(target, v.redding.stat);

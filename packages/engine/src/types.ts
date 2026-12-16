@@ -60,6 +60,8 @@ export interface Player {
   corner: Corner;
   /** Na hervatten: de held wacht tot een telefoon hem terugneemt. */
   vrij?: boolean;
+  /** Heeft de introductie van zijn held gelezen (lobby) */
+  klaar?: boolean;
 }
 
 export interface Throw {
@@ -151,6 +153,8 @@ export interface GameState {
     /** Volume muziek en effecten op het grote scherm, 0 (uit) tot 100. Ontbreekt in oude standen: zie GELUID_STANDAARD. */
     muziek?: number;
     effecten?: number;
+    /** Casten naar Chromecast: lichter beeld (lagere resolutie, 30 fps, minder deeltjes). */
+    casten?: boolean;
   };
   /** Hoe lang de beamer nog bezig is met de laatste reeks (ms), gezet door de server */
   busyMs: number;
@@ -179,6 +183,7 @@ export type Scherm = 'tafel' | 'tv';
 export type Command =
   | { t: 'join'; heroId: string; name: string; token: string; gastheer?: string }
   | { t: 'leave'; token: string }
+  | { t: 'klaar'; token: string; klaar?: boolean }
   | { t: 'start'; token: string }
   | { t: 'move'; token: string; to: Cell }
   | { t: 'ability'; token: string; abilityId: string; targetId?: string; point?: Cell; throw?: Throw }
@@ -238,11 +243,13 @@ export interface VerhaalStand {
   quest?: Quest;
   /** Personages die de groep al ontmoette, in volgorde van verschijnen */
   ontmoet?: { id: string; naam: string; rol: string }[];
+  /** Personages die in deze scène in beeld zijn (wie sprak of met wie je praat); leeg bij een nieuwe scène */
+  aanwezig?: string[];
 }
 
 export interface Quest { hoofd?: string; stap?: string; doel?: string; neven?: string }
 
-export type RegieActie = 'overslaan' | 'herstart' | 'winnen' | 'stem' | 'scherm' | 'lobby' | 'vijandbeurt' | 'opslaan' | 'muziek+' | 'muziek-' | 'effecten+' | 'effecten-' | 'initiatief';
+export type RegieActie = `naar:${string}` | 'overslaan' | 'herstart' | 'winnen' | 'stem' | 'scherm' | 'lobby' | 'vijandbeurt' | 'opslaan' | 'muziek+' | 'muziek-' | 'effecten+' | 'effecten-' | 'initiatief' | 'casten';
 
 /** Volume als een oude stand nog geen waarde heeft */
 export const GELUID_STANDAARD = { muziek: 40, effecten: 80 } as const;

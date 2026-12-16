@@ -16,25 +16,16 @@ stappen:
   - vfx: vfx.groot.zwart_met_sintel
   - wacht: 2
   - vertel:
-      - { spreker: verteller, tekst: "Luister.", toon: fluister }
-      - { spreker: verteller, tekst: "Tweehonderd jaar geleden vochten twee koningen om een vlakte waar niets groeide. Ze noemden het de Mark." }
-      - { spreker: verteller, tekst: "Ze vochten tot er geen soldaten meer waren om te sterven. En toen stonden de doden op, en vochten verder.", vfx: vfx.groot.asgrauwen_silhouetten }
-      - { spreker: verteller, tekst: "Grijs als as. Stil als sneeuw. Ze vergaten voor wie ze streden. Ze vergaten alleen niet hoe." }
-      - { spreker: verteller, tekst: "Op de plek waar de laatste koning viel, bouwden de overlevenden een stad. Kolvenmark. En in het hart van de stad staken ze een vuur aan.", vfx: vfx.groot.haard_ontsteekt }
-      - { spreker: verteller, tekst: "Zolang de Hearth brandt, blijven de doden buiten de muren. Tweehonderd jaar lang heeft hij niet één nacht gedoofd." }
-      - { spreker: verteller, tekst: "Vannacht wel." , toon: fluister }
+      - { spreker: verteller, tekst: "Tweehonderd jaar geleden vochten twee koningen om de Mark, tot de doden opstonden en verder vochten. Grijs als as. Ze vergaten voor wie, maar niet hoe.", vfx: vfx.groot.asgrauwen_silhouetten }
+      - { spreker: verteller, tekst: "Op die plek staat nu Kolvenmark. In het hart brandt de Hearth. Zolang hij brandt, blijven de doden buiten de muren. Hij doofde nooit. Vannacht wel.", vfx: vfx.groot.haard_ontsteekt }
   - wacht: 1
   - vfx: vfx.groot.titelkaart
-  - vertel:
-      - { spreker: verteller, tekst: "Embers of the March. Deel één. De Nacht van de Doofpot." }
 
   # --- Het feest. De markt vult de tafel. ---
   - vfx: vfx.overgang.perkament_brandt_weg
   - vertel:
-      - { spreker: verteller, tekst: "Het is Fire Night in Kolvenmark. De nacht waarin de stad haar Hearth opnieuw wijdt." }
-      - { spreker: verteller, tekst: "Overal lantaarns. Brood met honing. Kinderen met vlaggetjes van rood papier. Op de muren lopen de wachters hun rondes, maar zelfs zij kijken vaker naar binnen dan naar buiten." }
-      - { spreker: menigte, tekst: "“Vuur dat waakt, vuur dat blijft! Vuur dat waakt, vuur dat blijft!”", toon: zang }
-      - { spreker: verteller, tekst: "Tussen al die mensen staan er vier die vannacht niet zullen slapen. Ze weten het alleen nog niet." }
+      - { spreker: verteller, tekst: "Fire Night: de stad wijdt haar Hearth opnieuw. Lantaarns, honingbrood, kinderen met rode vlaggetjes. Tussen al die mensen staan er vier die vannacht niet zullen slapen." }
+      - { spreker: menigte, tekst: "“Vuur dat waakt, vuur dat blijft!”", toon: zang }
   # Elke held krijgt een eigen lichtbundel op tafel. Telefoon trilt bij jouw zin.
   - vertel:
       - { spreker: verteller, tekst: "Een oud-soldaat met een gedeukt schild. Ze noemen hem de man die wegliep bij Greybridge. Hij laat ze praten.", vfx: vfx.held.lichtbundel_bram }
@@ -51,7 +42,7 @@ stappen:
 
   # --- Kermis: oefenen met lopen en gooien. Alle vier tegelijk. ---
   - vertel:
-      - { spreker: verteller, tekst: "Tot middernacht is er kermis. Elke kraam heeft een spel, elk spel een prijs. Laat maar zien wat je kunt." }
+      - { spreker: verteller, tekst: "Tot middernacht is er kermis. Laat zien wat je kunt." }
   - uitleg: u_beweeg
   - uitleg: u_gooi
   # De vier kermisproeven lopen tegelijk. Elke held gooit één keer.
@@ -113,7 +104,6 @@ stappen:
 
   # --- De wijding. Gerda leest hardop voor. ---
   - vertel:
-      - { spreker: verteller, tekst: "Middernacht nadert. De klokken luiden. De menigte vormt een kring om de Hearth." }
       - { spreker: aldert, tekst: "“Burgers van Kolvenmark! Tweehonderd jaar! Tweehonderd jaar warmte, tweehonderd jaar veiligheid! Priesteres, als u zo vriendelijk wilt zijn.”" }
   - telefoon:
       gerda: "Jij wijdt de Hearth. Sta op en lees dit HARDOP voor aan tafel: “Vuur dat waakt, vuur dat blijft. Wie rust zoekt, vindt hier warmte. Wie kwaad wil, vindt hier licht.” Tik op 'Gelezen' als je klaar bent."
@@ -123,13 +113,11 @@ stappen:
   - wacht: 2
   - vfx: vfx.groot.haard_flakkert
   - vertel:
-      - { spreker: verteller, tekst: "De vlammen buigen naar haar toe. Even lijkt het of het vuur luistert." }
-      - { spreker: verteller, tekst: "Dan zakt het in elkaar." }
+      - { spreker: verteller, tekst: "De vlammen buigen naar Gerda toe, alsof het vuur luistert. Dan zakt het in elkaar." }
   - vfx: vfx.groot.haard_dooft
   - wacht: 3
   - vertel:
-      - { spreker: verteller, tekst: "Geen vuur. Geen licht. Alleen de maan, en een kring van duizend mensen die tegelijk hun adem inhouden.", toon: fluister }
-      - { spreker: verteller, tekst: "De kooi van zwart ijzer staat open. Het Fireheart is weg." }
+      - { spreker: verteller, tekst: "Duister. Duizend mensen houden hun adem in. De kooi van zwart ijzer staat open. Het Fireheart is weg.", toon: fluister }
       - { spreker: menigte, tekst: "“Het hart! Waar is het hart?”", toon: roep }
   - telefoon:
       mus: "De kooi staat open. Niet opengebroken. Open. Met een sleutel. Je maag draait om."
@@ -138,8 +126,7 @@ stappen:
       bram: "Je hand ligt al op je zwaard. Twaalf jaar wacht doet dat met je. Kijk naar de muren."
   - vfx: vfx.groot.mist_over_muur
   - vertel:
-      - { spreker: verteller, tekst: "Op de muren roept een wachter. Dan nog een. Over de kantelen kruipt mist. Grijs als as." }
-      - { spreker: verteller, tekst: "En uit de mist stappen vormen. Halfvergane soldaten, gemaakt van rook en oude woede. Ash Husks. De voorhoede van de doden." }
+      - { spreker: verteller, tekst: "Over de muur kruipt mist. Daaruit stappen halfvergane soldaten van rook en oude woede: Ash Husks, de voorhoede van de doden." }
       - { spreker: aldert, tekst: "“Wacht! Waar is de wacht?! Jullie daar, jullie hebben wapens! Doe iets!”", toon: roep }
   - uitleg: u_beurt
   - uitleg: u_kaart
@@ -147,8 +134,7 @@ stappen:
 
   # --- Na het oefengevecht ---
   - vertel:
-      - { spreker: verteller, tekst: "De laatste Ash Husk valt uiteen in een wolk stof. Op de muren hebben de wachters het overgenomen. Voor nu." }
-      - { spreker: verteller, tekst: "Burgemeester Freeblood komt naar jullie toe. Zijn ambtsketen hangt scheef. Zijn handen trillen." }
+      - { spreker: verteller, tekst: "De laatste Ash Husk valt uiteen in stof. Burgemeester Freeblood komt op jullie af, zijn ambtsketen scheef, zijn handen trillend." }
   - gesprek: g_aldert
   - benoem:
       id: groepsnaam
@@ -157,7 +143,7 @@ stappen:
       voorstellen: ["De Laatste Vonk", "De Nachtwacht", "Het Doofpotgezelschap", "De Vier van Fire Night"]
   - vertel:
       - { spreker: aldert, tekst: "“{naam:groepsnaam}! Dat is wat jullie zijn. Vind dat hart. Voor de zon opkomt.”" }
-      - { spreker: verteller, tekst: "Boven de muur hangt de maan op het hoogste punt. Middernacht. Nog zes uur tot zonsopgang.", vfx: vfx.sfeer.maan_middernacht }
+      - { spreker: verteller, tekst: "Middernacht. Nog zes uur tot zonsopgang.", vfx: vfx.sfeer.maan_middernacht }
   - uitleg: u_stem
   - keuze:
       id: proloog_route

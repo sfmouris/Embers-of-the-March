@@ -1,6 +1,6 @@
 import { mem } from '@/lib/server/memoryStore';
 import { normCode } from '@/lib/server/rooms';
-import type { CursorMsg, StateMsg } from '@/lib/shared/net';
+import type { KanaalMsg, StateMsg } from '@/lib/shared/net';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -21,7 +21,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ code: st
         }
       };
       const onState = (m: StateMsg) => send('state', m);
-      const onCursor = (m: CursorMsg) => send('cursor', m);
+      const onCursor = (m: KanaalMsg) => send('cursor', m);
       bus.on(`state:${code}`, onState);
       bus.on(`cursor:${code}`, onCursor);
       const ping = setInterval(() => send('ping', Date.now()), 15000);

@@ -5,17 +5,15 @@ start: begin
 knopen:
   begin:
     regels:
-      - { spreker: verteller, tekst: "The Fox kruipt onder de trap vandaan. Zijn mooie jas zit onder het roet. Hij klopt het af, alsof dat nu het belangrijkste is." }
-      - { spreker: vos, tekst: "“Mijn redders. Mijn helden. Ik heb altijd gezegd dat deze stad helden nodig had. Echt, vraag het iedereen.”" }
-      - { spreker: vos, tekst: "“Jullie willen weten wat ik weet. Natuurlijk. Alles. Voor een kleine vergoeding.”" }
+      - { spreker: verteller, tekst: "The Fox kruipt onder de trap vandaan en klopt het roet van zijn mooie jas." }
+      - { spreker: vos, tekst: "“Mijn redders! Jullie willen weten wat ik weet. Natuurlijk. Alles. Voor een kleine vergoeding.”" }
     antwoorden:
       - { tekst: "“We hebben net je leven gered. Dat is de vergoeding.”", proef: { vaardigheid: overtuigen, dc: 10, gelukt: praat, mislukt: zeurt } }
       - { tekst: "“Praat, of we laten je hier voor de volgende ploeg.”", proef: { vaardigheid: intimideren, dc: 12, gelukt: praat_bang, mislukt: zeurt } }
       - { tekst: "“Hier. Tien zilver. Praat.”", gevolgen: [{ vlag: vos_betaald }], naar: praat }
   zeurt:
     regels:
-      - { spreker: vos, tekst: "“Nee, nee, zo werkt het niet. Ik ben een zakenman. Ik heb onkosten. Mijn jas, bijvoorbeeld.”" }
-      - { spreker: verteller, tekst: "Buiten roept iemand. De mist komt dichterbij. Er is geen tijd om te onderhandelen." }
+      - { spreker: vos, tekst: "“Nee, nee. Ik ben een zakenman. Ik heb onkosten. Mijn jas, bijvoorbeeld.”" }
     gevolgen: [{ tijd: 10 }]
     antwoorden:
       - { tekst: "“Goed. Tien zilver.”", gevolgen: [{ vlag: vos_betaald }], naar: praat }
@@ -31,9 +29,8 @@ knopen:
     naar: praat
   praat:
     regels:
-      - { spreker: vos, tekst: "“Twee dagen geleden kwam er een vrouw bij mij. Mooi kleed, groen. Handen die naar honing ruiken. Ze had een wasafdruk van een sleutel.”" }
-      - { spreker: vos, tekst: "“Ik ken iemand die sloten doet. De beste van de stad. Ik heb de klus doorgegeven. De sleutel ging terug naar haar man. Een soldaat. Ik heb er een mooie korting voor gekregen.”" }
-      - { spreker: vos, tekst: "“Die vrouw was Ysolde Chandler. Meesteres van het Chandlers' Guild. En haar soldaat was die oude kapitein die bij de smeden zit.”" }
+      - { spreker: vos, tekst: "“Twee dagen geleden kwam Ysolde Chandler bij mij, meesteres van het Chandlers' Guild. Met een wasafdruk van een sleutel.”" }
+      - { spreker: vos, tekst: "“Ik gaf de klus door aan de beste slotenmaker van de stad. De sleutel ging naar haar soldaat, die oude kapitein bij de smeden.”" }
     gevolgen: [{ vlag: weet_kaarsengilde }, { vlag: sleutel_bij_roet }]
     telefoon:
       mus: "Hij heeft het over jou. “Iemand die sloten doet.” Hij kijkt je niet aan. Nog niet. De sleutel is bij Soot, in de Smidswijk. Als je hem daar terugpakt, weet niemand het ooit."
@@ -44,8 +41,8 @@ knopen:
       - { tekst: "“Waar is het hart nu?”", naar: waar }
   wie_sleutel:
     regels:
-      - { spreker: vos, tekst: "“Dat, mijn vrienden, is een beroepsgeheim. Een heler die zijn mensen noemt, is een dode heler.”" }
-      - { spreker: verteller, tekst: "Hij kijkt even, heel kort, naar Sparrow. Dan weer weg." }
+      - { spreker: vos, tekst: "“Beroepsgeheim. Een heler die zijn mensen noemt, is een dode heler.”" }
+      - { spreker: verteller, tekst: "Hij kijkt heel kort naar Sparrow." }
     telefoon:
       mus: "Hij keek naar je. Zag iemand dat? Je kunt hem nu tegenhouden voor hij meer zegt. Of niet."
       gerda: "The Fox keek even naar Sparrow. Heel even."
@@ -73,8 +70,7 @@ knopen:
       - { tekst: "“Waarom wil Ysolde het hart?”", naar: waarom }
   waarom:
     regels:
-      - { spreker: vos, tekst: "“Ik weet het niet precies. Ze zei één ding toen ze betaalde. Dat ze 'haar familie naar huis bracht'.”" }
-      - { spreker: vos, tekst: "“En dat de Hearth 'niet op hout brandt'. Wat dat ook betekent. Alles brandt op hout.”" }
+      - { spreker: vos, tekst: "“Ze zei dat ze 'haar familie naar huis bracht'. En dat de Hearth 'niet op hout brandt'. Alles brandt op hout, toch?”" }
     telefoon:
       gerda: "Niet op hout. Het gefluister. De namen. Je wilt er niet aan denken waar het vuur dan wel op brandt."
       aelwen: "Corvin zei ooit hetzelfde. “Een vuur dat tweehonderd jaar brandt, brandt niet op hout. Het brandt op iets wat niet opraakt.”"
@@ -83,8 +79,7 @@ knopen:
       - { tekst: "“Waar is het hart nu?”", naar: waar }
   waar:
     regels:
-      - { spreker: vos, tekst: "“Onder de stad. Waar anders? De oude Sintelgrot. Alleen de smeden hebben de sleutel van de grote poort.”" }
-      - { spreker: vos, tekst: "“Wil je daar binnen zonder sleutel, dan moet je door het riool. En in het riool woont het Guild.”" }
-      - { spreker: vos, tekst: "“Nog één ding, gratis. Ysolde heeft het niet alleen gedaan. Ze heeft iets meegenomen uit het Knekelhof. En uit de toren van die magiër. Als je haar wilt tegenhouden, zou ik daar ook kijken.”" }
+      - { spreker: vos, tekst: "“De oude Sintelgrot, onder de stad. De smeden hebben de sleutel. Zonder sleutel moet je door het riool, en daar woont het Guild.”" }
+      - { spreker: vos, tekst: "“En gratis: Ysolde haalde ook iets uit het Knekelhof en uit de toren van die magiër. Kijk daar ook.”" }
     gevolgen: [{ vlag: weet_van_sintelgrot }, { voorwerp: wasafdruk }]
     naar: einde

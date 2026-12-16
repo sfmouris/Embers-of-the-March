@@ -1,5 +1,5 @@
 import { ongelezen, publicState, type GameState } from '@embers/engine';
-import { MAX_PUBLIC_EVENTS, type BewaardeAvond, type CursorMsg, type PublicState, type StateMsg } from '../shared/net';
+import { MAX_PUBLIC_EVENTS, type BewaardeAvond, type KanaalMsg, type PublicState, type StateMsg } from '../shared/net';
 import { memoryStore } from './memoryStore';
 import { supabaseStore } from './supabaseStore';
 
@@ -10,7 +10,7 @@ export interface RoomStore {
   /** Slaat op als de versie in de database nog `expected` is. */
   save(state: GameState, expected: number): Promise<boolean>;
   publish(code: string, msg: StateMsg): Promise<void>;
-  publishCursor(code: string, msg: CursorMsg): Promise<void>;
+  publishCursor(code: string, msg: KanaalMsg): Promise<void>;
   /** Tafelcode die bij een wachtend groot scherm hoort, of null. */
   findByKoppel(koppel: string): Promise<string | null>;
   /** Opgeslagen avonden, nieuwste eerst. Met `owner` alleen die van dat account. */

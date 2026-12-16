@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { getHeld } from '@embers/content';
+import { UitlegKnop } from './Uitleg';
 import { ongelezen, type Command, type VerhaalActie, type VerhaalStand, type Wacht } from '@embers/engine';
 import type { PublicState } from '@/lib/shared/net';
 import { Geheim } from './Geheim';
@@ -62,6 +63,7 @@ export function VerhaalTel(props: {
           </div>
           <div className="kop2-hp" role="meter" aria-valuemin={0} aria-valuemax={held.leven} aria-valuenow={hp} aria-label="Hit Points"><i style={{ width: `${(100 * hp) / held.leven}%` }} /><span>{hp}/{held.leven} HP</span></div>
         </div>
+        <UitlegKnop />
         {isHost && <button className="regie-knop" onClick={props.onRegie} aria-label="Regie" aria-haspopup="dialog">⚙</button>}
       </header>
 

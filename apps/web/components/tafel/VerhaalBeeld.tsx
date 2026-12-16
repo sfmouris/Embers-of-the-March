@@ -3,6 +3,7 @@ import { getHeld } from '@embers/content';
 import { ongelezen, type VerhaalStand, type Wacht } from '@embers/engine';
 import type { PublicState } from '@/lib/shared/net';
 import { QuestBord } from '../Quest';
+import { portretSpreker } from '@/lib/client/tokens';
 
 /** Achtergrond per verhaalscène of kaart-id uit het draaiboek. */
 const BEELD: Record<string, string> = {
@@ -26,7 +27,7 @@ const klok = (min: number) => {
 const roep = (h: string) => getHeld(h).roepnaam;
 
 /** Groot scherm tijdens het verhaal: de plek, de klok, de helden en waar de groep nu over beslist. */
-export function VerhaalBeeld({ state }: { state: PublicState }) {
+export function VerhaalBeeld({ state, spreekt, verborgen = [] }: { state: PublicState; spreekt?: string; verborgen?: string[] }) {
   const st = state.verhaal as VerhaalStand;
   const beeld = beeldVoor(st);
   return (
@@ -37,6 +38,7 @@ export function VerhaalBeeld({ state }: { state: PublicState }) {
         <span className="vb-klok">{klok(st.klok)}</span>
       </div>
       <QuestBord state={state} />
+      <Veld state={state} spreekt={spreekt} verborgen={verborgen} />
       {st.wacht && !ongelezen(state).length && <WachtBord w={st.wacht} st={st} />}
       <div className="vb-helden">
         {state.players.map(p => {
@@ -112,3 +114,33 @@ function WachtBord({ w, st }: { w: Wacht; st: VerhaalStand }) {
       return <div className="vb-bord"><h2>{w.tekst}</h2>{st.klaar && <p className="vb-sub">Embers of the March. Wordt vervolgd.</p>}</div>;
   }
 }
+
+/**
+ * Wie er in de scène is, staat op de kaart: de personages boven, de helden eronder, naar elkaar toe.
+ * Wie spreekt licht op. Personages zonder token staan er met hun portret in een ring.
+ */
+function Veld({ state, spreekt, verborgen }: { state: PublicState; spreekt?: string; verborgen: string[] }) {
+  const st = state.verhaal as VerhaalStand;
+  const npcs = (st.aanwezig ?? []).filter(id => id === spreekt || !verborgen.includes(id)).map(id => ({ id, src: portretSpreker(id), naam: st.ontmoet?.find(o => o.id === id)?.naam ?? '' })).filter(n => n.src);
+  const helden = state.players.map(p => p.heroId);
+  return (
+    <div className={`vb-veld ${spreekt ? 'iemand-spreekt' : ''}`} aria-hidden>
+      <div className="vb-rij npcs">
+        {npcs.map(n => (
+          <div key={n.id} className={`vb-figuur npc ${spreekt === n.id ? 'spreekt' : ''}`}>
+            <img src={n.src!} alt="" />
+            <span>{n.naam}</span>
+          </div>
+        ))}
+      </div>
+      <div className="vb-rij helden">
+        {helden.map(h => (
+          <div key={h} className={`vb-figuur held ${spreekt === h ? 'spreekt' : ''}`} style={{ ['--kleur' as string]: getHeld(h).kleur }}>
+            <img src={`/tokens/${h}.webp`} alt="" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+

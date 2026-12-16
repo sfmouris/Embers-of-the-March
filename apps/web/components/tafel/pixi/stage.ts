@@ -18,7 +18,7 @@ import {
 import type { CursorMsg, PublicState } from '@/lib/shared/net';
 import { Particles } from './particles';
 import { textures, type Tex } from './textures';
-import { Die3D } from './dice';
+import { Die3D, weg as dobbelWeg } from './dice';
 import { playVfx } from './vfx';
 
 export const W = 1920;
@@ -247,10 +247,29 @@ export class Stage {
     this.ro?.disconnect();
     this.destroyed = true;
     try {
+      dobbelWeg(this.app.canvas);
+    } catch {
+      /* nooit gemaakt */
+    }
+    try {
       this.app.destroy(true, { children: true });
     } catch {
       /* al weg */
     }
+  }
+
+  private casten = false;
+  /** Casten naar Chromecast: resolutie 1, 30 fps en de helft van de deeltjes. Zo blijft de stream vloeiend. */
+  setCasten(aan: boolean) {
+    if (aan === this.casten || this.destroyed) return;
+    this.casten = aan;
+    this.parts.zuinig = this.topParts.zuinig = aan ? 0.5 : 1;
+    this.app.ticker.maxFPS = aan ? 30 : 0;
+    const res = aan ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    this.app.renderer.resize(this.app.screen.width, this.app.screen.height, res);
+    if (aan) this.app.canvas.dataset.casten = '1';
+    else delete this.app.canvas.dataset.casten;
+    this.layout();
   }
 
   layout() {
@@ -431,6 +450,8 @@ export class Stage {
     return this.playing;
   }
 
+  private losseWorpen: Promise<void>[] = [];
+
   private async run() {
     this.playing = true;
     while (this.queue.length && !this.destroyed) {
@@ -439,6 +460,15 @@ export class Stage {
       const ms = eventMs(e);
       // Bij een lange achterstand versnellen we, zodat de beamer de telefoons bijhoudt.
       const speed = this.queue.length > 40 ? 0.35 : 1;
+      // Initiative gooit iedereen tegelijk: die stenen rollen naast elkaar, niet na elkaar.
+      if (e.t === 'roll' && e.kind === 'initiatief') {
+        void this.handle(e, ms).catch(err => console.error('animatie', e, err));
+        this.losseWorpen.push(wait(ms));
+        await wait(120);
+        continue;
+      }
+      // Daarna eerst de losse worpen laten uitrollen.
+      if (this.losseWorpen.length) await Promise.all(this.losseWorpen.splice(0));
       try {
         const anim = this.handle(e, ms * speed);
         await Promise.race([anim, wait(ms * speed + 1500)]);
@@ -449,6 +479,7 @@ export class Stage {
       // Verteltekst blijft staan tot de gastheer op "Verder" tikt.
       while (e.t === 'narrate' && !this.destroyed && (this.leesTot?.() ?? Infinity) < e.seq) await wait(120);
     }
+    if (this.losseWorpen.length) await Promise.all(this.losseWorpen.splice(0));
     this.playing = false;
     if (this.state && !this.destroyed) this.sync(this.state);
     this.onIdle?.();
@@ -689,7 +720,7 @@ export class Stage {
     const big = e.dice.some(d => d.sides === 20);
     const size = big ? 124 : 80;
     const dice = e.dice.map((d, i) => {
-      const die = new Die3D(d.sides, size, look);
+      const die = new Die3D(d.sides, size, look, this.app.canvas);
       die.x = from.x + (i - (e.dice.length - 1) / 2) * 30;
       die.y = from.y;
       this.diceLayer.addChild(die);
@@ -814,18 +845,18 @@ export class Stage {
     const parts = e.bonus ? `${sum} ${e.bonus > 0 ? '+' : '-'} ${Math.abs(e.bonus)} = ${e.total}` : `${e.total}`;
     switch (e.kind) {
       case 'aanval': {
-        const res = e.outcome === 'kritiek' ? 'CRITICAL HIT!' : e.outcome === 'raak' ? 'Hit!' : e.outcome === 'blunder' ? 'Critical miss...' : 'Miss';
+        const res = e.outcome === 'kritiek' ? 'VOLTREFFER!' : e.outcome === 'raak' ? 'Raak!' : e.outcome === 'blunder' ? 'Flater...' : 'Mis';
         const color = e.outcome === 'kritiek' ? 0xffd27a : e.outcome === 'raak' ? 0xbff59a : 0xff8a7a;
         return { text: `${parts} tegen AC ${e.vs}\n${res}`, color };
       }
       case 'redding':
-        return { text: `${parts} tegen DC ${e.vs}: ${e.outcome === 'gered' ? 'save' : 'failed save'}`, color: e.outcome === 'gered' ? 0xc9e4ff : 0xffb08a };
+        return { text: `${parts} tegen DC ${e.vs}: ${e.outcome === 'gered' ? 'gered' : 'niet gered'}`, color: e.outcome === 'gered' ? 0xc9e4ff : 0xffb08a };
       case 'genezing':
         return { text: `+${e.total} HP`, color: 0xbff59a };
       case 'initiatief':
         return { text: `Initiative ${parts}`, color: 0xffe6a0 };
       default:
-        return { text: `${e.total} damage`, color: 0xffd0a0 };
+        return { text: `${e.total} schade`, color: 0xffd0a0 };
     }
   }
 

@@ -5,16 +5,14 @@ start: begin
 knopen:
   begin:
     regels:
-      - { spreker: wouter, tekst: "“Een, twee, drie, vier. Vier levenden. Goed. Dat is goed. De rest hier telt niet meer mee.”" }
-      - { spreker: wouter, tekst: "“Priesteres Anvil. U bent het. Ik dacht al. Uw leermeester, priesteres. Het spijt me. Ik kon er niets aan doen.”" }
+      - { spreker: wouter, tekst: "“Vier levenden. Goed. Priesteres Anvil, uw leermeester... Het spijt me. Ik kon er niets aan doen.”" }
     antwoorden:
       - { tekst: "“Wat is er met de graven gebeurd?”", naar: graven }
       - { tekst: "“Was hier iemand van het Chandlers' Guild?”", naar: gilde }
       - { tekst: "“Blijf binnen, Walter. Wij doen dit.”", naar: einde }
   graven:
     regels:
-      - { spreker: wouter, tekst: "“Sinds een maand. Elke nacht een paar. Ik leg ze erin, en 's morgens zijn ze weg. Alleen as. Warme as.”" }
-      - { spreker: wouter, tekst: "“En als de mist komt, klimmen de oude botten eruit. Die van de oorlog. Die zijn er altijd al geweest. Maar ze waren altijd stil.”" }
+      - { spreker: wouter, tekst: "“Sinds een maand. Ik leg ze erin, 's morgens is er alleen warme as. En als de mist komt, klimmen de oude botten van de oorlog eruit.”" }
     telefoon:
       gerda: "Warme as. Zoals je zou vinden in een haard. De doden van Kolvenmark gaan niet de grond in. Ze gaan het vuur in."
     antwoorden:
@@ -22,8 +20,7 @@ knopen:
       - { tekst: "“Blijf binnen, Walter. Wij doen dit.”", naar: einde }
   gilde:
     regels:
-      - { spreker: wouter, tekst: "“Een vrouw. Groene mantel. Vorige week. Ze wilde in de kapel, in de kist van Father Anselm. Ze kon het slot niet open.”" }
-      - { spreker: wouter, tekst: "“Ze huilde, priesteres. Ze stond daar bij het graf van haar familie en ze huilde. Toen ging ze weg.”" }
+      - { spreker: wouter, tekst: "“Een vrouw in een groene mantel wilde vorige week de kist van Father Anselm openen. Het lukte niet. Ze huilde bij het graf van haar familie en ging weg.”" }
     gevolgen: [{ vlag: ysolde_huilde }]
     telefoon:
       mus: "Ze huilde? De vrouw die een hele stad in gevaar brengt? Daar klopt iets niet. Of juist wel."

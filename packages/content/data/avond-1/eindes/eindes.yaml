@@ -8,9 +8,7 @@
   stappen:
     - vfx: vfx.groot.haard_ontsteekt
     - vertel:
-        - { spreker: verteller, tekst: "Jullie dragen het Fireheart de trap op. Het is zwaar en het is warm en het klopt tegen jullie handen." }
-        - { spreker: verteller, tekst: "Op de markt staat de halve stad te wachten. Als het hart in de kooi zakt, vlamt de Hearth zo hoog op dat de mensen achteruit deinzen." }
-        - { spreker: verteller, tekst: "Buiten de muren trekt de mist zich terug. Langzaam. De Asgrauwen gaan niet weg. Ze wachten. Zoals altijd." }
+        - { spreker: verteller, tekst: "Jullie dragen het kloppende Fireheart naar de markt. Als het in de kooi zakt, vlamt de Hearth hoog op. Buiten de muren trekt de mist terug. De doden wachten. Zoals altijd." }
     - als: { voorwerp: formule_haard }
       dan: []
       anders:
@@ -45,17 +43,13 @@
   stappen:
     - vfx: vfx.groot.hart_breekt
     - vertel:
-        - { spreker: verteller, tekst: "Het hart breekt met het geluid van een klok die valt. Licht spuit omhoog, door honderd meter steen, en verder." }
-        - { spreker: verteller, tekst: "Boven de stad, in de mist, stijgen ze op. Duizenden. Tweehonderd jaar aan doden. Ze zijn eindelijk vrij." }
-        - { spreker: verteller, tekst: "En de wacht om Kolvenmark valt." }
+        - { spreker: verteller, tekst: "Het hart breekt als een vallende klok. Boven de stad stijgen duizenden doden op, eindelijk vrij. En de wacht om Kolvenmark valt." }
     - als: { niet_vlag: ysolde_verslagen }
       dan:
         - vertel:
             - { spreker: ysolde, tekst: "“Grootmoeder. Vader. Ga maar. Ga maar.”" }
     - vertel:
-        - { spreker: verteller, tekst: "Bij zonsopgang komen de Asgrauwen. Niet allemaal: alleen de oudsten, de soldaten zonder naam, die nergens heen willen. Maar het zijn er genoeg." }
-        - { spreker: verteller, tekst: "Kolvenmark vecht. Smeden, waarden, doodgravers. Zij aan zij met de wacht. Voor het eerst in tweehonderd jaar beschermt de stad zichzelf." }
-        - { spreker: verteller, tekst: "Ze houden het. Deze ochtend wel." }
+        - { spreker: verteller, tekst: "Bij zonsopgang komen de oudste doden, de soldaten zonder naam. Smeden, waarden en doodgravers vechten naast de wacht. Voor het eerst beschermt de stad zichzelf. Ze houden het. Deze ochtend wel." }
     - als: { vlag: joost_vriend }
       dan:
         - vertel:
@@ -74,8 +68,7 @@
   stappen:
     - vfx: vfx.groot.zielen_rust
     - vertel:
-        - { spreker: verteller, tekst: "Het hart wordt wit. Het klopt niet meer als een gevangen ding. Het klopt als een kaars die rustig brandt." }
-        - { spreker: verteller, tekst: "Eén voor één verlaten de zielen het vuur. Niet allemaal tegelijk. Eén per uur, zegt het Zegel. Honderd jaar lang. En elke ziel die gaat, maakt de wacht een beetje zwakker, zo langzaam dat de stad kan leren zichzelf te beschermen." }
+        - { spreker: verteller, tekst: "Het hart wordt wit en klopt rustig, als een kaars. Eén ziel per uur mag gaan, honderd jaar lang. Langzaam genoeg voor de stad om zichzelf te leren beschermen." }
         - { spreker: anselm, tekst: "“Gerda. Je was niet bang. Ik wel. Dank je, mijn meisje.”" }
         - { spreker: verteller, tekst: "En dan is hij weg. Als eerste." }
     - als: { vlag: ysolde_helpt }

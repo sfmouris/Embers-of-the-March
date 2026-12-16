@@ -14,11 +14,26 @@ export interface StateMsg {
 /** Vluchtig bericht: waar een speler met het touchpad naar wijst. Gaat niet via de database. */
 export interface CursorMsg {
   heroId: string;
-  mode: 'move' | 'aim' | 'none';
+  mode: 'move' | 'aim' | 'none' | 'geluidtest';
   abilityId?: string;
   x: number;
   y: number;
 }
+
+/**
+ * Vluchtig bericht van het grote scherm aan de telefoons: welke verteltekst staat er helemaal,
+ * en speelt de tafel nog animaties af. Zo lopen telefoons niet voor op de tv.
+ */
+export interface TafelMsg {
+  heroId: '@tafel';
+  mode: 'tafel';
+  /** seq van de laatste verteltekst die volledig in beeld staat */
+  getoond: number;
+  /** De tafel speelt nog animaties af */
+  bezig: boolean;
+}
+export type KanaalMsg = CursorMsg | TafelMsg;
+export const isTafelMsg = (m: KanaalMsg): m is TafelMsg => m.mode === 'tafel';
 
 export interface InfoMsg {
   mode: 'lokaal' | 'supabase';

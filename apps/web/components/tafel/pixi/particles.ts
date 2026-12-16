@@ -50,8 +50,12 @@ export class Particles {
   private live: P[] = [];
   private pool: Sprite[] = [];
 
+  /** 1 = alles, 0.5 = de helft (casten). */
+  zuinig = 1;
+
   emit(o: EmitOpts) {
-    for (let i = 0; i < o.n; i++) {
+    const n = this.zuinig >= 1 ? o.n : Math.floor(o.n * this.zuinig + Math.random());
+    for (let i = 0; i < n; i++) {
       const s = this.pool.pop() ?? new Sprite();
       s.texture = o.tex;
       s.anchor.set(0.5);

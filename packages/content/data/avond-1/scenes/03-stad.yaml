@@ -9,28 +9,27 @@ aanvoerder: rouleer
 sfeer: [vfx.sfeer.maan_rand, vfx.sfeer.mist_muur, vfx.sfeer.lantaarns_stad]
 quest:
   stap: "Kies een wijk. Elke wijk kost een uur."
+samenvatting: "De dader is Ysolde Chandler van het Chandlers' Guild. Het hart ligt in de Sintelgrot onder de stad. De poort heeft een sleutel nodig, en Ysolde haalde ook iets uit het Knekelhof en de Sterrentoren."
 stappen:
   - vfx: vfx.stad.mist_stap
   # Teksten per bezoek. De eerste keer uitleg, daarna de klok.
   - als: { niet_vlag: stad_gezien }
     dan:
       - vertel:
-          - { spreker: verteller, tekst: "Kolvenmark ligt onder jullie als een kaart. Drie plekken gloeien op. Drie plekken waar Ysolde iets heeft achtergelaten, of iets heeft weggehaald." }
-          - { spreker: verteller, tekst: "De Smidswijk, waar Soot de wacht houdt en de sleutel van de grot ligt. Het Knekelhof, waar de graven leeg zijn. De Sterrentoren, waar een dode magiër zijn geheimen bewaarde." }
-          - { spreker: verteller, tekst: "Elke wijk kost een uur. De zon wacht niet. Kies goed." }
+          - { spreker: verteller, tekst: "Drie plekken gloeien op. De Smidswijk, met de sleutel van de grot. Het Knekelhof, waar de graven leeg zijn. De Sterrentoren van de dode magiër. Elke wijk kost een uur. Kies goed." }
       - gevolgen: [{ vlag: stad_gezien }]
     anders:
       - als: { klok_na: "03:00" }
         dan:
           - vertel:
-              - { spreker: verteller, tekst: "De mist ligt nu in de straten zelf. Op de markt staat de gedoofde Hearth als een zwarte tand. De maan zakt al." }
+              - { spreker: verteller, tekst: "De mist ligt in de straten. De maan zakt al." }
         anders:
           - vertel:
               - { spreker: verteller, tekst: "Jullie staan weer op het plein. De mist is over de eerste daken gekropen. Waarheen nu?" }
   - als: { klok_na: "04:30" }
     dan:
       - vertel:
-          - { spreker: verteller, tekst: "De klok slaat half vijf. Er is geen tijd meer voor omwegen. Gerda kent de weg naar de kapel. Vandaar is het nog maar een trap naar beneden." }
+          - { spreker: verteller, tekst: "Half vijf. Geen tijd meer voor omwegen. Via de kapel gaat een trap naar beneden." }
       - gevolgen: [{ naar: kapel }]
   - keuze:
       id: stad_waarheen

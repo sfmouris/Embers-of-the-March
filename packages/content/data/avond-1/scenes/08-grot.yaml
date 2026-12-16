@@ -8,12 +8,11 @@ aanvoerder: rouleer
 sfeer: [vfx.sfeer.lava_gloed, vfx.sfeer.sintelregen, vfx.sfeer.hitte_trilling]
 quest:
   stap: "Bereik het altaar met het Fireheart."
+samenvatting: "Jullie zijn in de Sintelgrot. Op het eiland ligt het Fireheart. Ysolde wacht."
 stappen:
   - vfx: vfx.overgang.perkament_brandt_weg
   - vertel:
-      - { spreker: verteller, tekst: "De Sintelgrot. Honderd jaar heeft hier niemand gestaan. Het is er heet als in een oven." }
-      - { spreker: verteller, tekst: "Door de wanden lopen aderen van gloeiende steen. Smalle richels hangen boven een meer van lava. En in het midden, op een eiland van zwart glas, staat een altaar." }
-      - { spreker: verteller, tekst: "Op het altaar ligt het Fireheart. Het klopt. Langzaam. Als een hart." }
+      - { spreker: verteller, tekst: "De Sintelgrot is heet als een oven. Richels boven een meer van lava. Op een eiland van zwart glas staat een altaar, en daarop klopt het Fireheart. Langzaam. Als een hart." }
   - telefoon:
       gerda: "Het gefluister is terug. Honderd keer harder. Het zijn er duizenden. En één ervan roept jou."
       aelwen: "Het hart trekt aan alles: aan het licht, aan de hitte, aan jou. Corvin had gelijk. Het is geen vuur. Het is een kooi."
@@ -42,7 +41,7 @@ quest:
   stap: "Houd Ysolde Chandler tegen."
 stappen:
   - vertel:
-      - { spreker: verteller, tekst: "De laatste schaduw verwaait. Over een smalle brug van zwart glas lopen jullie naar het eiland. Ysolde Chandler wacht. Ze heeft geen wapen in haar handen. Alleen een kaars." }
+      - { spreker: verteller, tekst: "Over een brug van zwart glas lopen jullie naar het eiland. Ysolde Chandler wacht, zonder wapen. Alleen een kaars." }
   - gesprek: g_ysolde
   - als: { vlag: mus_zwijgt, niet_vlag: mus_ontmaskerd }
     dan:
@@ -87,8 +86,7 @@ quest:
   stap: "Kies wat er met het Fireheart gebeurt."
 stappen:
   - vertel:
-      - { spreker: verteller, tekst: "Het is stil in de grot. Alleen het hart klopt nog. Langzamer nu. Het wacht." }
-      - { spreker: verteller, tekst: "Boven jullie hoofd, ver weg, door honderd meter steen, begint de nacht dunner te worden. Nog een half uur. Misschien minder." }
+      - { spreker: verteller, tekst: "Stilte. Alleen het hart klopt nog, langzaam. Boven begint de nacht dunner te worden. Nog een half uur." }
   - als: { vlag: ysolde_verslagen }
     dan:
       - vertel:

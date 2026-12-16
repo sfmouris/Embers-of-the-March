@@ -8,11 +8,10 @@ aanvoerder: aelwen
 sfeer: [vfx.sfeer.blauwe_lampen, vfx.sfeer.stofdeeltjes, vfx.sfeer.sterren_draaien]
 quest:
   stap: "Zet de sterrenringen goed."
+samenvatting: "Master Corvin, Aelwens leermeester, wist meer over de Hearth. Zijn toren is open gebroken."
 stappen:
   - vertel:
-      - { spreker: verteller, tekst: "De Sterrentoren staat scheef tegen de nacht, zoals een oude man tegen een muur. Op de deur hangt het zegel van de burgemeester. Het is gebroken." }
-      - { spreker: verteller, tekst: "Binnen branden blauwe lampen die niemand heeft aangestoken. Een wenteltrap. Boeken op elke tree. En helemaal bovenin een ronde kamer met een vloer van koper en glas." }
-      - { spreker: verteller, tekst: "In de vloer zitten vier ringen, in elkaar, als de jaarringen van een boom. Op elke ring een sterrenbeeld. Ze staan allemaal scheef." }
+      - { spreker: verteller, tekst: "Het zegel op de Sterrentoren is gebroken. Binnen branden blauwe lampen die niemand aanstak. Bovenin ligt een vloer van koper en glas, met vier ringen vol sterrenbeelden. Ze staan allemaal scheef." }
   - telefoon:
       aelwen: "Je bent hier honderden keren geweest. Maar nooit kreeg je deze vloer te zien. Corvin hield deze kamer op slot. Je hart bonkt."
       mus: "Dit is de toren waar je Aelwen zag binnensluipen. Ze doet alsof ze hier nooit is geweest. Ze liegt slecht."
@@ -73,8 +72,7 @@ stappen:
       seconden: 240
       te_laat:
         - vertel:
-            - { spreker: verteller, tekst: "De blauwe lampen knallen een voor een uit hun glas. Uit elke lamp springt iets. Klein, gloeiend, met armen van druipende steen." }
-            - { spreker: verteller, tekst: "Corvins huisdieren. Hij hield nooit van bezoek.", vfx: vfx.vijand.mefieten_springen }
+            - { spreker: verteller, tekst: "De lampen knallen uit hun glas. Uit elke lamp springt een gloeiend wezentje. Corvin hield nooit van bezoek.", vfx: vfx.vijand.mefieten_springen }
         - telefoon:
             allen: "Mephits! Versla ze. Wie aan de beurt is en niet vecht, mag een ring draaien. Het raadsel loopt door."
         - gevecht: sterrentoren
@@ -83,15 +81,12 @@ stappen:
         - vertel:
             - { spreker: verteller, tekst: "De vier ringen klikken vast. Het glas in de vloer gaat aan, sterren draaien. In het midden schuift een koperen plaat open." }
   - vertel:
-      - { spreker: verteller, tekst: "Onder de plaat ligt een spiegel. Als Aelwen erin kijkt, kijkt er iemand anders terug. Mager, scherp, met een hoest die hij probeert in te houden." }
+      - { spreker: verteller, tekst: "Onder de plaat ligt een spiegel. Er kijkt iemand terug: Master Corvin." }
   - vfx: vfx.groot.spiegel_corvijn
   - vertel:
-      - { spreker: corvijn, tekst: "“Aelwen. Natuurlijk ben jij het. Wie anders.”" }
-      - { spreker: corvijn, tekst: "“Luister goed, ik neem dit maar één keer op. De Hearth is geen vuur. Het is een kooi. Elke ziel die in Kolvenmark sterft, wordt erin getrokken en brandt er. Zo houdt hij de doden buiten. Met de doden.”" }
-      - { spreker: corvijn, tekst: "“Ik dacht dat ik een beter hart kon bouwen. Ik had een splinter van het oude. Ik heb geluisterd naar wat erin zat.”" }
-      - { spreker: corvijn, tekst: "“Ze schreeuwen, Aelwen. Ze schreeuwen al tweehonderd jaar.”" }
-      - { spreker: corvijn, tekst: "“Hier is de formule. Met de formule bind je het hart weer aan de stad. Met de formule en het Zegel van Anselm kun je ze laten gaan, één voor één, zonder dat de muren vallen. Maar het ritueel vraagt twee mensen en een lange adem.”" }
-      - { spreker: corvijn, tekst: "“De splinter ligt in het kistje. Neem hem niet. Of neem hem wel. Jij was altijd de nieuwsgierigste. Dat was het mooiste aan je.”", toon: fluister }
+      - { spreker: corvijn, tekst: "“Aelwen, luister. De Hearth is geen vuur. Het is een kooi. Elke ziel die hier sterft, brandt erin. Zo houdt hij de doden buiten: met de doden. Ze schreeuwen al tweehonderd jaar.”" }
+      - { spreker: corvijn, tekst: "“Met deze formule bind je het hart weer aan de stad. Met de formule én het Zegel van Anselm laat je de zielen gaan zonder dat de muren vallen. Daar zijn twee mensen voor nodig.”" }
+      - { spreker: corvijn, tekst: "“De splinter ligt in het kistje. Neem hem, of niet. Jij was altijd de nieuwsgierigste.”", toon: fluister }
   - gevolgen: [{ voorwerp: formule_haard }, { vlag: formule_gevonden }]
   - telefoon:
       aelwen: "In het kistje naast de spiegel ligt een splinter van rode steen, zo groot als een vingerkootje. Hij gloeit. Als je dichterbij komt, hoor je iets. Geen woorden. Een koor. Dit is je geheime doel."
@@ -119,5 +114,5 @@ stappen:
             - telefoon:
                 aelwen: "Je klapt het kistje dicht. Corvin zou je dom vinden. Misschien is dat goed."
   - vertel:
-      - { spreker: verteller, tekst: "Beneden in de stad slaat de klok. Door het raam van de toren zien jullie de mist. Hij ligt nu in de straten." }
+      - { spreker: verteller, tekst: "Beneden slaat de klok. Weer een uur." }
   - gevolgen: [{ naar: stad }]

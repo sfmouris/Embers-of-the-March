@@ -14,8 +14,7 @@ knopen:
       - { tekst: "“Genoeg gepraat. Naar The Fox.”", naar: einde }
   mannen:
     regels:
-      - { spreker: joost, tekst: "“Zeggen dat ze handelaren zijn. Handelaren in wat, vraag ik. Kaarsen, zeggen ze. Kaarsen! Met handen zo groot als bierkroezen.”" }
-      - { spreker: joost, tekst: "“Ze kochten vanmiddag al mijn lampolie op. Zes vaten. Ze staan daar, achter de haard. Ik vind het niet fijn.”" }
+      - { spreker: joost, tekst: "“Kaarsenhandelaren, zeggen ze. Met handen als bierkroezen. Ze kochten vanmiddag al mijn lampolie op. Zes vaten, achter de haard. Ik vind het niet fijn.”" }
     telefoon:
       aelwen: "Zes vaten lampolie naast een open haard. Iemand wil dat deze taverne brandt, en het moet lijken op een ongeluk."
     antwoorden:
@@ -25,8 +24,7 @@ knopen:
       - { tekst: "“Genoeg gepraat. Naar The Fox.”", naar: einde }
   smidswijk:
     regels:
-      - { spreker: joost, tekst: "“Het smidsgilde heeft al een week huurlingen in huis. Oud-soldaten. Greta Hammerstrike, de meester, laat zich niet meer zien. Dat is niets voor Greta.”" }
-      - { spreker: joost, tekst: "“Hun aanvoerder dronk hier vorige week. Oude kapitein van de Border Watch. Soot, heette hij.”" }
+      - { spreker: joost, tekst: "“Het smidsgilde heeft al een week huurlingen in huis, onder een oude kapitein van de Border Watch. Soot. En Greta Hammerstrike laat zich niet meer zien.”" }
     telefoon:
       bram: "Soot. Hij was hier. Aan deze toog. Je hand knijpt in je kroes tot je knokkels wit worden."
     gevolgen: [{ vlag: hoorde_van_roet }]
@@ -36,8 +34,7 @@ knopen:
       - { tekst: "“Genoeg gepraat. Naar The Fox.”", naar: einde }
   knekelhof:
     regels:
-      - { spreker: joost, tekst: "“Walter de doodgraver zweert dat er graven leeg zijn. Leeg van binnenuit, zegt hij. Ik zeg: Walter drinkt.”" }
-      - { spreker: joost, tekst: "“Maar Walter drinkt al veertig jaar en dit zegt hij pas sinds een maand.”" }
+      - { spreker: joost, tekst: "“Walter de doodgraver zweert dat graven van binnenuit leeg raken. Walter drinkt al veertig jaar, maar dit zegt hij pas sinds een maand.”" }
     telefoon:
       gerda: "Anselm ligt op het Knekelhof. Jij hebt hem daar zelf neergelegd."
     antwoorden:

@@ -8,11 +8,10 @@ aanvoerder: gerda
 sfeer: [vfx.sfeer.kaarslicht, vfx.sfeer.mist_muur]
 quest:
   stap: "Rust uit voor je afdaalt naar de Sintelgrot."
+samenvatting: "Het is bijna ochtend. Wat jullie nu weten neem je mee naar beneden. Rust even uit."
 stappen:
   - vertel:
-      - { spreker: verteller, tekst: "Naast de gedoofde Hearth staat een kleine kapel. Gerda heeft de sleutel. Binnen is het koud en stil. Het ruikt naar was en oude rook." }
-      - { spreker: verteller, tekst: "Achter het altaar loopt een trap naar beneden. Naar de oude gangen onder de markt, en verder, naar de Sintelgrot." }
-      - { spreker: verteller, tekst: "Jullie hebben een half uur. Neem het. Wat beneden wacht, wacht wel even." }
+      - { spreker: verteller, tekst: "In de kapel naast de Hearth is het koud en stil. Achter het altaar loopt een trap naar de Sintelgrot. Jullie hebben een half uur. Neem het." }
   - gevolgen: [{ tijd: 30 }, { rust: kort }]
   - telefoon:
       allen: "Short Rest. Iedereen tegelijk, op je eigen telefoon. Gooi je Hit Dice om te genezen. Bram krijgt Second Wind en Action Surge terug. Aelwen krijgt Spell Slots terug met Arcane Recovery."
@@ -139,8 +138,7 @@ quest:
   stap: "Vind de weg naar de Sintelgrot."
 stappen:
   - vertel:
-      - { spreker: verteller, tekst: "Het riool van Kolvenmark stinkt precies zo erg als jullie hoopten dat het niet zou stinken." }
-      - { spreker: verteller, tekst: "Verderop brandt een kaars op een richel. Groen. En achter de kaars staan vier mannen met sikkels." }
+      - { spreker: verteller, tekst: "Het riool stinkt zo erg als jullie vreesden. Verderop brandt een groene kaars. Erachter staan vier mannen met sikkels." }
   - telefoon:
       mus: "Je kent dit riool. Je bent hier als kind vaker geweest dan je lief is. Links is een zijgang. Je kunt de anderen erdoor leiden en ze in de rug vallen."
   - keuze:
