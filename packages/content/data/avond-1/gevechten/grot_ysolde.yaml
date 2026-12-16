@@ -1,7 +1,7 @@
 id: grot_ysolde
 kaart: sintelgrot
 doel: "Versla Ysolde. Of houd het ritueel op het altaar drie rondes vol."
-nevendoel: "Ritueel: twee helden op het altaar geven elke beurt hun actie. Bij voorkeur Gerda en Aelwen. Na 3 rondes (2 met splinter of met de band tussen Gerda en Aelwen) is het ritueel voltooid. Vereist Zegel en formule."
+nevendoel: "Ritueel: houd twee helden op het altaar tot het klaar is. Een ronde telt als ze er aan het begin van die ronde staan. Bij voorkeur Gerda en Aelwen. Na 3 rondes (2 met splinter of met de band tussen Gerda en Aelwen) is het ritueel voltooid. Vereist Zegel en formule."
 vijanden:
   - monster: ysolde
     aantal: 1

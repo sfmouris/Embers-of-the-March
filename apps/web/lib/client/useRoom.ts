@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createClient, type RealtimeChannel } from '@supabase/supabase-js';
-import type { Command, GameEvent } from '@embers/engine';
+import { eventMs, type Command, type GameEvent } from '@embers/engine';
 import { isTafelMsg, type CursorMsg, type InfoMsg, type KanaalMsg, type PublicState, type StateMsg, type TafelMsg } from '../shared/net';
 import { authHeader } from './auth';
 
@@ -81,11 +81,23 @@ export function useRoom(
   const accept = useCallback((msg: StateMsg, initial = false) => {
     if (msg.version <= versionRef.current) return;
     versionRef.current = msg.version;
-    const fresh = initial ? [] : msg.events.filter(e => e.seq > seqRef.current);
+    const nieuw = (l: GameEvent[]) => l.filter(e => e.seq > seqRef.current);
+    let fresh: GameEvent[] = [];
+    let gemistMs = 0;
+    if (!initial) {
+      const eigen = nieuw(msg.events);
+      // Gat: gebeurtenissen die dit scherm nooit kreeg. Een bericht is gemist, of de zelf opgehaalde stand
+      // (zonder gebeurtenissen) was het bericht voor. De stand bewaart de laatste gebeurtenissen: daaruit
+      // spelen we alsnog af wat ontbreekt. Anders verdwijnt een animatie of, erger, een vertelregel.
+      const eerste = eigen[0]?.seq ?? Infinity;
+      const gemist = nieuw(msg.state.events ?? []).filter(e => e.seq < eerste);
+      gemistMs = gemist.reduce((a, e) => a + eventMs(e), 0);
+      fresh = [...gemist, ...eigen];
+    }
     seqRef.current = Math.max(seqRef.current, msg.state.seq);
     setState(msg.state);
     if (fresh.length) {
-      setBusyUntil(performance.now() + msg.busyMs);
+      setBusyUntil(performance.now() + msg.busyMs + gemistMs);
       optsRef.current.onEvents?.(fresh, msg.state);
     }
   }, []);

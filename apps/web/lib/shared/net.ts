@@ -31,6 +31,8 @@ export interface TafelMsg {
   getoond: number;
   /** De tafel speelt nog animaties af */
   bezig: boolean;
+  /** seq van de verteltekst die nu in beeld staat, ook als die nog uittypt. Ontbreekt bij oudere schermen. */
+  toont?: number;
   /** De browser van het grote scherm laat geluid door (na één klik of toets daar). Ontbreekt bij oudere schermen. */
   geluid?: boolean;
 }

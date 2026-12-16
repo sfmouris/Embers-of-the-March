@@ -69,7 +69,24 @@ export default function Tafel({ code }: { code: string }) {
 
   // Pixi starten zodra we weten welke scène er speelt.
   const sceneId = state?.sceneId;
+  // Begint er een gevecht terwijl een proefworp nog rolt, dan wacht het nieuwe veld tot de steen ligt.
+  // Anders verdwijnt de worp midden in de lucht en ziet de groep de uitslag niet.
+  const [veldScene, setVeldScene] = useState<string | undefined>(undefined);
   useEffect(() => {
+    if (!sceneId || sceneId === veldScene) return;
+    const t0 = performance.now();
+    const kijk = () => {
+      // Gooit de hele groep tegelijk, dan rollen er vier stenen na elkaar: ruim 10 seconden. Daarna is het een vangnet.
+      if (stageRef.current?.proefLoopt && performance.now() - t0 < 15000) return;
+      setVeldScene(sceneId);
+    };
+    const t = setInterval(kijk, 100);
+    kijk();
+    return () => clearInterval(t);
+  }, [sceneId, veldScene]);
+  const wisselt = !!sceneId && !!veldScene && sceneId !== veldScene;
+  useEffect(() => {
+    const sceneId = veldScene;
     if (!sceneId || !hostRef.current) return;
     let alive = true;
     let st: Stage | null = null;
@@ -99,14 +116,14 @@ export default function Tafel({ code }: { code: string }) {
       stageRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sceneId]);
+  }, [veldScene]);
 
   const casten = !!state?.settings.casten;
   useEffect(() => {
     if (stageReady) stageRef.current?.setCasten(casten);
   }, [casten, stageReady]);
 
-  const inVerhaal = state?.phase === 'verhaal';
+  const inVerhaal = state?.phase === 'verhaal' || (wisselt && !!state?.verhaal);
   useEffect(() => {
     if (stageReady) stageRef.current?.setVerhaal(inVerhaal);
   }, [inVerhaal, stageReady]);
@@ -167,15 +184,18 @@ export default function Tafel({ code }: { code: string }) {
           setTimeout(() => setInitRolt(r => r.filter(x => x !== id)), Math.min(1600, eventMs(e) * 0.65));
         }
         break;
-      case 'narrate':
-        setNarr({ id: e.seq, spreker: e.spreker, wie: e.wie, nieuw: e.nieuw, tekst: e.tekst });
+      case 'narrate': {
+        // Al weggetikt voor het scherm eraan toe was (tekst overgeslagen): niet meer tonen of laten horen.
+        const al = (stateRef.current?.gelezen ?? -1) >= e.seq;
+        if (!al) setNarr({ id: e.seq, spreker: e.spreker, wie: e.wie, nieuw: e.nieuw, tekst: e.tekst });
         if (e.wie) {
           const wie = e.wie;
           setKomtNog(k => { const i = k.indexOf(wie); return i < 0 ? k : [...k.slice(0, i), ...k.slice(i + 1)]; });
         }
         // Brabbelstem zolang de tekst uittypt.
-        if (stateRef.current?.settings.stem !== false) geluid.brabbel(e.wie ?? e.spreker, e.tekst.length, typeDuur(e.tekst));
+        if (!al && stateRef.current?.settings.stem !== false) geluid.brabbel(e.wie ?? e.spreker, e.tekst.length, typeDuur(e.tekst));
         break;
+      }
       case 'toast':
         if (e.kop) {
           setBanner({ id: e.seq, text: e.kop, sub: e.tekst });
@@ -208,15 +228,28 @@ export default function Tafel({ code }: { code: string }) {
   };
 
   // Tafel net geopend of herladen: toon de verteltekst die nog op de gastheer wacht.
+  // Speelt het veld nog, dan komt de regel meestal vanzelf uit de wachtrij. Maar niet altijd (gemist bericht):
+  // daarom blijven we kijken tot de regel er staat. Anders wacht de gastheer op een regel die nooit komt.
   const eersteOngelezen = state ? ongelezen(state)[0] : undefined;
+  const eersteSeq = eersteOngelezen?.seq;
   useEffect(() => {
-    if (!eersteOngelezen || stageRef.current?.busy) return;
-    setNarr(n => (n && n.id >= eersteOngelezen.seq ? n : { id: eersteOngelezen.seq, spreker: eersteOngelezen.spreker, wie: eersteOngelezen.wie, nieuw: eersteOngelezen.nieuw, tekst: eersteOngelezen.tekst, direct: true }));
-  }, [eersteOngelezen]);
+    if (!eersteOngelezen) return;
+    const r = eersteOngelezen;
+    const toon = () => {
+      if (stageRef.current?.busy) return;
+      setNarr(n => (n && n.id >= r.seq ? n : { id: r.seq, spreker: r.spreker, wie: r.wie, nieuw: r.nieuw, tekst: r.tekst, direct: true }));
+    };
+    toon();
+    const t = setInterval(toon, 400);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [eersteSeq]);
 
   // Seintje aan de telefoons: welke verteltekst staat helemaal in beeld en speelt de tafel nog.
   // Verder op de telefoon van de gastheer werkt pas als de tv zover is.
   const getoondRef = useRef(0);
+  const toontRef = useRef(0);
+  toontRef.current = narr?.id ?? 0;
   const narrKlaar = useCallback((id: number) => { getoondRef.current = Math.max(getoondRef.current, id); }, []);
   const sendSein = room.sendCursor;
   useEffect(() => {
@@ -225,8 +258,8 @@ export default function Tafel({ code }: { code: string }) {
     const t = setInterval(() => {
       // Zonder speelveld (laden, of WebGL werkt niet) houdt de tafel niemand tegen.
       const bezig = !!stageRef.current?.busy;
-      const msg = { heroId: '@tafel' as const, mode: 'tafel' as const, getoond: getoondRef.current, bezig, geluid: geluidAanRef.current };
-      const sleutel = `${msg.getoond}:${msg.bezig}:${msg.geluid}`;
+      const msg = { heroId: '@tafel' as const, mode: 'tafel' as const, getoond: getoondRef.current, bezig, toont: toontRef.current, geluid: geluidAanRef.current };
+      const sleutel = `${msg.getoond}:${msg.bezig}:${msg.toont}:${msg.geluid}`;
       const nu = performance.now();
       if (sleutel !== vorige || nu - laatst > 2000) {
         vorige = sleutel;
@@ -298,7 +331,7 @@ export default function Tafel({ code }: { code: string }) {
   const beurtTekst = state.phase !== 'gevecht' ? '' : state.initWacht ? (dialoogBezig ? '' : 'Gooi Initiative') : nu ? `${nu.short} aan zet` : actief ? `${actief.short} aan zet` : '';
 
   return (
-    <div className={`tafel ${tv ? 'tv' : 'beamer'} ${state.settings.casten ? 'casten' : ''} ${inVerhaal ? 'in-verhaal' : ''} ${state.phase === 'gevecht' || state.phase === 'afloop' ? 'met-stroken' : ''}`}>
+    <div className={`tafel ${tv ? 'tv' : 'beamer'} ${state.settings.casten ? 'casten' : ''} ${inVerhaal ? 'in-verhaal' : ''} ${!inVerhaal && (state.phase === 'gevecht' || state.phase === 'afloop') ? 'met-stroken' : ''}`}>
       <div ref={hostRef} className="tafel-canvas" />
       {!stageReady && <div className="tafel-laden">De taverne wordt opgebouwd...</div>}
 
@@ -350,9 +383,9 @@ export default function Tafel({ code }: { code: string }) {
         </div>
       )}
 
-      {state.phase === 'verhaal' && state.verhaal && !state.gestopt && !terug && <VerhaalBeeld state={state} spreekt={narr?.wie} verborgen={komtNog} rolt={initRolt} insp={insp} />}
+      {inVerhaal && state.verhaal && !state.gestopt && !terug && <VerhaalBeeld state={state} spreekt={narr?.wie} verborgen={komtNog} rolt={initRolt} insp={insp} />}
 
-      {(state.phase === 'gevecht' || state.phase === 'afloop') && (
+      {!inVerhaal && (state.phase === 'gevecht' || state.phase === 'afloop') && (
         <>
           {(() => {
             const vak = (c: Corner) => {
@@ -367,9 +400,9 @@ export default function Tafel({ code }: { code: string }) {
                 <span className="strook-beurt">{beurtTekst}</span>
                 {quest?.doel && <span className="strook-quest">{quest.doel}</span>}
                 <span className="strook-doelen">
-                  <span className={foesLeft === 0 ? 'klaar' : ''}>{foesLeft ? `${foesLeft} vijanden` : 'Vijanden verslagen'}</span>
+                  <span className={foesLeft === 0 ? 'klaar' : ''}>{foesLeft ? `${foesLeft} ${foesLeft === 1 ? 'vijand' : 'vijanden'}` : 'Vijanden verslagen'}</span>
                   {state.sceneId === 'taverne' && <span className={state.flags.devos_leeft ? '' : 'mislukt'}>{state.flags.devos_leeft ? 'The Fox leeft' : 'The Fox gevallen'}</span>}
-                  {(state.fire.length > 0 || state.flags.brand_geblust) && <span className={state.flags.brand_geblust ? 'klaar' : 'vuur'}>{state.flags.brand_geblust ? 'Brand geblust' : `${state.fire.length} vakken vuur`}</span>}
+                  {(state.fire.length > 0 || state.flags.brand_geblust) && <span className={state.flags.brand_geblust ? 'klaar' : 'vuur'}>{state.flags.brand_geblust ? 'Brand geblust' : `${state.fire.length} ${state.fire.length === 1 ? 'vak' : 'vakken'} vuur`}</span>}
                 </span>
               </div>
             );
@@ -397,7 +430,7 @@ export default function Tafel({ code }: { code: string }) {
         </>
       )}
 
-      {state.phase === 'gevecht' && !state.gestopt && !terug && (state.initWacht ? !dialoogBezig && <InitWacht state={state} rolt={initRolt} /> : <Volgorde state={state} />)}
+      {!inVerhaal && state.phase === 'gevecht' && !state.gestopt && !terug && (state.initWacht ? !dialoogBezig && <InitWacht state={state} rolt={initRolt} /> : <Volgorde state={state} />)}
 
       {banner && (
         <div key={banner.id} className="banner">

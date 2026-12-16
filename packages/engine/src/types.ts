@@ -244,8 +244,8 @@ export interface VerhaalStand {
   rouleer: number;
   /** Leven van de helden tussen gevechten */
   hp: Record<string, number>;
-  /** Berichten per held op de telefoon, nieuwste laatst */
-  telefoon: Record<string, { n: number; tekst: string }[]>;
+  /** Berichten per held op de telefoon, nieuwste laatst. `groep`: iedereen kreeg hetzelfde bericht. */
+  telefoon: Record<string, { n: number; tekst: string; groep?: boolean }[]>;
   /** Notitieboekje per held: alleen wat je moet onthouden, in een paar woorden. Oudste eerst. */
   notities?: Record<string, string[]>;
   berichtNr: number;

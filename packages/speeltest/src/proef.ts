@@ -1,0 +1,10 @@
+import { speelPotje } from './potje';
+const seed = Number(process.argv[2] ?? 1);
+const helden = (process.argv[3] ?? 'bram,mus,gerda,aelwen').split(',');
+const personas = (process.argv[4] ?? 'slim,slim,slim,slim').split(',') as never;
+const r = speelPotje({ seed, helden, personas, verslag: process.argv[5] === 'verslag' });
+const { verslag, gevechten, scenes, ...rest } = r;
+if (verslag) console.log(verslag.join('\n'));
+console.log(JSON.stringify(rest, null, 1));
+console.table(gevechten.map(g => ({ id: g.id, uit: g.uitslag, r: g.rondes, min: +(g.duurMs / 60000).toFixed(1), beurten: g.beurten, leeg: g.legeBeurten, startZonder: g.startZonderDoel, neer: g.neer, gemist: g.gemisteBeurten, wacht_s: Math.round(g.wachtMs.reduce((a, b) => a + b, 0) / Math.max(1, g.wachtMs.length) / 1000), raak: `${g.raak}/${g.aanvallen}`, leven: +g.levenOver.toFixed(2) })));
+console.table(scenes.map(s => ({ id: s.id, min: +(s.duurMs / 60000).toFixed(1), gevecht: +(s.gevechtMs / 60000).toFixed(1), regels: s.regels })));

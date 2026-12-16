@@ -35,6 +35,7 @@ Op Vercel draaien meerdere servers tegelijk; dan moet de stand in Supabase staan
 | `packages/rules-5e` | Dobbelstenen, aanvallen, reddingsworpen, afstand. Alleen regels. |
 | `packages/content` | Helden, vaardigheden, monsters en scènes als YAML. `pnpm content` controleert alles (Zod plus boomcheck, ook: geen em-dash) en schrijft `src/generated/content.json`. |
 | `packages/engine` | De regelmotor: één functie `applyCommand(stand, commando)` geeft een nieuwe stand en gebeurtenissen. Herhaalbare worpen via een seed. `pnpm --filter @embers/engine sim` speelt 300 gevechten na voor de balans. |
+| `packages/speeltest` | Speelbots die hele avonden uitspelen, op de motor en in de browser. Zie Testen. |
 | `apps/web` | Next.js: `/tafel/CODE` (beamer, PixiJS), `/speel/CODE` (telefoon), `/api` (commando's). |
 
 De server beslist alles. Een telefoon stuurt een commando, de server rekent, slaat op met een versienummer en stuurt de nieuwe stand plus gebeurtenissen naar alle schermen (lokaal via Server-Sent Events, online via Supabase Realtime). De beamer speelt de gebeurtenissen af als animaties; telefoons wachten tot die klaar zijn.
@@ -51,6 +52,31 @@ pnpm --filter @embers/rules-5e test
 pnpm --filter @embers/engine test
 pnpm --filter @embers/content test   # controleert of de JSON bij de YAML past
 ```
+
+### Speeltest: hele avonden laten spelen
+
+`packages/speeltest` speelt de avond van begin tot eind, zonder mensen. Bedoeld om te zien hoe het spel aanvoelt: hoe lang wacht je op je beurt, wie komt aan het woord, waar loopt het vast.
+
+```bash
+pnpm --filter @embers/speeltest test            # rooktest: 20 avonden, moet altijd groen zijn
+pnpm --filter @embers/speeltest potjes          # 100 avonden met speelbots, rapport in packages/speeltest/rapport
+pnpm --filter @embers/speeltest potjes 500      # een ander aantal
+```
+
+De bots spelen op de publieke stand, zoals een telefoon die ziet. Er zijn vier soorten spelers (slim, beginner, haastig, voorzichtig) en elke groepsgrootte komt aan bod. Schermtijd komt uit `timing.ts` en is dus vast; lees- en denktijd zijn aannames. Zelfde nummer, zelfde potje: de worpen komen uit een seed.
+
+Voor het echte scherm is er een tweede test die de app in een browser bedient: een groot scherm plus een telefoon per held, met echte tikken en vegen. Die maakt foto's, meet wachttijden en controleert onder meer of knoppen groot genoeg zijn en of tekst op het grote scherm leesbaar is.
+
+```bash
+pnpm --filter @embers/web build && (cd apps/web && npx next start -p 3100) &
+pnpm --filter @embers/speeltest ui -- --helden=4 --scherm=tv --max=20
+pnpm --filter @embers/speeltest ui -- --helden=3 --start=scene:sterrentoren --max=8   # meteen naar het raadsel
+pnpm --filter @embers/speeltest ui -- --solo --snel --max=10                          # vier helden op één telefoon
+```
+
+De browsertest gebruikt Playwright met Chromium. Staat die browser nog niet op je machine: `pnpm --filter @embers/speeltest exec playwright install chromium`. Een hele avond met vier helden duurt in de browser ongeveer een half uur.
+
+Wat de eerste ronde opleverde en wat er daarna is aangepast, staat in `docs/speeltest/verslag.md`.
 
 ## Bronnen
 

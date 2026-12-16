@@ -492,6 +492,29 @@ export class Stage {
     return this.playing;
   }
 
+  /** Heeft de gastheer deze vertelregel al weggetikt? Zonder leesstand (oude tafel) weten we het niet. */
+  private isGelezen(seq: number) {
+    const tot = this.leesTot?.();
+    return tot !== undefined && Number.isFinite(tot) && tot >= seq;
+  }
+
+  /**
+   * Een vertelregel houdt het veld vast zolang hij uittypt, maar nooit langer dan de gastheer leest.
+   * Is de regel weggetikt (snel doorgetikt of "Sla alle over"), dan gaat het veld meteen door.
+   * Eerst liep het scherm elke overgeslagen regel nog onzichtbaar af en kwam de volgende worp seconden te laat.
+   */
+  private async totGelezen(seq: number, ms: number) {
+    const t0 = performance.now();
+    while (!this.destroyed && performance.now() - t0 < ms && !this.isGelezen(seq)) await wait(60);
+  }
+
+  private nu: GameEvent | null = null;
+  /** Rolt er nog een proefworp uit het verhaal, of staat die klaar in de rij. */
+  get proefLoopt() {
+    const proef = (e: GameEvent | null) => e?.t === 'roll' && e.kind === 'proef';
+    return this.playing && (proef(this.nu) || this.queue.some(proef));
+  }
+
   private losseWorpen: Promise<void>[] = [];
 
   private async run() {
@@ -501,24 +524,27 @@ export class Stage {
       // Eerst de losse worpen laten uitrollen, zodat geluid en meldingen de uitslag niet verklappen.
       const los = e.t === 'roll' && e.kind === 'initiatief';
       if (!los && this.losseWorpen.length) await Promise.all(this.losseWorpen.splice(0));
+      this.nu = e;
       this.onEvent?.(e);
       const ms = eventMs(e);
       // Bij een lange achterstand versnellen we, zodat de beamer de telefoons bijhoudt.
       const speed = this.queue.length > 40 ? 0.35 : 1;
       // Initiative gooit iedereen tegelijk: die stenen rollen naast elkaar, niet na elkaar.
       if (los) {
-        void this.handle(e, ms).catch(err => console.error('animatie', e, err));
+        void this.handle(e, ms).catch(err => { if (!this.destroyed) console.error('animatie', e, err); });
         this.losseWorpen.push(wait(ms));
         await wait(120);
         continue;
       }
       try {
-        const anim = this.handle(e, ms * speed);
+        const anim = e.t === 'narrate' ? this.totGelezen(e.seq, ms * speed) : this.handle(e, ms * speed);
         await Promise.race([anim, wait(ms * speed + 1500)]);
         // Altijd minstens de geplande tijd, zodat telefoons en beamer gelijk lopen.
       } catch (err) {
-        console.error('animatie', e, err);
+        // Is het veld intussen afgebroken (ander gevecht), dan is een afgekapte animatie geen fout.
+        if (!this.destroyed) console.error('animatie', e, err);
       }
+      this.nu = null;
       // Verteltekst blijft staan tot de gastheer op "Verder" tikt.
       while (e.t === 'narrate' && !this.destroyed && (this.leesTot?.() ?? Infinity) < e.seq) await wait(120);
     }

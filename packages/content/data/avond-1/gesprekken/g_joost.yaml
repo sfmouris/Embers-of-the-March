@@ -1,6 +1,8 @@
 id: g_joost
 met: joost
-aanvoerder: rouleer
+# Aelwen voert hier het woord: Sparrow leidt al de hond, The Fox en een eigen keuze in deze akte,
+# en zonder dit gesprek kwam Aelwen de hele avond nauwelijks aan het woord (speeltest: 1,4 tegen 5 à 6 antwoorden).
+aanvoerder: aelwen
 start: begin
 knopen:
   begin:

@@ -11,14 +11,10 @@ import { opslag } from '@/lib/client/opslag';
 import { useTafelBezig } from '@/lib/client/tafelTijd';
 import type { RoomHandle } from '@/lib/client/useRoom';
 import { Werp } from './Werp';
+import { vaardigheidEn } from '@/lib/shared/termen';
 
 const roep = (h: string) => getHeld(h).roepnaam;
-const VAARDIGHEID: Record<string, string> = {
-  atletiek: 'Athletics', vingervlugheid: 'Sleight of Hand', sluipen: 'Stealth', religie: 'Religion',
-  arcana: 'Arcana', overtuigen: 'Persuasion', intimideren: 'Intimidation', misleiden: 'Deception',
-};
 const bonusTekst = (b: number) => (b >= 0 ? `+${b}` : `${b}`);
-export const vaardigheidEn = (v: string) => VAARDIGHEID[v] ?? v;
 
 /** Telefoon tijdens het verhaal: berichten, keuzes, stemmen, worpen, het raadsel en gesprekken. */
 export function VerhaalTel(props: {
@@ -102,10 +98,10 @@ export function VerhaalTel(props: {
       )}
 
       {volgende && (
-        <section className="vt-post" aria-label="Alleen voor jou">
-          <h3>Alleen voor jou{ongelezenBerichten.length > 1 && <small>nog {ongelezenBerichten.length - 1}</small>}</h3>
+        <section className={`vt-post ${volgende.groep ? 'groep' : ''}`} aria-label={volgende.groep ? 'Voor iedereen' : 'Alleen voor jou'}>
+          <h3>{volgende.groep ? 'Voor iedereen' : 'Alleen voor jou'}{ongelezenBerichten.length > 1 && <small>nog {ongelezenBerichten.length - 1}</small>}</h3>
           <Bericht key={volgende.n} tekst={volgende.tekst} />
-          <button className="keuze-knop" onClick={() => leesTot(volgende.n)}>{ongelezenBerichten.length > 1 ? 'Volgende' : 'Gelezen'}</button>
+          <button className="keuze-knop" onClick={() => leesTot(volgende.n)}>Gelezen</button>
         </section>
       )}
 

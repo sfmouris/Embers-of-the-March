@@ -8,3 +8,6 @@ node_modules
 out
 coverage
 *.tsbuildinfo
+
+# Uitvoer van de speeltest (potjes.json, foto's uit de browser)
+packages/speeltest/rapport/

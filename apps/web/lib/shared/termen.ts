@@ -28,6 +28,13 @@ export const ZO_SPEEL_JE: string[] = [
   'Je telefoon is je held: wat jij weet, wat jij kunt en wat alleen jij ziet.',
   'Moet de groep kiezen? Iedereen stemt op de eigen telefoon.',
   'Gevecht: iedereen gooit tegelijk Initiative. Daarna is iedereen om de beurt. Je telefoon trilt als jij aan de beurt bent.',
-  'Jouw beurt: lopen (Move), één Action en soms een Bonus Action. Daarna tik je op Eindig beurt.',
+  'Jouw beurt: lopen (Move), één Action en soms een Bonus Action. Daarna tik je op Einde beurt.',
   'Gooien: veeg de d20 op je telefoon omhoog. Hoe hard je veegt, bepaalt hoe wild hij rolt.',
 ];
+
+/** Vaardigheden heten in het draaiboek Nederlands; aan tafel gebruiken we de officiële Engelse naam. */
+const VAARDIGHEID: Record<string, string> = {
+  atletiek: 'Athletics', vingervlugheid: 'Sleight of Hand', sluipen: 'Stealth', religie: 'Religion',
+  arcana: 'Arcana', overtuigen: 'Persuasion', intimideren: 'Intimidation', misleiden: 'Deception',
+};
+export const vaardigheidEn = (v: string) => VAARDIGHEID[v] ?? v;

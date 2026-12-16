@@ -543,7 +543,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outl
 
 /* -- wachten: vlammenring past binnen het scherm */
 .wachten { padding-top: 62px; }
-.tel-toast { top: max(12px, env(safe-area-inset-top)); }
+.tel-toast { top: calc(max(12px, env(safe-area-inset-top)) + 62px); pointer-events: none; text-align: center; }
 
 /* -- kiezen: minder ruimte boven de lijst op kleine schermen */
 @media (max-height: 700px) {
@@ -679,6 +679,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outl
 .rij.dicht .rij-kop img { filter: grayscale(1) brightness(.7); }
 .rij.dicht .rij-kop b { color: #cbb89c; }
 .rij.dicht .rij-kop small { color: #ffb08a; }
+.rij.dicht.wacht .rij-kop small { color: #b9a686; }
 .rij.open { background: #2a1a0ef2; box-shadow: 0 10px 24px #000c; }
 .rij.open::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-style: solid; border-color: transparent; border-width: 20px; border-image: url(/ui/kaart-frame.webp) 130 / 20px stretch; }
 .rij-meer { display: grid; gap: 10px; padding: 0 14px 16px; }
@@ -1141,6 +1142,11 @@ body:has(.verder-balk) .tel { padding-bottom: 240px; }
 .wachten-meer summary::after { content: ' ▾'; }
 .wachten-meer[open] summary::after { content: ' ▴'; }
 .wachten-meer[open] { display: grid; justify-items: center; gap: 10px; padding-bottom: 8px; }
+.afloop-wacht { font: 600 14px var(--sans); color: #6a4a2a; }
+.afloop-meer { margin-top: 6px; }
+.afloop-meer summary { color: #6a4a2a; min-height: 44px; display: grid; place-items: center; }
+.afloop-meer[open] { justify-items: stretch; }
+.afloop-meer .regie-knoppen { margin-top: 0; }
 .scherm-keuze .keuze-knop:not(.gekozen) { opacity: .6; filter: saturate(.5); }
 
 /* 8. Actiekaarten: compacter, kosten als label rechts, spreuken in eigen kleur. */
@@ -1480,3 +1486,31 @@ img.tint-wit { filter: saturate(.2) brightness(1.4) drop-shadow(0 2px 3px #000c)
 }
 /* -- groot scherm: de regel onder een banner krijgt een donker plaatje, zodat hij op elke kaart leesbaar is. */
 .banner-sub { padding: calc(var(--u) * .45) calc(var(--u) * 1.4); border-radius: 99px; background: #140b06e6; box-shadow: 0 0 0 1px #c8944a88; font-size: calc(var(--u) * 1.75); }
+
+/* --- Uit de speeltest (100 avonden + browsersessies) --- */
+/* Groot scherm: geen tekst met inhoud kleiner dan 20 px op 1080p. Vanaf de bank is dat de ondergrens. */
+.vb-held small { font-size: calc(var(--u) * 1.05); }
+.vb-figuur span { font-size: calc(var(--u) * 1.15); }
+.vt-onthul span { font-size: calc(var(--u) * 1.1); }
+.afloop-hint { font: 700 calc(var(--u) * 1.3) var(--sans); }
+/* Telefoon: keuzes met uitleg eronder raken de lijst van de houten knop niet meer. */
+.vt-opties .keuze-knop { padding-top: 15px; padding-bottom: 17px; }
+/* Een bericht voor de hele groep ziet er rustiger uit dan iets dat alleen jij weet. */
+.vt-post.groep { box-shadow: inset 0 0 0 1.5px #c8944a88; }
+.vt-post.groep h3 { color: #d8c4a0; }
+/* Tikvlakken: tekstknoppen en ronde knopjes minstens 40 px hoog. Kleiner tik je mis met een duim. */
+.home button.link, .tel button.link { min-height: 40px; padding: 0 8px; }
+.tel .geheim p .link { min-height: 0; padding: 0; }
+.uitleg-knop { width: 40px; height: 40px; font-size: 20px; }
+.wachten-meer summary { min-height: 40px; padding: 10px 8px; }
+.lopen-wissel button { min-height: 40px; }
+.wl-tabs button { min-height: 40px; }
+/* Labels in hoofdletters: 12 px is de ondergrens op een telefoon. */
+.quest-label, .slots-label { font-size: 12px; }
+.rij-badge { font-size: 12px; }
+/* Intro van je held: de knoppen blijven onderaan in beeld, ook als de tekst langer is dan het scherm. */
+/* Vast aan de onderrand: .tel knipt zijn inhoud af (overflow-x), daardoor werkt sticky hier niet. */
+.intro-knoppen { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; max-width: 520px; margin: 0 auto; padding: 16px 14px max(10px, env(safe-area-inset-bottom)); background: linear-gradient(#1b120b00, #1b120bf2 16px); }
+.held-intro { padding-bottom: 96px; }
+.boek-alles summary { min-height: 40px; padding: 11px 4px; }
+.scherm-wissel { font-size: calc(var(--u) * 1.1); }
