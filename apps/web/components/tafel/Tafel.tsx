@@ -11,7 +11,8 @@ import type { Stage } from './pixi/stage';
 import { VerhaalBeeld } from './VerhaalBeeld';
 import { Verteller, typeDuur, type Narration } from './Verteller';
 import { portretVoor } from '@/lib/client/tokens';
-import { questVan } from '../Quest';
+import { questVan, GevechtDoel, type DoelVorm } from '../Quest';
+import { useWakker } from '@/lib/client/wakker';
 
 
 const CORNERS: Corner[] = ['linksboven', 'rechtsboven', 'linksonder', 'rechtsonder'];
@@ -31,14 +32,15 @@ export default function Tafel({ code }: { code: string }) {
   const [showEnd, setShowEnd] = useState(false);
   /** Het gevecht zelf is begonnen (eerste ronde-banner gezien); daarvoor speelt de rustige scènemuziek */
   const [gevechtLoopt, setGevechtLoopt] = useState(false);
-  const [geluidAan, setGeluidAan] = useState(false);
-  /** Initiative-worpen die nog over het scherm rollen: het getal pas tonen als de steen ligt */
+  const [volledig, setVolledig] = useState(false);
+  useWakker();
+  /** Worpen (Initiative, proef in het verhaal) die nog over het scherm rollen: het getal pas tonen als de steen ligt */
   const [initRolt, setInitRolt] = useState<string[]>([]);
   /** Personages die nog gaan spreken maar nog niet op het scherm aan de beurt waren: die staan nog niet op de kaart. */
   const [komtNog, setKomtNog] = useState<string[]>([]);
 
   const onEvents = useCallback((events: GameEvent[], state: PublicState) => {
-    const rollen = events.filter(e => e.t === 'roll' && e.kind === 'initiatief').map(e => (e as Extract<GameEvent, { t: 'roll' }>).unitId);
+    const rollen = events.filter(e => e.t === 'roll' && (e.kind === 'initiatief' || e.kind === 'proef')).map(e => (e as Extract<GameEvent, { t: 'roll' }>).unitId);
     if (rollen.length) setInitRolt(r => [...r, ...rollen]);
     const sprekers = events.flatMap(e => (e.t === 'narrate' && e.wie ? [e.wie] : []));
     if (sprekers.length) setKomtNog(k => [...k, ...sprekers]);
@@ -76,6 +78,7 @@ export default function Tafel({ code }: { code: string }) {
       if (!alive) return st.destroy();
       stageRef.current = st;
       st.setCasten(!!stateRef.current?.settings.casten);
+      st.setVerhaal(stateRef.current?.phase === 'verhaal');
       st.onEvent = e => handleEvent(e);
       st.leesTot = () => stateRef.current?.gelezen ?? Infinity;
       st.onIdle = () => {
@@ -100,6 +103,11 @@ export default function Tafel({ code }: { code: string }) {
     if (stageReady) stageRef.current?.setCasten(casten);
   }, [casten, stageReady]);
 
+  const inVerhaal = state?.phase === 'verhaal';
+  useEffect(() => {
+    if (stageReady) stageRef.current?.setVerhaal(inVerhaal);
+  }, [inVerhaal, stageReady]);
+
   useEffect(() => {
     if (state && stageRef.current && !stageRef.current.busy) stageRef.current.sync(state);
     if (state?.phase !== 'afloop') setShowEnd(false);
@@ -109,11 +117,13 @@ export default function Tafel({ code }: { code: string }) {
     else if (state.round > 0 && stageRef.current && !stageRef.current.busy) setGevechtLoopt(true);
   }, [state]);
 
-  // Geluid: browsers willen eerst een klik of toets. Daarna houdt de geluidsmodule het bij.
+  // Geluid: browsers willen eerst een klik of toets op dit scherm. Dat gebeurt stil, zonder knop in beeld;
+  // de gastheer ziet in zijn instellingen of het grote scherm al geluid geeft.
+  const geluidAanRef = useRef(false);
   useEffect(() => {
     const go = () => geluid.ontgrendel();
     go();
-    const off = geluid.onChange(() => setGeluidAan(geluid.aan));
+    const off = geluid.onChange(() => { geluidAanRef.current = geluid.aan; });
     window.addEventListener('pointerdown', go);
     window.addEventListener('keydown', go);
     window.addEventListener('touchstart', go);
@@ -148,7 +158,7 @@ export default function Tafel({ code }: { code: string }) {
     geluidBijEvent(e, stateRef.current);
     switch (e.t) {
       case 'roll':
-        if (e.kind === 'initiatief') {
+        if (e.kind === 'initiatief' || e.kind === 'proef') {
           const id = e.unitId;
           setTimeout(() => setInitRolt(r => r.filter(x => x !== id)), Math.min(1600, eventMs(e) * 0.65));
         }
@@ -205,8 +215,8 @@ export default function Tafel({ code }: { code: string }) {
     const t = setInterval(() => {
       // Zonder speelveld (laden, of WebGL werkt niet) houdt de tafel niemand tegen.
       const bezig = !!stageRef.current?.busy;
-      const msg = { heroId: '@tafel' as const, mode: 'tafel' as const, getoond: getoondRef.current, bezig };
-      const sleutel = `${msg.getoond}:${msg.bezig}`;
+      const msg = { heroId: '@tafel' as const, mode: 'tafel' as const, getoond: getoondRef.current, bezig, geluid: geluidAanRef.current };
+      const sleutel = `${msg.getoond}:${msg.bezig}:${msg.geluid}`;
       const nu = performance.now();
       if (sleutel !== vorige || nu - laatst > 2000) {
         vorige = sleutel;
@@ -229,6 +239,21 @@ export default function Tafel({ code }: { code: string }) {
     const t = setTimeout(() => setBanner(b => (b?.id === banner.id ? null : b)), 1700);
     return () => clearTimeout(t);
   }, [banner]);
+
+  // De knop voor volledig scherm verdwijnt zodra het scherm al gevuld is (ook via F11 of een kiosk-venster).
+  useEffect(() => {
+    const mq = window.matchMedia('(display-mode: fullscreen)');
+    const kijk = () => setVolledig(!!document.fullscreenElement || mq.matches || (window.innerHeight >= screen.height - 1 && window.innerWidth >= screen.width - 1));
+    kijk();
+    document.addEventListener('fullscreenchange', kijk);
+    window.addEventListener('resize', kijk);
+    mq.addEventListener?.('change', kijk);
+    return () => {
+      document.removeEventListener('fullscreenchange', kijk);
+      window.removeEventListener('resize', kijk);
+      mq.removeEventListener?.('change', kijk);
+    };
+  }, []);
 
   // F = volledig scherm
   useEffect(() => {
@@ -253,13 +278,17 @@ export default function Tafel({ code }: { code: string }) {
   const actief = state.activeHeroId ? heroes.find(u => u.id === state.activeHeroId) : null;
   // Tv: alles rechtop voor mensen op de bank. Tafel: beamer van boven, spelers rondom.
   const tv = state.settings.scherm === 'tv';
+  // Proefvormen van het doelblok: ?doel=lint, kaart of kaal.
+  const doelVorm: DoelVorm = typeof location !== 'undefined' && /[?&]doel=(lint|kaal)/.test(location.search) ? (RegExp.$1 as DoelVorm) : 'kaart';
   // Na hervatten: helden wachten tot hun speler ze terugneemt.
   const terug = state.phase !== 'lobby' && state.players.some(p => p.vrij);
   const nu = state.activeId ? state.units.find(u => u.id === state.activeId) : null;
-  const beurtTekst = state.phase !== 'gevecht' ? '' : state.initWacht ? 'Gooi Initiative' : nu ? `${nu.short} aan zet` : actief ? `${actief.short} aan zet` : '';
+  // Initiative komt pas in beeld als de laatste regel van de dialoog is weggeklikt en de tafel klaar is met spelen.
+  const dialoogBezig = ongelezen(state).length > 0;
+  const beurtTekst = state.phase !== 'gevecht' ? '' : state.initWacht ? (dialoogBezig ? '' : 'Gooi Initiative') : nu ? `${nu.short} aan zet` : actief ? `${actief.short} aan zet` : '';
 
   return (
-    <div className={`tafel ${tv ? 'tv' : 'beamer'} ${state.settings.casten ? 'casten' : ''} ${state.phase === 'gevecht' || state.phase === 'afloop' ? 'met-stroken' : ''}`}>
+    <div className={`tafel ${tv ? 'tv' : 'beamer'} ${state.settings.casten ? 'casten' : ''} ${inVerhaal ? 'in-verhaal' : ''} ${state.phase === 'gevecht' || state.phase === 'afloop' ? 'met-stroken' : ''}`}>
       <div ref={hostRef} className="tafel-canvas" />
       {!stageReady && <div className="tafel-laden">De taverne wordt opgebouwd...</div>}
 
@@ -311,7 +340,7 @@ export default function Tafel({ code }: { code: string }) {
         </div>
       )}
 
-      {state.phase === 'verhaal' && state.verhaal && !state.gestopt && !terug && <VerhaalBeeld state={state} spreekt={narr?.wie} verborgen={komtNog} />}
+      {state.phase === 'verhaal' && state.verhaal && !state.gestopt && !terug && <VerhaalBeeld state={state} spreekt={narr?.wie} verborgen={komtNog} rolt={initRolt} />}
 
       {(state.phase === 'gevecht' || state.phase === 'afloop') && (
         <>
@@ -338,7 +367,7 @@ export default function Tafel({ code }: { code: string }) {
               // Tv: de kaart vult het hele scherm. De stand staat in een hoek, de helden zweven onderaan.
               return (
                 <>
-                  <div className="tv-stand">{midden}</div>
+                  <GevechtDoel state={state} titel={scene.naam} vorm={doelVorm} />
                   <div className="strook onder">{CORNERS.filter(c => heroes.some(h => (state.players.find(p => p.heroId === h.id)?.corner ?? HERO_CORNERS[h.id]) === c)).map(vak)}</div>
                 </>
               );
@@ -358,7 +387,7 @@ export default function Tafel({ code }: { code: string }) {
         </>
       )}
 
-      {state.phase === 'gevecht' && !state.gestopt && !terug && (state.initWacht ? <InitWacht state={state} rolt={initRolt} /> : <Volgorde state={state} />)}
+      {state.phase === 'gevecht' && !state.gestopt && !terug && (state.initWacht ? !dialoogBezig && <InitWacht state={state} rolt={initRolt} /> : <Volgorde state={state} />)}
 
       {banner && (
         <div key={banner.id} className="banner">
@@ -379,14 +408,10 @@ export default function Tafel({ code }: { code: string }) {
         </div>
       )}
 
-      {!geluidAan && (muziekVol > 0 || effectVol > 0) && (
-        <button className="geluid-aan" onClick={() => geluid.ontgrendel()} title="Muziek en geluid aanzetten">🔇 <span>Tik voor geluid</span></button>
-      )}
-
       {!room.connected && state && <div className="verbinding">Verbinding herstellen...</div>}
-      <button className="volledig" title="Volledig scherm (F)" aria-label="Volledig scherm" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())}>
+      {!volledig && <button className="volledig" title="Volledig scherm (F)" aria-label="Volledig scherm" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())}>
         ⛶
-      </button>
+      </button>}
     </div>
   );
 }

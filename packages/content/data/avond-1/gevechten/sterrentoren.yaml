@@ -16,12 +16,12 @@ gebeurtenissen:
     wat: "Een held die aan de beurt is, mag als actie zijn ring draaien in plaats van vechten. Als alle ringen goed staan, is het raadsel opgelost."
   - wanneer: "raadsel opgelost"
     regels:
-      - { spreker: verteller, tekst: "De sterren in de vloer gaan aan. De Mephits krijsen, worden grijs en vallen als stenen op de grond.", vfx: vfx.terrein.sterrenkaart_klikt }
+      - { spreker: verteller, tekst: "De sterren in de vloer gaan aan. De Mephits krijsen, worden grijs als koude as en ploffen als stenen op de grond.", vfx: vfx.terrein.sterrenkaart_klikt }
     wat: "Alle Mephits sterven zonder Doodsknal. Gevecht voorbij."
 blaf:
   magma_mefiet: ["“Hihihi! Warm!”", "“Meester is dood! Meester is DOOD!”", "“Niet de boeken! Wel de boeken!”"]
 winst:
-  - vertel: [{ spreker: verteller, tekst: "Het ruikt naar verbrand papier. Corvin zou woedend zijn." }]
+  - vertel: [{ spreker: verteller, tekst: "Het laatste wezentje dooft met een pufje. De kamer ruikt naar verbrand papier en geschroeid tapijt. Master Corvin zou woedend zijn geweest. Of trots. Bij hem wist je dat nooit." }]
 verlies:
-  - vertel: [{ spreker: verteller, tekst: "Jullie strompelen de trap af, rokend. Boven giechelen de Mephits. Na een kwartier zijn ze in slaap gevallen. Jullie proberen het opnieuw." }]
+  - vertel: [{ spreker: verteller, tekst: "Jullie strompelen de wenteltrap af, rokend aan de randen. Boven giechelen de Mephits nog een kwartier na. Dan wordt het stil: ze zijn in slaap gevallen. Tijd voor een tweede poging." }]
   - gevolgen: [{ tijd: 20 }, { leven: { wie: allen, hoeveel: "+1d8" } }]

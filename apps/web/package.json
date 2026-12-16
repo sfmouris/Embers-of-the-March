@@ -15,6 +15,7 @@
     "@embers/rules-5e": "workspace:*",
     "@supabase/supabase-js": "^2.120.0",
     "next": "^16.5.1",
+    "nosleep.js": "^0.12.0",
     "pixi.js": "^8.23.0",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",

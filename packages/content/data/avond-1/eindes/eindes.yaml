@@ -8,28 +8,28 @@
   stappen:
     - vfx: vfx.groot.haard_ontsteekt
     - vertel:
-        - { spreker: verteller, tekst: "Jullie dragen het kloppende Fireheart naar de markt. Als het in de kooi zakt, vlamt de Hearth hoog op. Buiten de muren trekt de mist terug. De doden wachten. Zoals altijd." }
+        - { spreker: verteller, tekst: "Jullie dragen het kloppende Fireheart de trap op, door de kapel, het plein over. Het is zwaarder dan het eruitziet. Als het in de kooi zakt, vlamt de Hearth hoog en oranje op. Buiten de muren trekt de mist zich terug. De doden wachten. Zoals altijd." }
     - als: { voorwerp: formule_haard }
       dan: []
       anders:
         - vertel:
-            - { spreker: verteller, tekst: "Zonder formule bindt Aelwen het hart met de splinter. Het lukt. Maar als de vlammen opslaan, gloeien haar ogen even mee. Rood. En ze blijven heel even te lang gloeien." }
+            - { spreker: verteller, tekst: "Zonder formule bindt Aelwen het hart met de splinter. Het lukt. Maar als de vlammen opslaan, gloeien haar ogen even mee. Rood. En ze blijven nét iets te lang gloeien." }
         - gevolgen: [{ vlag: aelwen_gebonden }]
     - als: { vlag: ysolde_verslagen }
       dan:
         - vertel:
-            - { spreker: ysolde, tekst: "“Jullie horen ze niet. Nog niet. Maar ooit wel. Dan denk je aan mij.”" }
-            - { spreker: verteller, tekst: "De wacht voert haar weg. Ze kijkt niet om." }
+            - { spreker: ysolde, tekst: "“Jullie horen hen niet. Nog niet. Maar ooit wel, op een stille avond bij het vuur. Denk dan maar aan mij.”" }
+            - { spreker: verteller, tekst: "De wacht voert haar weg over het plein, tussen de juichende mensen door. Ze kijkt niet één keer om." }
     - als: { vlag: aldert_wist_het }
       dan:
         - vertel:
-            - { spreker: aldert, tekst: "“Helden! Helden van Kolvenmark! Vijfhonderd goud, en een plek in de kroniek!”" }
-            - { spreker: verteller, tekst: "Zijn ambtsketen glimt in het licht van het vuur. Aan de binnenkant staat iets gegraveerd. Jullie weten wat." }
+            - { spreker: aldert, tekst: "“Helden! Helden van Kolvenmark! Vijfhonderd goud, zoals beloofd, en een plek in de kroniek! Op een rechterpagina!”" }
+            - { spreker: verteller, tekst: "Zijn ambtsketen glimt in het licht van het vuur. Aan de binnenkant staat iets gegraveerd. Jullie weten wat. Hij weet dat jullie het weten, en lacht net iets te breed." }
       anders:
         - vertel:
-            - { spreker: aldert, tekst: "“Helden! Helden van Kolvenmark! Vijfhonderd goud, en een plek in de kroniek!”" }
+            - { spreker: aldert, tekst: "“Helden! Helden van Kolvenmark! Vijfhonderd goud, zoals beloofd, en een plek in de kroniek! Op een rechterpagina!”" }
     - vertel:
-        - { spreker: verteller, tekst: "{naam:groepsnaam}. De stad zal die naam lang onthouden. De doden ook." }
+        - { spreker: verteller, tekst: "{naam:groepsnaam}. Die naam gaat de stad nog lang onthouden. De doden buiten de muren trouwens ook." }
   per_held:
     bram: "De stad juicht ook voor jou. Een paar mensen zeggen sorry. De oude wachter van de kermis geeft je een hand. Je bent niet meer de man die wegliep. Je bent de man die bleef."
     mus: "Niemand vraagt waar de sleutel vandaan kwam. Je schuld bij The Fox is er nog. Je stad ook. Daar valt mee te leven."
@@ -43,13 +43,13 @@
   stappen:
     - vfx: vfx.groot.hart_breekt
     - vertel:
-        - { spreker: verteller, tekst: "Het hart breekt als een vallende klok. Boven de stad stijgen duizenden doden op, eindelijk vrij. En de wacht om Kolvenmark valt." }
+        - { spreker: verteller, tekst: "Het hart breekt met het geluid van een vallende klok. Uit de scherven stijgen lichtjes op, eerst tien, dan duizenden, dwars door de rots heen de ochtend in. Eindelijk vrij. En op hetzelfde moment valt de wacht om Kolvenmark." }
     - als: { niet_vlag: ysolde_verslagen }
       dan:
         - vertel:
-            - { spreker: ysolde, tekst: "“Grootmoeder. Vader. Ga maar. Ga maar.”" }
+            - { spreker: ysolde, tekst: "“Grootmoeder. Vader. Ga maar. Ga maar, het is goed. Ik kom later.”" }
     - vertel:
-        - { spreker: verteller, tekst: "Bij zonsopgang komen de oudste doden, de soldaten zonder naam. Smeden, waarden en doodgravers vechten naast de wacht. Voor het eerst beschermt de stad zichzelf. Ze houden het. Deze ochtend wel." }
+        - { spreker: verteller, tekst: "Bij zonsopgang komen de oudste doden, de soldaten zonder naam. Maar op de muren staan smeden met hamers, een waard met een koekenpan en een doodgraver met een schop, schouder aan schouder met de wacht. Voor het eerst beschermt de stad zichzelf. Ze houden het. Deze ochtend wel." }
     - als: { vlag: joost_vriend }
       dan:
         - vertel:
@@ -68,23 +68,23 @@
   stappen:
     - vfx: vfx.groot.zielen_rust
     - vertel:
-        - { spreker: verteller, tekst: "Het hart wordt wit en klopt rustig, als een kaars. Eén ziel per uur mag gaan, honderd jaar lang. Langzaam genoeg voor de stad om zichzelf te leren beschermen." }
-        - { spreker: anselm, tekst: "“Gerda. Je was niet bang. Ik wel. Dank je, mijn meisje.”" }
-        - { spreker: verteller, tekst: "En dan is hij weg. Als eerste." }
+        - { spreker: verteller, tekst: "Het hart wordt wit en gaat rustig kloppen, zacht als een kaars in een slaapkamer. Eén ziel per uur mag gaan, honderd jaar lang. Langzaam genoeg voor de stad om te leren zichzelf te beschermen." }
+        - { spreker: anselm, tekst: "“Gerda. Jij was niet bang. Ik wel, veertig jaar lang. Dank je, mijn meisje.”" }
+        - { spreker: verteller, tekst: "En dan is hij weg. Als eerste. De vlam op het altaar wuift nog even na." }
     - als: { vlag: ysolde_helpt }
       dan:
         - vertel:
-            - { spreker: ysolde, tekst: "“Mijn grootmoeder gaat over dertig jaar. Ik heb het uitgerekend. Ik zal hier zijn als ze gaat.”" }
-            - { spreker: verteller, tekst: "Ysolde Chandler blijft in de grot. Iemand moet het hart bewaken. Ze heeft geen haast meer." }
+            - { spreker: ysolde, tekst: "“Mijn grootmoeder gaat over dertig jaar. Ik heb het uitgerekend. Ik zal hier zijn als ze gaat, met een kaars.”" }
+            - { spreker: verteller, tekst: "Ysolde Chandler blijft in de grot. Iemand moet het hart bewaken, en zij kent iedereen die erin zit bij naam. Ze heeft geen haast meer." }
       anders:
         - vertel:
-            - { spreker: ysolde, tekst: "“Jullie... hebben het gedaan. Wat ik wilde. Alleen beter.”" }
+            - { spreker: ysolde, tekst: "“Jullie... hebben het gedaan. Precies wat ik wilde. Alleen beter.”" }
             - { spreker: verteller, tekst: "Ze huilt. Voor het eerst vannacht laat ze het iemand zien." }
     - als: { vlag: aelwen_splinter }
       dan:
         - vertel:
-            - { spreker: verteller, tekst: "De splinter onder Aelwens huid wordt ook wit. Het koor zwijgt. Er blijft één stem over, scherp en snel, die hoest tussen de woorden." }
-            - { spreker: corvijn, tekst: "“Niet slecht, leerling. Helemaal niet slecht.”", toon: fluister }
+            - { spreker: verteller, tekst: "De splinter onder Aelwens huid wordt ook wit. Het koor zwijgt. Er blijft één stem over, scherp en snel, een stem die hoest tussen de woorden door." }
+            - { spreker: corvijn, tekst: "“Niet slecht, leerling. Helemaal niet slecht. Dat was wél een compliment.”", toon: fluister }
   per_held:
     bram: "Bij zonsopgang zijn er nog steeds Asgrauwen buiten de muren. Maar het zijn er minder. Elke dag een paar minder. Jij leert de stad hoe je een muur houdt. Dat kun je als geen ander."
     mus: "Je hebt een stad gered die je altijd hebt bestolen. Dat is raar. Je pikt een appel van de markt. Gewoon om te voelen of je het nog kunt."

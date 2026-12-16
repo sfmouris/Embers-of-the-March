@@ -48,7 +48,7 @@ blaf:
   cultist: ["“Ze is bijna klaar!”", "“Laat haar met rust!”"]
   schaduw: ["(een zucht van heel ver weg)", "“Koud... zo koud...”"]
 winst:
-  - vertel: [{ spreker: verteller, tekst: "De brug van zwart glas ligt open. Aan de overkant wacht ze." }]
+  - vertel: [{ spreker: verteller, tekst: "De laatste schaduw lost op tegen de rotswand. De brug van zwart glas ligt open. Aan de overkant, bij het altaar, staat iemand met een kaars. Ze wacht al een tijdje." }]
 verlies:
-  - vertel: [{ spreker: verteller, tekst: "Jullie worden wakker naast de brug. De schaduwen zijn weg. Ysolde heeft ze teruggeroepen. Ze wil jullie zien." }]
+  - vertel: [{ spreker: verteller, tekst: "Jullie worden wakker naast de brug, met as in je mond. De schaduwen zijn weg. Ysolde heeft ze teruggeroepen, zoals je een hond terugfluit. Ze wil jullie zien." }]
   - gevolgen: [{ leven: { wie: allen, hoeveel: "+1d8" } }]

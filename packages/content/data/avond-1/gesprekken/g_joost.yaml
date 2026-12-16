@@ -5,7 +5,7 @@ start: begin
 knopen:
   begin:
     regels:
-      - { spreker: joost, tekst: "“Vraag maar. Een waard hoort alles. Vooral wat hij niet wil horen.”" }
+      - { spreker: joost, tekst: "“Vraag maar raak. Een waard hoort alles. Vooral wat hij liever niet had gehoord, en meestal net als hij staat af te rekenen.”" }
     antwoorden:
       - { tekst: "“Wie zijn die mannen bij het raam?”", naar: mannen }
       - { tekst: "“Wat hoor je over de Smidswijk?”", naar: smidswijk }
@@ -14,7 +14,7 @@ knopen:
       - { tekst: "“Genoeg gepraat. Naar The Fox.”", naar: einde }
   mannen:
     regels:
-      - { spreker: joost, tekst: "“Kaarsenhandelaren, zeggen ze. Met handen als bierkroezen. Ze kochten vanmiddag al mijn lampolie op. Zes vaten, achter de haard. Ik vind het niet fijn.”" }
+      - { spreker: joost, tekst: "“Kaarsenhandelaren, zeggen ze. Met handen als bierkroezen, en nog geen slok besteld. Wel kochten ze vanmiddag al mijn lampolie op. Zes vaten, ze staan achter de haard. Het zit me niet lekker.”" }
     telefoon:
       aelwen: "Zes vaten lampolie naast een open haard. Iemand wil dat deze taverne brandt, en het moet lijken op een ongeluk."
     antwoorden:
@@ -24,7 +24,7 @@ knopen:
       - { tekst: "“Genoeg gepraat. Naar The Fox.”", naar: einde }
   smidswijk:
     regels:
-      - { spreker: joost, tekst: "“Het smidsgilde heeft al een week huurlingen in huis, onder een oude kapitein van de Border Watch. Soot. En Greta Hammerstrike laat zich niet meer zien.”" }
+      - { spreker: joost, tekst: "“Het smidsgilde heeft al een week huurlingen over de vloer. Ze eten als wolven, zegt de bakker. Hun kapitein komt van de Border Watch. Soot, heet hij. En Greta Hammerstrike heeft niemand meer gezien.”" }
     telefoon:
       bram: "Soot. Hij was hier. Aan deze toog. Je hand knijpt in je kroes tot je knokkels wit worden."
     gevolgen: [{ vlag: hoorde_van_roet }]
@@ -34,7 +34,7 @@ knopen:
       - { tekst: "“Genoeg gepraat. Naar The Fox.”", naar: einde }
   knekelhof:
     regels:
-      - { spreker: joost, tekst: "“Walter de doodgraver zweert dat graven van binnenuit leeg raken. Walter drinkt al veertig jaar, maar dit zegt hij pas sinds een maand.”" }
+      - { spreker: joost, tekst: "“Walter de doodgraver zweert dat de graven van binnenuit leeg raken. Nu drinkt Walter al veertig jaar, dus ik schenk bij en knik. Maar dit zegt hij pas sinds een maand.”" }
     telefoon:
       gerda: "Anselm ligt op het Knekelhof. Jij hebt hem daar zelf neergelegd."
     antwoorden:
@@ -43,7 +43,7 @@ knopen:
       - { tekst: "“Genoeg gepraat. Naar The Fox.”", naar: einde }
   toren:
     regels:
-      - { spreker: joost, tekst: "“De toren van die magiër? Dicht sinds hij dood is. Maar 's nachts brandt er licht. Blauw licht. Ik heb het zelf gezien, en ik drink niet zoveel als Walter.”" }
+      - { spreker: joost, tekst: "“De toren van die dode magiër? Dicht sinds de begrafenis. Maar 's nachts brandt er licht. Blauw licht. Ik heb het zelf gezien, en ik drink lang niet zoveel als Walter.”" }
     telefoon:
       aelwen: "Blauw licht. Corvins lampen branden nog. Dat betekent dat zijn werkkamer nog werkt."
     antwoorden:

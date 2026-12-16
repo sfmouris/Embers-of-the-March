@@ -16,20 +16,20 @@ stappen:
   - als: { niet_vlag: stad_gezien }
     dan:
       - vertel:
-          - { spreker: verteller, tekst: "Drie plekken gloeien op. De Smidswijk, met de sleutel van de grot. Het Knekelhof, waar de graven leeg zijn. De Sterrentoren van de dode magiër. Elke wijk kost een uur. Kies goed." }
+          - { spreker: verteller, tekst: "Van hierboven ligt Kolvenmark erbij als een plattegrond, en op drie plekken gloeit licht. De Smidswijk, waar de sleutel van de grot ligt. Het Knekelhof, waar de graven leeg raken. En de Sterrentoren van een magiër die dood hoort te zijn. Elke wijk kost een uur. Kies met verstand." }
       - gevolgen: [{ vlag: stad_gezien }]
     anders:
       - als: { klok_na: "03:00" }
         dan:
           - vertel:
-              - { spreker: verteller, tekst: "De mist ligt in de straten. De maan zakt al." }
+              - { spreker: verteller, tekst: "De mist ligt nu in de straten zelf en likt aan de deurposten. Boven de daken zakt de maan. Zelfs de katten zijn naar binnen." }
         anders:
           - vertel:
-              - { spreker: verteller, tekst: "Jullie staan weer op het plein. De mist is over de eerste daken gekropen. Waarheen nu?" }
+              - { spreker: verteller, tekst: "Daar staan jullie weer, op het lege plein. De mist is over de eerste daken gekropen en heeft er geen haast mee. Waarheen nu?" }
   - als: { klok_na: "04:30" }
     dan:
       - vertel:
-          - { spreker: verteller, tekst: "Half vijf. Geen tijd meer voor omwegen. Via de kapel gaat een trap naar beneden." }
+          - { spreker: verteller, tekst: "Half vijf. De hemel in het oosten wordt al een tint lichter, en dat is vannacht geen goed nieuws. Geen omwegen meer. In de kapel bij de Hearth gaat een trap naar beneden." }
       - gevolgen: [{ naar: kapel }]
   - keuze:
       id: stad_waarheen

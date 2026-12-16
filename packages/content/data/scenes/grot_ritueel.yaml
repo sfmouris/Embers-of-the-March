@@ -57,12 +57,12 @@ gebeurtenissen:
       - { monster: asflard, cel: [15, 11], id: asflard_7, gedrag: altaar, vanafHelden: 3 }
       - { monster: asflard, cel: [24, 10], id: asflard_8, gedrag: altaar, vanafHelden: 4 }
       - { monster: schaduw, cel: [18, 5], id: schaduw_1 }
-      - { monster: schaduw, cel: [16, 11], id: schaduw_2, vanafHelden: 3 }
+      - { monster: schaduw, cel: [17, 11], id: schaduw_2, vanafHelden: 3 }
   - ronde: 3
     versterking:
-      - { monster: asflard, cel: [16, 5], id: asflard_9, gedrag: altaar }
+      - { monster: asflard, cel: [17, 5], id: asflard_9, gedrag: altaar }
       - { monster: asflard, cel: [26, 6], id: asflard_10, gedrag: altaar, vanafHelden: 2 }
-      - { monster: asflard, cel: [12, 11], id: asflard_11, gedrag: altaar, vanafHelden: 3 }
+      - { monster: asflard, cel: [13, 11], id: asflard_11, gedrag: altaar, vanafHelden: 3 }
       - { monster: asflard, cel: [26, 9], id: asflard_12, gedrag: altaar, vanafHelden: 4 }
 maxRondes: 3
 ritueel:

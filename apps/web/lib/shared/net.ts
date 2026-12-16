@@ -31,6 +31,8 @@ export interface TafelMsg {
   getoond: number;
   /** De tafel speelt nog animaties af */
   bezig: boolean;
+  /** De browser van het grote scherm laat geluid door (na één klik of toets daar). Ontbreekt bij oudere schermen. */
+  geluid?: boolean;
 }
 export type KanaalMsg = CursorMsg | TafelMsg;
 export const isTafelMsg = (m: KanaalMsg): m is TafelMsg => m.mode === 'tafel';

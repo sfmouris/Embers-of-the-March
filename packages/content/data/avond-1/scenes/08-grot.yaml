@@ -12,7 +12,7 @@ samenvatting: "Jullie zijn in de Sintelgrot. Op het eiland ligt het Fireheart. Y
 stappen:
   - vfx: vfx.overgang.perkament_brandt_weg
   - vertel:
-      - { spreker: verteller, tekst: "De Sintelgrot is heet als een oven. Richels boven een meer van lava. Op een eiland van zwart glas staat een altaar, en daarop klopt het Fireheart. Langzaam. Als een hart." }
+      - { spreker: verteller, tekst: "De Sintelgrot is heet als een bakkersoven. De lucht trilt en smaakt naar as. Smalle richels hangen boven een meer van lava. Op een eiland van zwart glas staat een altaar, en daarop ligt het Fireheart. Het klopt. Langzaam. Als een hart dat alle tijd heeft." }
   - telefoon:
       gerda: "Het gefluister is terug. Honderd keer harder. Het zijn er duizenden. En één ervan roept jou."
       aelwen: "Het hart trekt aan alles: aan het licht, aan de hitte, aan jou. Corvin had gelijk. Het is geen vuur. Het is een kooi."
@@ -21,12 +21,12 @@ stappen:
   - als: { klok_na: "05:00" }
     dan:
       - vertel:
-          - { spreker: verteller, tekst: "Jullie zijn laat. De mist van de Asgrauwen is jullie de grot in gevolgd. Er zijn meer schaduwen dan er hadden moeten zijn." }
+          - { spreker: verteller, tekst: "Jullie zijn laat, en de grot weet het. De mist van de Asgrauwen is achter jullie aan de trap af gekropen. Tussen de rotsen bewegen meer schaduwen dan er hadden moeten zijn." }
       - gevolgen: [{ vlag: grot_laat }]
   - als: { vlag: roet_overgehaald }
     dan:
       - vertel:
-          - { spreker: roet, tekst: "“Haverford. Voorhoede. Zoals vroeger. Alleen nu blijf ik staan.”" }
+          - { spreker: roet, tekst: "“Haverford. Voorhoede. Zoals vroeger. Alleen blijf ik deze keer staan.”" }
   - gevecht: grot_voorhal
   - gevolgen: [{ naar: grot_ysolde }]
 ---
@@ -41,7 +41,7 @@ quest:
   stap: "Houd Ysolde Chandler tegen."
 stappen:
   - vertel:
-      - { spreker: verteller, tekst: "Over een brug van zwart glas lopen jullie naar het eiland. Ysolde Chandler wacht, zonder wapen. Alleen een kaars." }
+      - { spreker: verteller, tekst: "Een brug van zwart glas leidt naar het eiland. Elke stap tinkelt. Aan het eind wacht Ysolde Chandler, rechtop, in haar groene mantel. Ze draagt geen wapen. Alleen een kaars, en die houdt ze vast alsof het een kind is." }
   - gesprek: g_ysolde
   - als: { vlag: mus_zwijgt, niet_vlag: mus_ontmaskerd }
     dan:
@@ -65,8 +65,8 @@ quest:
   stap: "Maak het ritueel af voor de zon opkomt."
 stappen:
   - vertel:
-      - { spreker: ysolde, tekst: "“Twee aan het altaar. Ik houd het hart stil. Jullie anderen: houd ze weg. Ze weten niet dat we ze willen helpen. Ze weten alleen honger.”" }
-      - { spreker: verteller, tekst: "Uit de wanden stappen ze. Asgrauwen. Soldaten van tweehonderd jaar geleden, en daartussen nieuwere gezichten. Burgers. Een bakker. Een kind." }
+      - { spreker: ysolde, tekst: "“Twee van jullie aan het altaar, alsjeblieft. Ik houd het hart stil. De anderen: houd hen bij ons weg. Ze weten niet dat we hen willen helpen. Ze weten alleen nog honger.”" }
+      - { spreker: verteller, tekst: "Uit de wanden van de grot stappen ze naar voren. Asgrauwen. Soldaten van tweehonderd jaar geleden, en daartussen gezichten die nog niet zo lang weg zijn. Een bakker met meel op zijn schort. Een kind." }
   - telefoon:
       gerda: "Jij en Aelwen moeten op het altaar staan en elke beurt je actie aan het ritueel geven. De anderen beschermen jullie."
       aelwen: "Jij en Gerda moeten op het altaar staan en elke beurt je actie aan het ritueel geven. De anderen beschermen jullie."
@@ -86,15 +86,15 @@ quest:
   stap: "Kies wat er met het Fireheart gebeurt."
 stappen:
   - vertel:
-      - { spreker: verteller, tekst: "Stilte. Alleen het hart klopt nog, langzaam. Boven begint de nacht dunner te worden. Nog een half uur." }
+      - { spreker: verteller, tekst: "Stilte. Alleen het hart klopt nog, langzaam, op het altaar. Hoog boven jullie wordt de nacht dunner. Nog een half uur tot de zon. Dit is het moment waar de hele nacht naartoe liep." }
   - als: { vlag: ysolde_verslagen }
     dan:
       - vertel:
-          - { spreker: ysolde, tekst: "“Doe wat je moet doen. Maar kijk ze aan als je het doet. Kijk naar hun gezichten.”" }
+          - { spreker: ysolde, tekst: "“Doe wat je denkt dat je moet doen. Maar kijk hen aan als je het doet. Kijk alsjeblieft naar hun gezichten.”" }
   - als: { vlag: zielen_waarheid_bekend }
     dan:
       - vertel:
-          - { spreker: verteller, tekst: "Jullie weten wat erin zit. Anselm. Ysoldes familie. Tweehonderd jaar aan Kolvenmarkers. Het is geen steen meer. Het is een stad onder de stad." }
+          - { spreker: verteller, tekst: "Jullie weten nu wat erin zit. Father Anselm. De familie van Ysolde. Tweehonderd jaar aan Kolvenmarkers, bakkers en burgemeesters door elkaar. Het is geen steen meer. Het is een stad onder de stad." }
   - telefoon:
       allen: "Dit is de laatste keuze van de nacht. Bespreek het eerst. Dan stemt iedereen. Bij gelijkspel kiest de aanvoerder."
       gerda: "Anselm is ergens in dat hart. Wat jij stemt, kiest ook voor hem."

@@ -37,10 +37,10 @@ kaart:
 intro:
   - tekst: Ysolde blaast haar kaars uit. Elke vlam in de grot buigt naar haar toe.
 helden:
-  bram: [12, 7]
-  mus: [13, 7]
-  gerda: [12, 11]
-  aelwen: [13, 11]
+  bram: [14, 7]
+  mus: [15, 7]
+  gerda: [14, 11]
+  aelwen: [15, 11]
 vijanden:
   - { monster: ysolde, cel: [19, 4], id: ysolde }
 voordeelRonde1: [voordeel_ysolde]

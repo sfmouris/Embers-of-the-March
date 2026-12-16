@@ -35,8 +35,8 @@ intro:
 helden:
   bram: [3, 6]
   mus: [3, 5]
-  gerda: [2, 6]
-  aelwen: [1, 5]
+  gerda: [6, 6]
+  aelwen: [6, 5]
 vijanden:
   - { monster: kaarsdrager, cel: [14, 6], id: kaarsdrager_1 }
   - { monster: kleerkast, cel: [26, 6], id: rioolwacht }

@@ -1,8 +1,11 @@
 import { Container, Graphics } from 'pixi.js';
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 /**
- * Echte 3D-dobbelstenen (d4 tot d20). De beweging (worp, stuiteren, landen) rekent Pixi uit;
+ * Echte 3D-dobbelstenen (d4 tot d20). Uiterlijk: geschilderde steen in de kleur van de held,
+ * een koperen bies langs elke rand en cijfers die gloeien als sintels. De beweging (worp, stuiteren, landen) rekent Pixi uit;
  * de steen zelf tekent three.js in een doorzichtig canvas boven het speelveld: dichte vlakken,
  * diepte en licht kloppen dan altijd. Het getal van de server ligt na het landen bovenop.
  *
@@ -158,9 +161,16 @@ const model = (sides: number) => {
 };
 
 export interface DieLook {
+  /** Kleur van het geschilderde lijf */
   body: number;
+  /** Metaal van de bies langs de randen */
   edge: number;
+  /** Kleur van de cijfers */
   ink: number;
+  /** Donkere rand om de cijfers (standaard bijna zwart) */
+  rand?: number;
+  /** Gloed van binnenuit en om de cijfers (standaard sintel-oranje) */
+  glow?: number;
 }
 
 // ------------------------------------------------------------------ three.js-laag
@@ -169,7 +179,8 @@ const naar3 = (v: V3) => new THREE.Vector3(v[0], -v[1], v[2]);
 
 interface Vorm {
   geo: THREE.BufferGeometry;
-  rand: THREE.EdgesGeometry;
+  /** Koperen bies: een staafje langs elke rand en een knopje op elke hoek */
+  bies: THREE.BufferGeometry;
   /** Per vlak: midden, normaal en "boven"-richting (three-assen), plus grootte van het getal. */
   vlakken: { mid: THREE.Vector3; n: THREE.Vector3; op: THREE.Vector3; maat: number }[];
 }
@@ -179,16 +190,26 @@ export function vorm(sides: number): Vorm {
   if (hit) return hit;
   const m = model(sides);
   const pos: number[] = [];
+  const uv: number[] = [];
   const vlakken: Vorm['vlakken'] = [];
   m.faces.forEach((f, i) => {
     const pts = f.map(vi => naar3(m.verts[vi]));
     const n = naar3(m.normals[i]).normalize();
     const mid = pts.reduce((a, p) => a.add(p), new THREE.Vector3()).multiplyScalar(1 / pts.length);
+    // Elk vlak krijgt een eigen stukje van de verfstructuur, steeds anders gedraaid.
+    const ux = pts[0].clone().sub(mid).normalize();
+    const uy = new THREE.Vector3().crossVectors(n, ux);
+    const ou = (i * 0.37) % 1, ov = (i * 0.61) % 1;
+    const zetUv = (p: THREE.Vector3) => {
+      const d = p.clone().sub(mid);
+      uv.push(ou + d.dot(ux) * 0.33, ov + d.dot(uy) * 0.33);
+    };
     for (let k = 1; k < pts.length - 1; k++) {
       let a = pts[0], b = pts[k], c = pts[k + 1];
       const tn = new THREE.Vector3().subVectors(b, a).cross(new THREE.Vector3().subVectors(c, a));
       if (tn.dot(n) < 0) [b, c] = [c, b];
       pos.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z);
+      zetUv(a); zetUv(b); zetUv(c);
     }
     let r = Infinity;
     for (let k = 0; k < pts.length; k++) {
@@ -202,30 +223,108 @@ export function vorm(sides: number): Vorm {
   });
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   geo.computeVertexNormals();
-  const v = { geo, rand: new THREE.EdgesGeometry(geo, 20), vlakken };
+  // Bies: unieke randen en hoeken van het model.
+  const delen: THREE.BufferGeometry[] = [];
+  const gezien = new Set<string>();
+  const dik = sides === 4 ? 0.05 : sides === 6 ? 0.045 : 0.036;
+  const op = new THREE.Vector3(0, 1, 0);
+  for (const f of m.faces) {
+    f.forEach((a, k) => {
+      const b = f[(k + 1) % f.length];
+      const sleutel = a < b ? `${a}-${b}` : `${b}-${a}`;
+      if (gezien.has(sleutel)) return;
+      gezien.add(sleutel);
+      const p = naar3(m.verts[a]), q = naar3(m.verts[b]);
+      const staaf = new THREE.CylinderGeometry(dik, dik, p.distanceTo(q), 6, 1, true);
+      staaf.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(op, q.clone().sub(p).normalize()));
+      staaf.translate((p.x + q.x) / 2, (p.y + q.y) / 2, (p.z + q.z) / 2);
+      delen.push(staaf);
+    });
+  }
+  for (const vert of m.verts) {
+    const p = naar3(vert);
+    const knop = new THREE.SphereGeometry(dik * 1.5, 8, 6);
+    knop.translate(p.x, p.y, p.z);
+    delen.push(knop);
+  }
+  const bies = mergeGeometries(delen.map(g => g.toNonIndexed()), false)!;
+  for (const g of delen) g.dispose();
+  const v = { geo, bies, vlakken };
   vormen.set(sides, v);
   return v;
 }
 
-function getalTex(tekst: string, ink: string, rand: string): THREE.CanvasTexture {
+function getalTex(tekst: string, ink: string, rand: string, gloed: string): THREE.CanvasTexture {
   const c = document.createElement('canvas');
   c.width = c.height = 128;
   const x = c.getContext('2d')!;
-  x.font = `800 ${tekst.length > 2 ? 52 : 74}px Alegreya, Georgia, serif`;
+  x.font = `800 ${tekst.length > 2 ? 50 : 70}px Alegreya, Georgia, serif`;
   x.textAlign = 'center';
   x.textBaseline = 'middle';
   x.lineJoin = 'round';
-  x.lineWidth = 7;
+  // Gloed als van een sintel, dan een donkere rand zodat het cijfer leesbaar blijft.
+  x.shadowColor = gloed;
+  x.shadowBlur = 16;
+  x.lineWidth = 8;
   x.strokeStyle = rand;
   x.strokeText(tekst, 64, 68);
-  x.fillStyle = ink;
+  x.shadowBlur = 0;
+  x.strokeText(tekst, 64, 68);
+  const g = x.createLinearGradient(0, 34, 0, 100);
+  g.addColorStop(0, '#ffffff');
+  g.addColorStop(0.45, ink);
+  g.addColorStop(1, gloed);
+  x.fillStyle = g;
   x.fillText(tekst, 64, 68);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 4;
   return t;
 }
+/** Verfstructuur voor het lijf: vlekken en penseelstreken in grijstinten, de kleur komt van het materiaal. */
+let verf: THREE.CanvasTexture | null = null;
+function verfTex(): THREE.CanvasTexture {
+  if (verf) return verf;
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const x = c.getContext('2d')!;
+  x.fillStyle = '#c8c8c8';
+  x.fillRect(0, 0, 256, 256);
+  let zaad = 7;
+  const r = () => ((zaad = (zaad * 16807) % 2147483647) / 2147483647);
+  // Elke vlek ook over de rand heen tekenen, zodat de structuur naadloos herhaalt.
+  const rond = (teken: (dx: number, dy: number) => void) => { for (const dx of [-256, 0, 256]) for (const dy of [-256, 0, 256]) teken(dx, dy); };
+  for (let i = 0; i < 70; i++) {
+    const px = r() * 256, py = r() * 256, rad = 18 + r() * 46, licht = r() > 0.5;
+    rond((dx, dy) => {
+      const g = x.createRadialGradient(px + dx, py + dy, 0, px + dx, py + dy, rad);
+      g.addColorStop(0, licht ? 'rgba(255,255,255,.22)' : 'rgba(40,24,12,.24)');
+      g.addColorStop(1, 'rgba(128,128,128,0)');
+      x.fillStyle = g;
+      x.fillRect(px + dx - rad, py + dy - rad, rad * 2, rad * 2);
+    });
+  }
+  x.lineCap = 'round';
+  for (let i = 0; i < 90; i++) {
+    const px = r() * 256, py = r() * 256, h = r() * Math.PI, len = 20 + r() * 50, w = 1.5 + r() * 4;
+    x.strokeStyle = r() > 0.5 ? `rgba(255,250,235,${0.05 + r() * 0.1})` : `rgba(30,16,8,${0.05 + r() * 0.1})`;
+    x.lineWidth = w;
+    rond((dx, dy) => {
+      x.beginPath();
+      x.moveTo(px + dx, py + dy);
+      x.quadraticCurveTo(px + dx + Math.cos(h) * len * 0.5 + (r() - 0.5) * 6, py + dy + Math.sin(h) * len * 0.5, px + dx + Math.cos(h) * len, py + dy + Math.sin(h) * len);
+      x.stroke();
+    });
+  }
+  verf = new THREE.CanvasTexture(c);
+  verf.wrapS = verf.wrapT = THREE.RepeatWrapping;
+  verf.colorSpace = THREE.SRGBColorSpace;
+  verf.anisotropy = 4;
+  return verf;
+}
+
 /** Eén vlakje voor alle getallen van alle stenen: wordt nooit weggegooid, dus lekt ook niet per worp. */
 const vlak = new THREE.PlaneGeometry(1, 1);
 const hex = (n: number) => `#${n.toString(16).padStart(6, '0')}`;
@@ -251,13 +350,26 @@ class Laag {
     if (getComputedStyle(ouder).position === 'static') ouder.style.position = 'relative';
     ouder.appendChild(this.doek);
     this.cam.position.set(0, 0, 2000);
-    this.scene.add(new THREE.AmbientLight(0xffffff, 1.15));
-    const zon = new THREE.DirectionalLight(0xfff0d8, 2.4);
-    zon.position.set(-0.45, 0.6, 0.75);
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.15;
+    // Omgeving voor de spiegeling in het koper: een zachte kamer, warm bijgekleurd door de lampen.
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    const kamer = new RoomEnvironment();
+    this.scene.environment = pmrem.fromScene(kamer, 0.04).texture;
+    this.scene.environmentIntensity = 0.55;
+    kamer.dispose();
+    pmrem.dispose();
+    this.scene.add(new THREE.AmbientLight(0xffe2c0, 0.55));
+    // Haardlicht van linksboven, een koele rand van rechtsonder: zo krijgt elk vlak een eigen toon.
+    const zon = new THREE.DirectionalLight(0xffd9a8, 2.6);
+    zon.position.set(-0.5, 0.65, 0.7);
     this.scene.add(zon);
-    const tegen = new THREE.DirectionalLight(0xc8d8ff, 0.5);
-    tegen.position.set(0.6, -0.4, 0.5);
+    const tegen = new THREE.DirectionalLight(0x8fb4ff, 0.9);
+    tegen.position.set(0.7, -0.5, 0.35);
     this.scene.add(tegen);
+    const gloed = new THREE.DirectionalLight(0xff7a2a, 0.7);
+    gloed.position.set(0.1, -0.8, 0.5);
+    this.scene.add(gloed);
   }
 
   teken() {
@@ -326,11 +438,14 @@ export class Die3D extends Container {
   settled = false;
   dim = false;
   gold = false;
+  /** Na het landen: gelukt (groen) of mislukt (rood). Kleurt de gloed en de bies. */
+  uitslag: 'goed' | 'fout' | null = null;
   private faceNums: number[];
   private laag: Laag;
   private groep = new THREE.Group();
   private lijf: THREE.MeshStandardMaterial;
-  private lijn: THREE.LineBasicMaterial;
+  private bies: THREE.MeshStandardMaterial;
+  private t0 = performance.now();
   private getallen: { mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; tekst: string }[];
 
   constructor(sides: number, size: number, look: DieLook, host: HTMLCanvasElement) {
@@ -342,9 +457,10 @@ export class Die3D extends Container {
     this.addChild(this.shadow);
     this.laag = laag(host);
     const v = vorm(sides);
-    this.lijf = new THREE.MeshStandardMaterial({ color: look.body, roughness: 0.42, metalness: 0.08, flatShading: true });
-    this.lijn = new THREE.LineBasicMaterial({ color: look.edge, transparent: true, opacity: 0.55 });
-    this.groep.add(new THREE.Mesh(v.geo, this.lijf), new THREE.LineSegments(v.rand, this.lijn));
+    // Mat geschilderd lijf (geen plastic glans) met een gloed van binnenuit; de glans zit in de koperen bies.
+    this.lijf = new THREE.MeshStandardMaterial({ color: look.body, map: verfTex(), roughness: 0.82, metalness: 0.05, flatShading: true, emissive: look.glow ?? 0xff6a1a, emissiveIntensity: 0.12, envMapIntensity: 0.35 });
+    this.bies = new THREE.MeshStandardMaterial({ color: look.edge, roughness: 0.28, metalness: 0.95, emissive: 0x3a1c06, emissiveIntensity: 0.5 });
+    this.groep.add(new THREE.Mesh(v.geo, this.lijf), new THREE.Mesh(v.bies, this.bies));
     this.getallen = v.vlakken.map(f => {
       const mat = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
       const mesh = new THREE.Mesh(vlak, mat);
@@ -409,15 +525,16 @@ export class Die3D extends Container {
       if (j >= 0 && j !== topFace) [this.faceNums[j], this.faceNums[topFace]] = [this.faceNums[topFace], this.faceNums[j]];
     }
     this.shown = this.waarde(topFace);
-    const ink = hex(this.gold ? 0x3a1d00 : this.look.ink);
-    const rand = hex(this.gold ? 0xfff0b0 : this.look.edge);
+    const ink = hex(this.gold ? 0xfff6d0 : this.look.ink);
+    const rand = hex(this.gold ? 0x4a2400 : this.look.rand ?? 0x1b0d05);
+    const gloed = hex(this.uitslag === 'goed' ? 0x7dff6a : this.uitslag === 'fout' ? 0xff5a3a : this.gold ? 0xffb020 : this.look.glow ?? 0xff8a2a);
     this.getallen.forEach((g, i) => {
       const val = this.waarde(i);
-      const t = (this.sides >= 8 && (val === 6 || val === 9) ? `${val}.` : String(val)) + ink + rand;
+      const t = (this.sides >= 8 && (val === 6 || val === 9) ? `${val}.` : String(val)) + ink + rand + gloed;
       if (t === g.tekst) return;
       g.tekst = t;
       g.mat.map?.dispose();
-      g.mat.map = getalTex(this.sides >= 8 && (val === 6 || val === 9) ? `${val}.` : String(val), ink, rand);
+      g.mat.map = getalTex(this.sides >= 8 && (val === 6 || val === 9) ? `${val}.` : String(val), ink, rand, gloed);
       g.mat.needsUpdate = true;
     });
     const s = this.size * 0.5 * m.scale;
@@ -444,11 +561,16 @@ export class Die3D extends Container {
     this.groep.position.set(wt.tx, -(wt.ty - this.lift * k), 0);
     this.groep.scale.setScalar(r);
     this.groep.quaternion.set(-this.q[1], this.q[2], -this.q[3], this.q[0]);
-    this.lijf.color.setHex(this.gold ? 0xffcf5a : this.look.body);
+    // Gloed ademt als een sintel; goud (20), groen (gelukt) en rood (mislukt) gloeien sterker.
+    const adem = 0.5 + 0.5 * Math.sin((performance.now() - this.t0) * 0.006);
+    const goed = this.uitslag === 'goed', fout = this.uitslag === 'fout';
+    this.lijf.color.setHex(this.gold ? 0xd99a2a : goed ? 0x2f7a2a : fout ? 0x6a2018 : this.look.body);
+    this.lijf.emissive.setHex(this.gold ? 0xffa020 : goed ? 0x3cff4a : fout ? 0xff2a10 : this.look.glow ?? 0xff6a1a);
+    this.lijf.emissiveIntensity = (this.gold ? 0.45 : goed ? 0.4 : fout ? 0.22 : 0.1) + adem * (this.gold || goed ? 0.25 : 0.08);
+    this.bies.color.setHex(this.gold ? 0xffe08a : goed ? 0xd8f0a0 : fout ? 0x8a5a4a : this.look.edge);
     const doorzicht = alpha < 0.999;
-    this.lijf.transparent = doorzicht;
-    this.lijf.opacity = alpha;
-    this.lijn.opacity = 0.55 * alpha;
+    this.lijf.transparent = this.bies.transparent = doorzicht;
+    this.lijf.opacity = this.bies.opacity = alpha;
     for (const g of this.getallen) g.mat.opacity = alpha;
   }
 
@@ -456,7 +578,7 @@ export class Die3D extends Container {
     this.laag.scene.remove(this.groep);
     this.laag.stenen.delete(this);
     this.lijf.dispose();
-    this.lijn.dispose();
+    this.bies.dispose();
     for (const g of this.getallen) {
       g.mat.map?.dispose();
       g.mat.dispose();

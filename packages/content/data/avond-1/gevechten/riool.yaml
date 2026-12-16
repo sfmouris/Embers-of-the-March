@@ -25,7 +25,7 @@ blaf:
   cultist: ["“Het vuur gaat naar huis!”", "“Jullie zijn te laat.”"]
   tough: ["“Hier kom je niet langs, kaaskop.”"]
 winst:
-  - vertel: [{ spreker: verteller, tekst: "Het luik gaat open met een zucht van warme lucht." }]
+  - vertel: [{ spreker: verteller, tekst: "De laatste wachter plonst in het water. Het ijzeren luik gaat open met een zucht van warme lucht, en na het riool ruikt zelfs zwavel naar bloemen." }]
 verlies:
-  - vertel: [{ spreker: verteller, tekst: "Jullie spoelen een gang verder aan. Het luik staat open. De wachters zijn naar beneden gerend om Ysolde te waarschuwen." }]
+  - vertel: [{ spreker: verteller, tekst: "Jullie spoelen een gang verder aan, nat tot op het bot en ruikend naar dingen waar niemand over wil praten. Het luik staat open. De wachters zijn naar beneden gerend om Ysolde te waarschuwen." }]
   - gevolgen: [{ tijd: 20 }, { leven: { wie: allen, hoeveel: "+1d8" } }, { vlag: ysolde_gewaarschuwd }]

@@ -5,7 +5,7 @@ start: begin
 knopen:
   begin:
     regels:
-      - { spreker: roet, tekst: "“Kijk eens aan. Bram Haverford, de man die wegliep. Twaalf jaar, en je ziet er nog steeds uit als een slechte beslissing.”" }
+      - { spreker: roet, tekst: "“Kijk eens aan. Bram Haverford. De man die wegliep. Twaalf jaar, en je ziet er nog altijd uit als een slechte beslissing.”" }
     telefoon:
       bram: "Iedereen hoort wat hij zegt. Antwoord hem. Je mag je antwoord ook hardop zeggen, in je eigen woorden."
     antwoorden:
@@ -14,8 +14,8 @@ knopen:
       - { tekst: "“Geef je over. Nu kan het nog.”", naar: overgeven }
   brug:
     regels:
-      - { spreker: roet, tekst: "“Zes man. Zes man die toch doodgingen, Haverford. Ik bracht de paarden in veiligheid. De paarden waren iets waard.”" }
-      - { spreker: verteller, tekst: "Er gaat iets over zijn gezicht. Heel kort. Dan is het weg." }
+      - { spreker: roet, tekst: "“Zes man. Zes man die toch doodgingen, Haverford. Ik bracht de paarden in veiligheid. De paarden waren nog iets waard.”" }
+      - { spreker: verteller, tekst: "Er trekt iets over zijn gezicht, als de schaduw van een vogel. Heel kort. Dan staat het weer strak in het gelid." }
     gevolgen: [{ vlag: roet_brug_genoemd }]
     telefoon:
       bram: "Dat was bijna een bekentenis. Bijna. Als hij straks verliest, krijg je een tweede kans."
@@ -25,7 +25,7 @@ knopen:
       - { tekst: "“Genoeg.”", naar: gevecht }
   waarom:
     regels:
-      - { spreker: roet, tekst: "“Veel geld. En omdat ze gelijk heeft. Vraag je priesteres waar de doden van Kolvenmark heen gaan. Niet naar de hemel, Haverford. In de kachel.”" }
+      - { spreker: roet, tekst: "“Geld. Veel. En omdat ze gelijk heeft. Vraag je priesteres maar waar de doden van Kolvenmark heen gaan. Niet naar de hemel, Haverford. De kachel in.”" }
     gevolgen: [{ vlag: hint_zielen }]
     telefoon:
       gerda: "In de kachel. Het gefluister. Het gefluister was nooit de stem van een god."
@@ -34,12 +34,12 @@ knopen:
       - { tekst: "“Genoeg.”", naar: gevecht }
   overgeven:
     regels:
-      - { spreker: roet, tekst: "“Overgeven? Aan jou? Jij bent de enige hier die weet hoe dat moet.”" }
+      - { spreker: roet, tekst: "“Overgeven? Aan jou? Jij bent de enige in deze zaal die weet hoe dat moet.”" }
     naar: gevecht
   gevecht:
     regels:
-      - { spreker: roet, tekst: "“Jongens. Wakker worden.”", toon: roep }
-      - { spreker: verteller, tekst: "Langs de muur bewegen de lege harnassen. Helmen draaien. In de vizieren brandt een bleek vuur.", vfx: vfx.vijand.harnas_ontwaakt }
+      - { spreker: roet, tekst: "“Mannen. Opstaan.”", toon: roep }
+      - { spreker: verteller, tekst: "Langs de muur komt beweging in de lege harnassen. Leer kraakt, ijzer schuurt. Twee helmen draaien jullie kant op, en achter de vizieren gaat een bleek vuur aan.", vfx: vfx.vijand.harnas_ontwaakt }
     naar: einde
 ---
 id: g_roet_na
@@ -49,8 +49,8 @@ start: begin
 knopen:
   begin:
     regels:
-      - { spreker: verteller, tekst: "Soot zit op één knie. Zijn zwaard ligt naast hem. Hij ademt zwaar en lacht er tussendoor." }
-      - { spreker: roet, tekst: "“Daar sta je dan, Haverford. Boven me. Doe wat je moet doen.”" }
+      - { spreker: verteller, tekst: "Soot zit op één knie tussen de aambeelden. Zijn zwaard ligt naast hem, net buiten bereik. Hij haalt zwaar adem en lacht er tussendoor, kort en droog." }
+      - { spreker: roet, tekst: "“Daar sta je dan, Haverford. Boven me. Voor het eerst. Doe wat je moet doen.”" }
     telefoon:
       bram: "Dit is jouw moment. Wat je nu kiest, draagt Soot mee naar de grot. Of niet."
       allen: "Bram is de aanvoerder. Stuur hem een voorstel als je iets wilt zeggen. Het licht op op zijn telefoon."
@@ -63,8 +63,8 @@ knopen:
       - { tekst: "(Doden) “Dit is voor de zes op de brug.”", gevolgen: [{ vlag: roet_dood }], naar: dood }
   bekent:
     regels:
-      - { spreker: roet, tekst: "“Goed dan. Ik gaf het bevel om terug te trekken en de gewonden te laten liggen. Haverford ging terug, zes keer. Ik reed weg met de paarden.”" }
-      - { spreker: roet, tekst: "“In de stad zei ik dat Haverford gevlucht was. Dat was makkelijker dan de waarheid.”" }
+      - { spreker: roet, tekst: "“Goed dan. Luister. Ik gaf het bevel: terugtrekken, gewonden laten liggen. Haverford ging terug. Zes keer. Ik reed weg met de paarden.”" }
+      - { spreker: roet, tekst: "“In de stad zei ik dat Haverford gevlucht was. Dat was makkelijker dan de waarheid. Het is twaalf jaar makkelijker gebleven.”" }
     gevolgen: [{ vlag: roet_bekende }, { vlag: bram_doel_gehaald }, { vfx: vfx.held.doel_gehaald }]
     telefoon:
       bram: "Daar is het. Twaalf jaar. Hardop, waar ze bij zijn. Je geheime doel is gehaald. Je krijgt Heroic Inspiration terug."
@@ -76,14 +76,14 @@ knopen:
       - { tekst: "(Doden) “Nu weten ze het. Dat is genoeg.”", gevolgen: [{ vlag: roet_dood }], naar: dood }
   weigert:
     regels:
-      - { spreker: roet, tekst: "“Er valt niets te vertellen. Er was een brug, er waren doden, ik leef nog. Einde verhaal.”" }
+      - { spreker: roet, tekst: "“Er valt niets te vertellen. Er was een brug. Er waren doden. Ik leef nog. Einde rapport.”" }
     antwoorden:
       - { tekst: "“Ga met ons mee. Maak het goed.”", naar: overhalen }
       - { tekst: "“Ga. Loop weg. Daar ben je goed in.”", gevolgen: [{ vlag: roet_gespaard }], naar: gespaard }
       - { tekst: "(Doden) “Dit is voor de zes op de brug.”", gevolgen: [{ vlag: roet_dood }], naar: dood }
   overhalen:
     regels:
-      - { spreker: roet, tekst: "“Meegaan. Met jou. Naar beneden, naar haar.”" }
+      - { spreker: roet, tekst: "“Meegaan. Met jou. Naar beneden. Naar haar.”" }
     antwoorden:
       - tekst: "“Je bent me iets schuldig. Je weet het.”"
         voorwaarde: { vlag: roet_bekende }
@@ -93,7 +93,7 @@ knopen:
         proef: { vaardigheid: overtuigen, dc: 15, wie: bram, gelukt: mee, mislukt: niet_mee }
   mee:
     regels:
-      - { spreker: roet, tekst: "“Mijn zus woont aan de westmuur, met haar kinderen. Goed. Drie rondes, langer houden mijn knieën het niet. Deze keer sta ik naast je, Haverford.”" }
+      - { spreker: roet, tekst: "“Mijn zus woont aan de westmuur. Met haar kinderen. Goed. Drie rondes, langer houden mijn knieën het niet. Deze keer sta ik naast je, Haverford.”" }
     gevolgen: [{ vlag: roet_overgehaald }, { vfx: vfx.held.bondgenoot }]
     telefoon:
       allen: "Soot vecht in de grot drie rondes met jullie mee. Hij doet wat Bram zegt."
@@ -105,11 +105,11 @@ knopen:
     naar: einde
   gespaard:
     regels:
-      - { spreker: verteller, tekst: "Soot staat op. Hij pakt zijn zwaard niet. Hij kijkt Bram lang aan en loopt de nacht in." }
+      - { spreker: verteller, tekst: "Soot komt overeind. Zijn zwaard laat hij liggen. Hij kijkt Bram lang aan, knikt één keer, zoals soldaten doen, en loopt de nacht in." }
     naar: einde
   dood:
     regels:
-      - { spreker: verteller, tekst: "Het is snel voorbij. Soot zegt niets meer. De smeltput pruttelt door alsof er niets gebeurd is." }
+      - { spreker: verteller, tekst: "Het is snel voorbij. Soot zegt niets meer. De smeltput pruttelt door alsof er niets gebeurd is, en ergens tikt een afkoelend harnas." }
     telefoon:
       bram: "Het voelt niet zoals je dacht. Het voelt als niets."
       gerda: "Je zegt een gebed voor hem. Niet omdat hij het verdient. Omdat jij priesteres bent. En omdat je nu weet waar zijn ziel heen gaat."

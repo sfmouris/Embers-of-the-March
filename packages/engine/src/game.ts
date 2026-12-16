@@ -418,7 +418,6 @@ function startScene(ctx: Ctx) {
   if (s.fire.length) emit(ctx, { t: 'fire', add: s.fire.map(unkey), remove: [] });
   // Vijanden gooien meteen, één worp per soort (SRD 5.2.1). De helden gooien zelf op hun telefoon.
   rolVijanden(ctx);
-  emit(ctx, { t: 'toast', tekst: 'Gooi Initiative op je telefoon.' });
 }
 
 // ---------------------------------------------------------------- initiative

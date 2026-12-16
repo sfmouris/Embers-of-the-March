@@ -5,7 +5,7 @@ start: begin
 knopen:
   begin:
     regels:
-      - { spreker: aldert, tekst: "“Mijn wacht stond te kijken en jullie vochten. Zonder het Fireheart houden de muren het tot zonsopgang, daarna niet meer. Halen jullie het terug?”" }
+      - { spreker: aldert, tekst: "“Mijn wacht stond te kijken en jullie vochten. Dat onthoud ik, en ik onthoud niet veel. Luister goed: zonder het Fireheart houden de muren het tot zonsopgang. Daarna niet meer. Halen jullie het voor mij terug?”" }
     antwoorden:
       - { tekst: "“Wie kon bij de kooi komen?”", naar: kooi }
       - { tekst: "“Wat gebeurt er precies bij zonsopgang?”", naar: zonsopgang }
@@ -14,7 +14,7 @@ knopen:
       - { tekst: "“We gaan. Waar beginnen we?”", naar: joost }
   kooi:
     regels:
-      - { spreker: aldert, tekst: "“Niemand! De enige sleutel hangt om mijn nek. De kooi is niet geforceerd, dus iemand had een tweede sleutel. Maar die bestaat niet.”" }
+      - { spreker: aldert, tekst: "“Niemand! De enige sleutel hangt hier, om mijn eigen nek, dag en nacht, ook in bad. De kooi is niet opengebroken, dus iemand had een tweede sleutel. En die bestaat niet. Dat heb ik zelf zo besloten.”" }
     telefoon:
       mus: "Er is een tweede sleutel. Jij hebt hem gemaakt. Je voelt het zweet in je nek. Niemand kijkt naar jou. Nog niet."
     antwoorden:
@@ -23,14 +23,14 @@ knopen:
       - { tekst: "“We gaan. Waar beginnen we?”", naar: joost }
   zonsopgang:
     regels:
-      - { spreker: aldert, tekst: "“De Hearth legt een ring van warmte om de stad. Zonder hart dooft die ring. Bij de eerste zon komen ze. Tweehonderd jaar aan doden.”" }
+      - { spreker: aldert, tekst: "“De Hearth legt een ring van warmte om de stad, en daar komen ze niet doorheen. Zonder hart dooft die ring. Bij het eerste zonlicht staan ze voor de poort. Tweehonderd jaar aan doden, en ze kloppen niet aan.”" }
     antwoorden:
       - { tekst: "“Wie kon bij de kooi komen?”", naar: kooi }
       - { tekst: "“Wat levert het ons op?”", naar: beloning }
       - { tekst: "“We gaan. Waar beginnen we?”", naar: joost }
   beloning:
     regels:
-      - { spreker: aldert, tekst: "“Opleveren? Goed! Vijfhonderd goud uit mijn eigen kist. En een naam in de kroniek.”" }
+      - { spreker: aldert, tekst: "“Opleveren? Aha, zakenlui. Goed! Vijfhonderd goud, uit mijn eigen kist en niet uit de stadskas. En jullie naam in de kroniek, op een rechterpagina.”" }
     gevolgen: [{ vlag: beloning_beloofd }]
     telefoon:
       bram: "Een naam in de kroniek. Je eigen naam heeft daar al een plek. Niet de goede."
@@ -40,14 +40,14 @@ knopen:
   gerda_spreekt:
     regels:
       - { spreker: gerda, tekst: "“De Hearth doofde niet zomaar. Het vuur boog naar beneden, onder de stad. Het hart is niet ver.”" }
-      - { spreker: aldert, tekst: "“Onder de stad? Daar is niets. Alleen de oude Sintelgrot, en die is al honderd jaar dicht. De sleutel ligt bij het smidsgilde.”" }
+      - { spreker: aldert, tekst: "“Onder de stad? Daar is niets! Alleen de oude Sintelgrot, en die zit al honderd jaar potdicht. De sleutel ligt bij het smidsgilde. In een la, neem ik aan. Ik heb er nooit naar gevraagd.”" }
     gevolgen: [{ vlag: weet_van_sintelgrot }]
     antwoorden:
       - { tekst: "“We gaan. Waar beginnen we?”", naar: joost }
   joost:
     regels:
-      - { spreker: joost, tekst: "“Burgemeester! Burgemeester, wacht!”", toon: roep }
-      - { spreker: joost, tekst: "“The Fox schepte vanmiddag op aan mijn toog. Een klus voor 'iemand met was onder de nagels', en vannacht zou hij rijk zijn. Hij zit nu in mijn taverne. Als ie nog leeft.”" }
+      - { spreker: joost, tekst: "“Burgemeester! Burgemeester, wacht even!”", toon: roep }
+      - { spreker: joost, tekst: "“The Fox zat vanmiddag aan mijn toog op te scheppen, drie kroezen diep. Een klus voor 'iemand met was onder de nagels', en vannacht zou hij rijk zijn. Hij zit nu in mijn taverne aan zijn vierde. Als ie nog leeft.”" }
     telefoon:
       mus: "The Fox. Natuurlijk. Hij weet dat jij de sleutel maakte. Als hij praat, praat hij over jou."
     naar: einde
