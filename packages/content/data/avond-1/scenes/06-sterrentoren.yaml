@@ -41,7 +41,7 @@ stappen:
       - { spreker: corvijn, tekst: "“Voor wie dit leest, en ik heb een vermoeden wie. Vier draaien, vier weten. Niemand weet alles. Zo hoort het ook, bij vuur.”" }
   - raadsel:
       id: sterrenvloer
-      uitleg: "Elke speler draait één ring op de eigen telefoon. Elk krijgt een andere hint. Praat met elkaar! Als iedereen op 'Vast' tikt, controleert de vloer de stand."
+      uitleg: "Elke speler draait één ring op de eigen telefoon. Elk krijgt een andere hint. Praat met elkaar en kies pas als jullie het eens zijn. Wisselen mag, tot de laatste ring staat: dan controleert de vloer de stand."
       ringen:
         - held: bram
           naam: De Smid

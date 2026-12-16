@@ -628,14 +628,18 @@ function Gevecht(props: {
  {props.isHost && state.verhaal && (
           <button className="groot afloop-verder" onClick={() => act({ t: 'verhaal', token: hostToken, actie: { soort: 'verder' } })}>Verder met het verhaal</button>
         )}
-        {props.isHost && (
-          <div className="regie-knoppen">
-            <RegieKnop label="Speel het gevecht opnieuw" onClick={() => act({ t: 'regie', token: hostToken, actie: 'herstart' })} />
-            <RegieKnop label="Terug naar de lobby" onClick={() => act({ t: 'regie', token: hostToken, actie: 'lobby' })} />
-          <SceneKiezer onKies={actie => { setRegie(false); void act({ t: 'regie', token: hostToken, actie }); }} />
-            <RegieKnop label="Sla op en stop" onClick={() => act({ t: 'regie', token: hostToken, actie: 'opslaan' })} />
-          </div>
-        )}
+        {props.isHost && (() => {
+          const knoppen = (
+            <div className="regie-knoppen">
+              <RegieKnop label="Speel het gevecht opnieuw" onClick={() => act({ t: 'regie', token: hostToken, actie: 'herstart' })} />
+              <RegieKnop label="Terug naar de lobby" onClick={() => act({ t: 'regie', token: hostToken, actie: 'lobby' })} />
+              <SceneKiezer onKies={actie => { setRegie(false); void act({ t: 'regie', token: hostToken, actie }); }} />
+              <RegieKnop label="Sla op en stop" onClick={() => act({ t: 'regie', token: hostToken, actie: 'opslaan' })} />
+            </div>
+          );
+          // Gewonnen, midden in het verhaal: er is één logische stap, verder. De rest zit een tik dieper.
+          return state.verhaal && state.afloop.result === 'gewonnen' ? <details className="wachten-meer afloop-meer"><summary>Andere opties</summary>{knoppen}</details> : knoppen;
+        })()}
       </div>
     );
   }
@@ -978,7 +982,8 @@ function Acties({ gs, me, mode, setMode, canAct, block: beurtBlock, flip, onCurs
   send: Send;
 }) {
   const held = getHeld(me.id);
-  const vs = held.vaardigheden.map(getVaardigheid);
+  // Blussen staat pas in je hand als er iets brandt: een kaart die nooit kan, leidt alleen af.
+  const vs = held.vaardigheden.map(getVaardigheid).filter(v => v.doel !== 'vuur' || gs.fire.length > 0);
   const hand = () => setMode({ m: 'hand' });
 
   if (mode.m === 'lopen') return <Lopen gs={gs} me={me} flip={flip} onCursor={onCursor} onBack={hand} onGo={to => send({ t: 'move', to })} />;
@@ -1025,6 +1030,7 @@ function Acties({ gs, me, mode, setMode, canAct, block: beurtBlock, flip, onCurs
         kosten={`Nog ${fmtM(me.turn.move)}`}
         knop="Kies plek"
         block={moveBlock}
+        wacht={!!beurtBlock}
         open={info === 'lopen'}
         uitleg="Tik op het kaartje waar je heen wilt. Groen kan. Het grote scherm toont de route."
         onOpen={() => setMode(info === 'lopen' ? { m: 'hand' } : { m: 'info', v: 'lopen' })}
@@ -1043,6 +1049,7 @@ function Acties({ gs, me, mode, setMode, canAct, block: beurtBlock, flip, onCurs
             kosten={kosten || KOSTEN_NL[v.kosten]}
             knop={knopVoor(v)}
             block={block}
+            wacht={!!beurtBlock}
             open={info !== null && info !== 'lopen' && info.id === v.id}
             uitleg={v.uitleg}
             onOpen={() => setMode(info !== null && info !== 'lopen' && info.id === v.id ? { m: 'hand' } : { m: 'info', v })}
@@ -1077,14 +1084,14 @@ function geenDoel(gs: GameState, me: Unit, v: Vaardigheid): string | null {
   return `Geen vijand binnen ${fmtM(v.bereik)}`;
 }
 
-function Kaart(p: { naam: string; icoon: string; tint?: string; badge?: string; kosten: string; knop: string; block: string | null; open: boolean; uitleg: string; onOpen: () => void; onPlay: () => void }) {
+function Kaart(p: { naam: string; icoon: string; tint?: string; badge?: string; kosten: string; knop: string; block: string | null; /** Niet jouw beurt: de reden staat al boven de kaarten, de kaart toont gewoon wat hij kost. */ wacht?: boolean; open: boolean; uitleg: string; onOpen: () => void; onPlay: () => void }) {
   return (
-    <div className={`rij ${p.block ? 'dicht' : ''} ${p.open ? 'open' : ''}`}>
+    <div className={`rij ${p.block ? 'dicht' : ''} ${p.block && p.wacht ? 'wacht' : ''} ${p.open ? 'open' : ''}`}>
       <button className="rij-kop" aria-expanded={p.open} onClick={p.onOpen}>
         <img src={`/ui/icoon-${p.icoon}.webp`} alt="" className={p.tint ? `tint-${p.tint}` : ''} />
         <span>
           <b>{p.naam}</b>
-          <small>{p.block ? p.block : p.kosten}</small>
+          <small>{p.block && !p.wacht ? p.block : p.kosten}</small>
         </span>
         {p.badge && <span className={`rij-badge ${p.badge.toLowerCase().replace(/\s.*/, '')}`}>{p.badge}</span>}
         <span className="rij-pijl" aria-hidden>{p.open ? '▴' : '▾'}</span>

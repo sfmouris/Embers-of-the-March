@@ -88,7 +88,7 @@ export function GevechtDoel({ state, titel, vorm }: { state: PublicState; titel:
         {brand && (
           <li className={state.flags.brand_geblust ? 'klaar' : 'vuur'}>
             <svg className="gd-ico" viewBox="0 0 24 24" aria-hidden><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 01-10 0c0-2 1-3.2 2-4.2.3 1.6 1 2.4 1.8 2.6C10.200 8.500 11 5.500 12 3z" fill="currentColor" /></svg>
-            <span className="gd-tekst">{state.flags.brand_geblust ? 'Brand geblust' : `${state.fire.length} vakken vuur`}</span>
+            <span className="gd-tekst">{state.flags.brand_geblust ? 'Brand geblust' : `${state.fire.length} ${state.fire.length === 1 ? 'vak' : 'vakken'} vuur`}</span>
           </li>
         )}
       </ul>

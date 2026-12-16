@@ -1723,7 +1723,7 @@
     {
      "raadsel": {
       "id": "sterrenvloer",
-      "uitleg": "Elke speler draait één ring op de eigen telefoon. Elk krijgt een andere hint. Praat met elkaar! Als iedereen op 'Vast' tikt, controleert de vloer de stand.",
+      "uitleg": "Elke speler draait één ring op de eigen telefoon. Elk krijgt een andere hint. Praat met elkaar en kies pas als jullie het eens zijn. Wisselen mag, tot de laatste ring staat: dan controleert de vloer de stand.",
       "ringen": [
        {
         "held": "bram",
@@ -2956,7 +2956,7 @@
   {
    "id": "g_joost",
    "met": "joost",
-   "aanvoerder": "rouleer",
+   "aanvoerder": "aelwen",
    "start": "begin",
    "knopen": {
     "begin": {
@@ -4437,7 +4437,7 @@
    "id": "grot_ysolde",
    "kaart": "sintelgrot",
    "doel": "Versla Ysolde. Of houd het ritueel op het altaar drie rondes vol.",
-   "nevendoel": "Ritueel: twee helden op het altaar geven elke beurt hun actie. Bij voorkeur Gerda en Aelwen. Na 3 rondes (2 met splinter of met de band tussen Gerda en Aelwen) is het ritueel voltooid. Vereist Zegel en formule.",
+   "nevendoel": "Ritueel: houd twee helden op het altaar tot het klaar is. Een ronde telt als ze er aan het begin van die ronde staan. Bij voorkeur Gerda en Aelwen. Na 3 rondes (2 met splinter of met de band tussen Gerda en Aelwen) is het ritueel voltooid. Vereist Zegel en formule.",
    "vijanden": [
     {
      "monster": "ysolde",
@@ -5541,7 +5541,7 @@
   {
    "id": "u_kaart",
    "titel": "Je kaarten",
-   "telefoon": "Je acties zijn kaarten. Tik op een kaart voor uitleg en speel hem met de knop eronder. Alleen kaarten die nu kunnen, zijn helder. Per beurt mag je lopen (Move), één Action doen en soms een Bonus Action. Klaar? Tik op Eindig beurt.",
+   "telefoon": "Je acties zijn kaarten. Tik op een kaart voor uitleg en speel hem met de knop eronder. Alleen kaarten die nu kunnen, zijn helder. Per beurt mag je lopen (Move), één Action doen en soms een Bonus Action. Klaar? Tik op Einde beurt.",
    "beamer": "De Ash Husks staan in rood omlijnd. De held die aan de beurt is, gloeit.",
    "actie": "speel_kaart",
    "doel": "Speel een aanvalskaart op een Ash Husk.",

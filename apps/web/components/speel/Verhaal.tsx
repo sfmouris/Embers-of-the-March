@@ -102,10 +102,10 @@ export function VerhaalTel(props: {
       )}
 
       {volgende && (
-        <section className="vt-post" aria-label="Alleen voor jou">
-          <h3>Alleen voor jou{ongelezenBerichten.length > 1 && <small>nog {ongelezenBerichten.length - 1}</small>}</h3>
+        <section className={`vt-post ${volgende.groep ? 'groep' : ''}`} aria-label={volgende.groep ? 'Voor iedereen' : 'Alleen voor jou'}>
+          <h3>{volgende.groep ? 'Voor iedereen' : 'Alleen voor jou'}{ongelezenBerichten.length > 1 && <small>nog {ongelezenBerichten.length - 1}</small>}</h3>
           <Bericht key={volgende.n} tekst={volgende.tekst} />
-          <button className="keuze-knop" onClick={() => leesTot(volgende.n)}>{ongelezenBerichten.length > 1 ? 'Volgende' : 'Gelezen'}</button>
+          <button className="keuze-knop" onClick={() => leesTot(volgende.n)}>Gelezen</button>
         </section>
       )}
 

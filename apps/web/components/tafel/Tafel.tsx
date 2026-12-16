@@ -367,9 +367,9 @@ export default function Tafel({ code }: { code: string }) {
                 <span className="strook-beurt">{beurtTekst}</span>
                 {quest?.doel && <span className="strook-quest">{quest.doel}</span>}
                 <span className="strook-doelen">
-                  <span className={foesLeft === 0 ? 'klaar' : ''}>{foesLeft ? `${foesLeft} vijanden` : 'Vijanden verslagen'}</span>
+                  <span className={foesLeft === 0 ? 'klaar' : ''}>{foesLeft ? `${foesLeft} ${foesLeft === 1 ? 'vijand' : 'vijanden'}` : 'Vijanden verslagen'}</span>
                   {state.sceneId === 'taverne' && <span className={state.flags.devos_leeft ? '' : 'mislukt'}>{state.flags.devos_leeft ? 'The Fox leeft' : 'The Fox gevallen'}</span>}
-                  {(state.fire.length > 0 || state.flags.brand_geblust) && <span className={state.flags.brand_geblust ? 'klaar' : 'vuur'}>{state.flags.brand_geblust ? 'Brand geblust' : `${state.fire.length} vakken vuur`}</span>}
+                  {(state.fire.length > 0 || state.flags.brand_geblust) && <span className={state.flags.brand_geblust ? 'klaar' : 'vuur'}>{state.flags.brand_geblust ? 'Brand geblust' : `${state.fire.length} ${state.fire.length === 1 ? 'vak' : 'vakken'} vuur`}</span>}
                 </span>
               </div>
             );
