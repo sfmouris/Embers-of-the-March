@@ -125,6 +125,11 @@ function inBeeld(s: GameState, id: string) {
   if (!lijst.includes(id)) lijst.push(id);
 }
 
+/** Het verhaal rekent met het gewone leven van een held; het extra leven van een kleine groep telt naar rato mee. */
+function naarVerhaalLeven(u: { id: string; maxHp: number }, hp: number) {
+  return Math.max(1, Math.round((hp * maxHp(u.id)) / u.maxHp));
+}
+
 function maxHp(h: string) {
   return getHeld(h).leven;
 }
@@ -503,7 +508,7 @@ function naGevecht(ctx: Ctx) {
   const id = st.gevecht!;
   const gewonnen = s.afloop?.result === 'gewonnen';
   // Leven gaat mee naar het volgende gevecht, maar na een gevecht heb je altijd minstens de helft terug.
-  for (const u of s.units) if (u.side === 'held') st.hp[u.id] = Math.max(Math.ceil(u.maxHp / 2), u.hp);
+  for (const u of s.units) if (u.side === 'held') st.hp[u.id] = naarVerhaalLeven(u, Math.max(Math.ceil(u.maxHp / 2), u.hp));
   // Uitkomst van het gevecht naar verhaalvlaggen.
   for (const [f, aan] of Object.entries(s.flags)) if (aan && f !== 'voordeel_r1') st.vlaggen[f] = true;
   if (id === 'taverne') {
@@ -624,7 +629,7 @@ export function installeerVerhaal() {
       s.verhaal ??= nieuwVerhaal(s);
       const st = v(s);
       // Weg uit een lopend gevecht: leven blijft zoals het nu is (minstens 1), het speelveld gaat leeg.
-      for (const u of s.units) if (u.side === 'held') st.hp[u.id] = Math.max(1, u.hp);
+      for (const u of s.units) if (u.side === 'held') st.hp[u.id] = naarVerhaalLeven(u, Math.max(1, u.hp));
       st.klaar = false;
       st.gevecht = undefined;
       ruimGevechtOp(s);
