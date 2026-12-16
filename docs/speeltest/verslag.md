@@ -8,7 +8,7 @@ Twee lagen, allebei in `packages/speeltest`.
 
 **1. Speelbots op de motor (100 avonden).** Bots spelen de hele avond via `applyCommand`, dezelfde weg als de server. Ze zien alleen wat een telefoon ziet. Vier soorten spelers: slim, beginner, haastig en voorzichtig. Van elke tien avonden is er één solo, twee met twee helden, drie met drie en vier met de volle groep. De bots meten duur, wachttijd per beurt, wie aan het woord komt, hoe vaak je mist en of de stand heel blijft.
 
-**2. Echte schermen in een browser (BROWSER_AANTAL sessies).** Playwright opent het grote scherm en een telefoon per held, loopt de echte start door (QR-scherm, tafel maken, held kiezen, intro) en speelt met tikken en vegen. De test maakt foto's, meet hoe lang knoppen op zich laten wachten en controleert knopmaat, afgekapte tekst en lettergrootte op het grote scherm.
+**2. Echte schermen in een browser (16 sessies, waarvan 8 hele avonden).** Playwright opent het grote scherm en een telefoon per held, loopt de echte start door (QR-scherm, tafel maken, held kiezen, intro) en speelt met tikken en vegen. De test maakt foto's, meet hoe lang knoppen op zich laten wachten en controleert knopmaat, afgekapte tekst en lettergrootte op het grote scherm.
 
 Wat dit niet is: een test met mensen. Schermtijd is echt (die komt uit `timing.ts`), lees- en denktijd zijn aannames. Bots vervelen zich niet en lachen niet. De cijfers zeggen waar het kan schuren; of het schuurt, hoor je pas aan tafel.
 
@@ -149,4 +149,42 @@ Gevechten met vier helden:
 
 Hoe de groep speelt: slimme groepen winnen 97% van de gevechten en gaan 0,4 keer neer per gevecht; beginners winnen 90% en gaan 1,0 keer neer. Een avond met beginners duurt een kwartier langer.
 
-BROWSER_CIJFERS
+## De browsersessies
+
+Zestien sessies in een echte browser. Het grote scherm is 1920 x 1080, een telefoon 390 x 844. De bot tikt zodra een knop vrij is en leest dus niet; de tijden hieronder zijn schermtijd, geen speeltijd.
+
+| Sessie | Helden | Scherm | Bijzonder | Duur | Tikken | Mislukt | Versie |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| proef | 2 | tv | eerste proef, afgekapt | 5 min | 145 | 0 | oud |
+| A | 4 | tv | hele avond | 29 min | 708 | 0 | oud |
+| B | 4 | tafel | hele avond, tekst overslaan | 30 min | 638 | 1 (vastloper op vertelregel) | oud |
+| C | 4 | tafel | vanaf het gevecht in de Smidswijk | 17 min | 425 | 0 | tussenversie |
+| D | 4 | tv | hele avond | 32 min | 638 | 1 (telefoon bleef wachten) | tussenversie |
+| F | 4 | tv | hele avond, tekst overslaan | 35 min | 717 | 0 | met klokfix |
+| G | 4 op één telefoon | tafel | hele avond, solo | 33 min | 722 | 0 | met klokfix |
+| H | 3 | tv | vanaf de Sterrentoren | 11 min | 240 | 0 | met klokfix |
+| I | 1 | tv | hele avond | 19 min | 383 | 0 | met klokfix |
+| N | 4 | tv | hele avond, tekst overslaan | 24 min | 580 | 0 | eindversie |
+| O | 4 | tafel | hele avond | 25 min | 648 | 0 | eindversie |
+
+Daarnaast vijf korte sessies (E, J, K, L, M, elk 2 tot 4 minuten) om één overgang te filmen of te meten.
+
+F, G en H draaiden tegelijk op een machine met vier kernen. Dat is zwaarder dan een huiskamer en juist daarom een goede proef voor de klokfix: geen van de drie liep vast.
+
+Wat de automatische controles vonden, voor en na:
+
+| Controle | Sessie A en B (oud) | Sessie N en O (eind) |
+| --- | --- | --- |
+| Knop of tikvlak te klein | 152 en 209 meldingen | 4 en 4, alleen de vakken van het loopkaartje |
+| Letter op de telefoon kleiner dan 12 px | 145 en 202 | 0 |
+| Letter op het grote scherm kleiner dan 20 px | 60 en 66 | 0 |
+| Knop onder de rand van het scherm | 1 en 1 | 0 |
+| Ontbrekend beeld (404) | 0 en 18 | 0 |
+| Fout in de browser | 1 en 1 | 0 |
+| Handeling mislukt | 0 en 1 | 0 |
+
+Wachten op "Verder" (gastheer, tijd tot de knop vrijkomt): mediaan 2,4 seconde in A en 2,1 in O. Een hele avond met vier helden kostte de bot 29 tot 32 minuten op de oude versie en 24 tot 25 op de eindversie. Het verschil is de tijd die het scherm eerder achterliep.
+
+Wat de controle nog wel meldt: na de laatste klap van een gevecht duurt het 10 tot 13 seconden voor de gastheer verder kan. Het scherm speelt dan de worp, de schade, de val en de overwinning af. Dat is tempo, geen fout; de knop zegt nu wat er gebeurt.
+
+Zelf een sessie draaien: zie de README. Met `--film=1` maakt de test elke seconde een beeld van het grote scherm, met `--profiel` meet hij wat het scherm doet tijdens de eerste proefworp. Zo zijn de worp die verdween en het achterlopende scherm gevonden.
