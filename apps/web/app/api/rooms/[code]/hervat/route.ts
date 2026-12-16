@@ -2,6 +2,8 @@ import { normKoppel, resumeRoom } from '@/lib/server/rooms';
 import { accountsAan, betaCodeKlopt, NIET_INGELOGD, spelerUit } from '@/lib/server/auth';
 
 export const dynamic = 'force-dynamic';
+// Een haperende database mag een functie niet 300 seconden vasthouden.
+export const maxDuration = 60;
 
 /** Opgeslagen avond weer openen. Geeft de tafelcode en een gastheersleutel terug. */
 export async function POST(req: Request, { params }: { params: Promise<{ code: string }> }) {

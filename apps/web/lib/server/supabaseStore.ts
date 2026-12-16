@@ -1,13 +1,17 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { GameState } from '@embers/engine';
 import { MAX_BEWAARD, samenvatting, type RoomStore } from './store';
+import { fetchMetLimiet } from './fetchTijd';
 
 /**
  * Stand in Supabase Postgres (tabel rooms, jsonb + versienummer) en uitzenden via Supabase Realtime.
  * De service-sleutel blijft op de server; schermen luisteren met de publieke sleutel.
  */
 export function supabaseStore(env: { url: string; service: string }): RoomStore {
-  const db: SupabaseClient = createClient(env.url, env.service, { auth: { persistSession: false } });
+  const db: SupabaseClient = createClient(env.url, env.service, {
+    auth: { persistSession: false },
+    global: { fetch: fetchMetLimiet() },
+  });
   return {
     mode: 'supabase',
     async load(code) {

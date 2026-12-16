@@ -2,6 +2,8 @@ import { getStore } from '@/lib/server/store';
 import { accountsAan, betaCodeKlopt, NIET_INGELOGD, spelerUit } from '@/lib/server/auth';
 
 export const dynamic = 'force-dynamic';
+// Een haperende database mag een functie niet 300 seconden vasthouden.
+export const maxDuration = 60;
 
 /**
  * Opgeslagen avonden voor "Verder spelen". In de beta: wie de toegangscode kent, ziet ze.
