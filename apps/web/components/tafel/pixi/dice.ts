@@ -226,6 +226,8 @@ function getalTex(tekst: string, ink: string, rand: string): THREE.CanvasTexture
   t.anisotropy = 4;
   return t;
 }
+/** Eén vlakje voor alle getallen van alle stenen: wordt nooit weggegooid, dus lekt ook niet per worp. */
+const vlak = new THREE.PlaneGeometry(1, 1);
 const hex = (n: number) => `#${n.toString(16).padStart(6, '0')}`;
 
 class Laag {
@@ -343,7 +345,6 @@ export class Die3D extends Container {
     this.lijf = new THREE.MeshStandardMaterial({ color: look.body, roughness: 0.42, metalness: 0.08, flatShading: true });
     this.lijn = new THREE.LineBasicMaterial({ color: look.edge, transparent: true, opacity: 0.55 });
     this.groep.add(new THREE.Mesh(v.geo, this.lijf), new THREE.LineSegments(v.rand, this.lijn));
-    const vlak = new THREE.PlaneGeometry(1, 1);
     this.getallen = v.vlakken.map(f => {
       const mat = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
       const mesh = new THREE.Mesh(vlak, mat);
