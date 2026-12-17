@@ -1915,7 +1915,8 @@
       "vfx": "slag"
      },
      "rondes": 3,
-     "volgt": "bram"
+     "volgt": "bram",
+     "markeer": false
     }
    ],
    "voordeelRonde1": [],
@@ -3128,7 +3129,8 @@
       "bereik": 1.5,
       "vfx": "slag"
      },
-     "doelwit": "bezield_harnas"
+     "doelwit": "bezield_harnas",
+     "markeer": true
     }
    ],
    "voordeelRonde1": [

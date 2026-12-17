@@ -85,6 +85,14 @@ export class Token extends Container {
     }
     this.body.addChild(this.sprite);
     this.addChild(this.shadow, this.glow, this.ring, this.body, this.hpBar);
+    // Nog geen eigen figuur (bondgenoot zoals Greta): een schijf in haar kleur met haar letter.
+    if (!tex) {
+      this.sprite.visible = false;
+      this.ring.circle(0, 0, r * 0.8).fill({ color: hex(unit.color), alpha: 0.95 });
+      const l = new Text({ text: unit.letter, style: { fontFamily: 'Alegreya, serif', fontWeight: '800', fontSize: Math.round(r * 1.1), fill: 0x1b120b } });
+      l.anchor.set(0.5);
+      this.addChild(l);
+    }
     // Nummer bij vijanden, gelijk aan de lijst op de telefoon.
     const nr = unit.side === 'vijand' ? /(\d+)$/.exec(unit.short)?.[1] : undefined;
     // The Fox krijgt een duidelijk F-teken: niet raken met vuur!
@@ -105,7 +113,7 @@ export class Token extends Container {
   drawHp() {
     const u = this.unit;
     this.hpBar.clear();
-    if (u.side === 'held' || u.dead) return;
+    if (u.side === 'held' || u.dead || u.helpt) return;
     const w = 64;
     const y = 30;
     this.hpBar.roundRect(-w / 2 - 2, y - 2, w + 4, 15, 6).fill({ color: 0x1b0d05, alpha: 0.9 });

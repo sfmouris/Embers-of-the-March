@@ -18,7 +18,7 @@ export function runEnemyTurn(ctx: Ctx, e: Unit) {
   const melee = m.aanvallen.find(a => a.bereik <= 1.5);
   const ranged = m.aanvallen.find(a => a.bereik > 1.5);
   const heroes = living(s).filter(u => u.side === 'held' && !u.down);
-  const devos = living(s).find(u => u.side === 'npc');
+  const devos = living(s).find(u => u.side === 'npc' && !u.helpt);
   const reach = reachable(s, e, e.speed);
   const far = reachable(s, e, 90);
   const canEverReach = (t: Unit) => adjacent(e, t) || [...far.keys()].some(k => adjacent(unkey(k), t));
@@ -107,6 +107,47 @@ export function runEnemyTurn(ctx: Ctx, e: Unit) {
     const shoot = candidates.find(c => distM(e, c) <= ranged.bereik && hasSight(t, e, c));
     if (shoot) enemyAttack(ctx, e, shoot, ranged);
   }
+}
+
+/**
+ * Beurt van een bondgenoot: loop naar de dichtstbijzijnde vijand (of alleen naar `doelwit`) en sla één keer.
+ * Met `markeer` wijst een treffer de zwakke plek aan: de volgende aanval op dat doel heeft Advantage.
+ */
+export function runAllyTurn(ctx: Ctx, e: Unit, b: { aanval: { naam: string; bonus: number; schade: string; type: string; bereik: number; vfx: string }; doelwit?: string; markeer?: boolean }) {
+  const { s } = ctx;
+  const t = terrainOf(s.sceneId);
+  const foes = living(s).filter(u => u.side === 'vijand' && (!b.doelwit || u.defId === b.doelwit));
+  if (!foes.length) return;
+  const sla = (doel: Unit) => {
+    const voor = doel.hp;
+    enemyAttack(ctx, e, doel, b.aanval);
+    if (b.markeer && doel.hp < voor && !doel.dead) {
+      doel.marked = true;
+      emit(ctx, { t: 'toast', tekst: `Zwakke plek! Advantage op de volgende aanval op ${doel.short}.` });
+    }
+  };
+  const inBereik = (van: Cell, doel: Unit) => (b.aanval.bereik <= 1.5 ? adjacent(van, doel) : distM(van, doel) <= b.aanval.bereik && hasSight(t, van, doel));
+  const nu = foes.filter(f => inBereik(e, f)).sort((x, y) => distM(e, x) - distM(e, y))[0];
+  if (nu) return sla(nu);
+  // Dichtstbijzijnde plek vanwaar hij kan slaan; deze beurt zo ver als hij komt.
+  const far = reachable(s, e, 90);
+  let best: { cell: Cell; cost: number; doel: Unit } | null = null;
+  for (const [k, r] of far) {
+    const c = unkey(k);
+    for (const f of foes) if (inBereik(c, f) && (!best || r.cost < best.cost)) best = { cell: c, cost: r.cost, doel: f };
+  }
+  if (!best) return;
+  const pad = pathTo(s, e, 90, best.cell);
+  if (!pad) return;
+  const reach = reachable(s, e, e.speed);
+  for (let i = pad.path.length - 1; i > 0; i--) {
+    const c = pad.path[i];
+    if (reach.has(`${c.x},${c.y}`)) {
+      moveTo(ctx, e, c);
+      break;
+    }
+  }
+  if (inBereik(e, best.doel)) sla(best.doel);
 }
 
 function moveTo(ctx: Ctx, e: Unit, c: Cell) {

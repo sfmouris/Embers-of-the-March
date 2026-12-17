@@ -57,7 +57,7 @@ export function doelInfo(s: GameState, u: Unit, v: Vaardigheid, doel: Unit): Doe
 /** Alle mogelijke doelen voor een vaardigheid, geldige eerst en dan op afstand. */
 export function doelenVoor(s: GameState, u: Unit, v: Vaardigheid): (DoelInfo & { unit: Unit })[] {
   return s.units
-    .filter(x => !x.dead && (v.doel === 'vijand' ? x.side === 'vijand' : x.side === 'held' || (x.side === 'npc' && !!v.genezing)))
+    .filter(x => !x.dead && (v.doel === 'vijand' ? x.side === 'vijand' : x.side === 'held' || (x.side === 'npc' && !x.helpt && !!v.genezing)))
     .map(x => ({ unit: x, ...doelInfo(s, u, v, x) }))
     .sort((a, b) => Number(!!a.reden) - Number(!!b.reden) || a.afstand - b.afstand);
 }

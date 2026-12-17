@@ -54,6 +54,7 @@ bondgenoten:
     als: [grete_bevrijd]
     doelwit: bezield_harnas
     aanval: { naam: "Smith's Hammer", bonus: 5, schade: 1d8+2, type: slag, vfx: slag }
+    markeer: true
 voordeelRonde1: [voordeel_smidswijk]
 gebeurtenissen:
   - ronde: 1
