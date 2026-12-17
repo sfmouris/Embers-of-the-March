@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { supabaseEnv } from './store';
+import { fetchMetLimiet } from './fetchTijd';
 
 export interface Speler {
   id: string;
@@ -33,7 +34,11 @@ export async function spelerUit(req: Request): Promise<Speler | null> {
   if (!env) return null;
   const jwt = req.headers.get('authorization')?.replace(/^Bearer\s+/i, '');
   if (!jwt) return null;
-  const sb = createClient(env.url, env.anon, { auth: { persistSession: false, autoRefreshToken: false } });
+  const sb = createClient(env.url, env.anon, {
+    auth: { persistSession: false, autoRefreshToken: false },
+    // Zelfde tijdslimiet als de database: een haperende inlogcontrole mag geen zet laten hangen.
+    global: { fetch: fetchMetLimiet() },
+  });
   const { data, error } = await sb.auth.getUser(jwt);
   if (error || !data.user) return null;
   const meta = data.user.user_metadata ?? {};
