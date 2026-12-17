@@ -23,7 +23,7 @@ gebeurtenissen:
     voorwaarde: { vlag: grete_bevrijd }
     regels:
       - { spreker: grete, tekst: "“Die harnassen zijn van mij! Ik heb ze zelf gesmeed! Sla ze op de naden!”", toon: roep }
-    wat: "Greta vecht mee als bondgenoot: elke ronde 1d8+2 stomp op een harnas naast haar. Ze kan niet neergaan."
+    wat: "Greta vecht mee als bondgenoot: aan het eind van elke ronde loopt ze naar een harnas en slaat (+5, 1d8+2 stomp). Raakt ze, dan heeft de volgende aanval op dat harnas Advantage. Ze kan niet neergaan."
   - wanneer: "ronde 2, start"
     regels:
       - { spreker: roet, tekst: "“Weet je nog, Haverford? Linkerflank. Altijd de linkerflank.”" }

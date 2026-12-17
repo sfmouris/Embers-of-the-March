@@ -53,6 +53,8 @@ export interface Unit {
   minder?: boolean;
   /** Gedrag als het afwijkt van het monster (versterking met eigen gedrag) */
   gedrag?: string;
+  /** Bondgenoot die meevecht (scene.bondgenoten). Vijanden laten hem met rust; hij kan niet neergaan. */
+  helpt?: boolean;
 }
 
 export interface Player {

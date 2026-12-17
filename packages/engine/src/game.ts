@@ -23,7 +23,7 @@ import {
   unkey,
 } from './grid';
 import { eventMs } from './timing';
-import { runEnemyTurn } from './ai';
+import { runAllyTurn, runEnemyTurn } from './ai';
 import { aanvalKant, sluipKans } from './target';
 import {
   GameError,
@@ -431,6 +431,17 @@ function startScene(ctx: Ctx) {
       slots: {}, maxSlots: {}, uses: {}, turn: { move: 0, action: 0, bonus: 0, done: true, sneak: false },
     });
   }
+  // Bondgenoten die meevechten (Greta, Soot): alleen als het verhaal dat zo liet lopen.
+  for (const b of scene.bondgenoten.filter(b => allesKlopt(s, b.als))) {
+    const cel = freeCellNear(s, { x: b.cel[0], y: b.cel[1] });
+    if (!cel) continue;
+    s.units.push({
+      id: b.id, side: 'npc', defId: b.id, name: b.naam, short: b.naam, helpt: true,
+      x: cel.x, y: cel.y, hp: 1, maxHp: 1, ac: 10, speed: 9,
+      color: b.kleur, letter: b.letter, down: false, dead: false, conditions: {}, marked: false,
+      slots: {}, maxSlots: {}, uses: {}, turn: { move: 0, action: 0, bonus: 0, done: true, sneak: false },
+    });
+  }
   s.fire = (scene.vuur?.start ?? []).map(c => key({ x: c[0], y: c[1] }));
   s.flags = { devos_leeft: true, brand_geblust: false, ...(scene.voordeelRonde1.some(f => vlagKlopt(s, f)) ? { voordeel_r1: true } : {}) };
   s.ritueel = 0;
@@ -560,6 +571,15 @@ function volgende(ctx: Ctx) {
     if (s.beurt >= order.length) {
       s.activeHeroId = null;
       s.activeId = null;
+      // Aan het eind van de ronde slaan de bondgenoten.
+      const van = ctx.out.length;
+      for (const b of getScene(s.sceneId).bondgenoten) {
+        const u = s.units.find(x => x.id === b.id && x.helpt && !x.dead);
+        if (u && (!b.rondes || s.round < b.rondes)) runAllyTurn(ctx, u, b);
+      }
+      for (const e of ctx.out.slice(van)) e.snel = true;
+      checkEnd(ctx);
+      if (s.phase !== 'gevecht') return;
       spreadFire(ctx);
       startRound(ctx);
       return;
@@ -862,7 +882,7 @@ function doAbility(ctx: Ctx, heroId: string, abilityId: string, targetId?: strin
       }
       const target = targetId ? unit(s, targetId) : undefined;
       // Genezen mag ook op een bondgenoot die geen held is, zoals The Fox.
-      if (!target || target.dead || !(target.side === 'held' || (target.side === 'npc' && v.genezing))) throw new GameError('Kies een held of bondgenoot.');
+      if (!target || target.dead || !(target.side === 'held' || (target.side === 'npc' && !target.helpt && v.genezing))) throw new GameError('Kies een held of bondgenoot.');
       if (distM(u, target) > v.bereik) throw new GameError(`Te ver weg. Bereik is ${fmtM(v.bereik)}.`);
       if (v.genezing && target.hp >= target.maxHp) throw new GameError(`${target.short} is nog helemaal fit.`);
       spend(u, v);

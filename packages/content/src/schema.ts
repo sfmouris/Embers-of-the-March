@@ -216,6 +216,8 @@ export const Scene = z.object({
     rondes: z.number().int().positive().optional(),
     /** Wie zegt wat hij doet (Roet volgt Bram) */
     volgt: Id.optional(),
+    /** Een treffer wijst de zwakke plek aan: de volgende aanval op dat doel heeft Advantage */
+    markeer: z.boolean().default(false),
   })).default([]),
   /** Is een van deze vlaggen gezet, dan hebben alle helden Advantage in ronde 1 */
   voordeelRonde1: z.array(Id).default([]),
