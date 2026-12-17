@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { getHeld, getVaardigheid } from '@embers/content';
 import { applyCommand, createGame, type Command, type GameState } from './index';
 
 const run = (s: GameState, cmd: Command) => applyCommand(s, cmd);
@@ -86,5 +87,21 @@ describe('bondgenoten', () => {
     s.units = s.units.filter(u => u.id !== 'grete');
     const uit = rondeUit(s);
     expect(uit.s.round).toBe(s.round + 1);
+  });
+
+  it('een vlakspreuk van een held raakt een bondgenoot niet', () => {
+    const s = structuredClone(smidswijk(true));
+    const v = getHeld('aelwen').vaardigheden.map(getVaardigheid).find(x => x.vorm && x.schade)!;
+    const a = s.units.find(u => u.id === 'aelwen')!;
+    const g = s.units.find(u => u.id === 'grete')!;
+    // Greta vlak voor Aelwen, Aelwen aan zet, spreuk precies op Greta.
+    g.x = a.x; g.y = a.y - 2;
+    s.activeHeroId = 'aelwen'; s.activeId = 'aelwen'; s.beurt = s.order!.indexOf('aelwen'); s.side = 'helden';
+    const r = run(s, { t: 'ability', token: 'tok-aelwen', abilityId: v.id, point: { x: g.x, y: g.y } });
+    const na = r.state.units.find(u => u.id === 'grete')!;
+    expect(na.dead).toBe(false);
+    expect(na.hp).toBe(1);
+    expect(r.events.some(e => (e.t === 'damage' || e.t === 'roll') && 'targetId' in e && e.targetId === 'grete')).toBe(false);
+    expect(r.events.some(e => e.t === 'damage' && e.unitId === 'grete')).toBe(false);
   });
 });

@@ -860,7 +860,8 @@ function doAbility(ctx: Ctx, heroId: string, abilityId: string, targetId?: strin
       if (v.vorm.type === 'bol' && !hasSight(t, u, point)) throw new GameError('Daar kun je niet zien.');
       const area = areaFor(s, u, point, v.vorm);
       const areaKeys = new Set(area.map(key));
-      const hit = living(s).filter(x => x.id !== u.id && !x.down && areaKeys.has(key(x)));
+      // Een bondgenoot die meevecht duikt weg: hij kan niet neergaan.
+      const hit = living(s).filter(x => x.id !== u.id && !x.down && !x.helpt && areaKeys.has(key(x)));
       spend(u, v);
       heroSaveSpell(ctx, u, hit, v, thr, undefined, point, area);
       break;
@@ -1047,7 +1048,7 @@ function heal(ctx: Ctx, u: Unit, target: Unit, v: Vaardigheid, thr?: Throw) {
 
 export function damage(ctx: Ctx, target: Unit, amount: number, type: string, crit: boolean) {
   const { s } = ctx;
-  if (target.dead || target.down) return;
+  if (target.dead || target.down || target.helpt) return;
   const m = target.side === 'vijand' ? getMonster(target.defId) : null;
   if (m) {
     if (m.immuun.includes(type)) amount = 0;
