@@ -599,11 +599,28 @@ function volgende(ctx: Ctx) {
     s.activeId = u.id;
     const van = ctx.out.length;
     emit(ctx, { t: 'turn', unitId: u.id });
+    kreet(ctx, u);
     runEnemyTurn(ctx, u);
     // Vijanden spelen sneller af: anders kijkt de groep 30 seconden naar een rij vijandbeurten.
     for (const e of ctx.out.slice(van)) e.snel = true;
     checkEnd(ctx);
   }
+}
+
+/**
+ * Kreet van een vijand (scene.kreten). Per ronde roept van elke soort alleen de eerste in de volgorde,
+ * en elke regel klinkt één keer per gevecht: ronde 1 de eerste regel, ronde 2 de tweede.
+ */
+function kreet(ctx: Ctx, u: Unit) {
+  const { s } = ctx;
+  const regels = getScene(s.sceneId).kreten[u.defId];
+  const tekst = regels?.[s.round - 1];
+  if (!tekst) return;
+  // Onthoud wie deze ronde al riep: sneuvelt de roeper, dan roept de volgende van zijn soort niet nog eens.
+  if (s.geroepen?.ronde !== s.round) s.geroepen = { ronde: s.round, soorten: [] };
+  if (s.geroepen.soorten.includes(u.defId)) return;
+  s.geroepen.soorten.push(u.defId);
+  emit(ctx, { t: 'kreet', unitId: u.id, tekst });
 }
 
 /** "Wacht even" (Delay): schuif je beurt één plek op, achter wie na jou komt. */

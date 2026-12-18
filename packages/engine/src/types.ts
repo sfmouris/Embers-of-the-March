@@ -112,6 +112,8 @@ export type GameEventKern =
   | { t: 'revive'; unitId: string }
   | { t: 'fire'; add: Cell[]; remove: Cell[] }
   | { t: 'spawn'; unitId: string }
+  /** Korte kreet van een vijand (scene.kreten): tekstballon boven het figuur, niemand hoeft te tikken */
+  | { t: 'kreet'; unitId: string; tekst: string }
   | { t: 'condition'; unitIds: string[]; naam: string }
   | { t: 'end'; result: 'gewonnen' | 'verloren' }
   | { t: 'toast'; tekst: string; heroId?: string; /** Ook groot in beeld op het grote scherm, met deze kop */ kop?: string };
@@ -158,6 +160,8 @@ export interface GameState {
    * de eerstvolgende mislukte d20-worp van die held gaat één keer over.
    */
   inspiratie?: string[];
+  /** Soorten vijanden (defId) die deze ronde hun kreet al riepen. Ontbreekt in oude standen. */
+  geroepen?: { ronde: number; soorten: string[] };
   /** scherm: 'tafel' = beamer plat boven tafel (spelers rondom), 'tv' = scherm rechtop voor de bank. Ontbreekt in oude standen = 'tafel'. */
   settings: {
     stem: boolean;
