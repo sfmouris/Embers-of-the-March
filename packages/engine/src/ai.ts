@@ -1,6 +1,6 @@
 import { attackRoll, rollDice } from '@embers/rules-5e';
 import { getMonster, getScene } from '@embers/content';
-import { adjacent, distM, hasCover, hasSight, living, pathTo, reachable, terrainOf, unkey } from './grid';
+import { adjacent, distM, hasCover, hasSight, idx, living, pathTo, reachable, terrainOf, unkey } from './grid';
 import type { Ctx } from './game';
 import { damage, emit } from './game';
 import type { Cell, Unit } from './types';
@@ -29,6 +29,11 @@ export function runEnemyTurn(ctx: Ctx, e: Unit) {
   if ((e.gedrag ?? m.gedrag) === 'altaar') {
     const op = heroes.filter(h => opAltaar(s.sceneId, h));
     if (op.length) candidates = op;
+  }
+  // Aartsvijand: staat die held binnen 9 m en is hij te bereiken, dan gaat deze vijand op hem af.
+  if (m.aartsvijand) {
+    const av = heroes.find(h => h.id === m.aartsvijand);
+    if (av && distM(e, av) <= 9 && canEverReach(av)) candidates = [av];
   }
   if (!candidates.length) return;
 
@@ -163,9 +168,13 @@ function enemyAttack(ctx: Ctx, e: Unit, target: Unit, a: { naam: string; bonus: 
   const cover = a.bereik > 1.5 && hasCover(terrainOf(s.sceneId), e, target) ? 2 : 0;
   const adv = target.marked;
   if (adv) target.marked = false;
-  const r = attackRoll(rand, a.bonus, target.ac + cover, { edge: adv ? 'voordeel' : null });
+  // Gewijde grond: een ondode die erop staat, of een held erop aanvalt, heeft Disadvantage.
+  const t = terrainOf(s.sceneId);
+  const dis = e.side === 'vijand' && getMonster(e.defId).ondood && (t.holy[idx(t, e)] || t.holy[idx(t, target)]);
+  const edge = adv === dis ? null : adv ? 'voordeel' : 'nadeel';
+  const r = attackRoll(rand, a.bonus, target.ac + cover, { edge });
   emit(ctx, {
-    t: 'roll', unitId: e.id, kind: 'aanval', label: `${e.short}: ${a.naam} op ${target.short}${cover ? ' (cover +2)' : ''}`,
+    t: 'roll', unitId: e.id, kind: 'aanval', label: `${e.short}: ${a.naam} op ${target.short}${cover ? ' (cover +2)' : ''}${dis && edge ? ', Disadvantage (gewijde grond)' : ''}`,
     dice: r.dice, bonus: r.bonus, total: r.total, vs: r.ac, outcome: r.outcome, targetId: target.id,
   });
   const hit = r.outcome === 'raak' || r.outcome === 'kritiek';
