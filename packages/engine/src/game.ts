@@ -1034,8 +1034,11 @@ function heroSaveSpell(ctx: Ctx, u: Unit, targets: Unit[], v: Vaardigheid, thr: 
   u.lastRoll = { label: v.naam, natural: d.total, total: d.total };
   for (const target of targets) {
     const bonus = saveBonus(target, v.redding.stat);
-    const sv = savingThrow(rand, bonus, v.redding.dc);
-    emit(ctx, { t: 'roll', unitId: target.id, kind: 'redding', label: `${target.short}: ${SAVE_EN[v.redding.stat]} saving throw`, dice: sv.dice, bonus: sv.bonus, total: sv.total, vs: sv.dc, outcome: sv.success ? 'gered' : 'mislukt' });
+    // Gewijde grond: een ondode die erop staat, redt zich met Disadvantage.
+    const tr = terrainOf(ctx.s.sceneId);
+    const zwak = target.side === 'vijand' && getMonster(target.defId).ondood && tr.holy[idx(tr, target)];
+    const sv = savingThrow(rand, bonus, v.redding.dc, zwak ? 'nadeel' : null);
+    emit(ctx, { t: 'roll', unitId: target.id, kind: 'redding', label: `${target.short}: ${SAVE_EN[v.redding.stat]} saving throw${zwak ? ', Disadvantage (gewijde grond)' : ''}`, dice: sv.dice, bonus: sv.bonus, total: sv.total, vs: sv.dc, outcome: sv.success ? 'gered' : 'mislukt' });
     const amount = sv.success ? (v.redding.half ? Math.floor(d.total / 2) : 0) : d.total;
     if (amount > 0) damage(ctx, target, amount, v.schade.type, false);
   }

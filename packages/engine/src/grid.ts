@@ -16,6 +16,8 @@ export interface Terrain {
   cover: boolean[];
   hard: boolean[];
   burn: boolean[];
+  /** Gewijde grond: ondoden hebben hier Disadvantage */
+  holy: boolean[];
 }
 
 const cache = new Map<string, Terrain>();
@@ -26,7 +28,7 @@ export function terrainOf(sceneOrId: Scene | string): Terrain {
   if (hit) return hit;
   const rows = scene.kaart.terrein.replace(/\n$/, '').split('\n');
   const { kolommen: cols, rijen } = scene.kaart;
-  const t: Terrain = { cols, rows: rijen, walk: [], sight: [], cover: [], hard: [], burn: [] };
+  const t: Terrain = { cols, rows: rijen, walk: [], sight: [], cover: [], hard: [], burn: [], holy: [] };
   for (let y = 0; y < rijen; y++) {
     for (let x = 0; x < cols; x++) {
       const l = scene.kaart.legenda[rows[y][x]];
@@ -36,6 +38,7 @@ export function terrainOf(sceneOrId: Scene | string): Terrain {
       t.cover[i] = l.dekking;
       t.hard[i] = l.moeilijk;
       t.burn[i] = l.brandbaar;
+      t.holy[i] = l.gewijd;
     }
   }
   cache.set(scene.id, t);
