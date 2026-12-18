@@ -616,8 +616,10 @@ function kreet(ctx: Ctx, u: Unit) {
   const regels = getScene(s.sceneId).kreten[u.defId];
   const tekst = regels?.[s.round - 1];
   if (!tekst) return;
-  const eerste = (s.order ?? []).map(id => s.units.find(x => x.id === id)).find(x => x && !x.dead && x.defId === u.defId);
-  if (eerste?.id !== u.id) return;
+  // Onthoud wie deze ronde al riep: sneuvelt de roeper, dan roept de volgende van zijn soort niet nog eens.
+  if (s.geroepen?.ronde !== s.round) s.geroepen = { ronde: s.round, soorten: [] };
+  if (s.geroepen.soorten.includes(u.defId)) return;
+  s.geroepen.soorten.push(u.defId);
   emit(ctx, { t: 'kreet', unitId: u.id, tekst });
 }
 

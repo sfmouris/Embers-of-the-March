@@ -160,6 +160,8 @@ export interface GameState {
    * de eerstvolgende mislukte d20-worp van die held gaat één keer over.
    */
   inspiratie?: string[];
+  /** Soorten vijanden (defId) die deze ronde hun kreet al riepen. Ontbreekt in oude standen. */
+  geroepen?: { ronde: number; soorten: string[] };
   /** scherm: 'tafel' = beamer plat boven tafel (spelers rondom), 'tv' = scherm rechtop voor de bank. Ontbreekt in oude standen = 'tafel'. */
   settings: {
     stem: boolean;

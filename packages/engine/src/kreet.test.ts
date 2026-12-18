@@ -53,6 +53,23 @@ describe('kreten van vijanden', () => {
     expect(new Set(soorten).size).toBe(soorten.length);
   });
 
+  it('sneuvelt de roeper, dan roept de volgende van zijn soort die ronde niet opnieuw', () => {
+    let s = structuredClone(gevecht('knekelhof'));
+    const [e1, e2] = s.units.filter(u => u.defId === 'skelet' && !u.dead).map(u => u.id);
+    const rest = s.order!.filter(id => !['bram', 'mus', e1, e2].includes(id));
+    s.order = ['bram', e1, 'mus', e2, ...rest];
+    s.beurt = 0;
+    const a = run(s, { t: 'endTurn', token: 'tok-bram' });
+    expect(kreten(a.events).map(e => e.unitId)).toEqual([e1]);
+    s = structuredClone(a.state);
+    expect(s.activeHeroId).toBe('mus');
+    const dood = s.units.find(u => u.id === e1)!;
+    dood.dead = true;
+    dood.hp = 0;
+    const b = run(s, { t: 'endTurn', token: 'tok-mus' });
+    expect(kreten(b.events).filter(e => e.unitId === e2)).toEqual([]);
+  });
+
   it('een gevecht zonder kreten blijft stil', () => {
     expect(kreten(rondeUit(gevecht('taverne')).events)).toEqual([]);
   });
