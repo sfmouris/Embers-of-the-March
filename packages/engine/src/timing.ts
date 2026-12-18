@@ -66,6 +66,9 @@ function basisMs(e: GameEventBody): number {
       return 500;
     case 'spawn':
       return 1000;
+    case 'kreet':
+      // Leestijd voor één korte zin.
+      return Math.min(2600, 1100 + e.tekst.length * 30);
     case 'condition':
       return 600;
     case 'end':

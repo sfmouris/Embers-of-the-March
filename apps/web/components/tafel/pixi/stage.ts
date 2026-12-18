@@ -583,6 +583,8 @@ export class Stage {
       }
       case 'move':
         return this.animMove(e.unitId, e.path, ms, !!e.teleport);
+      case 'kreet':
+        return this.animKreet(e.unitId, e.tekst, ms);
       case 'roll':
         return this.animRoll(e, ms);
       case 'vfx':
@@ -696,6 +698,40 @@ export class Stage {
       if (Math.random() < 0.5) this.parts.emit({ x: b.x, y: b.y + 20, n: 3, tex: this.tex.smoke, colors: [0x8a7050], speed: [0.2, 0.6], life: [300, 600], size: [14, 24], grow: 1.5, alpha: 0.4, blend: 'normal' });
     }
     tk.unit = { ...tk.unit, x: end.x, y: end.y };
+  }
+
+  /** Tekstballon boven een figuur: perkament met de kreet, blijft staan zolang de leestijd duurt. */
+  private async animKreet(id: string, tekst: string, ms: number) {
+    const tk = this.tokens.get(id);
+    if (!tk) return wait(ms);
+    const txt = new Text({
+      text: tekst,
+      style: { fontFamily: 'Alegreya, Georgia, serif', fontWeight: '700', fontStyle: 'italic', fontSize: 30, fill: 0x2a1a0e, align: 'center', wordWrap: true, wordWrapWidth: 420, lineHeight: 36 },
+    });
+    txt.anchor.set(0.5);
+    const bw = txt.width + 44, bh = txt.height + 28;
+    const ballon = new Container();
+    // Binnen beeld houden; staat het figuur bovenaan, dan komt de ballon eronder.
+    const onder = tk.y - 70 - bh < 110;
+    const cx = Math.max(bw / 2 + 16, Math.min(W - bw / 2 - 16, tk.x));
+    const cy = onder ? tk.y + 70 + bh / 2 : tk.y - 70 - bh / 2;
+    const g = new Graphics();
+    const px = Math.max(-bw / 2 + 24, Math.min(bw / 2 - 24, tk.x - cx));
+    g.roundRect(-bw / 2, -bh / 2, bw, bh, 16).fill({ color: 0xf3e4c4 }).stroke({ width: 3, color: 0x5a1e0c });
+    if (onder) g.poly([px - 12, -bh / 2 + 2, px + 12, -bh / 2 + 2, px, -bh / 2 - 16]).fill({ color: 0xf3e4c4 }).stroke({ width: 3, color: 0x5a1e0c });
+    else g.poly([px - 12, bh / 2 - 2, px + 12, bh / 2 - 2, px, bh / 2 + 16]).fill({ color: 0xf3e4c4 }).stroke({ width: 3, color: 0x5a1e0c });
+    g.roundRect(-bw / 2 + 3, -bh / 2 + 3, bw - 6, bh - 6, 13).fill({ color: 0xf3e4c4 });
+    ballon.addChild(g, txt);
+    ballon.x = cx;
+    ballon.y = cy;
+    this.textLayer.addChild(ballon);
+    tk.shake = 250;
+    await this.tween(ms, k => {
+      const pop = k < 0.12 ? ease.back(k / 0.12) : 1;
+      ballon.scale.set(pop);
+      ballon.alpha = k > 0.85 ? 1 - (k - 0.85) / 0.15 : 1;
+    }, t => t);
+    ballon.destroy({ children: true });
   }
 
   floatText(x: number, y: number, text: string, color: number, size = 40, crit = false) {

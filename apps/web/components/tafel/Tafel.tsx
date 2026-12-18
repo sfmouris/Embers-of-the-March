@@ -196,6 +196,10 @@ export default function Tafel({ code }: { code: string }) {
         if (!al && stateRef.current?.settings.stem !== false) geluid.brabbel(e.wie ?? e.spreker, e.tekst.length, typeDuur(e.tekst));
         break;
       }
+      case 'kreet':
+        // Vijand roept iets: zelfde brabbelstem als bij verteltekst.
+        if (stateRef.current?.settings.stem !== false) geluid.brabbel(stateRef.current?.units.find(u => u.id === e.unitId)?.defId, e.tekst.length, 1200);
+        break;
       case 'toast':
         if (e.kop) {
           setBanner({ id: e.seq, text: e.kop, sub: e.tekst });
