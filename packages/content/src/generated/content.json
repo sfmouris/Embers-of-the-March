@@ -2487,6 +2487,20 @@
    "afloop": {
     "gewonnen": [
      {
+      "als": [
+       "kapel_vrij"
+      ],
+      "tekst": [
+       {
+        "tekst": "De botten liggen weer stil. Walter komt uit zijn schuurtje en begint te tellen."
+       },
+       {
+        "spreker": "Walter Spade",
+        "tekst": "“Niet één over de drempel van de kapel. Het licht brandt nog. Dat is jullie werk.”"
+       }
+      ]
+     },
+     {
       "als": [],
       "tekst": [
        {

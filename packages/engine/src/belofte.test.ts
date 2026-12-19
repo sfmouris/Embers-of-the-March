@@ -76,4 +76,37 @@ describe('wat het verhaal belooft', () => {
     const worpen = events.filter(e => e.t === 'roll' && e.kind === 'aanval' && s.units.find(u => u.id === e.unitId)?.side === 'vijand');
     for (const w of worpen) if (w.t === 'roll') expect(w.label).not.toContain('Disadvantage');
   });
+
+  it('bonusdoel kapel: een ondode die zijn beurt op de kapelvloer eindigt, kost het doel', () => {
+    const scene = getScene('knekelhof');
+    const rijen = scene.kaart.terrein.replace(/\n$/, '').split('\n');
+    const gewijd: [number, number][] = [];
+    rijen.forEach((r, y) => [...r].forEach((c, x) => scene.kaart.legenda[c]?.gewijd && gewijd.push([x, y])));
+    const s = gevecht('knekelhof');
+    expect(s.flags.kapel_vrij).toBe(true);
+    const a = gewijd[0];
+    const buur = gewijd.find(([p, q]) => Math.max(Math.abs(p - a[0]), Math.abs(q - a[1])) === 1)!;
+    zet(s, 'gerda', a[0], a[1]);
+    const skelet = s.units.find(u => u.side === 'vijand' && u.defId === 'skelet')!;
+    zet(s, skelet.id, buur[0], buur[1]);
+    expect(rondeUit(s).s.flags.kapel_vrij).toBe(false);
+  });
+
+  it('bonusdoel kapel: blijven de ondoden buiten, dan staat het doel na de ronde nog', () => {
+    const s = gevecht('knekelhof');
+    const na = rondeUit(s).s;
+    expect(na.flags.kapel_vrij).toBe(true);
+  });
+
+  it('bonusdoel kapel: een oude stand zonder de vlag speelt gewoon door', () => {
+    const s = gevecht('knekelhof');
+    delete s.flags.kapel_vrij;
+    const na = rondeUit(s).s;
+    expect(na.phase).toBe('gevecht');
+    expect(na.flags.kapel_vrij).toBeUndefined();
+  });
+
+  it('alleen de Knekelhof heeft het kapeldoel', () => {
+    expect(gevecht('taverne').flags.kapel_vrij).toBeUndefined();
+  });
 });

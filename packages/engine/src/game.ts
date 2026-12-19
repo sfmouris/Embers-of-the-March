@@ -443,7 +443,7 @@ function startScene(ctx: Ctx) {
     });
   }
   s.fire = (scene.vuur?.start ?? []).map(c => key({ x: c[0], y: c[1] }));
-  s.flags = { devos_leeft: true, brand_geblust: false, ...(scene.voordeelRonde1.some(f => vlagKlopt(s, f)) ? { voordeel_r1: true } : {}) };
+  s.flags = { devos_leeft: true, brand_geblust: false, ...(scene.doelen.some(d => d.id === 'kapel_vrij') ? { kapel_vrij: true } : {}), ...(scene.voordeelRonde1.some(f => vlagKlopt(s, f)) ? { voordeel_r1: true } : {}) };
   s.ritueel = 0;
   s.phase = 'gevecht';
   s.afloop = undefined;
@@ -601,6 +601,11 @@ function volgende(ctx: Ctx) {
     emit(ctx, { t: 'turn', unitId: u.id });
     kreet(ctx, u);
     runEnemyTurn(ctx, u);
+    // Bonusdoel "Houd de kapel vrij": een ondode die zijn beurt op gewijde grond eindigt, ontwijdt de kapel.
+    if (s.flags.kapel_vrij && !u.dead && getMonster(u.defId).ondood) {
+      const tr = terrainOf(s.sceneId);
+      if (tr.holy[idx(tr, u)]) s.flags.kapel_vrij = false;
+    }
     // Vijanden spelen sneller af: anders kijkt de groep 30 seconden naar een rij vijandbeurten.
     for (const e of ctx.out.slice(van)) e.snel = true;
     checkEnd(ctx);
